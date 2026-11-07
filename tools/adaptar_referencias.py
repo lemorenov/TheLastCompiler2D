@@ -182,7 +182,7 @@ def graduar(c):
     s *= 0.62
     v = v * 0.78 + 0.02
     r, g, b = colorsys.hsv_to_rgb(h, s, v)
-    r, g, b = r * 0.9 + 0.035, g * 0.95 + 0.04, b * 1.0 + 0.07
+    r, g, b = r * 0.86 + 0.02, g * 0.97 + 0.05, b * 0.93 + 0.05   # 0.86: tinte verde azulado (antes azul)
     return tuple(int(max(0, min(1, x)) * 255) for x in (r, g, b))
 
 

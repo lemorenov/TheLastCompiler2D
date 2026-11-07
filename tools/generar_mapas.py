@@ -14,6 +14,7 @@ WORK = RAIZ / 'work'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mapas import p5, direccion, p4, p3, p2, p1, sotano, decoracion, amueblar, interior, paredes  # noqa: E402
 from mapas.noche import NOCHE  # noqa: E402
+from mapas import vegetacion  # noqa: E402  (0.86)
 from mapas.paredes import PARED as PARED_INDICE  # noqa: E402
 from generar_decoracion import INDICE as DECO_INDICE, CAPA as DECO_CAPA  # noqa: E402
 
@@ -230,6 +231,9 @@ def datos_room(piso, g):
         'deco': deco,
         # 0.79: decoracion de pared (spr_tlc_pared), sobre la cara de los muros.
         'pared': [[x, y, PARED_INDICE.index(n)] for x, y, n in paredes.paredes(piso, g)],
+        # 0.86: cara frontal de los muros (vista 3/4) y vegetación sobre el suelo (tools/mapas/vegetacion.py).
+        'caras': vegetacion.caras(piso, g),
+        'veg': vegetacion.vegetacion(piso, g),
     }
 
 

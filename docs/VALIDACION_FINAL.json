@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 20196,
+      "comprobaciones": 20342,
       "errores": [],
-      "recursos": 307
+      "recursos": 309
     },
     "error": ""
   },
@@ -1401,6 +1401,25 @@
         "Oculto o sin el arma: no hay brazos armados (cuerpo normal)",
         "Retratos de cinematicas: v2 si esta activo; clasico con Extras > V",
         "Integracion: interruptor V en Extras, perfil valida el campo y las cinematicas usan tlc_alan_pose"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_ambiente.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 5,
+      "type": "Ambiente 0.86 sobre datos y GML; no GameMaker",
+      "tests": [
+        "Sprites nuevos registrados: 10 caras de muro (16 px) y 16 piezas de vegetacion (32 px)",
+        "Cada planta tiene caras de muro y vegetacion con fotogramas validos",
+        "La invasion crece hacia P2 (origen del tejido R.P.D.) y casi no entra en las salas seguras",
+        "Orden de dibujo: suelo, vegetacion, decoracion y muebles; muros, sus caras y despues la decoracion de pared",
+        "Luz: oscuridad verde azulada, circulo tenue alrededor de Alan y gradacion verdosa por multiplicacion"
       ]
     },
     "error": ""

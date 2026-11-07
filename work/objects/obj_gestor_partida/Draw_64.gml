@@ -34,7 +34,7 @@ if (global.pausa) {
 } else {
     // 0.66: titulo y menus al estilo de los remakes de Resident Evil (scr_tlc_titulo).
     switch (global.menu) {
-        case "titulo":tlc_titulo_draw("2D | Version 0.85 - Fase 1");break;
+        case "titulo":tlc_titulo_draw("2D | Version 0.86 - Fase 1");break;
         case "principal":tlc_menu_principal_draw();break;
         case "dificultad":tlc_menu_dificultad_draw();break;
         case "semestre":tlc_menu_semestre_draw();break;

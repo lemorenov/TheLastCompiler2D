@@ -1933,6 +1933,18 @@
         "name": "scr_tlc_miedo",
         "path": "scripts/scr_tlc_miedo/scr_tlc_miedo.yy"
       }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_cara",
+        "path": "sprites/spr_tlc_cara/spr_tlc_cara.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_veg",
+        "path": "sprites/spr_tlc_veg/spr_tlc_veg.yy"
+      }
     }
   ],
   "resourceType": "GMProject",
