@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');let held=new Set(),pressed=new Set();
+const c={vk_space:32,vk_tab:9,vk_shift:16,vk_left:37,vk_right:39,vk_up:38,vk_down:40,ord:s=>s.charCodeAt(0),keyboard_check:k=>held.has(k)?1:0,keyboard_check_pressed:k=>pressed.has(k),point_distance:(x,y,a,b)=>Math.hypot(a-x,b-y),clamp:(v,l,h)=>Math.max(l,Math.min(h,v)),floor:Math.floor,display_set_gui_size:()=>{}};vm.createContext(c);require('./f2_harness.cjs')(c,['tlc_walk_advance']);
+const dir='work/objects/obj_revision_alan/';vm.runInContext(fs.readFileSync(dir+'Create_0.gml','utf8'),c);vm.runInContext('function step(){'+fs.readFileSync(dir+'Step_0.gml','utf8').replace(/\bmod\b/g,'%').replace(/\bexit;/g,'return;')+'}',c);
+held.add(68);for(let i=0;i<20;i++)c.step();assert.equal(c.px,190);assert(c.moving);held.clear();let phase=c.phase;c.step();assert(!c.moving);assert.equal(c.phase,phase);
+pressed.add(32);c.step();pressed.clear();held.add(68);c.step();assert.equal(c.px,190);assert.equal(c.phase,phase);pressed.add(78);c.step();assert.equal(c.phase,(phase+.25)%4);pressed.clear();held.clear();
+pressed.add(82);c.step();pressed.clear();held.add(68);for(let i=0;i<200;i++)c.step();assert.equal(c.px,296);assert(!c.moving);held.clear();pressed.add(9);c.step();pressed.clear();for(let i=0;i<60;i++)c.step();assert(!c.moving);phase=c.phase;c.step();assert.equal(c.phase,phase);
+console.log(JSON.stringify({passed:12,checks:'Lab movement, stop, pause, fine stepping, reset, wall stop and automatic idle; simulated GML'}));

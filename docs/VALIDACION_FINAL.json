@@ -1,0 +1,2215 @@
+[
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/validate_project.py",
+      "work"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "revision estatica; no compilacion GML",
+      "comprobaciones": 20196,
+      "errores": [],
+      "recursos": 307
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_expansion.py"
+    ],
+    "ok": true,
+    "result": {
+      "geometry_checks": 122,
+      "errors": [],
+      "reachable_rooms": 20,
+      "key_stages": [
+        [
+          "rm_cafeteria",
+          "rm_escaleras",
+          "rm_infraestructura",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_pasillo",
+          "rm_reuniones",
+          "rm_security"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_datos",
+          "rm_direccion",
+          "rm_escaleras",
+          "rm_infraestructura",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_pasillo",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_datos",
+          "rm_direccion",
+          "rm_escaleras",
+          "rm_hemeroteca",
+          "rm_infraestructura",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_pasillo",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_datos",
+          "rm_direccion",
+          "rm_enfermeria",
+          "rm_escaleras",
+          "rm_hemeroteca",
+          "rm_infraestructura",
+          "rm_laboratorio",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_pasillo",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_cuarentena",
+          "rm_datos",
+          "rm_direccion",
+          "rm_enfermeria",
+          "rm_escaleras",
+          "rm_hemeroteca",
+          "rm_infraestructura",
+          "rm_laboratorio",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_pasillo",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_cuarentena",
+          "rm_datos",
+          "rm_direccion",
+          "rm_enfermeria",
+          "rm_escaleras",
+          "rm_hemeroteca",
+          "rm_infraestructura",
+          "rm_laboratorio",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_pasillo",
+          "rm_pruebas",
+          "rm_recepcion",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios",
+          "rm_vigilancia"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_cuarentena",
+          "rm_datos",
+          "rm_direccion",
+          "rm_enfermeria",
+          "rm_escaleras",
+          "rm_hemeroteca",
+          "rm_infraestructura",
+          "rm_laboratorio",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_parqueadero",
+          "rm_pasillo",
+          "rm_pruebas",
+          "rm_recepcion",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios",
+          "rm_vigilancia"
+        ],
+        [
+          "rm_almacen",
+          "rm_cafeteria",
+          "rm_cuarentena",
+          "rm_datos",
+          "rm_direccion",
+          "rm_enfermeria",
+          "rm_escaleras",
+          "rm_hemeroteca",
+          "rm_infraestructura",
+          "rm_laboratorio",
+          "rm_mantenimiento",
+          "rm_oficina_alan",
+          "rm_parqueadero",
+          "rm_pasillo",
+          "rm_pruebas",
+          "rm_recepcion",
+          "rm_reuniones",
+          "rm_security",
+          "rm_vestuarios",
+          "rm_vigilancia"
+        ]
+      ],
+      "limits": "Static geometry and dependency model; no GameMaker runtime."
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_sector.py"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Static BFS, no GameMaker",
+      "passed": 120,
+      "tests": [
+        [
+          "Escaleras accesibles",
+          [
+            48,
+            80
+          ]
+        ],
+        [
+          "Escaleras accesibles",
+          [
+            552,
+            272
+          ]
+        ],
+        [
+          "Escaleras accesibles",
+          [
+            288,
+            96
+          ]
+        ],
+        [
+          "Escaleras accesibles",
+          [
+            528,
+            272
+          ]
+        ],
+        [
+          "Conexion pasillo",
+          [
+            592,
+            288
+          ]
+        ],
+        [
+          "Conexion pasillo",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            64,
+            208
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            240,
+            288
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            80,
+            80
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            300,
+            180
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            224,
+            96
+          ]
+        ],
+        [
+          "P4 antes del hackeo",
+          [
+            256,
+            272
+          ]
+        ],
+        [
+          "Tarjeta bloqueada",
+          true
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            560,
+            80
+          ]
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            560,
+            208
+          ]
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            400,
+            288
+          ]
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            560,
+            256
+          ]
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            400,
+            80
+          ]
+        ],
+        [
+          "P4 despues del hackeo y retorno",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P3 acceso y ayuda antes del hack",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P3 acceso y ayuda antes del hack",
+          [
+            64,
+            208
+          ]
+        ],
+        [
+          "P3 acceso y ayuda antes del hack",
+          [
+            80,
+            80
+          ]
+        ],
+        [
+          "P3 acceso y ayuda antes del hack",
+          [
+            240,
+            288
+          ]
+        ],
+        [
+          "P3 acceso y ayuda antes del hack",
+          [
+            240,
+            96
+          ]
+        ],
+        [
+          "P3 acceso y ayuda antes del hack",
+          [
+            300,
+            180
+          ]
+        ],
+        [
+          "P3 fusible bloqueado",
+          true
+        ],
+        [
+          "P3 despues del hack",
+          [
+            560,
+            80
+          ]
+        ],
+        [
+          "P3 despues del hack",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "P3 despues del hack",
+          [
+            400,
+            288
+          ]
+        ],
+        [
+          "P3 despues del hack",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P3 despues del hack",
+          [
+            592,
+            240
+          ]
+        ],
+        [
+          "P3 despues del hack",
+          [
+            400,
+            80
+          ]
+        ],
+        [
+          "Escalera P3 ida y vuelta",
+          [
+            552,
+            96
+          ]
+        ],
+        [
+          "Escalera P3 ida y vuelta",
+          [
+            528,
+            96
+          ]
+        ],
+        [
+          "P2 antes del hack",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P2 antes del hack",
+          [
+            240,
+            96
+          ]
+        ],
+        [
+          "P2 antes del hack",
+          [
+            64,
+            208
+          ]
+        ],
+        [
+          "P2 antes del hack",
+          [
+            80,
+            80
+          ]
+        ],
+        [
+          "P2 antes del hack",
+          [
+            240,
+            288
+          ]
+        ],
+        [
+          "P2 antes del hack",
+          [
+            300,
+            180
+          ]
+        ],
+        [
+          "P2 pase bloqueado",
+          true
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            560,
+            80
+          ]
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            560,
+            272
+          ]
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            400,
+            80
+          ]
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            416,
+            288
+          ]
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            592,
+            240
+          ]
+        ],
+        [
+          "P2 despues del hack y retorno",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            80,
+            208
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            80,
+            144
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            80,
+            80
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            144,
+            80
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            240,
+            288
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            432,
+            272
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            460,
+            180
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            256,
+            80
+          ]
+        ],
+        [
+          "P1 refugio y acceso al hack",
+          [
+            432,
+            80
+          ]
+        ],
+        [
+          "P1 llave bloqueada",
+          true
+        ],
+        [
+          "P1 llave y regreso al refugio",
+          [
+            560,
+            80
+          ]
+        ],
+        [
+          "P1 llave y regreso al refugio",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "P1 llave y regreso al refugio",
+          [
+            560,
+            256
+          ]
+        ],
+        [
+          "P1 llave y regreso al refugio",
+          [
+            560,
+            112
+          ]
+        ],
+        [
+          "P1 llave y regreso al refugio",
+          [
+            80,
+            208
+          ]
+        ],
+        [
+          "Escalera P2",
+          [
+            48,
+            272
+          ]
+        ],
+        [
+          "Escalera P2",
+          [
+            80,
+            272
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            64,
+            80
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            112,
+            80
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            80,
+            128
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            80,
+            176
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            192,
+            272
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "Parqueadero equipo, jefe, carro y retorno",
+          [
+            480,
+            96
+          ]
+        ],
+        [
+          "Salida de recepcion al parqueadero",
+          true
+        ],
+        [
+          "Escopeta y cartuchos detras del hack P3",
+          [
+            400,
+            80
+          ]
+        ],
+        [
+          "Escopeta y cartuchos detras del hack P3",
+          [
+            400,
+            112
+          ]
+        ],
+        [
+          "Cartuchos P2",
+          [
+            560,
+            224
+          ]
+        ],
+        [
+          "Cartuchos refugio P1",
+          [
+            112,
+            112
+          ]
+        ],
+        [
+          "MP5 y municion detras del hack P2",
+          [
+            448,
+            272
+          ]
+        ],
+        [
+          "MP5 y municion detras del hack P2",
+          [
+            432,
+            304
+          ]
+        ],
+        [
+          "Magnum y municion detras del hack P1",
+          [
+            560,
+            112
+          ]
+        ],
+        [
+          "Magnum y municion detras del hack P1",
+          [
+            560,
+            144
+          ]
+        ],
+        [
+          "Municion MP5 refugio",
+          true
+        ],
+        [
+          "Municiones parqueadero",
+          [
+            144,
+            128
+          ]
+        ],
+        [
+          "Municiones parqueadero",
+          [
+            144,
+            176
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          1,
+          "rm_oficina_alan",
+          [
+            64,
+            208
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          2,
+          "rm_security",
+          [
+            144,
+            272
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          3,
+          "rm_pasillo",
+          [
+            560,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          4,
+          "rm_escaleras",
+          [
+            112,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          5,
+          "rm_infraestructura",
+          [
+            592,
+            304
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          6,
+          "rm_datos",
+          [
+            240,
+            240
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          7,
+          "rm_laboratorio",
+          [
+            592,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          8,
+          "rm_recepcion",
+          [
+            592,
+            304
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          9,
+          "rm_parqueadero",
+          [
+            336,
+            176
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          10,
+          "rm_direccion",
+          [
+            560,
+            288
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          11,
+          "rm_cafeteria",
+          [
+            592,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          12,
+          "rm_vestuarios",
+          [
+            464,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          13,
+          "rm_mantenimiento",
+          [
+            416,
+            288
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          14,
+          "rm_almacen",
+          [
+            592,
+            256
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          15,
+          "rm_hemeroteca",
+          [
+            560,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          16,
+          "rm_reuniones",
+          [
+            128,
+            112
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          17,
+          "rm_enfermeria",
+          [
+            560,
+            160
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          18,
+          "rm_cuarentena",
+          [
+            224,
+            272
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          19,
+          "rm_pruebas",
+          [
+            560,
+            240
+          ]
+        ],
+        [
+          "Momo accesible con puertas abiertas",
+          20,
+          "rm_vigilancia",
+          [
+            560,
+            112
+          ]
+        ],
+        [
+          "20 IDs unicos por indice estable de sector",
+          true
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            48,
+            304
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            192,
+            272
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            112,
+            80
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            80,
+            128
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            80,
+            176
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            560,
+            96
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            80,
+            80
+          ]
+        ],
+        [
+          "Direccion opcional: jefe, equipo y retorno",
+          [
+            480,
+            96
+          ]
+        ],
+        [
+          "Acceso y retorno direccion",
+          [
+            552,
+            208
+          ]
+        ],
+        [
+          "Acceso y retorno direccion",
+          [
+            528,
+            208
+          ]
+        ],
+        [
+          "Reserva AK en refugio",
+          true
+        ]
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_audio_headers.py"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 3,
+      "type": "Metadata regression, not GameMaker import",
+      "tests": [
+        "Missing tags rejected in all 28 sounds",
+        "Generator produces valid type-first resources",
+        "WAV data unchanged by regeneration"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_audio_assets.py"
+    ],
+    "ok": true,
+    "result": {
+      "type": "28 WAV resources, format/duration/headroom/fades/references; not listening or engine",
+      "passed": 28,
+      "assets": [
+        {
+          "asset": "snd_tlc_alarma",
+          "seconds": 0.6200453514739229,
+          "peak": 0.2599,
+          "rms": 0.099
+        },
+        {
+          "asset": "snd_tlc_ambiente",
+          "seconds": 8.0,
+          "peak": 0.2078,
+          "rms": 0.0739
+        },
+        {
+          "asset": "snd_tlc_arrastre",
+          "seconds": 2.2,
+          "peak": 0.65,
+          "rms": 0.1189
+        },
+        {
+          "asset": "snd_tlc_chirrido",
+          "seconds": 1.3,
+          "peak": 0.35,
+          "rms": 0.1732
+        },
+        {
+          "asset": "snd_tlc_cristal",
+          "seconds": 1.1,
+          "peak": 0.65,
+          "rms": 0.0398
+        },
+        {
+          "asset": "snd_tlc_cuchillo",
+          "seconds": 0.18,
+          "peak": 0.52,
+          "rms": 0.1057
+        },
+        {
+          "asset": "snd_tlc_error",
+          "seconds": 0.31002267573696146,
+          "peak": 0.26,
+          "rms": 0.099
+        },
+        {
+          "asset": "snd_tlc_escopeta",
+          "seconds": 0.5500226757369614,
+          "peak": 0.65,
+          "rms": 0.0773
+        },
+        {
+          "asset": "snd_tlc_gemido",
+          "seconds": 2.0,
+          "peak": 0.65,
+          "rms": 0.1588
+        },
+        {
+          "asset": "snd_tlc_golpes",
+          "seconds": 1.6,
+          "peak": 0.65,
+          "rms": 0.0842
+        },
+        {
+          "asset": "snd_tlc_guardado",
+          "seconds": 0.46503401360544216,
+          "peak": 0.26,
+          "rms": 0.099
+        },
+        {
+          "asset": "snd_tlc_hack_ok",
+          "seconds": 0.46503401360544216,
+          "peak": 0.26,
+          "rms": 0.099
+        },
+        {
+          "asset": "snd_tlc_herida",
+          "seconds": 0.32,
+          "peak": 0.6096,
+          "rms": 0.1014
+        },
+        {
+          "asset": "snd_tlc_jefe",
+          "seconds": 0.5500226757369614,
+          "peak": 0.26,
+          "rms": 0.1052
+        },
+        {
+          "asset": "snd_tlc_latido",
+          "seconds": 0.5,
+          "peak": 0.65,
+          "rms": 0.1474
+        },
+        {
+          "asset": "snd_tlc_magnum",
+          "seconds": 0.44997732426303855,
+          "peak": 0.65,
+          "rms": 0.0823
+        },
+        {
+          "asset": "snd_tlc_pagina",
+          "seconds": 0.22,
+          "peak": 0.65,
+          "rms": 0.1157
+        },
+        {
+          "asset": "snd_tlc_papel",
+          "seconds": 0.32,
+          "peak": 0.65,
+          "rms": 0.0919
+        },
+        {
+          "asset": "snd_tlc_paso",
+          "seconds": 0.16,
+          "peak": 0.5494,
+          "rms": 0.0905
+        },
+        {
+          "asset": "snd_tlc_pistola",
+          "seconds": 0.28,
+          "peak": 0.65,
+          "rms": 0.0771
+        },
+        {
+          "asset": "snd_tlc_pitido",
+          "seconds": 0.2,
+          "peak": 0.4751,
+          "rms": 0.1635
+        },
+        {
+          "asset": "snd_tlc_puerta",
+          "seconds": 0.34,
+          "peak": 0.5639,
+          "rms": 0.1043
+        },
+        {
+          "asset": "snd_tlc_recarga",
+          "seconds": 0.31002267573696146,
+          "peak": 0.26,
+          "rms": 0.099
+        },
+        {
+          "asset": "snd_tlc_recoger",
+          "seconds": 0.31002267573696146,
+          "peak": 0.26,
+          "rms": 0.099
+        },
+        {
+          "asset": "snd_tlc_respiracion",
+          "seconds": 1.5,
+          "peak": 0.65,
+          "rms": 0.0963
+        },
+        {
+          "asset": "snd_tlc_secreto",
+          "seconds": 2.2,
+          "peak": 0.4968,
+          "rms": 0.1589
+        },
+        {
+          "asset": "snd_tlc_susurro",
+          "seconds": 1.4,
+          "peak": 0.65,
+          "rms": 0.079
+        },
+        {
+          "asset": "snd_tlc_zumbido",
+          "seconds": 0.9,
+          "peak": 0.65,
+          "rms": 0.0908
+        }
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_mapa_v2.py"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
+      "passed": 21,
+      "pruebas": [
+        "rm_p5: 511 queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_p5: 25 zonas, 48 elementos, 7 enemigos",
+        "rm_p5_s1: 1 zonas, 7 elementos, 0 enemigos",
+        "rm_direccion: 4 zonas, 11 elementos, 0 enemigos",
+        "rm_p4: 409 queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_p4: 21 zonas, 39 elementos, 7 enemigos",
+        "rm_p4_s2: 1 zonas, 5 elementos, 0 enemigos",
+        "rm_p3: 312 queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_p3: 24 zonas, 38 elementos, 7 enemigos",
+        "rm_p2: 22 zonas, 42 elementos, 7 enemigos",
+        "rm_p2_s3: 1 zonas, 5 elementos, 0 enemigos",
+        "rm_p1: 105 queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_p1: 22 zonas, 33 elementos, 8 enemigos",
+        "rm_sotano: 12 zonas, 20 elementos, 4 enemigos",
+        "rm_sotano_s4: 1 zonas, 6 elementos, 0 enemigos",
+        "rm_p5: 3 objetos de fase 2 reubicados y alcanzables",
+        "rm_p4: 1 objetos de fase 2 reubicados y alcanzables",
+        "rm_p3: 1 objetos de fase 2 reubicados y alcanzables",
+        "rm_p2: 1 objetos de fase 2 reubicados y alcanzables",
+        "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
+        "6 salidas con requisito, todos obtenibles en la campa\u00f1a"
+      ],
+      "errores": []
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_decoracion.py"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Decoracion 0.67: sprite y colocacion (estatico); no GameMaker",
+      "passed": 12,
+      "pruebas": [
+        "38 fotogramas deterministas y registrados",
+        "rm_p5: 304 decorados (25 de escena), 3 luces",
+        "rm_p5_s1: 1 decorados (0 de escena), 1 luces",
+        "rm_direccion: 44 decorados (6 de escena), 6 luces",
+        "rm_p4: 296 decorados (19 de escena), 9 luces",
+        "rm_p4_s2: 1 decorados (0 de escena), 1 luces",
+        "rm_p3: 309 decorados (15 de escena), 1 luces",
+        "rm_p2: 311 decorados (22 de escena), 5 luces",
+        "rm_p2_s3: 1 decorados (0 de escena), 0 luces",
+        "rm_p1: 268 decorados (18 de escena), 1 luces",
+        "rm_sotano: 201 decorados (9 de escena), 9 luces",
+        "rm_sotano_s4: 1 decorados (0 de escena), 1 luces"
+      ],
+      "errores": []
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_limpieza.py"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Limpieza M5 0.69 (estatico); no GameMaker",
+      "passed": 3,
+      "pruebas": [
+        "12 salas secretas con muro, pista y contenido",
+        "documentos de los secretos nuevos, con pista en otra nota",
+        "contadores calculados y textos actualizados"
+      ],
+      "errores": []
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_alan2.py"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Alan v2 0.70: sprites (estatico); no GameMaker",
+      "passed": 3,
+      "pruebas": [
+        "9 sprites x 16 fotogramas, 24 x 32, origen (12, 31), regenerables sin cambios",
+        "cabeza del traje original en los tres trajes, ojos iguales; R.P.D. con manga larga y guantes; calzado con detalle",
+        "caminar con poses distintas y cabeceo, idle con respiracion, cuerpo armado sin manos"
+      ],
+      "errores": []
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "tools/test_armas_v2.py"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 6,
+      "type": "Armas v2 0.75: estructura de sprites y datos; no GameMaker",
+      "tests": [
+        "18 sprites (3 trajes x 6 armas) + fogonazo registrados, 56 x 56 con origen en los pies (28, 48)",
+        "Los PNG del proyecto son exactamente lo que dibuja el generador (determinista)",
+        "Cada pose tiene arma visible; apuntando arriba todo va detras del cuerpo y el canon asoma sobre la cabeza",
+        "Agarres como en los clasicos: pistola a una mano extendida; largas a la cadera con dos manos",
+        "Script de datos: boca de cada arma y base, dentro del lienzo; casquillos donde el arma los expulsa",
+        "Los 36 sprites provisionales y los cuerpos spr_alan2_* no cambian de forma"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_acceso.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Simulated GML, not engine",
+      "passed": 24,
+      "tests": [
+        "16 previous route/finale checks",
+        "Director requires archive key",
+        "Director requires maintenance card",
+        "Both keys permit entry",
+        "Defeated director gives rewards without respawn",
+        "Living director starts new attempt",
+        "Obstructed legacy enemy repositions preserving HP",
+        "Clear legacy position retained",
+        "Dead enemy never respawns"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_alan2.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 11,
+      "type": "Alan v2 0.70: dibujo sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Caminar: spr_alan2_<traje>_walk con fotograma direccion*4+paso en los tres trajes",
+        "Reposo: idle con respiracion (inspira 0,9 s de cada 2,4 s)",
+        "Con arma: capa de atras, cuerpo hacia el sector y capa de delante, con espejo a la izquierda",
+        "Cabeceo: en los pasos 1 y 3 (y quieto) el arma sube 1 px con el torso",
+        "Animacion: retroceso de 2 fotogramas al disparar y tajo en dos tiempos",
+        "Apuntado en 8 sectores desde el pecho, con histeresis y zona muerta (adios al \"de espaldas\")",
+        "Boca del canon: punto de la pose, reflejado a la izquierda y con el angulo de la pose",
+        "Sin arma (\"ninguna\"): Alan camina con las manos libres (cuerpo normal)",
+        "Oculto o sin el arma: no hay brazos armados (cuerpo normal)",
+        "Retratos de cinematicas: v2 si esta activo; clasico con Extras > V",
+        "Integracion: interruptor V en Extras, perfil valida el campo y las cinematicas usan tlc_alan_pose"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_arsenal.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "GML combat with mocked input/geometry; not GameMaker",
+      "passed": 24,
+      "tests": [
+        "MP5 fires repeatedly while held at six-step intervals",
+        "Magnum fires once per click despite holding, with distinct damage and cooldown",
+        "Pistol remains semi automatic with original damage",
+        "MP5 and Magnum reload their own pools at 95 and 105 steps",
+        "Q cycles all five owned weapons plus empty hands (0.75) and preserves each loaded magazine",
+        "Reload prevents automatic fire; switching cancels without spending reserve",
+        "Empty MP5, locked input, walls and dormant Leo are respected",
+        "Direct keys select owned weapons, ignore missing ones and respect input lock",
+        "AK automatic damage, own ammunition and 30-round reload",
+        "0.75: partida nueva sin arma; con las manos libres el clic no ataca; 0 guarda el arma",
+        "0.75: casquillos: saltan, caen al suelo, rebotan y desaparecen; como mucho 16",
+        "Dormant director is immune, active director takes weapon damage",
+        "Hit and miss feedback reflects real collision",
+        "Fatal hit and shotgun pellets share one target marker",
+        "Empty warning is throttled without AI noise or ammunition mutation",
+        "Markers expire together, are bounded and reset between sessions",
+        "Inventory ordering preserves selected stack and all quantities",
+        "Inventory explains actual healing without consuming items",
+        "Battery detail distinguishes missing equipment and full charge",
+        "Pickup capacity counts compatible partial stacks and empty slots",
+        "Organize merges partial stacks, preserves totals and selected item",
+        "Organize empty inventory and full distinct stacks safely",
+        "Consumable feedback reports actual healing and preserves unused resources",
+        "Battery feedback distinguishes absent equipment, full charge and successful use"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_audio.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "GML mixer simulation, no audio device or GameMaker runtime",
+      "passed": 12,
+      "tests": [
+        "Initialization idempotent",
+        "Effect starts with requested gain and quiet footsteps",
+        "Missing asset does not allocate voice",
+        "Effect polyphony is bounded to 24 and evicts oldest",
+        "Muted playback allocates nothing and does not modify AI noise",
+        "Ambience reuses a single loop and fades toward target",
+        "Refuge reduces ambience without starting another loop",
+        "Master zero stops all audio immediately",
+        "Pause stops effects and fades ambience, resuming restarts once",
+        "Narrative and title do not keep an ambience loop",
+        "Settings panel clamps gain, blocks input and saves on close",
+        "Mute toggle is independent of stored bus levels"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_casa_geometry.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Feet-mask BFS on actual GML geometry; not engine",
+      "passed": 10,
+      "cells": 22665,
+      "tests": [
+        "Spawn walkable",
+        "Sofia reachable",
+        "Coffee reachable",
+        "Keys reachable",
+        "Exit reachable",
+        "Sofa solid",
+        "Kitchen solid",
+        "Table solid",
+        "Side table solid",
+        "Sofia footprint solid"
+      ],
+      "interaction_examples": {
+        "llaves": [
+          136,
+          236
+        ],
+        "tv": [
+          206,
+          138
+        ],
+        "cafe": [
+          292,
+          198
+        ],
+        "sofia": [
+          390,
+          194
+        ],
+        "salida": [
+          530,
+          250
+        ]
+      }
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_cine.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 11,
+      "type": "Cinematicas 0.68 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Cinco cinematicas con texto ASCII, voces conocidas y escena propia",
+        "ENTER completa el texto y luego avanza; al terminar el combate empieza solo (0.82) y no se repite",
+        "TAB omite la escena entera y tambien cuenta como vista",
+        "Disparadores: el jefe empieza al acercarse (sin E ni circulo); camaras del NOC una vez",
+        "0.82: aviso al acercarse, cinematica completa la primera vez y corta en los reintentos, y nunca durante el combate",
+        "Leo suelta las llaves y su credencial donde cae",
+        "La credencial es la recompensa: documento y cuarto extra permanente",
+        "Sin las llaves el carro no arranca; con ellas termina la campana",
+        "Prologo: en el lobby Alan le presta las llaves a Leo (plaza 17)",
+        "Epilogo (0.85): con la credencial, Alan se la ensena a Sofia; sin ella, Sofia le pide cerrar la puerta",
+        "Script registrado y extras sobre 4"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_diario.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Derived objectives and actual panel input in JS simulation; not engine",
+      "passed": 23,
+      "tests": [
+        "Initial objective leads to service stairs, with office door guidance",
+        "False visited/key flags do not advance progress",
+        "Discovering service stairs sets P4 card objective",
+        "Card, fuse, pass and parking key select corresponding goals",
+        "Living Leo never unlocks car objective",
+        "Defeated Leo selects car and completed story selects finale",
+        "Loading an earlier snapshot recalculates instead of retaining completion",
+        "Director/profile rewards never advance the mandatory route",
+        "Stair directions match three actual access points",
+        "Backtracking routes from every sector stay connected",
+        "Destination room is recognized and reads are side effect free",
+        "J opens objective journal and H opens controls",
+        "Page navigation is bounded and consumes input",
+        "Closing journal from pause preserves pause",
+        "Help cannot interrupt an active hack or hiding",
+        "Help cannot overwrite inventory, death or narrative menu",
+        "Map distinguishes current room, goal, visited and false flags",
+        "Map gives local hint on arrival and directions before arrival without mutations",
+        "Notice banner stays above panels and resets drawing state",
+        "Final summary (0.69): explored rooms of the v2 map, secrets, Momo, professors, director and Leo, without side effects",
+        "Momo sector counts actual pickups, including false flags and optional empty sector",
+        "Notes archive includes only read flags and restores shared note text",
+        "Exit confirmation blocks input, cancels to pause and exits only on Enter"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_director.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Actual director events with simulated collision primitives; not GameMaker",
+      "passed": 7,
+      "tests": [
+        "Health scales across four difficulties",
+        "Dormant and paused encounter freezes timers",
+        "Warning locks target; sidestep avoids entire rush",
+        "Full recovery window and shorter delay below half health",
+        "Swept dash stops at a one-pixel obstacle",
+        "Rush deals damage at most once and requires line of sight",
+        "Death grants rewards exactly once"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_documentos.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 8,
+      "type": "Documentos estilo RE 0.83 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Doce soportes con su fotograma, area de texto dentro del sprite y dos manchas de sangre",
+        "Cada nota archivable tiene soporte conocido y texto ASCII; las conocidas no caen en el soporte por defecto sin querer",
+        "El ajuste de lineas respeta el ancho, los saltos de linea, las sangrias y no pierde palabras",
+        "Fecha arriba y firma abajo; paginacion: todas las notas caben en pocas paginas",
+        "Paginas con D/derecha/ENTER y A/izquierda; ENTER en la ultima y ESC cierran; desde el diario se vuelve al diario",
+        "Dibujo: soporte, sangre y renglones dentro del area, en la pagina pedida",
+        "El diario de Tomas: cuatro entradas en P4, P3 y P2, en orden de descenso, y la ultima degradada",
+        "Integracion: E abre el documento, el panel se dibuja a pantalla completa, ARCHIVOS y el diario lo usan; sonidos registrados"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_domain.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Pruebas de dominio sobre fuente GML en harness JS; primitivas simuladas; no runtime GameMaker",
+      "passed": 50,
+      "tests": [
+        "Inventario: apila y conserva cantidades",
+        "Inventario lleno: rechazo atomico, sin recogida parcial",
+        "Retirada insuficiente no pierde municion",
+        "Curaciones: no gastar a salud maxima; tres vendas recuperan desde 1",
+        "Bateria: no consumir sin equipo o con carga llena",
+        "Salud: invulnerabilidad evita dano repetido y refugio evita dano",
+        "Muerte: detiene recarga y cierra interfaz",
+        "Guardar y leer conserva inventario, equipo y enemigo derrotado",
+        "Cargar restaura snapshot sin residuos de sesion",
+        "Cuarentena de esquema: version, HP, ranuras, cantidades y enums invalidos",
+        "Guardado corrupto no muta la sesion actual",
+        "Fallo al instalar temporal conserva el guardado anterior",
+        "Backup recuperable si archivo principal se corrompe",
+        "Nueva sesion limpia equipo, pickups, enemigos y mochila",
+        "P4: tarjeta, enemigo derrotado y puerta hackeada sobreviven guardar/cargar",
+        "P3: fusible y enemigos conservados en guardado",
+        "P1 checkpoint: guardar/cargar restaura la sala correcta y la llave final",
+        "P1 refugio: inmune dentro del limite, guardado exterior rechazado",
+        "Leo health up to 400 accepted only for boss in parking; defeated boss persists",
+        "Escopeta: cargador y cartuchos sobreviven guardar/cargar",
+        "Migracion de partida antigua sin campos de escopeta",
+        "Esquema rechaza cargador imposible, campos parciales y pilas excesivas",
+        "MP5/Magnum: guardado conserva propiedad, cargadores y reservas independientes",
+        "Migracion de partida 0.10 no agrega armas ni municion gratis",
+        "Arsenal: rechaza cargadores imposibles, campos parciales y arma no poseida",
+        "Momo: solo veinte IDs canonicos cuentan, sin duplicados",
+        "Momo: desbloqueo 20/20 persiste en perfil y nueva sesion",
+        "Armadura reduce da\u00c3\u00b1o normal de 14 a 10 y respeta invulnerabilidad",
+        "Perfil corrupto recupera copia; esquema invalido no se acepta",
+        "Fallo de escritura conserva desbloqueo en memoria y permite reintento",
+        "Guardar/cargar conserva figuras y no vuelve a bloquear el perfil",
+        "Director: derrota concede AK y traje, conserva armadura y persiste al reiniciar perfil",
+        "Traje alterna, persiste y no permite equipar elegante bloqueado",
+        "Perfil 0.12 migra sin perder Momo ni regalar recompensas del director",
+        "AK y director: guardar/cargar valida cargador, reserva y salud del jefe",
+        "Derrota guardada recupera recompensas si se pierde el perfil",
+        "Audio settings persist alongside permanent rewards",
+        "Legacy profile receives default mixer without losing armor",
+        "Invalid audio settings are rejected by profile validation",
+        "New saves carry a date; legacy saves still validate and preview",
+        "Slot previews distinguish empty, invalid and recovered copy",
+        "Valid primary takes priority over an older backup",
+        "Slot preview uses saved state and canonical Momo IDs without mutating session",
+        "Date metadata is optional, bounded and sanitized in display",
+        "Saving over corrupt primary preserves valid backup bytes",
+        "Failed install after corrupt primary restores recoverable save",
+        "Selecting a slot does not confirm; Enter confirms only a selection",
+        "Death populates slot cards and clears previous selection",
+        "Read notes survive save/load, backup recovery and reset for new campaign",
+        "Refuge message follows exact safe boundary and never modifies state"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_enemy_signals.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Draw primitives with mocked APIs, not engine rendering",
+      "passed": 5,
+      "tests": [
+        "Attack bar starts empty",
+        "Attack bar tracks countdown without mutating gameplay",
+        "No attack bar while idle",
+        "Stun has distinct four-edge symbol",
+        "Defeated enemies show neither signal"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_escopeta.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Simulated GML, not engine",
+      "passed": 10,
+      "tests": [
+        "One shell emits five bounded rays, damage decreases with distance",
+        "Cooldown and empty weapon do not consume additional shells",
+        "Walls block damage and all rays",
+        "Each ray hits the nearest living enemy, not a second enemy behind it",
+        "Spread can hit distinct targets; targets outside range are unharmed",
+        "Dormant Leo cannot be damaged",
+        "Reload transfers one shell every 36 steps and stops at capacity",
+        "Shooting interrupts reload without losing reserve ammunition",
+        "Q cycles owned weapons and cancels reload without spending ammunition",
+        "Pistol reload remains independent from shells"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_fase1a.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Fase 1a: regresiones del parche 0.57.1 en harness JS; no runtime GameMaker",
+      "passed": 9,
+      "tests": [
+        "P0-1: con pointer_null, guardar con casillas vacias funciona",
+        "P0-1: mochila vacia por completo tambien se guarda y carga",
+        "P0-1: la normalizacion no acepta basura en la mochila",
+        "P1-2: Room Start da margen solo si hay jugador",
+        "P1-3: N tras morir conserva la dificultad",
+        "Textos de acceso senalan el lugar correcto",
+        "Menu Extras: ninguna linea a menos de 20 px de otra",
+        "Version visible 0.57.1 en titulo y ejecutable",
+        "Prologo/epilogo: dibujar con global.prologo libre no falla"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_fase2.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Actual Fase2 GML with simulated engine APIs",
+      "passed": 8,
+      "tests": [
+        "Six keys persist without backpack use and open modal presentation",
+        "RPD unlock requires all six secrets, archives notes, and cannot repeat reward",
+        "Costumes cycle unlocked options and profile accepts old format",
+        "All six weapons use their asset; unowned weapons stay invisible",
+        "Light vertices stay behind wall, fade continuously and restore blending",
+        "Light falloff preserves brightness at nearby walls and ends at 208 pixels",
+        "No beam when hidden, switched off or empty Professional battery",
+        "Hidden collectibles do not reveal through obstacles"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_hacks.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 18,
+      "type": "Banco de hackeos 0.64 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "23 materias de la malla, 4 niveles de 5 retos (460)",
+        "Cada materia esta en su semestre de la malla",
+        "Semestre N: solo salen materias de los semestres 1 a N",
+        "Los 280 retos validan y sobreviven al guardado JSON",
+        "Seleccion: la opcion marcada como correcta es la del banco, en cualquier posicion",
+        "Ordenar: la solucion reconstruye los pasos del banco y nunca llega ya resuelto",
+        "Escribir: acepta la solucion y cada alternativa; tolera mayusculas, tildes, espacios y ; final",
+        "El nivel de los retos sigue la dificultad de la partida",
+        "Bolsa por materia y nivel: 5 retos distintos antes de repetir",
+        "Cuatro opciones: teclas 1-4 y orden de 4 pasos completo antes de validar",
+        "Pistas progresivas: aviso, pista y, desde el 4o fallo, la solucion explicada (persisten en el reto)",
+        "0.76: tercer fallo en seleccion: se descartan dos incorrectas (no se pueden elegir)",
+        "0.76: tercer fallo al ordenar: el primer paso queda colocado y no se puede borrar",
+        "0.76: registro de repaso: una entrada por pregunta fallada, con respuesta y explicacion (maximo 60)",
+        "0.76: kit de puenteo: K abre la cerradura, gasta un kit y guarda la respuesta en el repaso",
+        "Los cajones del tutorial conservan su ayuda inmediata",
+        "Compendio: la respuesta en texto de cada modalidad",
+        "Guardado: retos de 3 y 4 opciones, bolsa nueva y antigua; datos corruptos rechazados"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_inventario.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "output": "test_inventario PASS (10)\n"
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_jefes.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 9,
+      "type": "Arenas de jefe 0.65 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "El despacho del director es una sala del mapa v2 colgada de P5",
+        "Compatibilidad: el director nace en (480, 96) y la figura Momo 10 sigue en (560, 288) sobre suelo libre",
+        "Ida y vuelta entre P5 y el despacho llegan a suelo libre",
+        "Fuentes de luz: tipos conocidos en el despacho y en la arena de Leo",
+        "Sin combate no hay jefe ni luz de emergencia; con el director en pie, si",
+        "Relampagos mas seguidos durante el combate con el director",
+        "Leo: barra y apagon de los fluorescentes del parqueadero B solo durante su combate",
+        "Intermitentes del auto de Alan: encendido y apagado alternos",
+        "Al empezar el combate: presentacion del jefe; el ascensor privado queda sellado"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_lab056.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 12,
+      "checks": "Lab movement, stop, pause, fine stepping, reset, wall stop and automatic idle; simulated GML"
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_leo.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Boss event GML in simulated JS harness; not engine",
+      "passed": 6,
+      "tests": [
+        "Health scales across four difficulties and resets partial attempts",
+        "Inactive encounter and paused game do not move or consume phase timer",
+        "Charge has 45 frame warning and locks the original direction",
+        "Wall stops charge without moving through it; recovery lasts 75 frames",
+        "Charge moves by bounded substeps and applies contact damage",
+        "Defeat records narrative flag once and disables attacks"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_light_lifecycle.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Actual Create and Clean Up GML with immediate destruction simulation; not GameMaker",
+      "passed": 5,
+      "tests": [
+        "Duplicate destroys itself during Create and immediately cleans up safely",
+        "Normal creation initializes the surface handle and remains persistent",
+        "Cleanup before initialization does not read an unset variable",
+        "Cleanup releases a live surface once and clears the handle",
+        "Cleanup accepts a surface already lost by the graphics device"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_lobby_geometry.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Feet-mask BFS on actual GML geometry; not engine",
+      "passed": 9,
+      "cells": 23031,
+      "tests": [
+        "Spawn walkable",
+        "Leo reachable",
+        "Notice reachable",
+        "Reception reachable",
+        "Elevator reachable",
+        "Sofa solid",
+        "Counter solid",
+        "Table solid",
+        "Leo footprint solid"
+      ],
+      "interaction_examples": {
+        "aviso": [
+          186,
+          140
+        ],
+        "leo": [
+          308,
+          218
+        ],
+        "recepcion": [
+          434,
+          180
+        ],
+        "ascensor": [
+          518,
+          260
+        ]
+      }
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_mapa_runtime.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "tipo": "Runtime mapa v2 (M1) sobre GML real; primitivas simuladas; no runtime GameMaker",
+      "passed": 26,
+      "tests": [
+        "Datos: salas del mapa v2 y sala segura reconocidas",
+        "Sala segura: tlc_seguro y guardado v4 con pointer_null en mochila y baul",
+        "Cargar vuelve a la sala segura con baul y zonas",
+        "Fuera de la sala segura no se guarda",
+        "Disco de respaldo: Normal no lo pide; Dificil lo exige y lo consume",
+        "Disco devuelto si el guardado falla",
+        "Baul: apila hasta 99 y no pierde objetos al llenarse",
+        "Baul: ENTER mueve de la mochila al baul y vuelve respetando la capacidad",
+        "Validacion: partidas v3, baul con objetos ajenos y coordenadas fuera de la room",
+        "Secretos: contador y numeros de zona",
+        "Plano: zona pendiente si queda un objeto visible sin recoger (los Momo no cuentan)",
+        "Cajones tutoriales: un reto valido por modalidad (seleccion, orden, terminal)",
+        "HUD: salud y arma aparecen solo tras un cambio y se desvanecen; el objetivo al cambiar de etapa",
+        "M2: P4 con sala segura propia; P3 sin sala segura (tramo de tension)",
+        "0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el sotano (evacuacion, ascensores, escalera de servicio)",
+        "M2: atajo A1 reciproco entre P3 y P5 (se abre desde P3)",
+        "M2: escaleras de servicio encadenadas P5 -> P4 (libre) -> P3 (tarjeta) -> P2 (fusible)",
+        "M3: el monumento informa de los modulos que faltan y se activa con los tres",
+        "M3: P2 con sala segura S3; P1 sin sala segura; acceso al sotano solo con el monumento",
+        "M3: atajo A2 (escalera mecanica) se abre desde P1 y es reciproco",
+        "0.77: sin el vacio negro del atrio en P2-P4; P3 tiene un mirador de vidrio y P1 un vestibulo compacto con el monumento",
+        "M4: sotano con garita S4 (guardar antes de Leo) y Leo valido en el guardado del sotano",
+        "M4: el monumento abre el sotano y devuelve la energia al montacargas de P4; Leo y la plaza 17 en el parqueadero B",
+        "0.62: en el escenario no hay nombres de sala; solo el simbolo de las puertas con llave",
+        "0.62: fluorescentes danados por zona (encendido casi siempre, rafagas y tramos apagados)",
+        "0.62: extras ocultos: se cuentan solo los desbloqueados"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_miedo.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 8,
+      "type": "Miedo constante 0.84 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Sin sustos en salas seguras, menus, pausa, paneles, hackeos, cambios de room ni con un jefe en pie",
+        "Primer susto tras casi un minuto; despues cada 40-75 s, y la noche los acerca hasta un 36 % menos",
+        "La tension sube con enemigos cerca, poca salud, oscuridad, linterna apagada y la noche",
+        "Latido con tension alta, mas rapido cuanto mayor; respiracion con poca salud",
+        "Cada susto: sonido lejano, pasos que se acercan y se detienen, apagon, linterna que falla y silueta; sin repetir el ultimo",
+        "La silueta aparece al borde de la luz, cruza, se desvanece si la linterna la alcanza y nunca dentro de un muro",
+        "El director lanza sustos solo, sin hacer dano, y se congela en pausa o con un panel abierto",
+        "Integracion: Step, Room Start, luces, linterna, ojos, vineta, ambiente y sonidos registrados; infectados de la noche"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_muebles.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 9,
+      "type": "Muebles modulares, puertas y botin 0.78 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Cada tipo modular tiene 16 modulos propios; los demas tipos siguen con su dibujo",
+        "9-slice sin deformar: esquinas, bordes y centro repetido en un bloque de 6 x 3",
+        "Fila (1 de alto), columna (1 de ancho) y pieza suelta",
+        "Sombra y accesorios deterministas solo sobre la tapa (nunca en la cara frontal)",
+        "Botin: \"cajon:item:n\" y \"caja:item:n\"; el contenido de los tutoriales no es botin",
+        "Integracion: puertas con sprite por tipo, mascara provisional y tres estados; contenedores en todos los pisos",
+        "0.79: objetos sueltos y decoracion de pared: indices generados, dibujo en su huella y capa de pared en todas las plantas",
+        "0.80: objetos adaptados con volumen, coches, suelos y muros con textura",
+        "0.81: muebles grandes rellenados con objetos adaptados (unidades), sin salirse de su huella"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_profesores.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 7,
+      "type": "Profesores y sala secreta 0.64 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Cada profesor tiene su nota en una oficina de su piso marcada en el plano",
+        "Las puertas electronicas de las oficinas piden la materia de su profesor",
+        "Cada nota tiene titulo, texto y su fragmento; juntos forman COMPILA_Y_VIVE",
+        "Con 13 notas solo se cuenta; la 14a abre la sala de profesores una sola vez",
+        "La sala de profesores de P1 es secreta y guarda el Compendio",
+        "El Compendio es un objeto clave: no ocupa casilla, se presenta y muestra respuestas",
+        "Sonido de puerta secreta registrado en el proyecto"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_prologo.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Simulated input on GML source; not GameMaker",
+      "passed": 17,
+      "tests": [
+        "Empieza con el despertador y un corte a negro; ENTER heredado no salta nada",
+        "El corte a negro dura unos segundos y ENTER lo acorta",
+        "Tras el despertador la casa se juega; ENTER no salta la exploracion; E con Sofia abre su dialogo",
+        "Eleccion con Sofia: cinco minutos (marca) o llegar tarde; cada rama tiene sus lineas y ambas acaban en la despedida",
+        "Salir de casa pide hablar con Sofia y las llaves; el cafe y la television son opcionales",
+        "Viaje: elegir musica corta la cancion con el mensaje oficial; la radio del tablero cambia",
+        "Garita: el vigilante de la noche; despues el lobby se juega",
+        "Lobby: Leo pide el carro, Alan le da las llaves de la plaza diecisiete y el director cruza el lobby",
+        "El ascensor exige hablar con Leo; las notas opcionales no cuentan",
+        "11:00 simulacro y 11:24 Leo trae cafe y tose (enlaza con el diario de Tomas); 15:00 el brote; termina en la oficina",
+        "La eleccion del desayuno se recuerda en la partida para el epilogo",
+        "Omitir pide confirmacion y se puede cancelar; la pausa congela",
+        "Pausa al titulo limpia el prologo; una partida nueva vuelve a empezar",
+        "Todas las lineas en ASCII, con voz, hora y lugar; los saltos apuntan a etiquetas existentes",
+        "Epilogo: el carro se resiste (dos intentos), la reja, la llamada, el control y la casa; acaba en el resumen y vuelve al titulo",
+        "Epilogo: credencial de Leo, desayuno y director cambian lineas",
+        "Epilogo: no se juega la casa ni el lobby"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_provisional057.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 168,
+      "scope": "Full-frame draw selection, no limbs or mutant slicing, weapon effects finite; simulated APIs, not GameMaker"
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_sentidos.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "GML perception functions in JS simulation; not engine",
+      "passed": 18,
+      "tests": [
+        "Stable identities assign four variants and keep bosses normal",
+        "Beam attracts blue enemy even facing away",
+        "Beam pointing away does not attract",
+        "Off flashlight and empty Professional battery do not attract",
+        "Beam range bounded at 144 pixels",
+        "Walls, hiding and refuge suppress detection",
+        "Amber ignores distant sight and light but detects proximity",
+        "Hearing multiplier and boundary, including noise through walls",
+        "Normal enemy retains sight range and angle",
+        "Still and stealth movement emit no steps",
+        "Walking emits once per 18 moving steps",
+        "Footsteps preserve active shot or alarm",
+        "Hiding check respects amber perception and active pursuit",
+        "Dormant bosses do not block hiding",
+        "Enemy Step investigates heard origin without magically tracking player",
+        "Enemy Step ignores noise originating inside refuge",
+        "Hidden player cannot be hit by pending melee attack",
+        "Paused Step preserves attack timer"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_titulo.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 10,
+      "type": "Titulo y menus 0.66 sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Continuar elige la partida mas reciente y omite las vacias",
+        "Siete opciones; Continuar se apaga si no hay partidas",
+        "Al entrar al menu se actualizan las ranuras y el cursor empieza en Continuar o en Nueva partida",
+        "Sin partidas, la navegacion salta Continuar en los dos sentidos",
+        "ENTER abre cada pantalla; ESC vuelve al titulo",
+        "Continuar carga la ranura mas reciente; si falla, lo avisa y sigue en el menu",
+        "Dificultad: cuatro niveles con descripcion fiel al codigo; ENTER pasa al semestre y luego empieza",
+        "Relampagos breves: la escena casi siempre esta a oscuras",
+        "Semestre: la pantalla lista las materias de la malla y el total que entra en los hackeos",
+        "Integracion: guardado con marca de tiempo, Draw y Step delegan en scr_tlc_titulo"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_visual.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Captured native drawing functions and scene identity comparison, not engine",
+      "passed": 38,
+      "tests": [
+        "rm_oficina_alan: every furniture cell covers an existing solid block",
+        "rm_oficina_alan: deterministic backdrop under 1800 primitives",
+        "rm_oficina_alan: preserved campaign instances and their creation order",
+        "rm_oficina_alan: exactly one floor artist below collision layer",
+        "rm_security: every furniture cell covers an existing solid block",
+        "rm_security: deterministic backdrop under 1800 primitives",
+        "rm_security: preserved campaign instances and their creation order",
+        "rm_security: exactly one floor artist below collision layer",
+        "rm_pasillo: every furniture cell covers an existing solid block",
+        "rm_pasillo: deterministic backdrop under 1800 primitives",
+        "rm_pasillo: preserved campaign instances and their creation order",
+        "rm_pasillo: exactly one floor artist below collision layer",
+        "rm_escaleras: every furniture cell covers an existing solid block",
+        "rm_escaleras: deterministic backdrop under 1800 primitives",
+        "rm_escaleras: preserved campaign instances and their creation order",
+        "rm_escaleras: exactly one floor artist below collision layer",
+        "rm_infraestructura: every furniture cell covers an existing solid block",
+        "rm_infraestructura: deterministic backdrop under 1800 primitives",
+        "rm_infraestructura: preserved campaign instances and their creation order",
+        "rm_infraestructura: exactly one floor artist below collision layer",
+        "rm_datos: every furniture cell covers an existing solid block",
+        "rm_datos: deterministic backdrop under 1800 primitives",
+        "rm_datos: preserved campaign instances and their creation order",
+        "rm_datos: exactly one floor artist below collision layer",
+        "rm_laboratorio: every furniture cell covers an existing solid block",
+        "rm_laboratorio: deterministic backdrop under 1800 primitives",
+        "rm_laboratorio: preserved campaign instances and their creation order",
+        "rm_laboratorio: exactly one floor artist below collision layer",
+        "rm_recepcion: every furniture cell covers an existing solid block",
+        "rm_recepcion: deterministic backdrop under 1800 primitives",
+        "rm_recepcion: preserved campaign instances and their creation order",
+        "rm_recepcion: exactly one floor artist below collision layer",
+        "rm_parqueadero: every furniture cell covers an existing solid block",
+        "rm_parqueadero: deterministic backdrop under 1800 primitives",
+        "rm_parqueadero: preserved campaign instances and their creation order",
+        "rm_parqueadero: exactly one floor artist below collision layer",
+        "All 20 equipment/item icons draw finite primitives and restore tint",
+        "Art scripts do not consume gameplay randomness"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_walk.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "type": "Production GML helpers and inherited event model; not GameMaker execution",
+      "passed": 9,
+      "tests": [
+        "Equal distance has equal phase at different speeds and step partitions",
+        "Normalized diagonal matches straight-line gait",
+        "Turning never restarts gait",
+        "Collision stops feet; resume retains the other foot phase",
+        "Pause, stun or death does not advance phase even if actor is repositioned",
+        "Room transition or teleport is not a giant walking step",
+        "Every loop stays inside four valid frames over long play",
+        "Small wall-slide displacement advances less than free movement",
+        "Director dash holds one readable pose and End Step is inherited by both bosses"
+      ]
+    },
+    "error": ""
+  }
+]

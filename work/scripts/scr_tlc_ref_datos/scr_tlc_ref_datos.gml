@@ -1,0 +1,134 @@
+// GENERADO por tools/adaptar_referencias.py. No editar a mano.
+/// Fotograma de spr_tlc_ref para un tipo "ref_..." (objetos adaptados de las laminas del usuario), o -1.
+function tlc_ref_frame(_tipo) {
+    switch(_tipo) {
+        case "ref_contenedor_verde": return 0;
+        case "ref_contenedor_azul": return 1;
+        case "ref_contenedor_lleno": return 2;
+        case "ref_cubo_metal": return 3;
+        case "ref_cubo_lleno": return 4;
+        case "ref_bolsa_negra": return 5;
+        case "ref_bolsa_rota": return 6;
+        case "ref_montana_basura": return 7;
+        case "ref_cajas_rotas": return 8;
+        case "ref_escombros": return 9;
+        case "ref_botellas": return 10;
+        case "ref_neumatico": return 11;
+        case "ref_palet": return 12;
+        case "ref_caja_plastico": return 13;
+        case "ref_caja_madera": return 14;
+        case "ref_caja_carton": return 15;
+        case "ref_sillon_roto": return 16;
+        case "ref_carrito": return 17;
+        case "ref_cono": return 18;
+        case "ref_barrera": return 19;
+        case "ref_barrera_hormigon": return 20;
+        case "ref_barril_oxido": return 21;
+        case "ref_barril_azul": return 22;
+        case "ref_expendedora_cola": return 23;
+        case "ref_expendedora_verde": return 24;
+        case "ref_expendedora_snacks": return 25;
+        case "ref_botiquin_mural": return 26;
+        case "ref_fuente_agua": return 27;
+        case "ref_expendedora_cafe": return 28;
+        case "ref_extintor": return 29;
+        case "ref_lampara": return 30;
+        case "ref_planta": return 31;
+        case "ref_planta_peq": return 32;
+        case "ref_ordenador": return 33;
+        case "ref_impresora": return 34;
+        case "ref_acuario": return 35;
+        case "ref_silla_madera": return 36;
+        case "ref_silla_azul": return 37;
+        case "ref_mesita": return 38;
+        case "ref_mesilla_roja": return 39;
+        case "ref_sofa_verde": return 40;
+        case "ref_sillon_verde": return 41;
+        case "ref_sofa_verde2": return 42;
+        case "ref_mesa_cristal": return 43;
+        case "ref_cama": return 44;
+        case "ref_armario": return 45;
+        case "ref_armario_doble": return 46;
+        case "ref_librero": return 47;
+        case "ref_cama_doble": return 48;
+        case "ref_mesa_madera": return 49;
+        case "ref_mesa_mantel": return 50;
+        case "ref_mesa_grande": return 51;
+        case "ref_mesa_cajones": return 52;
+        case "ref_escritorio_tv": return 53;
+        case "ref_estante_pared": return 54;
+        case "ref_monitor_viejo": return 55;
+        case "ref_altavoz": return 56;
+        case "ref_pecera": return 57;
+        case "ref_caja_fuerte_peq": return 58;
+        case "ref_botiquin": return 59;
+        case "ref_lavabo": return 60;
+        case "ref_nevera": return 61;
+        case "ref_banera": return 62;
+        case "ref_nevera_grande": return 63;
+        case "ref_escoba": return 64;
+        case "ref_buzon": return 65;
+        case "ref_lavadora": return 66;
+        case "ref_calefactor": return 67;
+        case "ref_inodoro": return 68;
+        case "ref_estante_libros": return 69;
+        case "ref_caja_grande": return 70;
+        case "ref_nevera_plata": return 71;
+        case "ref_microondas": return 72;
+        case "ref_cafetera2": return 73;
+        case "ref_mochila": return 74;
+        case "ref_trofeo": return 75;
+        case "ref_monitor_grande": return 76;
+        case "ref_computador": return 77;
+        case "ref_maquina_escribir": return 78;
+        case "ref_fax": return 79;
+        case "ref_telefono": return 80;
+        case "ref_ventilador": return 81;
+        case "ref_papelera": return 82;
+        case "ref_libros": return 83;
+        case "ref_silla_espalda": return 84;
+        case "ref_sillon_negro": return 85;
+        case "ref_silla_giratoria": return 86;
+        case "ref_silla_giratoria2": return 87;
+        case "ref_silla_lado": return 88;
+        case "ref_sofa_cuero_v": return 89;
+        case "ref_sofa_cuero": return 90;
+        case "ref_sofa_cuero2": return 91;
+        case "ref_lavadora2": return 92;
+        case "ref_inodoro2": return 93;
+        case "ref_urinario": return 94;
+        case "ref_mesa_vidrio": return 95;
+        case "ref_lavabo2": return 96;
+        case "ref_arcade": return 97;
+        case "ref_maquina2": return 98;
+        case "ref_maquina3": return 99;
+        case "ref_cama_mantas": return 100;
+        case "ref_cama_deshecha": return 101;
+        case "ref_tubo_vidrio2": return 102;
+        case "ref_taquillas": return 103;
+    }
+    return -1;
+}
+function tlc_ref_autos() { return 7; }
+/// 0.81: unidades con que se dibuja un tipo de mueble: [[fotograma, ancho, alto], ...] (baldosas), o [].
+function tlc_ref_unidades(_tipo) {
+    switch(_tipo) {
+        case "mesa": return [[53,2,1],[77,2,1],[76,2,1],[52,2,2],[51,2,2]];
+        case "mostrador": return [[53,2,1],[52,2,2]];
+        case "archivo": return [[46,2,1],[45,1,1],[58,1,1]];
+        case "estante": return [[47,1,1]];
+        case "sofa": return [[40,3,1],[42,2,1],[89,2,3]];
+        case "camilla": return [[100,2,3],[101,2,3],[44,2,3]];
+        case "comedor": return [[43,2,1],[51,2,2]];
+        case "reunion": return [[51,2,2],[43,2,1]];
+        case "cctv": return [[76,2,1],[77,2,1],[55,1,1]];
+        case "consola": return [[77,2,1],[76,2,1]];
+        case "capsula": return [[102,1,1]];
+        case "taquillas": return [[103,2,1],[45,1,1]];
+        case "cajas": return [[15,1,1],[14,1,1],[13,1,1],[70,1,1]];
+        case "lavabo": return [[60,1,1],[96,1,1]];
+        case "inodoro": return [[68,1,1],[93,1,1],[94,1,1]];
+        case "recreativa": return [[97,1,1]];
+    }
+    return [];
+}

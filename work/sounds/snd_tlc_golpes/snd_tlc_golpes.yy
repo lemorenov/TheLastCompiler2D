@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"snd_tlc_golpes",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.6,
+  "exportDir":"",
+  "name":"snd_tlc_golpes",
+  "parent":{
+    "name":"TheLastCompiler2D",
+    "path":"TheLastCompiler2D.yyp",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":22050,
+  "soundFile":"snd_tlc_golpes.wav",
+  "volume":1.0,
+}

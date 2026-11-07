@@ -1,0 +1,426 @@
+[
+  {
+    "room": "rm_cafeteria",
+    "label": "Cafeteria / P5",
+    "parent": "rm_pasillo",
+    "key": "",
+    "furniture": [
+      [
+        128,
+        96,
+        80,
+        32,
+        "mesa"
+      ],
+      [
+        272,
+        96,
+        80,
+        32,
+        "mesa"
+      ],
+      [
+        432,
+        64,
+        144,
+        32,
+        "mostrador"
+      ],
+      [
+        400,
+        224,
+        80,
+        32,
+        "mesa"
+      ]
+    ],
+    "walls": [
+      [
+        320,
+        160,
+        16,
+        64
+      ]
+    ]
+  },
+  {
+    "room": "rm_vestuarios",
+    "label": "Vestuarios / P5",
+    "parent": "rm_cafeteria",
+    "key": "llave_vestuarios",
+    "furniture": [
+      [
+        128,
+        64,
+        96,
+        32,
+        "archivo"
+      ],
+      [
+        320,
+        64,
+        96,
+        32,
+        "archivo"
+      ],
+      [
+        480,
+        64,
+        96,
+        32,
+        "archivo"
+      ],
+      [
+        176,
+        208,
+        128,
+        16,
+        "mesa"
+      ],
+      [
+        416,
+        208,
+        128,
+        16,
+        "mesa"
+      ]
+    ],
+    "walls": [
+      [
+        288,
+        16,
+        16,
+        128
+      ]
+    ]
+  },
+  {
+    "room": "rm_mantenimiento",
+    "label": "Mantenimiento / P4",
+    "parent": "rm_infraestructura",
+    "key": "",
+    "furniture": [
+      [
+        128,
+        64,
+        128,
+        32,
+        "consola"
+      ],
+      [
+        432,
+        80,
+        112,
+        32,
+        "archivo"
+      ],
+      [
+        176,
+        208,
+        96,
+        32,
+        "mesa"
+      ]
+    ],
+    "walls": [
+      [
+        352,
+        112,
+        16,
+        144
+      ]
+    ]
+  },
+  {
+    "room": "rm_almacen",
+    "label": "Almacen / P4",
+    "parent": "rm_mantenimiento",
+    "key": "llave_almacen",
+    "furniture": [
+      [
+        128,
+        80,
+        32,
+        160,
+        "archivo"
+      ],
+      [
+        256,
+        80,
+        32,
+        112,
+        "archivo"
+      ],
+      [
+        400,
+        112,
+        32,
+        144,
+        "archivo"
+      ],
+      [
+        528,
+        64,
+        32,
+        160,
+        "archivo"
+      ]
+    ],
+    "walls": []
+  },
+  {
+    "room": "rm_hemeroteca",
+    "label": "Hemeroteca / P3",
+    "parent": "rm_datos",
+    "key": "llave_hemeroteca",
+    "furniture": [
+      [
+        128,
+        80,
+        128,
+        16,
+        "archivo"
+      ],
+      [
+        352,
+        80,
+        160,
+        16,
+        "archivo"
+      ],
+      [
+        224,
+        160,
+        128,
+        16,
+        "archivo"
+      ],
+      [
+        432,
+        240,
+        128,
+        16,
+        "archivo"
+      ]
+    ],
+    "walls": [
+      [
+        144,
+        224,
+        112,
+        16
+      ]
+    ]
+  },
+  {
+    "room": "rm_reuniones",
+    "label": "Sala de reuniones / P5",
+    "parent": "rm_oficina_alan",
+    "key": "",
+    "furniture": [
+      [
+        224,
+        128,
+        208,
+        64,
+        "mesa"
+      ],
+      [
+        80,
+        64,
+        80,
+        32,
+        "consola"
+      ],
+      [
+        496,
+        208,
+        80,
+        32,
+        "archivo"
+      ]
+    ],
+    "walls": [
+      [
+        176,
+        16,
+        16,
+        96
+      ],
+      [
+        464,
+        240,
+        16,
+        96
+      ]
+    ]
+  },
+  {
+    "room": "rm_enfermeria",
+    "label": "Enfermeria / P2",
+    "parent": "rm_laboratorio",
+    "key": "",
+    "furniture": [
+      [
+        128,
+        64,
+        64,
+        64,
+        "banco"
+      ],
+      [
+        304,
+        64,
+        64,
+        64,
+        "banco"
+      ],
+      [
+        480,
+        64,
+        64,
+        64,
+        "banco"
+      ],
+      [
+        192,
+        224,
+        128,
+        32,
+        "consola"
+      ]
+    ],
+    "walls": [
+      [
+        400,
+        176,
+        16,
+        160
+      ]
+    ]
+  },
+  {
+    "room": "rm_cuarentena",
+    "label": "Cuarentena / P2",
+    "parent": "rm_enfermeria",
+    "key": "llave_cuarentena",
+    "furniture": [
+      [
+        128,
+        80,
+        64,
+        64,
+        "banco"
+      ],
+      [
+        352,
+        80,
+        64,
+        64,
+        "banco"
+      ],
+      [
+        496,
+        208,
+        64,
+        64,
+        "banco"
+      ]
+    ],
+    "walls": [
+      [
+        256,
+        16,
+        16,
+        176
+      ],
+      [
+        256,
+        256,
+        16,
+        80
+      ]
+    ]
+  },
+  {
+    "room": "rm_pruebas",
+    "label": "Sala de pruebas / P2",
+    "parent": "rm_cuarentena",
+    "key": "llave_pruebas",
+    "furniture": [
+      [
+        128,
+        112,
+        96,
+        64,
+        "banco"
+      ],
+      [
+        352,
+        208,
+        96,
+        32,
+        "consola"
+      ],
+      [
+        496,
+        64,
+        64,
+        96,
+        "servidor"
+      ]
+    ],
+    "walls": [
+      [
+        288,
+        96,
+        16,
+        144
+      ]
+    ]
+  },
+  {
+    "room": "rm_vigilancia",
+    "label": "Vigilancia / P1",
+    "parent": "rm_recepcion",
+    "key": "llave_vigilancia",
+    "furniture": [
+      [
+        128,
+        64,
+        128,
+        32,
+        "consola"
+      ],
+      [
+        352,
+        64,
+        192,
+        32,
+        "consola"
+      ],
+      [
+        160,
+        208,
+        96,
+        32,
+        "mesa"
+      ],
+      [
+        432,
+        208,
+        80,
+        32,
+        "archivo"
+      ]
+    ],
+    "walls": [
+      [
+        304,
+        144,
+        16,
+        128
+      ]
+    ]
+  }
+]

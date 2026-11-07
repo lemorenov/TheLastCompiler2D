@@ -1,0 +1,15 @@
+# GameMaker: caches, compilados y temporales
+work/options/*/cache/
+*.yyz
+*.zip
+*.exe
+cache/
+tmp/
+*.tmp
+*.log
+# Python
+__pycache__/
+*.pyc
+# Sistema
+Thumbs.db
+.DS_Store

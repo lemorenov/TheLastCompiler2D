@@ -1,0 +1,714 @@
+{
+  "rooms": [
+    {
+      "room": "rm_cafeteria",
+      "label": "Cafeteria / P5",
+      "parent": "rm_pasillo",
+      "key": "",
+      "furniture": [
+        [
+          128,
+          96,
+          80,
+          32,
+          "comedor"
+        ],
+        [
+          272,
+          96,
+          80,
+          32,
+          "comedor"
+        ],
+        [
+          432,
+          64,
+          144,
+          32,
+          "cocina"
+        ],
+        [
+          400,
+          224,
+          80,
+          32,
+          "comedor"
+        ]
+      ],
+      "walls": [
+        [
+          320,
+          160,
+          16,
+          64
+        ]
+      ]
+    },
+    {
+      "room": "rm_vestuarios",
+      "label": "Vestuarios / P5",
+      "parent": "rm_cafeteria",
+      "key": "llave_vestuarios",
+      "furniture": [
+        [
+          128,
+          64,
+          96,
+          32,
+          "taquillas"
+        ],
+        [
+          320,
+          64,
+          96,
+          32,
+          "taquillas"
+        ],
+        [
+          480,
+          64,
+          96,
+          32,
+          "taquillas"
+        ],
+        [
+          176,
+          208,
+          128,
+          16,
+          "banco_vest"
+        ],
+        [
+          416,
+          208,
+          128,
+          16,
+          "banco_vest"
+        ]
+      ],
+      "walls": [
+        [
+          288,
+          16,
+          16,
+          128
+        ]
+      ]
+    },
+    {
+      "room": "rm_mantenimiento",
+      "label": "Mantenimiento / P4",
+      "parent": "rm_infraestructura",
+      "key": "",
+      "furniture": [
+        [
+          128,
+          64,
+          128,
+          32,
+          "taller"
+        ],
+        [
+          432,
+          80,
+          112,
+          32,
+          "cajas"
+        ],
+        [
+          176,
+          208,
+          96,
+          32,
+          "taller"
+        ]
+      ],
+      "walls": [
+        [
+          352,
+          112,
+          16,
+          144
+        ]
+      ]
+    },
+    {
+      "room": "rm_almacen",
+      "label": "Almacen / P4",
+      "parent": "rm_mantenimiento",
+      "key": "llave_almacen",
+      "furniture": [
+        [
+          128,
+          80,
+          32,
+          160,
+          "estante"
+        ],
+        [
+          256,
+          80,
+          32,
+          112,
+          "estante"
+        ],
+        [
+          400,
+          112,
+          32,
+          144,
+          "estante"
+        ],
+        [
+          528,
+          64,
+          32,
+          160,
+          "estante"
+        ]
+      ],
+      "walls": []
+    },
+    {
+      "room": "rm_hemeroteca",
+      "label": "Hemeroteca / P3",
+      "parent": "rm_datos",
+      "key": "llave_hemeroteca",
+      "furniture": [
+        [
+          128,
+          80,
+          128,
+          16,
+          "estante"
+        ],
+        [
+          352,
+          80,
+          160,
+          16,
+          "estante"
+        ],
+        [
+          224,
+          160,
+          128,
+          16,
+          "estante"
+        ],
+        [
+          432,
+          240,
+          128,
+          16,
+          "estante"
+        ]
+      ],
+      "walls": [
+        [
+          144,
+          224,
+          112,
+          16
+        ]
+      ]
+    },
+    {
+      "room": "rm_reuniones",
+      "label": "Sala de reuniones / P5",
+      "parent": "rm_oficina_alan",
+      "key": "",
+      "furniture": [
+        [
+          224,
+          128,
+          208,
+          64,
+          "reunion"
+        ],
+        [
+          80,
+          64,
+          80,
+          32,
+          "cctv"
+        ],
+        [
+          496,
+          208,
+          80,
+          32,
+          "estante"
+        ]
+      ],
+      "walls": [
+        [
+          176,
+          16,
+          16,
+          96
+        ],
+        [
+          464,
+          240,
+          16,
+          96
+        ]
+      ]
+    },
+    {
+      "room": "rm_enfermeria",
+      "label": "Enfermeria / P2",
+      "parent": "rm_laboratorio",
+      "key": "",
+      "furniture": [
+        [
+          128,
+          64,
+          64,
+          64,
+          "camilla"
+        ],
+        [
+          304,
+          64,
+          64,
+          64,
+          "camilla"
+        ],
+        [
+          480,
+          64,
+          64,
+          64,
+          "camilla"
+        ],
+        [
+          192,
+          224,
+          128,
+          32,
+          "banco"
+        ]
+      ],
+      "walls": [
+        [
+          400,
+          176,
+          16,
+          160
+        ]
+      ]
+    },
+    {
+      "room": "rm_cuarentena",
+      "label": "Cuarentena / P2",
+      "parent": "rm_enfermeria",
+      "key": "llave_cuarentena",
+      "furniture": [
+        [
+          128,
+          80,
+          64,
+          64,
+          "capsula"
+        ],
+        [
+          352,
+          80,
+          64,
+          64,
+          "capsula"
+        ],
+        [
+          496,
+          208,
+          64,
+          64,
+          "capsula"
+        ]
+      ],
+      "walls": [
+        [
+          256,
+          16,
+          16,
+          176
+        ],
+        [
+          256,
+          256,
+          16,
+          80
+        ]
+      ]
+    },
+    {
+      "room": "rm_pruebas",
+      "label": "Sala de pruebas / P2",
+      "parent": "rm_cuarentena",
+      "key": "llave_pruebas",
+      "furniture": [
+        [
+          128,
+          112,
+          96,
+          64,
+          "capsula"
+        ],
+        [
+          352,
+          208,
+          96,
+          32,
+          "consola"
+        ],
+        [
+          496,
+          64,
+          64,
+          96,
+          "servidor"
+        ]
+      ],
+      "walls": [
+        [
+          288,
+          96,
+          16,
+          144
+        ]
+      ]
+    },
+    {
+      "room": "rm_vigilancia",
+      "label": "Vigilancia / P1",
+      "parent": "rm_recepcion",
+      "key": "llave_vigilancia",
+      "furniture": [
+        [
+          128,
+          64,
+          128,
+          32,
+          "cctv"
+        ],
+        [
+          352,
+          64,
+          192,
+          32,
+          "cctv"
+        ],
+        [
+          160,
+          208,
+          96,
+          32,
+          "mesa"
+        ],
+        [
+          432,
+          208,
+          80,
+          32,
+          "estante"
+        ]
+      ],
+      "walls": [
+        [
+          304,
+          144,
+          16,
+          128
+        ]
+      ]
+    }
+  ],
+  "allrooms": [
+    "rm_oficina_alan",
+    "rm_security",
+    "rm_pasillo",
+    "rm_escaleras",
+    "rm_infraestructura",
+    "rm_datos",
+    "rm_laboratorio",
+    "rm_recepcion",
+    "rm_parqueadero",
+    "rm_direccion",
+    "rm_cafeteria",
+    "rm_vestuarios",
+    "rm_mantenimiento",
+    "rm_almacen",
+    "rm_hemeroteca",
+    "rm_reuniones",
+    "rm_enfermeria",
+    "rm_cuarentena",
+    "rm_pruebas",
+    "rm_vigilancia"
+  ],
+  "labels": [
+    "Oficina P5",
+    "Security P5",
+    "Pasillo P5",
+    "Escaleras",
+    "Infraestructura P4",
+    "Datos P3",
+    "Laboratorio P2",
+    "Recepcion P1",
+    "Parqueadero",
+    "Direccion",
+    "Cafeteria",
+    "Vestuarios",
+    "Mantenimiento",
+    "Almacen",
+    "Hemeroteca",
+    "Sala de reuniones",
+    "Enfermeria",
+    "Cuarentena",
+    "Sala de pruebas",
+    "Vigilancia"
+  ],
+  "momos": [
+    [
+      64,
+      208
+    ],
+    [
+      144,
+      272
+    ],
+    [
+      560,
+      112
+    ],
+    [
+      112,
+      112
+    ],
+    [
+      592,
+      304
+    ],
+    [
+      240,
+      240
+    ],
+    [
+      592,
+      112
+    ],
+    [
+      592,
+      304
+    ],
+    [
+      336,
+      176
+    ],
+    [
+      560,
+      288
+    ],
+    [
+      592,
+      112
+    ],
+    [
+      464,
+      112
+    ],
+    [
+      416,
+      288
+    ],
+    [
+      592,
+      256
+    ],
+    [
+      560,
+      112
+    ],
+    [
+      128,
+      112
+    ],
+    [
+      560,
+      160
+    ],
+    [
+      224,
+      272
+    ],
+    [
+      560,
+      240
+    ],
+    [
+      560,
+      112
+    ]
+  ],
+  "edges": [
+    [
+      "rm_pasillo",
+      "rm_cafeteria",
+      80,
+      80,
+      ""
+    ],
+    [
+      "rm_cafeteria",
+      "rm_vestuarios",
+      560,
+      288,
+      "llave_vestuarios"
+    ],
+    [
+      "rm_infraestructura",
+      "rm_mantenimiento",
+      240,
+      80,
+      ""
+    ],
+    [
+      "rm_mantenimiento",
+      "rm_almacen",
+      560,
+      288,
+      "llave_almacen"
+    ],
+    [
+      "rm_datos",
+      "rm_hemeroteca",
+      560,
+      80,
+      "llave_hemeroteca"
+    ],
+    [
+      "rm_oficina_alan",
+      "rm_reuniones",
+      560,
+      272,
+      ""
+    ],
+    [
+      "rm_laboratorio",
+      "rm_enfermeria",
+      560,
+      80,
+      ""
+    ],
+    [
+      "rm_enfermeria",
+      "rm_cuarentena",
+      560,
+      288,
+      "llave_cuarentena"
+    ],
+    [
+      "rm_cuarentena",
+      "rm_pruebas",
+      560,
+      288,
+      "llave_pruebas"
+    ],
+    [
+      "rm_recepcion",
+      "rm_vigilancia",
+      560,
+      80,
+      "llave_vigilancia"
+    ]
+  ],
+  "keys": [
+    [
+      "rm_cafeteria",
+      "llave_vestuarios",
+      560,
+      176,
+      "Llave de vestuarios"
+    ],
+    [
+      "rm_mantenimiento",
+      "llave_almacen",
+      480,
+      176,
+      "Llave del almacen"
+    ],
+    [
+      "rm_almacen",
+      "llave_hemeroteca",
+      592,
+      80,
+      "Llave de hemeroteca"
+    ],
+    [
+      "rm_enfermeria",
+      "llave_cuarentena",
+      352,
+      272,
+      "Llave de cuarentena"
+    ],
+    [
+      "rm_cuarentena",
+      "llave_pruebas",
+      560,
+      176,
+      "Llave de pruebas"
+    ],
+    [
+      "rm_reuniones",
+      "llave_vigilancia",
+      560,
+      112,
+      "Llave de vigilancia"
+    ]
+  ],
+  "secrets": [
+    [
+      "rm_vestuarios",
+      112,
+      144,
+      "BATTLE CITY",
+      "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."
+    ],
+    [
+      "rm_almacen",
+      192,
+      272,
+      "HELLO WORLD",
+      "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."
+    ],
+    [
+      "rm_hemeroteca",
+      96,
+      192,
+      "EL ULTIMO COMPILADOR",
+      "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."
+    ],
+    [
+      "rm_reuniones",
+      464,
+      112,
+      "LEO Y EL CAFE",
+      "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."
+    ],
+    [
+      "rm_pruebas",
+      112,
+      240,
+      "PROYECTO R.P.D.",
+      "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."
+    ],
+    [
+      "rm_vigilancia",
+      352,
+      272,
+      "SIETE MINUTOS",
+      "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_generar_hackeo",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_generar_hackeo",
+  "parent":{
+    "name":"TheLastCompiler2D",
+    "path":"TheLastCompiler2D.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
