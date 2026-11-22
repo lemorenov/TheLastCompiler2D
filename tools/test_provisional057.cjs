@@ -1,5 +1,5 @@
 const assert=require('assert'),fs=require('fs');const c=require('./rig_harness.cjs')();
-Object.assign(c,{mouse_x:200,mouse_y:100,obj_leo_jefe:101,obj_director:102});
+Object.assign(c,{mouse_x:200,mouse_y:100,obj_leo_jefe:101,obj_director:102,obj_infectado:100,choose:(...a)=>a[0],current_time:0,sin:Math.sin,round:Math.round});
 // 0.70: esta prueba cubre los sprites clasicos (Extras > V); Alan v2 tiene su propia prueba (test_alan2.cjs).
 c.global.perfil=Object.assign(c.global.perfil||{traje:'original'},{alan_v2:false});
 require('./f2_harness.cjs')(c,['tlc_f2_alan_draw','tlc_f2_enemy_draw','tlc_f2_weapon']);

@@ -134,7 +134,7 @@ function tlc_diario_draw() {
             draw_set_color(c_white);draw_text(32,257,"Momo "+string(tlc_momo_total())+"/20 | Secretos "+string(tlc_mapa_secretos_total())+"/"+string(tlc_mapa_secretos_max())+" | Profesores "+string(tlc_profesores_leidos())+"/14 | Expedientes "+string(tlc_expedientes_total())+"/6");
             draw_text(32,280,"Director (opcional): "+(tlc_director_derrotado()?"derrotado":"pendiente")+" | Armadura: "+(tlc_armadura_activa()?"activa":"pendiente"));break;
         case 2:
-            var _controles=["WASD: moverse | Shift + WASD: paso silencioso","Mouse: apuntar linterna y ataque | F: encender/apagar luz","Clic: atacar | Mantener clic: MP5 / AK | R: recargar","Q: cambiar arma | 0: guardar el arma | 1-6: cuchillo, pistola, escopeta, MP5, Magnum, AK","E: interactuar / entrar o salir de un escondite","I: inventario (Q/E pestanas: objetos, archivos, mapa) | O: ordenar","M: mapa (pestana del inventario) | J: diario | H: esta ayuda","ESC o clic derecho: cerrar interfaz | ESC: pausar | En pausa, A: audio"];
+            var _controles=["WASD: moverse | Shift: sigilo | Espacio: correr (hace ruido)","Mouse: apuntar linterna y ataque | F: encender/apagar luz","Clic: atacar | R: recargar | Agarrado: E, Espacio o clic sin parar","Q: cambiar arma | 0: guardar el arma | 1 cuchillo, 2 pistola, 3 escopeta, 5 Magnum","E: interactuar / entrar o salir de un escondite","I: inventario (Q/E pestanas: objetos, archivos, mapa) | O: ordenar","M: mapa (pestana del inventario) | J: diario | H: esta ayuda","ESC o clic derecho: cerrar interfaz | ESC: pausar | En pausa, A: audio"];
             for(var _i=0;_i<8;_i++)draw_text(32,104+_i*24,_controles[_i]);break;
         case 4:
             var _notas=tlc_notas_leidas();
@@ -150,7 +150,7 @@ function tlc_diario_draw() {
             }
             break;
         case 3:
-            var _consejos=["Verde: vision frontal. Azul: tambien reacciona al haz de luz.","Ambar: oye mas lejos; solo detecta directamente de cerca.","Shift evita ruido de pasos, pero no te vuelve invisible.","Rompe la linea de vision antes de usar un escondite.","Hackeos: 1-3 seleccion/orden; escribe en terminal; Enter valida.","Primer error: ruido. Errores repetidos: alarma. ESC permite salir.","Los refugios permiten guardar. Descansar no genera recursos.","Barra sobre infectado: golpe cercano. Rombo: aturdido."];
+            var _consejos=["Piel gris: ve de frente. Palidos y azulados: siguen el haz de la linterna.","Amarillentos: casi ciegos, pero oyen de lejos; Espacio (correr) los atrae.","Shift evita ruido de pasos, pero no te vuelve invisible.","Rompe la linea de vision antes de usar un escondite.","Hackeos: 1-3 seleccion/orden; escribe en terminal; Enter valida.","Primer error: ruido. Errores repetidos: alarma. ESC permite salir.","Los refugios permiten guardar. Descansar no genera recursos.","Si tiembla, va a lanzarse. Si te agarra: E, Espacio o clic sin parar."];
             for(var _i=0;_i<8;_i++)draw_text(32,104+_i*24,_consejos[_i]);break;
     }
     draw_set_color(make_color_rgb(119,222,179));draw_text(32,309,"Izq. / der. o clic en la pestana: pagina | J / H / ESC o clic derecho: cerrar");

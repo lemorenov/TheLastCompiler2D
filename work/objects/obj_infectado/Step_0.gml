@@ -1,6 +1,9 @@
 if(!tlc_simulacion() || vida<=0) {image_speed=0;exit;}
 var _a=instance_find(obj_alan,0);if(!instance_exists(_a))exit;
 if(enfriamiento>0)enfriamiento--;
+if(arremetida_cd>0)arremetida_cd--;
+// v1.1: mientras tiene agarrado a Alan, no se mueve (scr_tlc_supervivencia, tlc_agarre_*).
+if(tlc_agarre_enemigo()==id){image_speed=0;exit;}
 if(aturdido>0) {aturdido--;image_speed=0;exit;}
 var _dist=point_distance(x,y,_a.x,_a.y);
 var _ve=tlc_enemy_detecta(id,_a);
@@ -18,12 +21,28 @@ if(estado=="patrulla" && _dist>560){image_speed=0;exit;}
 if(golpe>0) {
     golpe--;image_speed=0;
     if(golpe==0) {
-        if(!global.oculto && _dist<22 && tlc_linea_libre(x,y,_a.x,_a.y))tlc_herir(14);
+        // v1.1: lo agarra (hay que forcejear); si ya lo tiene otro, solo un zarpazo.
+        if(!global.oculto && _dist<22 && tlc_linea_libre(x,y,_a.x,_a.y) && !tlc_agarre_iniciar(id))tlc_herir(14);
         enfriamiento=65;
     }
     exit;
 }
-if(_ve && _dist<19 && enfriamiento==0) {golpe=24;exit;}
+if(_ve && _dist<19 && enfriamiento==0) {golpe=20;exit;}
+// v1.1: la arremetida. A pocos pasos se lanza hacia Alan (2,6 px por fotograma durante 12 fotogramas).
+if(arremetida>0) {
+    arremetida--;
+    var _lx=lengthdir_x(2.6,arremetida_dir),_ly=lengthdir_y(2.6,arremetida_dir);
+    var _pa=instance_place(x+_lx,y,obj_puerta_alan);
+    if(!place_meeting(x+_lx,y,obj_pared) && (_pa==noone || _pa.abierta) && !tlc_seguro(x+_lx,y))x+=_lx;
+    _pa=instance_place(x,y+_ly,obj_puerta_alan);
+    if(!place_meeting(x,y+_ly,obj_pared) && (_pa==noone || _pa.abierta) && !tlc_seguro(x,y+_ly))y+=_ly;
+    mirada=arremetida_dir;image_speed=1;depth=-y;
+    exit;
+}
+if(_ve && estado=="perseguir" && _dist<44 && _dist>=19 && enfriamiento==0 && arremetida_cd==0) {
+    arremetida=12;arremetida_dir=point_direction(x,y,_a.x,_a.y);arremetida_cd=150;
+    exit;
+}
 if(point_distance(x,y,dest_x,dest_y)<10) {
     if(estado=="patrulla") {
         if(point_distance(dest_x,dest_y,inicio_x,inicio_y)<8) {dest_x=patrulla_x;dest_y=patrulla_y;}
@@ -43,7 +62,7 @@ if(replan<=0) {
 if(ruta_indice>=path_get_number(ruta)) {image_speed=0;exit;}
 var _tx=path_get_point_x(ruta,ruta_indice),_ty=path_get_point_y(ruta,ruta_indice);
 var _angle=point_direction(x,y,_tx,_ty);
-var _speeds=[0.65,0.85,0.95,1.05];var _speed=_speeds[global.super.dificultad]*(estado=="patrulla"?0.65:1);
+var _speed=tlc_enemy_velocidad(global.super.dificultad,estado);   // v1.1: persiguen casi tan rapido como Alan camina
 _speed=min(_speed,point_distance(x,y,_tx,_ty));
 var _dx=lengthdir_x(_speed,_angle),_dy=lengthdir_y(_speed,_angle);
 var _oldx=x,_oldy=y;

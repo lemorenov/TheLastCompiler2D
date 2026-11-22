@@ -90,6 +90,7 @@ function tlc_hud() {
         if(_o.object_index==obj_tlc_elemento)tlc_hud_prompt(_gw/2,_gh-30,"[E]  "+_o.etiqueta);
     }
     tlc_jefe_hud();
+    tlc_agarre_hud();   // v1.1
     tlc_objetivo_hud();
     if(global.panel=="cine"){tlc_cine_draw();return;}
     if(global.panel=="diario"){tlc_diario_draw();return;}

@@ -488,3 +488,66 @@ function tlc_refugio_mensaje(_x,_y) {
     if(tlc_mapa_activo() && global.mapa_actual.segura)return "SALA SEGURA | Guarda en el portatil con E";
     return (room==rm_security?"REFUGIO / SECURITY P5":"REFUGIO / RECEPCION P1")+" | Guarda en el portatil con E";
 }
+
+// ========================================
+// v1.1 (la amenaza): el agarre
+// Un infectado que alcanza a Alan lo sujeta. Alan no puede moverse ni disparar: tiene unos segundos para soltarse
+// pulsando E, Espacio o el clic varias veces. Si se suelta, el infectado queda aturdido y Alan solo recibe un
+// arañazo; si no, lo muerde. global.agarre: undefined o {enemigo, f (fotogramas que quedan), fuerza, necesaria}.
+// ========================================
+function tlc_agarre_init() {if(!variable_global_exists("agarre"))global.agarre=undefined;}
+function tlc_agarre_activo() {tlc_agarre_init();return !is_undefined(global.agarre);}
+function tlc_agarre_enemigo() {return tlc_agarre_activo()?global.agarre.enemigo:noone;}
+/// Lo que hace falta para soltarse según la dificultad: [pulsaciones, fotogramas].
+function tlc_agarre_reglas(_dificultad) {
+    var _p=[4,6,8,9],_f=[100,80,70,60],_d=clamp(_dificultad,0,3);
+    return [_p[_d],_f[_d]];
+}
+/// El infectado _e alcanza a Alan. Devuelve false si no puede agarrarlo (ya está agarrado, invulnerable o muerto).
+function tlc_agarre_iniciar(_e) {
+    tlc_agarre_init();
+    if(!is_undefined(global.agarre) || global.invulnerable>0 || global.muerto)return false;
+    var _r=tlc_agarre_reglas(global.super.dificultad);
+    global.agarre={enemigo:_e,f:_r[1],fuerza:0,necesaria:_r[0]};
+    tlc_sonido("herida");
+    return true;
+}
+/// Un fotograma del agarre (obj_alan). _empuje: pulsó E, Espacio o clic. Devuelve "suelto", "mordido" o "".
+function tlc_agarre_paso(_empuje) {
+    if(!tlc_agarre_activo())return "";
+    var _g=global.agarre;
+    if(_empuje)_g.fuerza++;
+    _g.f--;
+    if(_g.fuerza>=_g.necesaria){tlc_agarre_soltar(true);return "suelto";}
+    if(_g.f<=0){tlc_agarre_soltar(false);return "mordido";}
+    return "";
+}
+/// Termina el agarre: _libre, Alan se soltó (arañazo de 6); si no, mordisco de 28. El infectado queda aturdido.
+function tlc_agarre_soltar(_libre) {
+    var _g=global.agarre;
+    global.agarre=undefined;
+    if(is_undefined(_g))return;
+    if(instance_exists(_g.enemigo)) {
+        _g.enemigo.aturdido=_libre?60:20;
+        _g.enemigo.enfriamiento=90;
+        _g.enemigo.golpe=0;
+        _g.enemigo.arremetida=0;
+    }
+    tlc_herir(_libre?6:28);
+}
+/// Aviso en pantalla mientras dura el agarre: qué pulsar y cuánto falta.
+function tlc_agarre_hud() {
+    if(!tlc_agarre_activo())return;
+    var _g=global.agarre,_gw=display_get_gui_width(),_gh=display_get_gui_height();
+    var _t=floor(current_time/120)%2;
+    draw_set_halign(fa_center);draw_set_valign(fa_top);
+    draw_set_alpha(0.75);draw_set_color(c_black);draw_rectangle(_gw/2-150,_gh-96,_gw/2+150,_gh-50,false);draw_set_alpha(1);
+    draw_set_color(_t==0?make_color_rgb(230,70,60):make_color_rgb(255,200,190));
+    draw_text(_gw/2,_gh-92,"TE TIENE AGARRADO");
+    draw_set_color(make_color_rgb(225,214,170));
+    draw_text_transformed(_gw/2,_gh-76,"Pulsa E, Espacio o clic sin parar",0.8,0.8,0);
+    var _w=200,_x0=_gw/2-_w/2;
+    draw_set_color(make_color_rgb(60,20,20));draw_rectangle(_x0,_gh-60,_x0+_w,_gh-55,false);
+    draw_set_color(make_color_rgb(200,190,160));draw_rectangle(_x0,_gh-60,_x0+_w*min(1,_g.fuerza/_g.necesaria),_gh-55,false);
+    draw_set_halign(fa_left);draw_set_color(c_white);
+}

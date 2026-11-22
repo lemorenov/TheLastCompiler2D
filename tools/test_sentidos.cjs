@@ -28,6 +28,7 @@ test('Dormant bosses do not block hiding',()=>{e.sentido='normal';e.clave='direc
 // Exercise the actual enemy Step with path movement disabled in the harness.
 Object.assign(c,{id:c,x:100,y:0,vida:66,sentido:'oido',estado:'patrulla',mirada:0,
  enfriamiento:0,aturdido:0,golpe:0,ruido_visto:-1,memoria:0,dest_x:200,dest_y:0,
+ arremetida:0,arremetida_dir:0,arremetida_cd:0,tlc_agarre_enemigo:()=>-4,tlc_agarre_iniciar:()=>{c.hit=true;return true;},
  replan:10,ruta:1,ruta_indice:0,path_get_number:()=>0,tlc_simulacion:()=>!c.paused,
  tlc_enemy_grid:()=>{},mp_grid_path:()=>false,path_clear_points:()=>{},nav:1,
  tlc_herir:()=>{c.hit=true;}});

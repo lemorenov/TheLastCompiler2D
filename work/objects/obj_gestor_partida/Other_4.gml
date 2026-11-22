@@ -15,7 +15,7 @@ if (room == rm_inicio) {
 } else global.menu = "juego";
 
 global.panel="";global.oculto=false;global.escondite=noone;global.cambio_room=false;
-global.recarga=0;global.trazo=0;
+global.recarga=0;global.trazo=0;global.agarre=undefined;   // v1.1: un agarre no sigue en otra sala
 tlc_world_spawn();
 tlc_f2_spawn();
 tlc_mapa_spawn();

@@ -16,7 +16,7 @@ function tlc_miedo_init() {
 function tlc_miedo_sala() {
     tlc_miedo_init();
     var _m=global.miedo;
-    _m.cola=[];_m.apagon=0;_m.linterna=0;_m.sombra=undefined;
+    _m.cola=[];_m.apagon=0;_m.linterna=0;_m.sombra=undefined;_m.reales=0;
     _m.espera=max(_m.espera,60*12);
 }
 /// Puede haber sustos ahora mismo.
@@ -97,6 +97,43 @@ function tlc_miedo_evento(_tipo) {
         default:return false;
     }
     _m.ultimo=_tipo;_m.eventos++;
+    tlc_miedo_consecuencia(_tipo);   // v1.1: a veces, el ruido era alguien
+    return true;
+}
+
+// v1.1 (la amenaza): sustos con consecuencia. Si ningún susto hace nada, el jugador aprende a ignorarlos. Uno de
+// cada cuatro golpes, arrastres, gemidos, pasos o apagones trae a un infectado de verdad: aparece fuera de la vista
+// de Alan, a la vuelta de una esquina, y va hacia donde está él. Como mucho dos por visita a cada sala.
+function tlc_miedo_trae_infectado(_tipo,_azar,_ya) {
+    if(_ya>=2)return false;
+    if(_tipo!="golpes" && _tipo!="arrastre" && _tipo!="gemido" && _tipo!="pasos" && _tipo!="apagon")return false;
+    return _azar<0.25;
+}
+/// Sitio para el infectado que trae un susto: a 180-280 px de Alan, sobre suelo libre, fuera de su línea de visión
+/// y fuera de las salas seguras. undefined si no hay ninguno.
+function tlc_miedo_sitio_real(_ax,_ay) {
+    for(var _k=0;_k<24;_k++) {
+        var _ang=random(360),_dist=irandom_range(180,280);
+        var _x=_ax+lengthdir_x(_dist,_ang),_y=_ay+lengthdir_y(_dist,_ang);
+        if(_x<24 || _y<24 || _x>room_width-24 || _y>room_height-24)continue;
+        if(collision_rectangle(_x-6,_y-6,_x+6,_y+2,obj_pared,false,true)!=noone)continue;
+        if(tlc_seguro(_x,_y) || tlc_linea_libre(_ax,_ay-8,_x,_y))continue;
+        return [_x,_y];
+    }
+    return undefined;
+}
+function tlc_miedo_consecuencia(_tipo) {
+    var _m=global.miedo;
+    if(!variable_struct_exists(_m,"reales"))_m.reales=0;
+    if(!tlc_miedo_trae_infectado(_tipo,random(1),_m.reales))return false;
+    var _a=instance_find(obj_alan,0);
+    if(!instance_exists(_a))return false;
+    var _s=tlc_miedo_sitio_real(_a.x,_a.y);
+    if(is_undefined(_s))return false;
+    _m.reales++;
+    // Su ronda va hacia donde estaba Alan: aunque no lo vea, camina hacia él (lo oyó).
+    var _e=tlc_spawn_enemy("miedo_"+room_get_name(room)+"_"+string(_m.eventos)+"_"+string(irandom(9999)),_s[0],_s[1],_a.x,_a.y);
+    if(!is_undefined(_e) && instance_exists(_e)){_e.estado="investigar";_e.dest_x=_a.x;_e.dest_y=_a.y;_e.memoria=240;}
     return true;
 }
 /// Paso del director (desde obj_gestor_partida, Step).

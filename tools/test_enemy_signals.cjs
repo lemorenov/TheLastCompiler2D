@@ -7,9 +7,9 @@ draw_line:(...a)=>lines.push(a),draw_ellipse:()=>{}};
 c.draw_sprite_ext=()=>{};c.spr_f2_sangre_charco=4;c.id=1;c.tlc_f2_enemy_draw=()=>{};vm.createContext(c);
 vm.runInContext('function draw(){'+fs.readFileSync('work/objects/obj_infectado/Draw_0.gml','utf8').replace(/\bexit;/g,'return;')+'}',c);
 const tests=[];function test(n,f){rects=[];lines=[];f();tests.push(n);}
-test('Attack bar starts empty',()=>{c.draw();assert.equal(rects[1][2],92);assert.equal(rects[2][4],true);});
-test('Attack bar tracks countdown without mutating gameplay',()=>{c.golpe=12;c.draw();assert.equal(rects[1][2],100);assert.equal(c.golpe,12);});
-test('No attack bar while idle',()=>{c.golpe=0;c.draw();assert.equal(rects.length,0);});
-test('Stun has distinct four-edge symbol',()=>{c.aturdido=8;c.draw();assert.equal(lines.length,4);assert.equal(c.aturdido,8);assert.equal(color,1);});
-test('Defeated enemies show neither signal',()=>{c.vida=0;c.golpe=12;c.draw();assert.equal(rects.length,0);assert.equal(lines.length,0);});
+// v1.1: ya no hay barras ni iconos sobre la cabeza: el ataque se anuncia con el cuerpo (tlc_f2_enemy_draw).
+let dibujado=0;c.tlc_f2_enemy_draw=()=>dibujado++;
+test('Preparando un ataque: sin barra sobre la cabeza, solo el cuerpo',()=>{c.golpe=12;c.draw();assert.equal(rects.length,0);assert.equal(lines.length,0);assert.equal(dibujado,1);assert.equal(c.golpe,12);});
+test('Aturdido o de cualquier tipo: sin iconos',()=>{c.golpe=0;for(const s of ['luz','oido','normal']){c.sentido=s;c.aturdido=8;c.draw();}assert.equal(rects.length,0);assert.equal(lines.length,0);assert.equal(c.aturdido,8);});
+test('Los vencidos solo dejan el charco',()=>{c.vida=0;c.golpe=12;dibujado=0;c.draw();assert.equal(rects.length,0);assert.equal(dibujado,0);});
 console.log(JSON.stringify({type:'Draw primitives with mocked APIs, not engine rendering',passed:tests.length,tests},null,2));

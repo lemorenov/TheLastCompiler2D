@@ -9,7 +9,7 @@ if (global.ui_owner != noone && !instance_exists(global.ui_owner)) {
     global.terminal_portatil_abierta = false;
 }
 global.input_locked = global.muerto || global.oculto || global.panel!="" || global.cambio_room || global.menu != "juego" || global.pausa
-    || global.ui_owner != noone || global.popup_objeto_activo;
+    || global.ui_owner != noone || global.popup_objeto_activo || tlc_agarre_activo();
 
 if(tlc_salida_input())exit;
 if(tlc_panel_input())exit;

@@ -31,14 +31,15 @@ Pasos en GameMaker:
 ## Controles
 | Tecla | Acción |
 |---|---|
-| WASD | moverse (Shift + WASD: paso silencioso) |
-| Ratón | apuntar la linterna y el ataque |
+| WASD | moverse (Shift: sigilo; Espacio: correr, hace ruido) |
+| Ratón | apuntar la linterna y el ataque; en menús e interfaz: pasar por encima resalta, clic elige, clic derecho vuelve |
 | F | encender o apagar la linterna |
-| Clic | atacar (mantener: MP5 / AK) |
+| Clic | atacar |
 | R | recargar |
 | Q | cambiar de arma |
 | 0 | guardar el arma |
-| 1-6 | cuchillo, pistola, escopeta, MP5, Magnum, AK |
+| 1 / 2 / 3 / 5 | cuchillo, pistola, escopeta, Magnum (el MP5 sale de la campaña; el AK queda como extra tras el final) |
+| E, Espacio o clic sin parar | soltarse cuando un infectado te agarra |
 | E | interactuar; entrar o salir de un escondite |
 | I | inventario (Q/E: objetos, archivos, mapa) |
 | O | ordenar el inventario |

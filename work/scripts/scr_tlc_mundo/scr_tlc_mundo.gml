@@ -268,11 +268,28 @@ function tlc_enemy_oye(_e) {
     var _radio=global.ruido.radio*(_e.sentido=="oido"?1.5:1);
     return point_distance(_e.x,_e.y,global.ruido.x,global.ruido.y)<=_radio;
 }
-function tlc_pasos(_a,_moving,_sigilo) {
+/// v1.1 (la amenaza): velocidad de Alan en px por fotograma. Caminar 1,7; con Shift, sigilo 0,9 (sin ruido);
+/// con Espacio, correr 2,6 (pasos que se oyen de lejos). Los infectados persiguen a 1,45 en Normal: caminando
+/// se escapa a duras penas; corriendo, sí, pero atrae a los demás.
+function tlc_alan_velocidad(_sigilo,_correr) {
+    if(_sigilo)return 0.9;
+    if(_correr)return 2.6;
+    return 1.7;
+}
+/// Velocidad de un infectado según la dificultad (0-3) y lo que hace.
+function tlc_enemy_velocidad(_dificultad,_estado) {
+    var _persigue=[1.15,1.45,1.6,1.8];
+    var _v=_persigue[clamp(_dificultad,0,3)];
+    if(_estado=="patrulla")return _v*0.45;
+    if(_estado=="perseguir")return _v;
+    return _v*0.75;   // investigar un ruido o buscar a Alan
+}
+function tlc_pasos(_a,_moving,_sigilo,_correr=false) {
     if(!_moving || _sigilo){_a.paso_reloj=0;return;}
     _a.paso_reloj--;
     if(_a.paso_reloj>0)return;
-    _a.paso_reloj=18;tlc_sonido("paso");
-    // Un paso no sustituye un disparo o una alarma todavia activos.
-    if(global.ruido.tiempo<=0 || global.ruido.radio<=96)tlc_ruido(_a.x,_a.y,96,20);
+    _a.paso_reloj=_correr?12:18;tlc_sonido("paso");
+    // Un paso no sustituye un disparo o una alarma todavia activos. Corriendo, el radio casi se dobla.
+    var _radio=_correr?176:96;
+    if(global.ruido.tiempo<=0 || global.ruido.radio<=_radio)tlc_ruido(_a.x,_a.y,_radio,_correr?28:20);
 }

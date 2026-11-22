@@ -141,7 +141,16 @@ function tlc_f2_enemy_draw(_e) {
  var _prefix=_e.object_index==obj_leo_jefe?"mutante":(_e.object_index==obj_director?"director":"infectado");
  var _spr=tlc_f2_sprite(_prefix,_dir);
  if(_spr<0){draw_sprite_ext(_e.sprite_index,_e.image_index,_e.x,_e.y,1,1,0,_e.image_blend,1);return;}
- draw_sprite_ext(_spr,_e.walk_moving?_e.walk_frame:1,_e.x,_e.y,1,1,0,c_white,1);
+ // v1.1: el que se prepara para atacar tiembla; el aturdido se tambalea. Piel: los que siguen la luz, palidos y
+ // azulados; los que cazan por el oido, amarillentos (sin iconos sobre la cabeza).
+ var _ox=0,_col=c_white;
+ if(_e.object_index==obj_infectado) {
+  if(_e.golpe>0)_ox=choose(-1,1);
+  else if(_e.aturdido>0)_ox=round(sin(current_time/90)*1.5);
+  if(_e.sentido=="luz")_col=make_color_rgb(196,208,226);
+  else if(_e.sentido=="oido")_col=make_color_rgb(228,206,166);
+ }
+ draw_sprite_ext(_spr,_e.walk_moving?_e.walk_frame:1,_e.x+_ox,_e.y,1,1,0,_col,1);
 }
 
 function tlc_f2_blood() {

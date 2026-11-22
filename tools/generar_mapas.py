@@ -13,6 +13,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 WORK = RAIZ / 'work'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mapas import p5, direccion, p4, p3, p2, p1, sotano, decoracion, amueblar, interior, paredes  # noqa: E402
+from mapas import escasez  # noqa: E402  (v1.1: municion y curacion escasas)
 from mapas.noche import NOCHE  # noqa: E402
 from mapas.paredes import PARED as PARED_INDICE  # noqa: E402
 from generar_decoracion import INDICE as DECO_INDICE, CAPA as DECO_CAPA  # noqa: E402
@@ -205,6 +206,9 @@ def datos_room(piso, g):
             rotulos.append([x * T + 36, fila * T + 3, simbolo])
     elementos = []
     for e in piso['elementos']:
+        e = escasez.elemento(e)
+        if e is None:
+            continue   # v1.1: MP5 y AK fuera de la campana
         e = list(e) + [''] * (12 - len(e))
         clave, tipo, x, y, etiqueta = e[:5]
         item = e[5] or ''
@@ -223,7 +227,7 @@ def datos_room(piso, g):
         'oscuridad': piso['oscuridad'], 'segura': piso['segura'], 'padre': piso['padre'], 'mx': marca[0], 'my': marca[1],
         'zonas': zonas, 'bloques': bloques, 'muros': [list(m) for m in muros], 'secretos': secretos, 'muebles': muebles,
         'puertas': puertas, 'rotulos': rotulos, 'elementos': elementos,
-        'objetos': [list(o) for o in piso['objetos']], 'enemigos': [list(en) for en in piso['enemigos']],
+        'objetos': [list(escasez.objeto(o)) for o in piso['objetos']], 'enemigos': [list(en) for en in piso['enemigos']],
         # 0.84: infectados que aparecen al avanzar la noche (tools/mapas/noche.py)
         'enemigos_tarde': [list(en) for en in NOCHE.get(piso['room'], [])],
         'parpadeo': list(piso.get('parpadeo', [])),

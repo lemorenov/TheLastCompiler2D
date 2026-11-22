@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 20221,
+      "comprobaciones": 20235,
       "errores": [],
       "recursos": 308
     },
@@ -1408,6 +1408,26 @@
   {
     "command": [
       "node",
+      "tools\\test_amenaza.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 6,
+      "type": "v1.1 amenaza sobre GML real; primitivas simuladas; no GameMaker",
+      "tests": [
+        "Alan camina mas rapido que un infectado que patrulla, y apenas mas que uno que persigue",
+        "Correr hace mas ruido y mas seguido que caminar; el sigilo no hace ruido",
+        "El agarre: pulsar a tiempo suelta a Alan (aranazo) y aturde al infectado",
+        "El agarre: forcejeando poco, a los 80 fotogramas (Normal) muerde",
+        "No hay agarre si Alan es invulnerable o esta muerto; la dificultad pide mas pulsaciones",
+        "Sustos con consecuencia: uno de cada cuatro golpes, pasos o apagones trae un infectado (dos como mucho)"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
       "tools\\test_arsenal.cjs"
     ],
     "ok": true,
@@ -1693,13 +1713,11 @@
     "ok": true,
     "result": {
       "type": "Draw primitives with mocked APIs, not engine rendering",
-      "passed": 5,
+      "passed": 3,
       "tests": [
-        "Attack bar starts empty",
-        "Attack bar tracks countdown without mutating gameplay",
-        "No attack bar while idle",
-        "Stun has distinct four-edge symbol",
-        "Defeated enemies show neither signal"
+        "Preparando un ataque: sin barra sobre la cabeza, solo el cuerpo",
+        "Aturdido o de cualquier tipo: sin iconos",
+        "Los vencidos solo dejan el charco"
       ]
     },
     "error": ""

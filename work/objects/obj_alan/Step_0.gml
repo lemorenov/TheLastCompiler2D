@@ -1,3 +1,9 @@
+// v1.1: agarrado por un infectado: ni se mueve ni dispara; forcejea con E, Espacio o clic (tlc_agarre_paso).
+if(tlc_agarre_activo()) {
+    if(tlc_simulacion())tlc_agarre_paso(keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_space) || mouse_check_button_pressed(mb_left));
+    image_speed=0;
+    exit;
+}
 if(tlc_simulacion())tlc_combate(id);
 // Bloqueo unico calculado antes de todos los Step.
 if (global.input_locked) {
@@ -41,8 +47,10 @@ if (longitud > 0) {
 }
 
 // 4. CALCULAR MOVIMIENTO
+// v1.1: Shift, sigilo; Espacio, correr (scr_tlc_mundo, tlc_alan_velocidad).
 var _sigilo=keyboard_check(vk_shift);
-var _velocidad=move_speed*(_sigilo?0.5:1);
+var _correr=!_sigilo && keyboard_check(vk_space);
+var _velocidad=tlc_alan_velocidad(_sigilo,_correr);
 var dx = h * _velocidad;
 var dy = v * _velocidad;
 
@@ -87,7 +95,7 @@ y = clamp(y, 21, room_height - 1);
 
 // 5. COMPROBAR MOVIMIENTO REAL
 var moving = (x != old_x || y != old_y);
-tlc_pasos(id,moving,_sigilo);
+tlc_pasos(id,moving,_sigilo,_correr);
 // Face the actual slide along obstacles, not the blocked input axis.
 if(moving) {
     if(abs(x-old_x)>abs(y-old_y)+0.001)facing=x>old_x?"right":"left";
@@ -145,7 +153,7 @@ if (sprite_index != new_sprite) {
 }
 
 // 8. VELOCIDAD DE ANIMACIÓN
-image_speed = moving ? (_sigilo?0.5:1) : 0;
+image_speed = moving ? (_sigilo?0.5:(_correr?1.4:1)) : 0;
 
 
 
