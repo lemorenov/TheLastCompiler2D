@@ -336,3 +336,14 @@ function tlc_visual_areas() {
             tlc_visual_rect(112,96,256,128,58,44,42);break;
     }
 }
+
+/// v1.1 (pantalla como la v2): si la sala es más pequeña que la vista en los dos ejes (las salas seguras, de
+/// 320 x 176), la cámara no sigue a Alan y la sala queda centrada. Devuelve true si la centró.
+function tlc_camara_centrar_sala_pequena() {
+    var _cam=view_camera[0];
+    var _vw=camera_get_view_width(_cam),_vh=camera_get_view_height(_cam);
+    if(room_width>=_vw || room_height>=_vh)return false;   // solo si es más pequeña en los dos ejes (salas seguras)
+    camera_set_view_target(_cam,noone);
+    camera_set_view_pos(_cam,floor((room_width-_vw)/2),floor((room_height-_vh)/2));
+    return true;
+}

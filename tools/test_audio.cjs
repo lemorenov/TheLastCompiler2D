@@ -12,7 +12,7 @@ const c={global:{perfil:{audio:{general:.7,efectos:.8,ambiente:.4,silencio:false
  min:Math.min,max:Math.max,round:Math.round,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
  variable_struct_set:(s,k,v)=>s[k]=v,variable_struct_get:(s,k)=>s[k],
  tlc_perfil_guardar:()=>{saved++;c.global.perfil_pendiente=false;return true;},tlc_aviso:()=>{}};
-vm.createContext(c);vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_audio/scr_tlc_audio.gml','utf8'),c);
+vm.createContext(c);const raton=require('./raton_mock.cjs')(c);vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_audio/scr_tlc_audio.gml','utf8'),c);
 c.tlc_etapa=()=>0;   // 0.84: el ambiente sube con la etapa (probado en test_miedo.cjs)
 const tests=[];function test(n,f){f();tests.push(n);}
 test('Initialization idempotent',()=>{c.tlc_audio_init();c.global.audio_fila=2;c.tlc_audio_init();assert.equal(c.global.audio_fila,2);});

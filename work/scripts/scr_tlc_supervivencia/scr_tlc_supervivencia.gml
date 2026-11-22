@@ -135,8 +135,8 @@ function tlc_combate_fx_hud() {
     var _t=global.combate_fx.herida;
     if(_t>0) {
         draw_set_color(make_color_rgb(158,48,43));draw_set_alpha(0.45*_t/18);
-        draw_rectangle(0,0,5,352,false);draw_rectangle(634,0,640,352,false);
-        draw_rectangle(0,346,640,352,false);
+        draw_rectangle(0,0,5,360,false);draw_rectangle(634,0,640,360,false);
+        draw_rectangle(0,354,640,360,false);
     }
     draw_set_alpha(1);draw_set_color(c_white);
 }

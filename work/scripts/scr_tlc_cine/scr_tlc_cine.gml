@@ -113,7 +113,7 @@ function tlc_cine_step() {
     var _c=global.cine;
     _c.t++;_c.tl++;_c.letras+=0.7;
     if(keyboard_check_pressed(vk_tab)){tlc_cine_fin();return;}
-    if(!keyboard_check_pressed(vk_enter) && !keyboard_check_pressed(vk_space))return;
+    if(!keyboard_check_pressed(vk_enter) && !keyboard_check_pressed(vk_space) && !tlc_raton_clic())return;   // v1.1: o un clic
     var _l=_c.lineas[_c.indice];
     if(_c.letras<string_length(_l.texto))_c.letras=string_length(_l.texto);
     else if(_c.indice+1>=array_length(_c.lineas))tlc_cine_fin();
@@ -131,14 +131,14 @@ function tlc_cine_draw() {
     if(!variable_global_exists("cine") || is_undefined(global.cine))return;
     var _c=global.cine,_l=_c.lineas[_c.indice];
     draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
-    tlc_visual_rect(0,0,640,352,6,8,10);
+    tlc_visual_rect(0,0,640,360,6,8,10);
     switch(_c.escena) {
         case "cctv":tlc_cine_escena_cctv(_c);break;
         case "director":case "director_fin":tlc_cine_escena_director(_c);break;
         case "leo":case "leo_fin":tlc_cine_escena_leo(_c);break;
     }
     // Franjas de cine, rotulo de lugar y caja de texto.
-    tlc_visual_rect(0,0,640,44,0,0,0);tlc_visual_rect(0,232,640,120,0,0,0);
+    tlc_visual_rect(0,0,640,44,0,0,0);tlc_visual_rect(0,232,640,128,0,0,0);
     draw_set_color(make_color_rgb(150,30,26));draw_rectangle(22,30,22+string_width(_c.lugar),30,false);
     draw_set_color(make_color_rgb(190,182,160));draw_text(22,12,_c.lugar);
     draw_set_color(_l.voz=="Sistema"?make_color_rgb(150,150,140):make_color_rgb(225,214,170));draw_text(24,242,_l.voz=="Sistema"?"":_l.voz);
@@ -147,7 +147,7 @@ function tlc_cine_draw() {
     draw_set_halign(fa_right);draw_text_transformed(616,330,"ENTER / ESPACIO: continuar    TAB: omitir",0.75,0.75,0);
     draw_set_halign(fa_left);
     // Entrada suave en la primera linea.
-    if(_c.indice==0 && _c.t<40){draw_set_alpha(1-_c.t/40);tlc_visual_rect(0,0,640,352,0,0,0);draw_set_alpha(1);}
+    if(_c.indice==0 && _c.t<40){draw_set_alpha(1-_c.t/40);tlc_visual_rect(0,0,640,360,0,0,0);draw_set_alpha(1);}
     draw_set_color(c_white);
 }
 /// Camara de seguridad: el parqueadero B en blanco y negro, con Leo junto al carro de Alan.

@@ -6,10 +6,11 @@ function tlc_panel_input() {
             if(!tlc_cargar(global.pending_slot))tlc_ranuras_actualizar();
             return true;
         }
-        if(keyboard_check_pressed(ord("N"))) {
+        // v1.1: también con los botones que dibuja tlc_hud (y = 283).
+        if(keyboard_check_pressed(ord("N")) || tlc_raton_boton(48,283,248,303)) {
             var _d=global.super.dificultad;tlc_nueva_partida();global.super.dificultad=_d;
         }
-        else if(keyboard_check_pressed(ord("M")))room_goto(rm_inicio);
+        else if(keyboard_check_pressed(ord("M")) || tlc_raton_boton(260,283,420,303))room_goto(rm_inicio);
         return true;
     }
     if(tlc_diario_input())return true;
@@ -17,10 +18,11 @@ function tlc_panel_input() {
     if(global.panel=="nota"){global.input_locked=true;global.entrada_usada=true;tlc_doc_input();return true;}   // 0.83: paginas del documento
     if(global.panel!="") {
         global.input_locked=true;global.entrada_usada=true;
-        if(keyboard_check_pressed(vk_escape) || (global.panel=="inventario" && keyboard_check_pressed(ord("I")))
+        if(keyboard_check_pressed(vk_escape) || tlc_raton_atras() || (global.panel=="inventario" && tlc_raton_boton(532,8,632,30))
+            || (global.panel=="inventario" && keyboard_check_pressed(ord("I")))
             || (global.panel=="mapa" && keyboard_check_pressed(ord("M")))
             || (global.panel=="inventario" && global.inv_tab==2 && keyboard_check_pressed(ord("M")))) {global.panel="";return true;}
-        if(global.panel=="hallazgo" && keyboard_check_pressed(vk_enter)){global.panel="";return true;}
+        if(global.panel=="hallazgo" && (keyboard_check_pressed(vk_enter) || tlc_raton_clic())){global.panel="";return true;}
         if(global.panel=="inventario") {
             tlc_inv_input();
         } else if(global.panel=="baul") {
@@ -36,7 +38,7 @@ function tlc_panel_input() {
     if(global.pausa || global.ui_owner!=noone || global.popup_objeto_activo)return false;
     if(global.oculto) {
         global.input_locked=true;global.entrada_usada=true;
-        if(keyboard_check_pressed(ord("E"))){global.oculto=false;global.escondite=noone;}
+        if(keyboard_check_pressed(ord("E")) || tlc_raton_atras()){global.oculto=false;global.escondite=noone;}   // v1.1: o clic derecho
         return true;
     }
     if(keyboard_check_pressed(ord("J")) || keyboard_check_pressed(ord("H"))) {
@@ -82,7 +84,7 @@ function tlc_hud() {
         draw_set_alpha(0.5+0.3*sin(current_time/300));draw_set_color(make_color_rgb(200,170,90));
         draw_text_transformed(14,_gh-70,"bateria "+string(floor(global.super.bateria))+"%",0.7,0.7,0);draw_set_alpha(1);
     }
-    if(global.oculto)tlc_hud_prompt(_gw/2,_gh-30,"oculto     [E] salir");
+    if(global.oculto)tlc_hud_prompt(_gw/2,_gh-30,"oculto     [E / clic derecho] salir");
     else if(instance_exists(global.interaccion_objetivo) && global.panel=="" && global.ui_owner==noone) {
         var _o=global.interaccion_objetivo;
         if(_o.object_index==obj_tlc_elemento)tlc_hud_prompt(_gw/2,_gh-30,"[E]  "+_o.etiqueta);
@@ -98,16 +100,18 @@ function tlc_hud() {
         if(global.muerto) {
             draw_text(48,84,"ALAN NO SOBREVIVIO");
             tlc_ranuras_draw(40,108,560);
-            draw_text(48,267,"1 / 2 / 3: seleccionar | ENTER: cargar | R: actualizar");
-            draw_text(48,287,"N: nueva partida | M: titulo");
+            draw_text(48,262,"1 / 2 / 3 o clic: seleccionar | ENTER o clic otra vez: cargar | R: actualizar");
+            tlc_boton_dibujar(48,283,248,303,"N - Nueva partida",tlc_raton_en(48,283,248,303));
+            tlc_boton_dibujar(260,283,420,303,"M - Titulo",tlc_raton_en(260,283,420,303));
+            draw_set_halign(fa_left);draw_set_valign(fa_top);
             draw_text(48,308,"Tu ultimo guardado se conserva. Guardar es manual.");
         } else switch(global.panel) {
             case "inventario":tlc_inv_draw();break;
             case "guardar":
                 draw_text(48,80,"PORTATIL - Guardar partida");
                 tlc_ranuras_draw(40,105,560);
-                draw_text(48,270,global.pending_slot>0?"ENTER: escribir ranura "+string(global.pending_slot)+" (reemplaza su contenido)":"1 / 2 / 3: seleccionar ranura");
-                draw_text(48,296,"ESC: cancelar | R: actualizar | Se conserva copia anterior");
+                draw_text(48,270,global.pending_slot>0?"ENTER o clic otra vez: escribir ranura "+string(global.pending_slot)+" (reemplaza su contenido)":"1 / 2 / 3 o clic: seleccionar ranura");
+                draw_text(48,296,"ESC o clic derecho: cancelar | R: actualizar | Se conserva copia anterior");
                 if(global.super.dificultad>=2){draw_set_color(c_yellow);draw_text(48,314,"Dificultad alta: cada guardado consume 1 disco de respaldo (tienes "+string(tlc_inv_count("disco"))+").");draw_set_color(c_white);}
                 break;
             case "baul":tlc_baul_draw();break;
@@ -117,7 +121,7 @@ function tlc_hud() {
                 draw_text(48,80,"UN MOMENTO DE SILENCIO");
                 var _objetivo=tlc_objetivo();
                 draw_text_ext(48,125,_objetivo.pista+"\n\nEl descanso no genera recursos. Consulta J al levantarte para ver la ruta.",20,530);
-                draw_text(48,260,"ESC - Levantarse");break;
+                draw_text(48,260,"ESC o clic derecho - Levantarse");break;
         }
     }
     tlc_aviso_draw();
@@ -197,14 +201,21 @@ function tlc_inv_claves() {
 function tlc_inv_input() {
     if(keyboard_check_pressed(ord("Q")))global.inv_tab=(global.inv_tab+2) mod 3;
     if(keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_tab))global.inv_tab=(global.inv_tab+1) mod 3;
+    // Ratón (v1.1): clic en una pestaña (las que dibuja tlc_inv_draw, x = 24 + i * 120).
+    if(tlc_raton_clic())for(var _t=0;_t<3;_t++)if(tlc_raton_en(20+_t*120,8,124+_t*120,32))global.inv_tab=_t;
     if(global.inv_tab==1) {
         var _n=array_length(tlc_archivos_lista());
         var _antes=global.inv_archivo;
         if(keyboard_check_pressed(vk_down))global.inv_archivo=min(max(0,_n-1),global.inv_archivo+1);
         if(keyboard_check_pressed(vk_up))global.inv_archivo=max(0,global.inv_archivo-1);
+        // Ratón: la rueda recorre la lista; clic en un título lo abre; clic en el documento pasa página.
+        global.inv_archivo=clamp(global.inv_archivo+tlc_raton_rueda(),0,max(0,_n-1));
+        var _ini=clamp(global.inv_archivo-8,0,max(0,_n-17));
+        var _f=tlc_raton_fila(20,62,264,15,14,min(17,_n-_ini));
+        if(_f>=0 && tlc_raton_clic())global.inv_archivo=_ini+_f;
         if(!variable_global_exists("inv_archivo_pagina") || _antes!=global.inv_archivo)global.inv_archivo_pagina=0;
-        if(keyboard_check_pressed(vk_right))global.inv_archivo_pagina++;
-        if(keyboard_check_pressed(vk_left))global.inv_archivo_pagina=max(0,global.inv_archivo_pagina-1);
+        if(keyboard_check_pressed(vk_right) || tlc_raton_boton(444,46,632,330))global.inv_archivo_pagina++;
+        if(keyboard_check_pressed(vk_left) || tlc_raton_boton(272,46,443,330))global.inv_archivo_pagina=max(0,global.inv_archivo_pagina-1);
         return;
     }
     if(global.inv_tab!=0)return;
@@ -221,11 +232,30 @@ function tlc_inv_input() {
         if(keyboard_check_pressed(vk_right))_k=(_k+1) mod _claves;
         _c=keyboard_check_pressed(vk_up)?8:12+_k;
     }
+    // Ratón (v1.1): pasar por encima de una casilla la elige; clic en la casilla ya elegida la usa (como ENTER).
+    var _usar=false,_rc=tlc_inv_casilla_raton(_claves);
+    if(_rc>=0) {
+        if(tlc_raton_clic()){_usar=(_rc==_c);_c=_rc;}
+        else if(tlc_raton_movido())_c=_rc;
+    }
     global.inv_cursor=_c;
     if(global.inv_cursor<12) {
-        if(keyboard_check_pressed(vk_enter))tlc_usar_slot(global.inv_cursor);
+        if(keyboard_check_pressed(vk_enter) || _usar)tlc_usar_slot(global.inv_cursor);
         if(keyboard_check_pressed(ord("O")))tlc_inv_ordenar();
     }
+}
+/// Casilla bajo el ratón (v1.1): 0-11 la mochila, 12+ los objetos clave; -1 ninguna. Las mismas cajas que dibuja
+/// tlc_inv_draw_objetos.
+function tlc_inv_casilla_raton(_claves) {
+    for(var _i=0;_i<12;_i++) {
+        var _x=24+(_i mod 4)*76,_y=46+floor(_i/4)*62;
+        if(tlc_raton_en(_x,_y,_x+70,_y+56))return _i;
+    }
+    for(var _k=0;_k<_claves;_k++) {
+        var _x=24+(_k mod 8)*38,_y=250+floor(_k/8)*38;
+        if(tlc_raton_en(_x,_y,_x+34,_y+34))return 12+_k;
+    }
+    return -1;
 }
 /// Icono de objeto a escala, con los mismos dibujos que en el suelo (matrix_world escala el trazo).
 function tlc_inv_icono(_x,_y,_item,_s) {
@@ -243,7 +273,7 @@ function tlc_inv_casilla(_x,_y,_w,_h,_sel) {
     draw_set_color(_sel?make_color_rgb(225,214,170):make_color_rgb(50,58,60));draw_rectangle(_x,_y,_x+_w,_y+_h,true);
 }
 function tlc_inv_draw() {
-    draw_set_alpha(0.96);draw_set_color(make_color_rgb(6,9,10));draw_rectangle(0,0,640,352,false);draw_set_alpha(1);
+    draw_set_alpha(0.96);draw_set_color(make_color_rgb(6,9,10));draw_rectangle(0,0,640,360,false);draw_set_alpha(1);
     draw_set_halign(fa_left);draw_set_valign(fa_top);
     var _tabs=["OBJETOS","ARCHIVOS","MAPA"];
     for(var _i=0;_i<3;_i++) {
@@ -252,7 +282,8 @@ function tlc_inv_draw() {
         if(_act){draw_set_color(make_color_rgb(190,160,90));draw_rectangle(_x,30,_x+string_width(_tabs[_i]),31,false);}
     }
     draw_set_halign(fa_right);draw_set_color(make_color_rgb(90,96,96));
-    draw_text_transformed(616,14,"Q / E: pestana    I / ESC: cerrar",0.8,0.8,0);draw_set_halign(fa_left);
+    draw_text_transformed(520,14,"Q / E o clic: pestana",0.8,0.8,0);draw_set_halign(fa_left);
+    tlc_boton_dibujar(532,8,632,30,"CERRAR",tlc_raton_en(532,8,632,30));draw_set_halign(fa_left);draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(40,46,48));draw_line(16,36,624,36);
     if(global.inv_tab==0)tlc_inv_draw_objetos();
     else if(global.inv_tab==1)tlc_inv_draw_archivos();
@@ -318,7 +349,7 @@ function tlc_inv_draw_objetos() {
     draw_set_color(make_color_rgb(170,176,170));draw_text_ext(_px+12,208,_texto,15,256);
     draw_set_color(make_color_rgb(90,96,96));
     draw_text_transformed(_px+12,304,"Momo "+string(tlc_momo_total())+"/20   Secretos "+string(tlc_mapa_secretos_total())+"/"+string(tlc_mapa_secretos_max())+"   Profesores "+string(tlc_profesores_leidos())+"/14",0.8,0.8,0);
-    draw_text_transformed(24,334,"Flechas: elegir    ENTER: usar    O: ordenar",0.8,0.8,0);
+    draw_text_transformed(24,334,"Flechas o raton: elegir    ENTER o clic otra vez: usar    O: ordenar    Clic derecho: cerrar",0.8,0.8,0);
 }
 /// 0.76: ARCHIVOS = documentos leidos + REPASO (preguntas falladas o puenteadas, con respuesta y explicacion).
 function tlc_archivos_lista() {
@@ -357,7 +388,7 @@ function tlc_inv_draw_archivos() {
     global.inv_archivo_pagina=clamp(global.inv_archivo_pagina,0,_tot-1);
     tlc_doc_draw(272,46,global.nota_clave,global.nota_texto,global.inv_archivo_pagina);
     draw_set_color(make_color_rgb(90,96,96));
-    draw_text_transformed(24,334,"Arriba / abajo: elegir documento"+(_tot>1?"    Izquierda / derecha: pagina "+string(global.inv_archivo_pagina+1)+" / "+string(_tot):""),0.8,0.8,0);
+    draw_text_transformed(24,334,"Arriba / abajo, rueda o clic: elegir documento"+(_tot>1?"    Izq. / der. o clic en la hoja: pagina "+string(global.inv_archivo_pagina+1)+" / "+string(_tot):""),0.8,0.8,0);
 }
 /// Jefe en combate en esta sala: {nombre, titulo, inst, color} o undefined.
 function tlc_jefe_activo() {
@@ -404,10 +435,18 @@ function tlc_hud_prompt(_x,_y,_texto) {
 function tlc_salida_input() {
     if(!global.confirmar_titulo)return false;
     global.input_locked=true;global.entrada_usada=true;
-    if(keyboard_check_pressed(vk_escape))global.confirmar_titulo=false;
-    else if(keyboard_check_pressed(vk_enter)) {
+    // Ratón (v1.1): los dos botones que dibuja obj_gestor_partida/Draw_64 (y = 245).
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras() || tlc_raton_boton(340,233,500,257))global.confirmar_titulo=false;
+    else if(keyboard_check_pressed(vk_enter) || tlc_raton_boton(140,233,300,257)) {
         global.confirmar_titulo=false;
         room_goto(rm_inicio);
     }
     return true;
+}
+/// Pausa (v1.1): las opciones que dibuja obj_gestor_partida/Draw_64, una por fila (y = 160 + i * 28).
+function tlc_pausa_opciones() {return ["ESC - Reanudar","M - Volver al titulo","A - Audio","H - Ayuda","J - Diario"];}
+function tlc_pausa_raton() {
+    var _f=tlc_raton_fila(200,148,440,28,24,5);
+    if(_f<0 || !tlc_raton_clic())return -1;
+    return _f;
 }

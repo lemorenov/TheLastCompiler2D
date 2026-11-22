@@ -271,9 +271,20 @@ function tlc_ranuras_actualizar() {
 function tlc_ranuras_input() {
     for(var _i=1;_i<=3;_i++)if(keyboard_check_pressed(ord(string(_i))))global.pending_slot=_i;
     if(keyboard_check_pressed(ord("R")))tlc_ranuras_actualizar();
-    return keyboard_check_pressed(vk_enter) && global.pending_slot>0;
+    // Ratón (v1.1): un clic elige la ranura; otro clic en la misma la confirma (como ENTER). La caja es la que
+    // dibujó tlc_ranuras_draw en el fotograma anterior.
+    var _confirma=false;
+    if(variable_global_exists("ranuras_caja") && tlc_raton_clic()) {
+        var _c=global.ranuras_caja,_f=tlc_raton_fila(_c.x,_c.y,_c.x+_c.w,51,45,3);
+        if(_f>=0) {
+            if(global.pending_slot==_f+1)_confirma=true;
+            global.pending_slot=_f+1;
+        }
+    }
+    return (keyboard_check_pressed(vk_enter) || _confirma) && global.pending_slot>0;
 }
 function tlc_ranuras_draw(_x,_y,_w) {
+    global.ranuras_caja={x:_x,y:_y,w:_w};   // para el ratón (tlc_ranuras_input)
     draw_set_halign(fa_left);draw_set_valign(fa_top);
     if(!variable_global_exists("ranuras_info"))return;
     for(var _i=0;_i<3;_i++) {

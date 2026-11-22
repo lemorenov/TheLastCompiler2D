@@ -1,22 +1,22 @@
 [
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/validate_project.py",
       "work"
     ],
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 20196,
+      "comprobaciones": 20221,
       "errores": [],
-      "recursos": 307
+      "recursos": 308
     },
     "error": ""
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_expansion.py"
     ],
     "ok": true,
@@ -171,7 +171,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_sector.py"
     ],
     "ok": true,
@@ -1041,7 +1041,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_audio_headers.py"
     ],
     "ok": true,
@@ -1058,7 +1058,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_audio_assets.py"
     ],
     "ok": true,
@@ -1240,7 +1240,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_mapa_v2.py"
     ],
     "ok": true,
@@ -1276,7 +1276,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_decoracion.py"
     ],
     "ok": true,
@@ -1303,7 +1303,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_limpieza.py"
     ],
     "ok": true,
@@ -1321,7 +1321,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_alan2.py"
     ],
     "ok": true,
@@ -1339,7 +1339,7 @@
   },
   {
     "command": [
-      "C:\\Users\\Leonardo\\AppData\\Local\\Temp\\claude\\92909081c907c519\\eeda83ad-b7f4-4663-87d9-bf097a487303\\scratchpad\\venv\\Scripts\\python.exe",
+      "C:\\Users\\Leonardo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "tools/test_armas_v2.py"
     ],
     "ok": true,
@@ -1780,7 +1780,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 18,
+      "passed": 20,
       "type": "Banco de hackeos 0.64 sobre GML real; primitivas simuladas; no GameMaker",
       "tests": [
         "23 materias de la malla, 4 niveles de 5 retos (460)",
@@ -1800,7 +1800,9 @@
         "0.76: kit de puenteo: K abre la cerradura, gasta un kit y guarda la respuesta en el repaso",
         "Los cajones del tutorial conservan su ayuda inmediata",
         "Compendio: la respuesta en texto de cada modalidad",
-        "Guardado: retos de 3 y 4 opciones, bolsa nueva y antigua; datos corruptos rechazados"
+        "Guardado: retos de 3 y 4 opciones, bolsa nueva y antigua; datos corruptos rechazados",
+        "v1.1: un hackeo de seleccion se resuelve solo con el raton (iniciar, elegir, validar, continuar)",
+        "v1.1: clic derecho o el boton Cerrar cierran la terminal"
       ]
     },
     "error": ""
@@ -2120,7 +2122,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 10,
+      "passed": 12,
       "type": "Titulo y menus 0.66 sobre GML real; primitivas simuladas; no GameMaker",
       "tests": [
         "Continuar elige la partida mas reciente y omite las vacias",
@@ -2132,7 +2134,9 @@
         "Dificultad: cuatro niveles con descripcion fiel al codigo; ENTER pasa al semestre y luego empieza",
         "Relampagos breves: la escena casi siempre esta a oscuras",
         "Semestre: la pantalla lista las materias de la malla y el total que entra en los hackeos",
-        "Integracion: guardado con marca de tiempo, Draw y Step delegan en scr_tlc_titulo"
+        "Integracion: guardado con marca de tiempo, Draw y Step delegan en scr_tlc_titulo",
+        "v1.1: con el raton, pasar por encima resalta y el clic elige (como ENTER)",
+        "v1.1: el raton no elige opciones apagadas ni actua fuera de la lista"
       ]
     },
     "error": ""

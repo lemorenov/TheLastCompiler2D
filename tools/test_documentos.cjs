@@ -15,7 +15,7 @@ const c={global:{llaves:{},panel:'',nota_titulo:'',nota_texto:''},
  draw_sprite:(s,f,x,y)=>dib.push({t:'spr',s,f,x,y}),
  tlc_f2_secrets:()=>[0,1,2,3,4,5].map(i=>['rm_p5',0,0,'EXPEDIENTE '+i,'Texto del expediente '+i]),tlc_monumento_faltan:()=>''};
 c.tlc_llave=k=>c.global.llaves[k]===true;
-vm.createContext(c);
+vm.createContext(c);const raton=require("./raton_mock.cjs")(c);
 const leer=n=>fs.readFileSync('work/scripts/'+n+'/'+n+'.gml','utf8');
 for(const n of ['scr_tlc_documentos_datos','scr_tlc_documento','scr_tlc_diario'])vm.runInContext(leer(n).replace(/\bmod\b/g,'%').replace(/\bdiv\b/g,'/'),c,{filename:n});
 const tests=[];function test(n,f){f();tests.push(n);}

@@ -16,6 +16,7 @@ from mapas import p5, direccion, p4, p3, p2, p1, sotano, decoracion, amueblar, i
 from mapas.noche import NOCHE  # noqa: E402
 from mapas.paredes import PARED as PARED_INDICE  # noqa: E402
 from generar_decoracion import INDICE as DECO_INDICE, CAPA as DECO_CAPA  # noqa: E402
+import pantalla  # noqa: E402
 
 # Orden de la campaña (de arriba abajo): el validador acumula las llaves en este orden.
 PISOS = p5.PISOS + direccion.PISOS + p4.PISOS + p3.PISOS + p2.PISOS + p1.PISOS + sotano.PISOS
@@ -299,6 +300,7 @@ def escribir_room(piso):
     d['%Name'] = d['name'] = room
     d['roomSettings']['Width'] = piso['w'] * T
     d['roomSettings']['Height'] = piso['h'] * T
+    pantalla.vistas_juego(d)   # v1.1: ventana de 1152 x 648 con vista de 384 x 216 (como la v2)
     base = 'inst_' + room + '_'
     ins = [instancia(base + '000', 'obj_gestor_partida', 8, 8),
            instancia(base + '001', 'obj_alan', piso['inicio'][0], piso['inicio'][1]),

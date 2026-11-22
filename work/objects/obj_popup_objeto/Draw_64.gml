@@ -219,7 +219,7 @@ draw_set_halign(fa_right);
 draw_text(
     gw - 25,
     gh - 35,
-    "[ENTER] Continuar"
+    "[ENTER o clic] Continuar"
 );
 
 // ========================================

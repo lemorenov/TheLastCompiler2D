@@ -6,7 +6,7 @@ logos_vistos = false;
 menu_indice = 0;
 menu_aviso = "";
 if (!instance_exists(obj_popup_objeto)) instance_create_depth(0, 0, -15000, obj_popup_objeto);
-display_set_gui_size(640, 352);
+display_set_gui_size(640,360);
 gpu_set_texfilter(false);
 
 depth=-14000;

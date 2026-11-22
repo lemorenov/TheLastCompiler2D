@@ -8,6 +8,7 @@ const c={global:{menu:'titulo',perfil:{rpd:false,ak:false,elegante:false,traje:'
  tlc_ranuras_actualizar:()=>actualizadas++,game_end:()=>finJuego++,
  tlc_nueva_partida:()=>{c.global.super={dificultad:1};c.global.menu='juego';}};
 vm.createContext(c);
+const raton=require('./raton_mock.cjs')(c);   // v1.1: el ratón en la interfaz
 vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_titulo/scr_tlc_titulo.gml','utf8').replace(/\bmod\b/g,'%').replace(/\bdiv\b/g,'/').replace(/do \{(.*?)\} until\((.*?)\);/g,'do {$1} while(!($2));'),c);
 const tests=[];function test(n,f){f();tests.push(n);}
 function pulsar(...k){keys=new Set(k);c.global.menu==='principal'?c.tlc_menu_principal_input():c.global.menu==='semestre'?c.tlc_menu_semestre_input():c.tlc_menu_dificultad_input();keys=new Set();}
@@ -85,5 +86,20 @@ test('Integracion: guardado con marca de tiempo, Draw y Step delegan en scr_tlc_
  const s=fs.readFileSync('work/objects/obj_gestor_partida/Step_1.gml','utf8');
  assert(s.includes('tlc_menu_entrar();')&&s.includes('case "principal":tlc_menu_principal_input();break;'));
  assert(fs.readFileSync('work/TheLastCompiler2D.yyp','utf8').includes('scripts/scr_tlc_titulo/scr_tlc_titulo.yy'));
+});
+test('v1.1: con el raton, pasar por encima resalta y el clic elige (como ENTER)',()=>{
+ c.global.ranuras_info=[ranura(true,2)];c.global.menu='principal';c.menu_indice=0;
+ raton.mover(100,112+1*26+4);c.tlc_menu_principal_input();assert.equal(c.menu_indice,1,'resalta Nueva partida');
+ raton.clic=true;c.tlc_menu_principal_input();raton.clic=false;assert.equal(c.global.menu,'dificultad','el clic la elige');
+ raton.mover(100,96+3*34);raton.clic=true;c.tlc_menu_dificultad_input();raton.clic=false;
+ assert.equal(c.global.menu_dificultad,3,'clic en Profesional');assert.equal(c.global.menu,'semestre');
+ raton.derecho=true;c.tlc_menu_semestre_input();raton.derecho=false;assert.equal(c.global.menu,'dificultad','clic derecho: volver');
+});
+test('v1.1: el raton no elige opciones apagadas ni actua fuera de la lista',()=>{
+ c.global.ranuras_info=[ranura(false,0)];c.global.menu='principal';c.menu_indice=1;
+ raton.mover(100,112+4);raton.clic=true;c.tlc_menu_principal_input();raton.clic=false;
+ assert.equal(c.global.menu,'principal','Continuar apagado: no hace nada');assert.equal(c.menu_indice,1);
+ raton.mover(500,40);raton.clic=true;c.tlc_menu_principal_input();raton.clic=false;assert.equal(c.global.menu,'principal');
+ raton.mover(-1,-1);
 });
 console.log(JSON.stringify({passed:tests.length,type:'Titulo y menus 0.66 sobre GML real; primitivas simuladas; no GameMaker',tests},null,1));

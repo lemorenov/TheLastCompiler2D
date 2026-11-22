@@ -16,7 +16,7 @@ function tlc_titulo_relampago(_t) {
 function tlc_titulo_fondo(_osc) {
     var _t=current_time,_f=tlc_titulo_relampago(_t);
     draw_set_alpha(1);
-    draw_rectangle_colour(0,0,640,352,make_color_rgb(6,8,14),make_color_rgb(6,8,14),make_color_rgb(24,18,24),make_color_rgb(24,18,24),false);
+    draw_rectangle_colour(0,0,640,360,make_color_rgb(6,8,14),make_color_rgb(6,8,14),make_color_rgb(24,18,24),make_color_rgb(24,18,24),false);
     // Ciudad lejana: siluetas deterministas con alguna ventana encendida.
     for(var _i=0;_i<24;_i++) {
         var _bx=_i*28-6,_bh=40+((_i*37) mod 70);
@@ -26,8 +26,8 @@ function tlc_titulo_fondo(_osc) {
     }
     // La torre de LabGit: cinco plantas y el sotano; casi todo a oscuras.
     var _tx=392,_tw=120,_ty=46;
-    tlc_visual_rect(_tx-6,_ty,_tw+12,352-_ty,10,12,16);
-    tlc_visual_rect(_tx,_ty+6,_tw,352-_ty,18,20,26);
+    tlc_visual_rect(_tx-6,_ty,_tw+12,360-_ty,10,12,16);
+    tlc_visual_rect(_tx,_ty+6,_tw,360-_ty,18,20,26);
     tlc_visual_rect(_tx+_tw/2-1,_ty-26,2,26,40,40,44);
     if(((_t div 700) mod 2)==0)tlc_visual_rect(_tx+_tw/2-2,_ty-30,4,4,220,40,30);   // baliza de la antena
     for(var _p=0;_p<6;_p++) {
@@ -42,7 +42,7 @@ function tlc_titulo_fondo(_osc) {
     // P2, donde empezo todo: una ventana roja que parpadea.
     if(((_t div 160) mod 7)!=0)tlc_visual_rect(_tx+65,_ty+18+3*46+1,10,22,150,24,22);
     // Relampago: la escena se ilumina un instante.
-    if(_f>0){draw_set_alpha(_f*0.35);tlc_visual_rect(0,0,640,352,170,180,220);draw_set_alpha(1);}
+    if(_f>0){draw_set_alpha(_f*0.35);tlc_visual_rect(0,0,640,360,170,180,220);draw_set_alpha(1);}
     // Lluvia oblicua.
     draw_set_color(make_color_rgb(110,125,150));draw_set_alpha(0.35);
     for(var _i=0;_i<110;_i++) {
@@ -59,10 +59,10 @@ function tlc_titulo_fondo(_osc) {
     draw_set_color(c_black);
     for(var _i=0;_i<6;_i++) {
         draw_set_alpha(0.12);
-        draw_rectangle(0,0,640,10+_i*6,false);draw_rectangle(0,342-_i*6,640,352,false);
-        draw_rectangle(0,0,12+_i*8,352,false);draw_rectangle(628-_i*8,0,640,352,false);
+        draw_rectangle(0,0,640,10+_i*6,false);draw_rectangle(0,350-_i*6,640,360,false);
+        draw_rectangle(0,0,12+_i*8,360,false);draw_rectangle(628-_i*8,0,640,360,false);
     }
-    if(_osc>0){draw_set_alpha(_osc);draw_rectangle(0,0,640,352,false);}
+    if(_osc>0){draw_set_alpha(_osc);draw_rectangle(0,0,640,360,false);}
     draw_set_alpha(1);draw_set_color(c_white);
 }
 /// Logo con un fallo de imagen ocasional (copias roja y cian desplazadas).
@@ -87,7 +87,7 @@ function tlc_menu_fundido() {
         global.menu_previo=global.menu;global.menu_cambio=current_time;
     }
     var _d=global.menu=="titulo"?1200:260,_a=1-(current_time-global.menu_cambio)/_d;
-    if(_a>0){draw_set_alpha(_a);draw_set_color(c_black);draw_rectangle(0,0,640,352,false);draw_set_alpha(1);}
+    if(_a>0){draw_set_alpha(_a);draw_set_color(c_black);draw_rectangle(0,0,640,360,false);draw_set_alpha(1);}
 }
 function tlc_menu_pie(_texto) {
     draw_set_halign(fa_right);draw_set_valign(fa_top);draw_set_color(make_color_rgb(120,116,104));
@@ -107,7 +107,7 @@ function tlc_titulo_draw(_version) {
     tlc_titulo_logo(200,118,2.4,fa_center);
     var _p=0.45+0.45*sin(current_time/420);
     draw_set_halign(fa_center);draw_set_alpha(_p);draw_set_color(make_color_rgb(225,214,170));
-    draw_text(200,236,"PRESIONA CUALQUIER TECLA");draw_set_alpha(1);
+    draw_text(200,236,"PRESIONA CUALQUIER TECLA O HAZ CLIC");draw_set_alpha(1);
     draw_set_halign(fa_left);draw_set_color(make_color_rgb(110,106,96));
     draw_text_transformed(24,330,"ASIGameStudios  |  Universidad Nacional de Colombia - Manizales",0.75,0.75,0);
     tlc_menu_pie(_version);
@@ -155,8 +155,11 @@ function tlc_menu_principal_input() {
     if(keyboard_check_pressed(vk_down) || keyboard_check_pressed(ord("S"))) {
         do {menu_indice=(menu_indice+1) mod _n;} until(_items[menu_indice].activo);
     }
-    if(keyboard_check_pressed(vk_escape)){global.menu="titulo";return;}
-    if(!keyboard_check_pressed(vk_enter))return;
+    // Ratón: las filas que dibuja tlc_menu_principal_draw (y = 112 + i * 26, de x 40 a 300).
+    var _m=tlc_raton_lista(menu_indice,40,108,300,26,22,_n),_clic=false;
+    if(_items[_m.indice].activo){menu_indice=_m.indice;_clic=_m.elegir;}
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras()){global.menu="titulo";return;}
+    if(!keyboard_check_pressed(vk_enter) && !_clic)return;
     switch(_items[menu_indice].id) {
         case "continuar":
             var _s=tlc_continuar_ranura();
@@ -187,7 +190,7 @@ function tlc_menu_principal_draw() {
     // Un aviso (por ejemplo, una carga fallida) ocupa el lugar de la descripcion.
     if(menu_aviso!=""){draw_set_color(c_yellow);draw_text_ext(40,302,menu_aviso,14,560);}
     else {draw_set_color(make_color_rgb(170,164,150));draw_text_ext(40,302,_items[menu_indice].desc,14,560);}
-    tlc_menu_pie("W/S o flechas: elegir    ENTER: aceptar    ESC: titulo");
+    tlc_menu_pie("W/S, flechas o raton: elegir    ENTER o clic: aceptar    ESC o clic derecho: titulo");
 }
 
 // ------------------------------------------------------------------------------------------
@@ -215,13 +218,14 @@ function tlc_menu_dificultad_draw() {
     draw_set_color(make_color_rgb(190,60,50));draw_text(296,124,_inf.lema);
     draw_set_color(make_color_rgb(175,170,158));
     for(var _i=0;_i<array_length(_inf.lineas);_i++)draw_text_ext(296,152+_i*30,"- "+_inf.lineas[_i],14,290);
-    tlc_menu_pie("W/S o flechas: elegir    ENTER: aceptar    ESC: volver");
+    tlc_menu_pie("W/S, flechas o raton: elegir    ENTER o clic: aceptar    ESC o clic derecho: volver");
 }
 function tlc_menu_dificultad_input() {
     if(keyboard_check_pressed(vk_up) || keyboard_check_pressed(ord("W")))menu_indice=(menu_indice+3) mod 4;
     if(keyboard_check_pressed(vk_down) || keyboard_check_pressed(ord("S")))menu_indice=(menu_indice+1) mod 4;
-    if(keyboard_check_pressed(vk_escape)){global.menu="principal";menu_indice=1;}
-    else if(keyboard_check_pressed(vk_enter)) {global.menu_dificultad=menu_indice;global.menu="semestre";menu_indice=8;}
+    var _m=tlc_raton_lista(menu_indice,40,90,250,34,26,4);menu_indice=_m.indice;   // filas de tlc_menu_dificultad_draw
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras()){global.menu="principal";menu_indice=1;}
+    else if(keyboard_check_pressed(vk_enter) || _m.elegir) {global.menu_dificultad=menu_indice;global.menu="semestre";menu_indice=8;}
 }
 
 // ------------------------------------------------------------------------------------------
@@ -259,13 +263,14 @@ function tlc_menu_semestre_draw() {
     for(var _i=0;_i<array_length(_nuevas);_i++)draw_text_transformed(256,162+_i*18,"- "+tlc_banco_nombre(_nuevas[_i]),0.85,0.85,0);
     draw_set_color(make_color_rgb(150,146,134));
     draw_text_ext(244,232,"Materias en los hackeos: "+string(tlc_semestre_total(_sem))+" de "+string(array_length(tlc_banco_temas()))+". Dificultad: "+tlc_dificultad_info(global.menu_dificultad).nombre+".",14,344);
-    tlc_menu_pie("W/S o flechas: elegir    ENTER: empezar    ESC: volver");
+    tlc_menu_pie("W/S, flechas o raton: elegir    ENTER o clic: empezar    ESC o clic derecho: volver");
 }
 function tlc_menu_semestre_input() {
     if(keyboard_check_pressed(vk_up) || keyboard_check_pressed(ord("W")))menu_indice=(menu_indice+8) mod 9;
     if(keyboard_check_pressed(vk_down) || keyboard_check_pressed(ord("S")))menu_indice=(menu_indice+1) mod 9;
-    if(keyboard_check_pressed(vk_escape)){global.menu="dificultad";menu_indice=global.menu_dificultad;}
-    else if(keyboard_check_pressed(vk_enter)) {
+    var _m=tlc_raton_lista(menu_indice,40,80,200,24,20,9);menu_indice=_m.indice;   // filas de tlc_menu_semestre_draw
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras()){global.menu="dificultad";menu_indice=global.menu_dificultad;}
+    else if(keyboard_check_pressed(vk_enter) || _m.elegir) {
         var _d=global.menu_dificultad,_s=menu_indice+1;
         tlc_nueva_partida();global.super.dificultad=_d;global.super.semestre=_s;
     }
@@ -281,7 +286,7 @@ function tlc_menu_cargar_draw() {
     draw_set_color(make_color_rgb(150,144,130));
     draw_text_transformed(40,232,"COPIA indica que se recupero el respaldo de esa ranura.",0.8,0.8,0);
     if(global.aviso_tiempo>0){draw_set_color(c_yellow);draw_text(40,256,global.aviso);}
-    tlc_menu_pie("1 / 2 / 3: elegir    ENTER: cargar    R: actualizar    ESC: volver");
+    tlc_menu_pie("1 / 2 / 3 o clic: elegir    ENTER o clic otra vez: cargar    R: actualizar    ESC: volver");
 }
 function tlc_menu_extras_draw() {
     tlc_titulo_fondo(0.7);
@@ -302,11 +307,11 @@ function tlc_menu_extras_draw() {
     }
     draw_set_color(make_color_rgb(175,170,158));draw_text(40,252,"Traje actual: "+string_upper(global.perfil.traje));
     draw_set_color(make_color_rgb(120,116,104));
-    draw_text_transformed(40,274,(global.perfil.elegante || global.perfil.rpd)?"E - Cambiar traje":"Explora LabGit para descubrirlos",0.85,0.85,0);
-    draw_text_transformed(40,296,"V - Animacion de Alan: "+(tlc_alan2_activo()?"NUEVA":"CLASICA"),0.85,0.85,0);
+    draw_text_transformed(40,274,(global.perfil.elegante || global.perfil.rpd)?"E o clic - Cambiar traje":"Explora LabGit para descubrirlos",0.85,0.85,0);
+    draw_text_transformed(40,296,"(clic) "+"V - Animacion de Alan: "+(tlc_alan2_activo()?"NUEVA":"CLASICA"),0.85,0.85,0);
     tlc_alan_pose("down",560,300,2);
     if(global.perfil_pendiente){draw_set_color(c_yellow);draw_text(40,316,"Perfil sin guardar: reintenta en un refugio.");}
-    tlc_menu_pie("E: cambiar traje    V: animacion    ESC: volver");
+    tlc_menu_pie("E: cambiar traje    V: animacion    ESC o clic derecho: volver");
 }
 function tlc_menu_creditos_draw() {
     tlc_titulo_fondo(0.75);
@@ -325,5 +330,5 @@ function tlc_menu_creditos_draw() {
     draw_set_color(make_color_rgb(175,170,158));
     for(var _i=0;_i<14;_i++)draw_text_transformed(40+(_i mod 2)*280,182+floor(_i/2)*15,_p[_i],0.8,0.8,0);
     draw_set_color(make_color_rgb(120,116,104));draw_text_transformed(40,296,"ASIGameStudios  |  LabGIT",0.85,0.85,0);
-    tlc_menu_pie("ESC / ENTER: volver");
+    tlc_menu_pie("ESC, ENTER o clic: volver");
 }

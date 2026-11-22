@@ -76,17 +76,21 @@ function tlc_ruta_objetivo(_destino) {
 function tlc_diario_input() {
     if(global.panel!="diario")return false;
     global.input_locked=true;global.entrada_usada=true;
-    if(keyboard_check_pressed(vk_escape) || keyboard_check_pressed(ord("J")) || keyboard_check_pressed(ord("H"))) {
+    if(keyboard_check_pressed(vk_escape) || keyboard_check_pressed(ord("J")) || keyboard_check_pressed(ord("H")) || tlc_raton_atras()) {
         global.panel="";return true;
     }
+    // Ratón (v1.1): clic en una pestaña (x = 26 + i * 118, y = 68).
+    if(tlc_raton_clic())for(var _t=0;_t<5;_t++)if(tlc_raton_en(22+_t*118,64,136+_t*118,86)){global.diario_pagina=_t;global.diario_nota=0;return true;}
     if(keyboard_check_pressed(vk_right)){global.diario_pagina=min(4,global.diario_pagina+1);global.diario_nota=0;}
     if(keyboard_check_pressed(vk_left))global.diario_pagina=max(0,global.diario_pagina-1);
     if(global.diario_pagina==4) {
         var _notas=tlc_notas_leidas();
         if(keyboard_check_pressed(vk_down))global.diario_nota=min(max(0,array_length(_notas)-1),global.diario_nota+1);
         if(keyboard_check_pressed(vk_up))global.diario_nota=max(0,global.diario_nota-1);
+        // v1.1: la rueda cambia de nota; un clic sobre la nota la abre.
+        global.diario_nota=clamp(global.diario_nota+tlc_raton_rueda(),0,max(0,array_length(_notas)-1));
         // 0.83: ENTER abre la nota como documento; al cerrarla se vuelve al diario.
-        if(keyboard_check_pressed(vk_enter) && array_length(_notas)>0) {
+        if((keyboard_check_pressed(vk_enter) || tlc_raton_boton(16,96,624,300)) && array_length(_notas)>0) {
             tlc_nota_texto(_notas[min(global.diario_nota,array_length(_notas)-1)]);
             tlc_doc_abrir();global.nota_volver="diario";global.panel="nota";return true;
         }
@@ -130,7 +134,7 @@ function tlc_diario_draw() {
             draw_set_color(c_white);draw_text(32,257,"Momo "+string(tlc_momo_total())+"/20 | Secretos "+string(tlc_mapa_secretos_total())+"/"+string(tlc_mapa_secretos_max())+" | Profesores "+string(tlc_profesores_leidos())+"/14 | Expedientes "+string(tlc_expedientes_total())+"/6");
             draw_text(32,280,"Director (opcional): "+(tlc_director_derrotado()?"derrotado":"pendiente")+" | Armadura: "+(tlc_armadura_activa()?"activa":"pendiente"));break;
         case 2:
-            var _controles=["WASD: moverse | Shift + WASD: paso silencioso","Mouse: apuntar linterna y ataque | F: encender/apagar luz","Clic: atacar | Mantener clic: MP5 / AK | R: recargar","Q: cambiar arma | 0: guardar el arma | 1-6: cuchillo, pistola, escopeta, MP5, Magnum, AK","E: interactuar / entrar o salir de un escondite","I: inventario (Q/E pestanas: objetos, archivos, mapa) | O: ordenar","M: mapa (pestana del inventario) | J: diario | H: esta ayuda","ESC: cerrar interfaz o pausar | En pausa, A: audio"];
+            var _controles=["WASD: moverse | Shift + WASD: paso silencioso","Mouse: apuntar linterna y ataque | F: encender/apagar luz","Clic: atacar | Mantener clic: MP5 / AK | R: recargar","Q: cambiar arma | 0: guardar el arma | 1-6: cuchillo, pistola, escopeta, MP5, Magnum, AK","E: interactuar / entrar o salir de un escondite","I: inventario (Q/E pestanas: objetos, archivos, mapa) | O: ordenar","M: mapa (pestana del inventario) | J: diario | H: esta ayuda","ESC o clic derecho: cerrar interfaz | ESC: pausar | En pausa, A: audio"];
             for(var _i=0;_i<8;_i++)draw_text(32,104+_i*24,_controles[_i]);break;
         case 4:
             var _notas=tlc_notas_leidas();
@@ -140,7 +144,7 @@ function tlc_diario_draw() {
             } else {
                 var _indice=min(global.diario_nota,array_length(_notas)-1);
                 tlc_nota_texto(_notas[_indice]);
-                draw_text(32,99,string(_indice+1)+"/"+string(array_length(_notas))+" | Arriba/abajo: cambiar nota | ENTER: leer");
+                draw_text(32,99,string(_indice+1)+"/"+string(array_length(_notas))+" | Arriba/abajo o rueda: cambiar nota | ENTER o clic: leer");
                 draw_set_color(c_yellow);draw_text(32,122,global.nota_titulo);draw_set_color(c_white);
                 draw_text_ext(32,148,global.nota_texto,16,566);
             }
@@ -149,7 +153,7 @@ function tlc_diario_draw() {
             var _consejos=["Verde: vision frontal. Azul: tambien reacciona al haz de luz.","Ambar: oye mas lejos; solo detecta directamente de cerca.","Shift evita ruido de pasos, pero no te vuelve invisible.","Rompe la linea de vision antes de usar un escondite.","Hackeos: 1-3 seleccion/orden; escribe en terminal; Enter valida.","Primer error: ruido. Errores repetidos: alarma. ESC permite salir.","Los refugios permiten guardar. Descansar no genera recursos.","Barra sobre infectado: golpe cercano. Rombo: aturdido."];
             for(var _i=0;_i<8;_i++)draw_text(32,104+_i*24,_consejos[_i]);break;
     }
-    draw_set_color(make_color_rgb(119,222,179));draw_text(32,309,"Izquierda / derecha: pagina | J / H / ESC: cerrar");
+    draw_set_color(make_color_rgb(119,222,179));draw_text(32,309,"Izq. / der. o clic en la pestana: pagina | J / H / ESC o clic derecho: cerrar");
     draw_set_color(c_white);draw_set_alpha(1);
 }
 

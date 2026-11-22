@@ -16,16 +16,18 @@ if (global.pausa) {
         draw_text(_gw/2,100,"VOLVER AL TITULO");
         draw_text(_gw/2,155,"El progreso desde el ultimo guardado se perdera.");
         draw_text(_gw/2,185,"Tus partidas guardadas se conservan.");
-        draw_text(_gw/2,245,"ENTER - Salir | ESC - Seguir en pausa");
+        tlc_boton_dibujar(140,233,300,257,"ENTER - Salir",tlc_raton_en(140,233,300,257));
+        tlc_boton_dibujar(340,233,500,257,"ESC - Seguir en pausa",tlc_raton_en(340,233,500,257));
         draw_set_color(c_white);draw_set_alpha(1);
         draw_set_halign(fa_left);draw_set_valign(fa_top);exit;
     }
     draw_text(_gw / 2, 100, "PAUSA");
-    draw_text(_gw / 2, 160, "ESC - Reanudar");
-    draw_text(_gw / 2, 195, "M - Volver al titulo");
-    draw_text(_gw / 2, 225,"A - Audio | H - Ayuda | J - Diario");
+    // v1.1: una opción por fila; con el ratón encima se resalta y el clic la elige (tlc_pausa_raton).
+    var _op=tlc_pausa_opciones();
+    for(var _i=0;_i<array_length(_op);_i++)tlc_boton_dibujar(200,148+_i*28,440,172+_i*28,_op[_i],tlc_raton_en(200,148+_i*28,440,172+_i*28));
+    draw_set_halign(fa_center);draw_set_valign(fa_middle);
     draw_set_color(c_gray);
-    draw_text(_gw / 2, 265, "Guarda en las salas seguras: 518 (P5), 418 (P4), 211 (P2) y garita S4.");
+    draw_text(_gw / 2, 300, "Guarda en las salas seguras: 518 (P5), 418 (P4), 211 (P2) y garita S4.");
 } else if (global.menu == "logo_asi" || global.menu == "logo_lab") {
     var _spr = global.menu == "logo_asi" ? spr_logo_asi : spr_logo_lab;
     var _scale = min((_gw - 80) / sprite_get_width(_spr), (_gh - 70) / sprite_get_height(_spr));

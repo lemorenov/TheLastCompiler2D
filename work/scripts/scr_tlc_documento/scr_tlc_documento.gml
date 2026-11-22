@@ -61,15 +61,18 @@ function tlc_doc_cerrar() {
 }
 /// Entrada del panel "nota": D / derecha / ENTER pasan pagina (ENTER en la ultima cierra); A / izquierda vuelven; ESC cierra.
 function tlc_doc_input() {
-    if(keyboard_check_pressed(vk_escape)){tlc_doc_cerrar();return;}
+    // Ratón (v1.1): clic derecho cierra; clic en la mitad izquierda de la pantalla vuelve una página; en la
+    // derecha, la siguiente (o cierra en la última, como ENTER).
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras()){tlc_doc_cerrar();return;}
     var _tot=tlc_doc_paginas(global.nota_clave,global.nota_texto).total;
+    var _clic_izq=tlc_raton_clic() && tlc_raton_x()<200 && global.nota_pagina>0;
     var _sig=keyboard_check_pressed(vk_right) || keyboard_check_pressed(ord("D"));
-    var _ok=keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space);
+    var _ok=keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space) || (tlc_raton_clic() && !_clic_izq);
     if(_sig || _ok) {
         if(global.nota_pagina<_tot-1){global.nota_pagina++;tlc_sonido("pagina");}
         else if(_ok)tlc_doc_cerrar();
     }
-    if((keyboard_check_pressed(vk_left) || keyboard_check_pressed(ord("A"))) && global.nota_pagina>0){global.nota_pagina--;tlc_sonido("pagina");}
+    if((keyboard_check_pressed(vk_left) || keyboard_check_pressed(ord("A")) || _clic_izq) && global.nota_pagina>0){global.nota_pagina--;tlc_sonido("pagina");}
 }
 /// Dibuja el documento con su soporte en (_gx, _gy) (esquina del sprite de 320 x 272). Devuelve el total de paginas.
 function tlc_doc_draw(_gx,_gy,_clave,_texto,_pagina) {
@@ -107,14 +110,14 @@ function tlc_doc_draw(_gx,_gy,_clave,_texto,_pagina) {
 function tlc_doc_panel_draw() {
     if(!variable_global_exists("nota_clave"))global.nota_clave="";
     if(!variable_global_exists("nota_pagina"))global.nota_pagina=0;
-    draw_set_alpha(0.9);draw_set_color(make_color_rgb(4,5,6));draw_rectangle(0,0,640,352,false);draw_set_alpha(1);
+    draw_set_alpha(0.9);draw_set_color(make_color_rgb(4,5,6));draw_rectangle(0,0,640,360,false);draw_set_alpha(1);
     var _total=tlc_doc_draw(160,36,global.nota_clave,global.nota_texto,global.nota_pagina);
     draw_set_halign(fa_center);draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(225,214,170));draw_text(320,10,global.nota_titulo);
     var _w=string_width(global.nota_titulo)/2;
     draw_set_color(make_color_rgb(150,30,26));draw_line(320-_w,27,320+_w,27);
     draw_set_color(make_color_rgb(150,146,136));
-    var _pie=(_total>1?"A <    pagina "+string(global.nota_pagina+1)+" / "+string(_total)+"    > D        ":"")+"ESC  cerrar";
+    var _pie=(_total>1?"A <    pagina "+string(global.nota_pagina+1)+" / "+string(_total)+"    > D  (o clic a un lado)      ":"Clic o ENTER: cerrar    ")+"ESC o clic derecho: cerrar";
     draw_text_transformed(320,326,_pie,0.8,0.8,0);
     draw_set_halign(fa_left);draw_set_color(c_white);
 }

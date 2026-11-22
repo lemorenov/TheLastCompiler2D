@@ -2,6 +2,7 @@
 // Simulan una room del mapa antiguo: ningún mapa activo, refugios rm_security/rm_recepcion.
 // Solo se definen si el arnés no aporta su propia versión. NO es GameMaker.
 module.exports = function (c) {
+ if (!c.tlc_raton_lista) c.raton = require('./raton_mock.cjs')(c);   // v1.1: el raton en la interfaz
   const def = (k, v) => { if (!(k in c)) c[k] = v; };
   def('rm_p5', 900); def('rm_p5_s1', 901); def('rm_sotano', 902);
   def('tlc_mapa_salas', () => ['rm_p5', 'rm_p5_s1']);

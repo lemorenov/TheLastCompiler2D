@@ -19,7 +19,7 @@ const c={global:{hack_bolsa:{},hack_ultimo:-1,super:{dificultad:1},llaves:{}},tl
 c.tlc_sonido=()=>{};c.tlc_llave=k=>c.global.llaves[k]===true;
 // 0.76: kit de puenteo y registro de repaso.
 let kits=0;Object.assign(c,{tlc_inv_count:i=>i==='kit_puenteo'?kits:0,tlc_inv_take:(i,n)=>{kits-=n;return true;},array_delete:(a,i,n)=>a.splice(i,n),real:Number,string_upper:s=>s.toUpperCase()});c.global.hack_registro=[];
-vm.createContext(c);
+vm.createContext(c);const raton=require("./raton_mock.cjs")(c);
 for(const name of ['scr_tlc_banco','scr_generar_hackeo','scr_tlc_interaccion','scr_tlc_guardado'])
  vm.runInContext(fs.readFileSync(`work/scripts/${name}/${name}.gml`,'utf8'),c,{filename:name+'.gml'});
 c.tlc_take=(id,key)=>{if(!pressed.has(key))return false;pressed.delete(key);return true;};
@@ -176,5 +176,21 @@ test('Guardado: retos de 3 y 4 opciones, bolsa nueva y antigua; datos corruptos 
  // La validacion de la bolsa vive en tlc_guardado_valido: se comprueba por texto para no simular todo el guardado.
  const g=fs.readFileSync('work/scripts/scr_tlc_guardado/scr_tlc_guardado.gml','utf8');
  assert(g.includes('is_struct(_d.bolsa)')&&g.includes('tlc_num(_b[_i],0,4)'));
+});
+test('v1.1: un hackeo de seleccion se resuelve solo con el raton (iniciar, elegir, validar, continuar)',()=>{
+ const r=JSON.parse(JSON.stringify(todas.find(x=>x.r.modo==='seleccion').r));setup(r);
+ const mc=c.tlc_hack_marco(),clic=(x,y)=>{raton.mover(x,y);raton.clic=true;c.tlc_hack_step();raton.clic=false;};
+ const centro=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2];
+ clic(...centro(mc.principal));assert.equal(c.pantalla_hack,1,'boton Iniciar');
+ const fila=k=>[mc.tx+40,mc.py+154+(k-1)*19+8];
+ clic(...fila(r.correcta));assert.equal(c.opcion_hack,r.correcta,'clic en la opcion la elige');assert.equal(c.pantalla_hack,1);
+ clic(...fila(r.correcta));assert.equal(c.pantalla_hack,2,'clic otra vez en la misma: valida');
+ clic(320,100);assert.equal(c.closed,true,'en ACCESO AUTORIZADO, un clic continua');
+});
+test('v1.1: clic derecho o el boton Cerrar cierran la terminal',()=>{
+ const r=JSON.parse(JSON.stringify(todas.find(x=>x.r.modo==='seleccion').r));setup(r);
+ raton.derecho=true;c.tlc_hack_step();raton.derecho=false;assert.equal(c.closed,true);
+ setup(r);const mc=c.tlc_hack_marco();raton.mover(mc.cerrar[0]+5,mc.cerrar[1]+5);raton.clic=true;c.tlc_hack_step();raton.clic=false;assert.equal(c.closed,true);
+ raton.mover(-1,-1);
 });
 console.log(JSON.stringify({passed:tests.length,type:'Banco de hackeos 0.64 sobre GML real; primitivas simuladas; no GameMaker',tests},null,1));

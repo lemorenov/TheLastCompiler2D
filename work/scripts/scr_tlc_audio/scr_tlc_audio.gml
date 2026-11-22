@@ -69,14 +69,22 @@ function tlc_audio_step() {
 function tlc_audio_input() {
     if(!global.audio_panel)return false;
     global.input_locked=true;global.entrada_usada=true;
-    if(keyboard_check_pressed(vk_escape)) {
+    // Ratón (v1.1): filas en y = 115 + i * 35; botones < y > a los lados; el botón de volver en y = 312.
+    var _m=tlc_raton_lista(global.audio_fila,180,101,460,35,28,4);global.audio_fila=_m.indice;
+    var _rd=0;
+    if(_m.elegir) {
+        if(tlc_raton_x()<250)_rd=-1;
+        else if(tlc_raton_x()>390)_rd=1;
+        else if(global.audio_fila==3)_rd=1;
+    }
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras() || tlc_raton_boton(200,300,440,324)) {
         global.audio_panel=false;
         if(global.perfil_pendiente && !tlc_perfil_guardar())tlc_aviso("Audio activo. No se pudo guardar la configuracion.");
         return true;
     }
     if(keyboard_check_pressed(vk_up))global.audio_fila=max(0,global.audio_fila-1);
     if(keyboard_check_pressed(vk_down))global.audio_fila=min(3,global.audio_fila+1);
-    var _delta=keyboard_check_pressed(vk_right)-keyboard_check_pressed(vk_left);
+    var _delta=keyboard_check_pressed(vk_right)-keyboard_check_pressed(vk_left)+_rd;
     if(global.audio_fila<3 && _delta!=0) {
         var _campos=["general","efectos","ambiente"];var _campo=_campos[global.audio_fila];
         variable_struct_set(global.perfil.audio,_campo,clamp(round((variable_struct_get(global.perfil.audio,_campo)+_delta*0.1)*10)/10,0,1));
@@ -88,7 +96,7 @@ function tlc_audio_input() {
     return true;
 }
 function tlc_audio_draw() {
-    draw_set_alpha(1);draw_set_color(make_color_rgb(8,14,19));draw_rectangle(0,0,640,352,false);
+    draw_set_alpha(1);draw_set_color(make_color_rgb(8,14,19));draw_rectangle(0,0,640,360,false);
     draw_set_halign(fa_center);draw_set_valign(fa_middle);draw_set_color(c_white);
     draw_text(320,55,"AJUSTES DE AUDIO");
     var _labels=["General","Efectos","Ambiente","Silencio"];
@@ -97,8 +105,12 @@ function tlc_audio_draw() {
     for(var _i=0;_i<4;_i++) {
         draw_set_color(_i==global.audio_fila?c_lime:c_white);
         draw_text(320,115+_i*35,(_i==global.audio_fila?"> ":"")+_labels[_i]+": "+_values[_i]);
+        // v1.1: botones para el ratón (clic en < o > ajusta; en Silencio, el clic cambia)
+        if(_i<3){draw_set_color(tlc_raton_en(180,101+_i*35,250,129+_i*35)?c_lime:c_gray);draw_text(200,115+_i*35,"<");
+            draw_set_color(tlc_raton_en(390,101+_i*35,460,129+_i*35)?c_lime:c_gray);draw_text(440,115+_i*35,">");}
     }
-    draw_set_color(c_gray);draw_text(320,282,"Arriba/abajo: elegir | Izquierda/derecha: ajustar");
-    draw_text(320,312,"ESC - Guardar ajustes y volver");
+    draw_set_color(c_gray);draw_text(320,276,"Arriba/abajo o raton: elegir | Izquierda/derecha o clic en < >: ajustar");
+    tlc_boton_dibujar(200,300,440,324,"ESC - Guardar ajustes y volver",tlc_raton_en(200,300,440,324));
+    draw_set_halign(fa_center);draw_set_valign(fa_middle);
     draw_set_halign(fa_left);draw_set_valign(fa_top);draw_set_color(c_white);
 }

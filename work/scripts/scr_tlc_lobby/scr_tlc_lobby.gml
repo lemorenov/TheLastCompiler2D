@@ -24,7 +24,7 @@ function tlc_lobby_objetivo(_c) {
 function tlc_lobby_step(_p) {
     var _c=_p.lobby;_c.moviendo=false;
     if(_c.nota!="") {
-        if(keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space))_c.nota="";
+        if(keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space) || tlc_raton_clic())_c.nota="";
         return;
     }
     if(_c.dialogo) {
@@ -70,7 +70,7 @@ function tlc_lobby_step(_p) {
 function tlc_lobby_leo(_x,_y) {draw_sprite_ext(spr_leo_humano_down,0,_x,_y,1.4,1.4,0,c_white,1);}
 function tlc_lobby_draw(_p) {
     var _c=_p.lobby;draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
-    tlc_visual_rect(0,0,640,352,16,26,34);tlc_visual_rect(32,64,576,244,56,76,81);
+    tlc_visual_rect(0,0,640,360,16,26,34);tlc_visual_rect(32,64,576,244,56,76,81);
     for(var _x=32;_x<608;_x+=32)for(var _y=80;_y<300;_y+=32) {
         draw_set_color(make_color_rgb(47,66,72));draw_rectangle(_x,_y,_x+31,_y+31,true);
     }
@@ -89,7 +89,7 @@ function tlc_lobby_draw(_p) {
     if(_c.y<180)tlc_casa_alan(_c);tlc_lobby_leo(328,180);if(_c.y>=180)tlc_casa_alan(_c);
     draw_set_color(c_white);draw_text(20,12,(_c.hablo?"07:43":"07:40")+" / LOBBY DE LA EMPRESA");
     draw_set_color(make_color_rgb(164,211,185));draw_text(20,34,_c.hablo?"Dirigete al ascensor y pulsa E para subir a P5.":"Busca a Leo y pulsa E para saludar.");
-    tlc_visual_rect(0,310,640,42,12,24,27);draw_set_color(c_white);
+    tlc_visual_rect(0,310,640,50,12,24,27);draw_set_color(c_white);
     var _accion="WASD: moverse | E: interactuar | ESC: pausa | TAB: omitir";
     if(_c.objetivo=="leo")_accion="E - Hablar con Leo";
     if(_c.objetivo=="aviso")_accion="E - Leer aviso de evacuacion";

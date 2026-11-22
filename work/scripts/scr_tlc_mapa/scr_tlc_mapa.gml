@@ -790,7 +790,17 @@ function tlc_baul_input() {
     var _max=global.baul_lado==0?12:24;
     if(keyboard_check_pressed(vk_up))global.baul_cursor=(global.baul_cursor+_max-1) mod _max;
     if(keyboard_check_pressed(vk_down))global.baul_cursor=(global.baul_cursor+1) mod _max;
-    if(!keyboard_check_pressed(vk_enter))return;
+    // Ratón (v1.1): tres columnas de 12 filas (x = 40 + col * 190, y = 104 + i * 14), como tlc_baul_draw.
+    // Pasar por encima elige; clic en la casilla ya elegida la mueve (como ENTER).
+    var _mover_raton=false;
+    for(var _col=0;_col<3;_col++) {
+        var _f=tlc_raton_fila(36+_col*190,103,220+_col*190,14,13,12);
+        if(_f<0)continue;
+        var _lado=_col==0?0:1,_idx=_col==2?_f+12:_f;
+        if(tlc_raton_clic()){_mover_raton=(global.baul_lado==_lado && global.baul_cursor==_idx);global.baul_lado=_lado;global.baul_cursor=_idx;}
+        else if(tlc_raton_movido()){global.baul_lado=_lado;global.baul_cursor=_idx;}
+    }
+    if(!keyboard_check_pressed(vk_enter) && !_mover_raton)return;
     if(global.baul_lado==0) {
         var _s=global.super.inv[global.baul_cursor];
         if(is_undefined(_s)){tlc_aviso("Casilla vacia.");return;}
@@ -820,6 +830,7 @@ function tlc_baul_draw() {
             draw_text(_x,104+_i*14,(_sel?"> ":"  ")+(is_undefined(_s)?"---":tlc_item_nombre(_s.item)+" x"+string(_s.n)));
         }
     }
-    draw_set_color(c_gray);draw_text(40,276,"Izq/Der: mochila o baul | Arriba/Abajo: elegir | ENTER: mover | ESC: cerrar");
+    draw_set_color(c_gray);draw_text(40,276,"Izq/Der: mochila o baul | Arriba/Abajo o raton: elegir | ENTER o clic otra vez: mover");
+    draw_text(40,294,"ESC o clic derecho: cerrar");
     draw_set_color(c_white);
 }

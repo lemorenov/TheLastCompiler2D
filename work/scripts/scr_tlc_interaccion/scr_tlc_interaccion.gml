@@ -116,10 +116,21 @@ function tlc_hack_evaluar(_reto,_opcion,_texto) {
         for(var _i=0;_i<array_length(_reto.acepta);_i++)if(_t==tlc_hack_normalizar(_reto.acepta[_i]))return true;
     return false;
 }
+/// Marco de la terminal (el mismo que dibuja tlc_hack_draw) y sus botones para el ratón (v1.1).
+function tlc_hack_marco() {
+    var _gw=display_get_gui_width(),_gh=display_get_gui_height();
+    var _w=600,_h=336,_px=(_gw-_w)/2,_py=(_gh-_h)/2,_tx=_px+20,_tw=_w-40,_by=_py+304;
+    return {px:_px,py:_py,tx:_tx,tw:_tw,
+        principal:[_tx,_by,_tx+170,_by+22],   // ENTER: iniciar, validar o continuar
+        kit:[_tx+180,_by,_tx+330,_by+22],      // K: kit de puenteo
+        borrar:[_tx+340,_by,_tx+430,_by+22],   // Retroceso (ordenar)
+        cerrar:[_tx+_tw-130,_by,_tx+_tw,_by+22]};
+}
+function tlc_hack_boton(_b) {return tlc_raton_boton(_b[0],_b[1],_b[2],_b[3]);}
 function tlc_hack_step() {
-    var _modo=tlc_hack_modo(reto_hack);
+    var _modo=tlc_hack_modo(reto_hack),_mc=tlc_hack_marco(),_raton_ok=false;
     // E pertenece al texto mientras se responde en la terminal.
-    if (tlc_take(id, vk_escape) || (!(_modo=="terminal" && pantalla_hack==1) && tlc_take(id,ord("E")))) {
+    if (tlc_take(id, vk_escape) || tlc_raton_atras() || tlc_hack_boton(_mc.cerrar) || (!(_modo=="terminal" && pantalla_hack==1) && tlc_take(id,ord("E")))) {
         keyboard_string="";
         tlc_ui_close(id);
         return;
@@ -129,15 +140,18 @@ function tlc_hack_step() {
             keyboard_string=string_copy(keyboard_string,1,96);
             respuesta_hack=keyboard_string;
         } else {
+            // Ratón (v1.1): clic en una opción = su número; clic en la opción ya elegida = validar.
+            var _fr=tlc_clic_opcion_hack(_mc,array_length(reto_hack.opciones));
+            if(_fr>0 && _modo=="seleccion" && opcion_hack==_fr)_raton_ok=true;
             for (var _i = 1; _i <= array_length(reto_hack.opciones); _i++) {
-                if (tlc_take(id, ord(string(_i)))) {
+                if (tlc_take(id, ord(string(_i))) || _fr==_i) {
                     if(_modo=="orden") {
                         if(string_pos(string(_i),respuesta_hack)==0)respuesta_hack+=string(_i);
                     } else if(!tlc_hack_descartada(reto_hack,_i)) opcion_hack=_i;
                     mensaje_hack="";
                 }
             }
-            if(_modo=="orden" && tlc_take(id,vk_backspace)) {
+            if(_modo=="orden" && (tlc_take(id,vk_backspace) || tlc_hack_boton(_mc.borrar))) {
                 respuesta_hack=string_copy(respuesta_hack,1,max(0,string_length(respuesta_hack)-1));
                 mensaje_hack="";
             }
@@ -145,12 +159,13 @@ function tlc_hack_step() {
         }
     }
     // 0.76: kit de puenteo. Fuerza la cerradura sin responder (antes de empezar, o si no hay que escribir).
-    if(pantalla_hack<2 && !(pantalla_hack==1 && _modo=="terminal") && tlc_inv_count("kit_puenteo")>0 && tlc_take(id,ord("K"))) {
+    if(pantalla_hack<2 && !(pantalla_hack==1 && _modo=="terminal") && tlc_inv_count("kit_puenteo")>0 && (tlc_take(id,ord("K")) || tlc_hack_boton(_mc.kit))) {
         tlc_inv_take("kit_puenteo",1);tlc_hack_registrar(reto_hack);reto_hack.puenteada=true;
         tlc_hack_abrir();tlc_aviso("Kit de puenteo usado. Quedan "+string(tlc_inv_count("kit_puenteo"))+".");
         return;
     }
-    if (!tlc_take(id, vk_enter)) return;
+    if(tlc_hack_boton(_mc.principal) || (pantalla_hack==2 && tlc_raton_clic()))_raton_ok=true;
+    if (!tlc_take(id, vk_enter) && !_raton_ok) return;
     switch (pantalla_hack) {
         case 0:
             pantalla_hack=1;respuesta_hack=tlc_hack_fijar(reto_hack,"");keyboard_string="";opcion_hack=0;
@@ -182,7 +197,13 @@ function tlc_hack_step() {
     }
 }
 
-// Interfaz comun para cerraduras y cajones. GUI de referencia: 640 x 352.
+/// Opción bajo un clic en la terminal (1..n), o 0. Filas de tlc_hack_draw: y = py + 154 + i * 19.
+function tlc_clic_opcion_hack(_mc,_n) {
+    if(!tlc_raton_clic())return 0;
+    var _f=tlc_raton_fila(_mc.tx-6,_mc.py+152,_mc.tx+_mc.tw,19,18,_n);
+    return _f+1;
+}
+// Interfaz comun para cerraduras y cajones. GUI de referencia: 640 x 360 (v1.1).
 function tlc_hack_draw() {
     if(global.panel!="" || global.muerto || global.oculto || global.menu!="juego" || global.pausa || global.popup_objeto_activo)return;
     if(global.ui_owner!=noone && global.ui_owner!=id)return;
@@ -240,7 +261,10 @@ function tlc_hack_draw() {
                 if(_sol && _modo=="seleccion" && _i+1==reto_hack.correcta){draw_set_color(make_color_rgb(225,200,120));draw_text(_tx-14,_py+154+_i*19,">");}
             }
             draw_set_color(c_aqua);
-            draw_text(_tx,_py+232,_modo=="orden"?"Orden: "+respuesta_hack+"  | 1-"+string(_n)+" en orden | Retroceso borra":"1-"+string(_n)+" - Seleccionar respuesta");
+            draw_text(_tx,_py+232,_modo=="orden"?"Orden: "+respuesta_hack+"  | 1-"+string(_n)+" o clic, en orden | Retroceso borra":"1-"+string(_n)+" o clic - Seleccionar (clic otra vez: validar)");
+            // v1.1: la opción bajo el ratón se resalta.
+            var _fh=tlc_raton_fila(_tx-6,_py+152,_tx+_tw,19,18,_n);
+            if(_fh>=0 && !tlc_hack_descartada(reto_hack,_fh+1)){draw_set_alpha(0.18);draw_set_color(c_lime);draw_rectangle(_tx-6,_py+152+_fh*19,_tx+_tw,_py+170+_fh*19,false);draw_set_alpha(1);}
         }
         // Compendio de los profesores (sala secreta de P1): muestra la solucion de cada cerradura.
         if(object_index!=obj_cajon_llave && tlc_llave("libro_hackeos")) {
@@ -255,9 +279,15 @@ function tlc_hack_draw() {
         draw_text_ext(_tx,_py+124,tlc_hack_explicacion(reto_hack),17,_tw);
         draw_set_color(c_lime);draw_text(_tx,_py+250,"ENTER - Continuar");
     }
-    var _pie=pantalla_hack==1?"ENTER - Validar    ESC - Cerrar celular":"ESC - Cerrar celular";
-    if(pantalla_hack==1 && tlc_hack_modo(reto_hack)!="terminal" && tlc_inv_count("kit_puenteo")>0)_pie+="    K - Kit de puenteo";
-    draw_set_color(c_gray);draw_text(_tx,_py+314,_pie);
+    // v1.1: el pie son botones (teclado o clic). Mismas cajas que tlc_hack_marco.
+    var _mc=tlc_hack_marco();
+    var _txt_principal=pantalla_hack==0?"ENTER - Iniciar":(pantalla_hack==1?"ENTER - Validar":"ENTER - Continuar");
+    tlc_boton_dibujar(_mc.principal[0],_mc.principal[1],_mc.principal[2],_mc.principal[3],_txt_principal,tlc_raton_en(_mc.principal[0],_mc.principal[1],_mc.principal[2],_mc.principal[3]));
+    if(pantalla_hack<2 && !(pantalla_hack==1 && tlc_hack_modo(reto_hack)=="terminal") && tlc_inv_count("kit_puenteo")>0)
+        tlc_boton_dibujar(_mc.kit[0],_mc.kit[1],_mc.kit[2],_mc.kit[3],"K - Kit puenteo",tlc_raton_en(_mc.kit[0],_mc.kit[1],_mc.kit[2],_mc.kit[3]));
+    if(pantalla_hack==1 && tlc_hack_modo(reto_hack)=="orden")
+        tlc_boton_dibujar(_mc.borrar[0],_mc.borrar[1],_mc.borrar[2],_mc.borrar[3],"Borrar",tlc_raton_en(_mc.borrar[0],_mc.borrar[1],_mc.borrar[2],_mc.borrar[3]));
+    tlc_boton_dibujar(_mc.cerrar[0],_mc.cerrar[1],_mc.cerrar[2],_mc.cerrar[3],"ESC - Cerrar",tlc_raton_en(_mc.cerrar[0],_mc.cerrar[1],_mc.cerrar[2],_mc.cerrar[3]));
     draw_set_color(c_white);draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
 }
 

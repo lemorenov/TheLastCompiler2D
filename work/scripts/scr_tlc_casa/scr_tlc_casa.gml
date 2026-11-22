@@ -26,7 +26,7 @@ function tlc_casa_objetivo(_c) {
 function tlc_casa_step(_p) {
     var _c=_p.casa;_c.moviendo=false;
     if(_c.nota!="") {
-        if(keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space))_c.nota="";
+        if(keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space) || tlc_raton_clic())_c.nota="";
         return;
     }
     if(_c.dialogo) {
@@ -89,7 +89,7 @@ function tlc_casa_sofia(_x,_y) {draw_sprite_ext(spr_sofia_down,0,_x,_y,1.4,1.4,0
 function tlc_casa_draw(_p) {
     var _c=_p.casa;
     draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
-    tlc_visual_rect(0,0,640,352,23,27,31);
+    tlc_visual_rect(0,0,640,360,23,27,31);
     tlc_visual_rect(32,64,576,244,92,76,59);
     for(var _y=80;_y<300;_y+=16) {
         draw_set_color(make_color_rgb(112,91,67));draw_line(33,_y,607,_y);
@@ -124,7 +124,7 @@ function tlc_casa_draw(_p) {
     draw_set_color(c_white);draw_text(20,12,(_c.hablo?"07:04":"07:00")+" / CASA DE ALAN");
     draw_set_color(make_color_rgb(164,211,185));
     draw_text(20,34,!_c.hablo?"Acercate a Sofia y pulsa E para hablar.":(!_c.llaves?"Recoge las llaves del carro junto al sofa.":"Todo listo. Acercate a la salida y pulsa E."));
-    tlc_visual_rect(0,310,640,42,12,24,27);
+    tlc_visual_rect(0,310,640,50,12,24,27);
     draw_set_color(c_white);
     var _accion="WASD: moverse | E: interactuar | ESC: pausa | TAB: omitir";
     if(_c.objetivo=="sofia")_accion="E - Hablar con Sofia";

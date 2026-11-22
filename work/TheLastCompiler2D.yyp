@@ -1933,6 +1933,12 @@
         "name": "scr_tlc_miedo",
         "path": "scripts/scr_tlc_miedo/scr_tlc_miedo.yy"
       }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_raton",
+        "path": "scripts/scr_tlc_raton/scr_tlc_raton.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

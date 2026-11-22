@@ -55,7 +55,7 @@ if (pantalla_terminal == 0) {
     draw_set_color(c_lime);
 
     draw_text(x1 + 20, y1 + 115,
-        "[ENTER] Leer mensaje");
+        "[ENTER o clic] Leer mensaje");
 
 }
 else if (pantalla_terminal == 1) {
@@ -87,7 +87,7 @@ else if (pantalla_terminal == 1) {
 
 
     draw_set_color(c_gray);
-    draw_text(x1 + 20, y2 - 35, "[E / ESC] Cerrar");
+    draw_text(x1 + 20, y2 - 35, "[E / ESC / clic derecho] Cerrar");
 }
 
 // Restaurar configuración

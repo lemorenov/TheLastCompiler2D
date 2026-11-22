@@ -163,11 +163,18 @@ function tlc_guion_leer(_p) {
     _p.reloj++;_p.letras+=0.65;
     var _l=_p.lineas[_p.indice],_ops=tlc_guion_opciones(_l),_n=array_length(_ops);
     var _listo=_p.letras>=string_length(_l.texto);
+    var _clic=tlc_raton_clic();   // v1.1: un clic hace lo mismo que ENTER
     if(_listo && _n>1) {
         if(keyboard_check_pressed(vk_up) || keyboard_check_pressed(ord("W")))_p.opcion=(_p.opcion+_n-1) mod _n;
         if(keyboard_check_pressed(vk_down) || keyboard_check_pressed(ord("S")))_p.opcion=(_p.opcion+1) mod _n;
     }
-    if(!keyboard_check_pressed(vk_enter) && !keyboard_check_pressed(vk_space))return -1;
+    if(_listo && _n>0) {
+        // Las filas que dibuja tlc_prologo_opciones_draw: el ratón resalta y el clic elige esa opción.
+        var _y=226-(_n*20+12),_m=tlc_raton_lista(_p.opcion,372,_y+6,620,20,20,_n);
+        _p.opcion=_m.indice;
+        if(_clic && !_m.elegir)_clic=false;   // con opciones, el clic solo cuenta sobre una de ellas
+    }
+    if(!keyboard_check_pressed(vk_enter) && !keyboard_check_pressed(vk_space) && !_clic)return -1;
     if(!_listo){_p.letras=string_length(_l.texto);return -1;}
     var _sig;
     if(_n>0) {
@@ -217,16 +224,16 @@ function tlc_prologo_step() {
     global.input_locked=true;global.entrada_usada=true;
     var _p=global.prologo;
     if(_p.fin) {
-        if(keyboard_check_pressed(vk_enter)){global.prologo=undefined;room_goto(rm_inicio);}
+        if(keyboard_check_pressed(vk_enter) || tlc_raton_clic()){global.prologo=undefined;room_goto(rm_inicio);}
         return;
     }
     if(_p.espera>0){_p.espera--;return;}
     if(_p.saltar) {
-        if(keyboard_check_pressed(vk_escape))_p.saltar=false;
-        else if(keyboard_check_pressed(vk_enter))tlc_prologo_fin();
+        if(keyboard_check_pressed(vk_escape) || tlc_raton_atras())_p.saltar=false;
+        else if(keyboard_check_pressed(vk_enter) || tlc_raton_clic())tlc_prologo_fin();
         return;
     }
-    if(keyboard_check_pressed(vk_escape)){_p.pausa=!_p.pausa;return;}
+    if(keyboard_check_pressed(vk_escape) || tlc_raton_atras()){_p.pausa=!_p.pausa;return;}   // v1.1: o clic derecho
     if(_p.pausa) {
         if(keyboard_check_pressed(ord("M"))){global.prologo=undefined;room_goto(rm_inicio);}
         return;
@@ -235,7 +242,7 @@ function tlc_prologo_step() {
     // Corte a negro con la hora: ENTER lo acorta.
     if(_p.trans>0) {
         _p.trans--;_p.reloj++;
-        if(keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space))_p.trans=min(_p.trans,12);
+        if(keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space) || tlc_raton_clic())_p.trans=min(_p.trans,12);
         return;
     }
     if(_p.casa.activa){tlc_casa_step(_p);return;}
@@ -408,7 +415,7 @@ function tlc_prologo_trans_draw(_p) {
     if(_p.trans<=0)return;
     var _l=_p.lineas[_p.indice],_t=_p.trans,_tot=tlc_prologo_trans_total();
     var _a=_t>15?min(1,(_tot-_t)/8+0.6):_t/15;
-    draw_set_alpha(clamp(_a,0,1));draw_set_color(c_black);draw_rectangle(0,0,640,352,false);
+    draw_set_alpha(clamp(_a,0,1));draw_set_color(c_black);draw_rectangle(0,0,640,360,false);
     if(_t>15) {
         var _b=min(1,(_tot-_t)/14)*min(1,(_t-15)/10);
         draw_set_alpha(_b);draw_set_halign(fa_center);draw_set_valign(fa_middle);
@@ -440,7 +447,7 @@ function tlc_prologo_draw() {
     if(_p.lobby.activa){tlc_lobby_draw(_p);tlc_prologo_opciones_draw(_p);tlc_prologo_trans_draw(_p);return;}
     if(_p.fin) {
         draw_set_alpha(1);draw_set_halign(fa_center);draw_set_valign(fa_top);
-        draw_set_color(make_color_rgb(8,14,20));draw_rectangle(0,0,640,352,false);
+        draw_set_color(make_color_rgb(8,14,20));draw_rectangle(0,0,640,360,false);
         draw_set_color(make_color_rgb(225,214,170));draw_text_transformed(320,26,"THE LAST COMPILER",1.4,1.4,0);
         draw_set_color(make_color_rgb(150,30,26));draw_line(220,52,420,52);
         draw_set_color(c_white);draw_text(320,64,"ALAN HA VUELTO A CASA");
@@ -450,24 +457,24 @@ function tlc_prologo_draw() {
         for(var _i=0;_i<array_length(_resumen);_i++)draw_text(136,130+_i*25,_resumen[_i]);
         draw_set_halign(fa_center);draw_set_color(c_gray);
         draw_text(320,279,"Gracias por jugar");
-        draw_text(320,313,"ENTER - Volver al titulo");
+        draw_text(320,313,"ENTER o clic - Volver al titulo");
         draw_set_halign(fa_left);draw_set_color(c_white);return;
     }
     draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
     tlc_prologo_decorado(_l.escena,_p.reloj);
-    draw_set_color(make_color_rgb(8,14,20));draw_rectangle(0,0,640,49,false);draw_rectangle(0,230,640,352,false);
+    draw_set_color(make_color_rgb(8,14,20));draw_rectangle(0,0,640,49,false);draw_rectangle(0,230,640,360,false);
     draw_set_color(make_color_rgb(133,205,182));draw_text(22,12,_l.hora+"  /  "+_l.lugar);
     draw_set_color(c_gray);draw_text(22,32,room==rm_final?"THE LAST COMPILER / EPILOGO":"THE LAST COMPILER / PROLOGO");
     draw_set_color(c_aqua);draw_text(24,240,_l.voz=="Sistema"?"":_l.voz);
     draw_set_color(_l.voz=="Sistema"?make_color_rgb(190,186,176):c_white);
     draw_text_ext(24,263,string_copy(_l.texto,1,floor(_p.letras)),17,590);
     draw_set_color(c_gray);
-    draw_text(24,330,array_length(tlc_guion_opciones(_l))>1?"W / S - Elegir    ENTER - Confirmar    ESC - Pausa    TAB - Omitir":"ENTER / ESPACIO - Continuar    ESC - Pausa    TAB - Omitir");
+    draw_text(24,330,array_length(tlc_guion_opciones(_l))>1?"W / S o raton - Elegir    ENTER o clic - Confirmar    ESC - Pausa    TAB - Omitir":"ENTER, ESPACIO o clic - Continuar    ESC o clic derecho - Pausa    TAB - Omitir");
     tlc_prologo_opciones_draw(_p);
     if(_p.pausa || _p.saltar) {
         draw_set_color(c_black);draw_set_alpha(.9);draw_rectangle(70,93,570,221,false);draw_set_alpha(1);
         draw_set_color(c_white);draw_text(95,113,_p.saltar?(room==rm_final?"Omitir el epilogo y ver el cierre?":"Omitir la introduccion e ir a la oficina?"):"PAUSA");
-        draw_text(95,152,_p.saltar?"ENTER - Omitir     ESC - Seguir leyendo":"ESC - Reanudar     M - Volver al titulo");
+        draw_text(95,152,_p.saltar?"ENTER o clic - Omitir     ESC o clic derecho - Seguir leyendo":"ESC o clic derecho - Reanudar     M - Volver al titulo");
     }
     tlc_prologo_trans_draw(_p);
     draw_set_color(c_white);draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
