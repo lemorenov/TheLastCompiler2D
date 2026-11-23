@@ -469,7 +469,7 @@ function tlc_prologo_draw() {
     draw_set_color(_l.voz=="Sistema"?make_color_rgb(190,186,176):c_white);
     draw_text_ext(24,263,string_copy(_l.texto,1,floor(_p.letras)),17,590);
     draw_set_color(c_gray);
-    draw_text(24,330,array_length(tlc_guion_opciones(_l))>1?"W / S o raton - Elegir    ENTER o clic - Confirmar    ESC - Pausa    TAB - Omitir":"ENTER, ESPACIO o clic - Continuar    ESC o clic derecho - Pausa    TAB - Omitir");
+    draw_text(24,330,array_length(tlc_guion_opciones(_l))>1?"W/S o raton: elegir   ENTER o clic: confirmar   ESC: pausa   TAB: omitir":"ENTER o clic: seguir   ESC o clic dcho.: pausa   TAB: omitir");
     tlc_prologo_opciones_draw(_p);
     if(_p.pausa || _p.saltar) {
         draw_set_color(c_black);draw_set_alpha(.9);draw_rectangle(70,93,570,221,false);draw_set_alpha(1);

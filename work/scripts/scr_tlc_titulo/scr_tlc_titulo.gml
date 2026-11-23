@@ -91,7 +91,7 @@ function tlc_menu_fundido() {
 }
 function tlc_menu_pie(_texto) {
     draw_set_halign(fa_right);draw_set_valign(fa_top);draw_set_color(make_color_rgb(120,116,104));
-    draw_text_transformed(616,330,_texto,0.75,0.75,0);draw_set_halign(fa_left);draw_set_color(c_white);
+    draw_text_transformed(616,343,_texto,0.75,0.75,0);draw_set_halign(fa_left);draw_set_color(c_white);
 }
 function tlc_menu_cabecera(_titulo) {
     draw_set_halign(fa_left);draw_set_valign(fa_top);

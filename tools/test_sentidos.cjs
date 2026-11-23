@@ -30,7 +30,7 @@ Object.assign(c,{id:c,x:100,y:0,vida:66,sentido:'oido',estado:'patrulla',mirada:
  enfriamiento:0,aturdido:0,golpe:0,ruido_visto:-1,memoria:0,dest_x:200,dest_y:0,
  arremetida:0,arremetida_dir:0,arremetida_cd:0,tlc_agarre_enemigo:()=>-4,tlc_agarre_iniciar:()=>{c.hit=true;return true;},
  replan:10,ruta:1,ruta_indice:0,path_get_number:()=>0,tlc_simulacion:()=>!c.paused,
- tlc_enemy_grid:()=>{},mp_grid_path:()=>false,path_clear_points:()=>{},nav:1,
+ tlc_enemy_grid:()=>{},mp_grid_path:()=>false,path_clear_points:()=>{},path_add_point:()=>{},nav:1,
  tlc_herir:()=>{c.hit=true;}});
 vm.runInContext('function enemyStep(){'+fs.readFileSync('work/objects/obj_infectado/Step_0.gml','utf8').replace(/\bexit;/g,'return;')+'}',c);
 test('Enemy Step investigates heard origin without magically tracking player',()=>{

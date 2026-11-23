@@ -527,13 +527,16 @@ function tlc_agarre_soltar(_libre) {
     var _g=global.agarre;
     global.agarre=undefined;
     if(is_undefined(_g))return;
+    tlc_herir(_libre?6:28);
     if(instance_exists(_g.enemigo)) {
-        _g.enemigo.aturdido=_libre?60:20;
-        _g.enemigo.enfriamiento=90;
+        // Retrocede y tarda en volver: da tiempo a huir (sin esto, un Alan quieto encadenaba mordiscos).
+        _g.enemigo.aturdido=_libre?70:50;
+        _g.enemigo.enfriamiento=150;
+        _g.enemigo.arremetida_cd=180;
         _g.enemigo.golpe=0;
         _g.enemigo.arremetida=0;
     }
-    tlc_herir(_libre?6:28);
+    global.invulnerable=max(global.invulnerable,90);
 }
 /// Aviso en pantalla mientras dura el agarre: qué pulsar y cuánto falta.
 function tlc_agarre_hud() {

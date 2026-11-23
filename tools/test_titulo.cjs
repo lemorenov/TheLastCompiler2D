@@ -82,7 +82,7 @@ test('Integracion: guardado con marca de tiempo, Draw y Step delegan en scr_tlc_
  const g=fs.readFileSync('work/scripts/scr_tlc_guardado/scr_tlc_guardado.gml','utf8');
  assert(g.includes('marca:date_current_datetime()')&&g.includes('cargable:true,marca:_marca'));
  const d=fs.readFileSync('work/objects/obj_gestor_partida/Draw_64.gml','utf8');
- assert(/case "titulo":tlc_titulo_draw\("2D \| Version \d+\.\d+ - Fase 1"\)/.test(d)&&d.includes('tlc_menu_fundido();'));
+ assert(/case "titulo":tlc_titulo_draw\("v1\.\d+"\)/.test(d)&&d.includes('tlc_menu_fundido();'));
  const s=fs.readFileSync('work/objects/obj_gestor_partida/Step_1.gml','utf8');
  assert(s.includes('tlc_menu_entrar();')&&s.includes('case "principal":tlc_menu_principal_input();break;'));
  assert(fs.readFileSync('work/TheLastCompiler2D.yyp','utf8').includes('scripts/scr_tlc_titulo/scr_tlc_titulo.yy'));

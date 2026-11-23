@@ -101,7 +101,7 @@ function tlc_hud() {
         if(global.muerto) {
             draw_text(48,84,"ALAN NO SOBREVIVIO");
             tlc_ranuras_draw(40,108,560);
-            draw_text(48,262,"1 / 2 / 3 o clic: seleccionar | ENTER o clic otra vez: cargar | R: actualizar");
+            draw_text(48,262,"1/2/3 o clic: elegir | ENTER o 2 clics: cargar | R: actualizar");
             tlc_boton_dibujar(48,283,248,303,"N - Nueva partida",tlc_raton_en(48,283,248,303));
             tlc_boton_dibujar(260,283,420,303,"M - Titulo",tlc_raton_en(260,283,420,303));
             draw_set_halign(fa_left);draw_set_valign(fa_top);
@@ -349,8 +349,8 @@ function tlc_inv_draw_objetos() {
     draw_set_color(make_color_rgb(225,214,170));draw_text(_px+12,186,_nombre);
     draw_set_color(make_color_rgb(170,176,170));draw_text_ext(_px+12,208,_texto,15,256);
     draw_set_color(make_color_rgb(90,96,96));
-    draw_text_transformed(_px+12,304,"Momo "+string(tlc_momo_total())+"/20   Secretos "+string(tlc_mapa_secretos_total())+"/"+string(tlc_mapa_secretos_max())+"   Profesores "+string(tlc_profesores_leidos())+"/14",0.8,0.8,0);
-    draw_text_transformed(24,334,"Flechas o raton: elegir    ENTER o clic otra vez: usar    O: ordenar    Clic derecho: cerrar",0.8,0.8,0);
+    draw_text_transformed(_px+12,304,"Momo "+string(tlc_momo_total())+"/20  Secretos "+string(tlc_mapa_secretos_total())+"/"+string(tlc_mapa_secretos_max())+"  Profesores "+string(tlc_profesores_leidos())+"/14",0.7,0.7,0);
+    draw_text_transformed(24,334,"Flechas o raton: elegir   ENTER o 2 clics: usar   O: ordenar   Clic dcho.: cerrar",0.8,0.8,0);
 }
 /// 0.76: ARCHIVOS = documentos leidos + REPASO (preguntas falladas o puenteadas, con respuesta y explicacion).
 function tlc_archivos_lista() {

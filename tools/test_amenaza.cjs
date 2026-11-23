@@ -36,12 +36,12 @@ test('El agarre: pulsar a tiempo suelta a Alan (aranazo) y aturde al infectado',
  assert(!c.tlc_agarre_iniciar({}),'otro infectado no puede agarrarlo a la vez');
  let r='';for(let i=0;i<6;i++)r=c.tlc_agarre_paso(true);
  assert.equal(r,'suelto');assert(!c.tlc_agarre_activo());assert.equal(heridas.pop(),6);
- assert.equal(e.aturdido,60);assert.equal(e.golpe,0);assert.equal(e.arremetida,0);
+ assert.equal(e.aturdido,70);assert.equal(e.golpe,0);assert.equal(e.arremetida,0);assert(e.enfriamiento>=150 && e.arremetida_cd>=180,'tarda en volver');assert(c.global.invulnerable>=90);c.global.invulnerable=0;
 });
 test('El agarre: forcejeando poco, a los 80 fotogramas (Normal) muerde',()=>{
  const e={};c.tlc_agarre_iniciar(e);let r='';
  for(let i=0;i<79;i++){r=c.tlc_agarre_paso(i%20===0);assert.equal(r,'','4 pulsaciones no bastan');}
- r=c.tlc_agarre_paso(false);assert.equal(r,'mordido');assert.equal(heridas.pop(),28);assert(!c.tlc_agarre_activo());
+ r=c.tlc_agarre_paso(false);assert.equal(r,'mordido');assert.equal(heridas.pop(),28);assert(!c.tlc_agarre_activo());c.global.invulnerable=0;
 });
 test('No hay agarre si Alan es invulnerable o esta muerto; la dificultad pide mas pulsaciones',()=>{
  c.global.invulnerable=30;assert(!c.tlc_agarre_iniciar({}));c.global.invulnerable=0;

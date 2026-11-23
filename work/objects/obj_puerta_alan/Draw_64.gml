@@ -1,4 +1,4 @@
-if(global.panel!="" || global.muerto || global.oculto)exit;
+if(global.panel!="" || global.muerto || global.oculto || tlc_agarre_activo())exit;   // v1.1: ni durante el agarre
 if (global.menu != "juego" || global.pausa || global.popup_objeto_activo) exit;
 if (global.ui_owner != noone && global.ui_owner != id) exit;
 

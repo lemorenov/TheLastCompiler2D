@@ -243,7 +243,10 @@ function tlc_hack_draw() {
     } else if(pantalla_hack==1) {
         var _modo=tlc_hack_modo(reto_hack),_n=array_length(reto_hack.opciones);
         var _etiqueta=_modo=="seleccion"?"Seleccion multiple":(_modo=="orden"?"Ordenar":"Respuesta escrita");
-        draw_set_color(c_aqua);draw_text(_tx,_py+32,_tema+"  |  "+_etiqueta);
+        // v1.1: el nombre de la materia puede ser largo: la modalidad va en la misma linea solo si cabe.
+        var _cab=_tema+"  |  "+_etiqueta;
+        if(string_width(_cab)>_tw)_cab=_tema;
+        draw_set_color(c_aqua);draw_text(_tx,_py+32,_cab);
         draw_set_color(c_white);draw_text_ext(_tx,_py+52,reto_hack.pregunta,16,_tw);
         if(_modo=="terminal") {
             draw_set_color(make_color_rgb(22,43,39));draw_rectangle(_tx,_py+156,_tx+_tw,_py+206,false);

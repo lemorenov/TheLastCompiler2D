@@ -57,7 +57,11 @@ replan--;
 if(replan<=0) {
     replan=24;tlc_enemy_grid(id);
     if(mp_grid_path(nav,ruta,x,y,dest_x,dest_y,false))ruta_indice=1;
-    else {path_clear_points(ruta);ruta_indice=0;}
+    else {
+        // v1.1: sin ruta por la rejilla (su celda o la de destino rozan un mueble), no se queda clavado:
+        // camina en linea recta hacia el destino, deslizandose por las paredes, y vuelve a intentarlo.
+        path_clear_points(ruta);path_add_point(ruta,x,y,100);path_add_point(ruta,dest_x,dest_y,100);ruta_indice=1;
+    }
 }
 if(ruta_indice>=path_get_number(ruta)) {image_speed=0;exit;}
 var _tx=path_get_point_x(ruta,ruta_indice),_ty=path_get_point_y(ruta,ruta_indice);

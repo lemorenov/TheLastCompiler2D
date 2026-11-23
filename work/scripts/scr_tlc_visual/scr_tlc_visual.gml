@@ -342,7 +342,16 @@ function tlc_visual_areas() {
 function tlc_camara_centrar_sala_pequena() {
     var _cam=view_camera[0];
     var _vw=camera_get_view_width(_cam),_vh=camera_get_view_height(_cam);
-    if(room_width>=_vw || room_height>=_vh)return false;   // solo si es más pequeña en los dos ejes (salas seguras)
+    if(room_width>=_vw || room_height>=_vh) {
+        // Sala grande: la cámara sigue a Alan. Hay que decirlo cada vez: GameMaker conserva el objetivo de la cámara
+        // al cambiar de sala, y si la anterior era una sala segura centrada, se quedaría quieta.
+        var _a=instance_find(obj_alan,0);
+        if(instance_exists(_a) && view_get_visible(0)) {
+            camera_set_view_target(_cam,_a);
+            camera_set_view_border(_cam,floor(_vw/2),floor(_vh/2));
+        }
+        return false;
+    }
     camera_set_view_target(_cam,noone);
     camera_set_view_pos(_cam,floor((room_width-_vw)/2),floor((room_height-_vh)/2));
     return true;
