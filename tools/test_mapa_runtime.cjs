@@ -171,7 +171,7 @@ test('M4: el monumento abre el sotano y devuelve la energia al montacargas de P4
 test('0.62: en el escenario no hay nombres de sala; solo el simbolo de las puertas con llave',()=>{
  for(const r of c.tlc_mapa_salas()){const d=c.tlc_mapa_get(r);
   for(const t of d.rotulos)assert([';','{ }','#','o-'].includes(t[2]),r+': '+t[2]);
-  assert.equal(d.rotulos.length,d.puertas.filter(p=>p[2]==='llave').length,r);}
+  assert.equal(d.rotulos.length,d.puertas.filter(p=>p[2]==='llave'&&p[3]!=='atrancada').length,r);}   // v1.1: las atrancadas no llevan simbolo
 });
 test('0.62: fluorescentes danados por zona (encendido casi siempre, rafagas y tramos apagados)',()=>{
  for(const r of c.tlc_mapa_salas()){const d=c.tlc_mapa_get(r);for(const z of d.parpadeo)assert(d.zonas.some(q=>q[4]===z),r+' '+z);}

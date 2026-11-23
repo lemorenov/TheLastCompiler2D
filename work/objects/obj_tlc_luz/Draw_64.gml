@@ -55,7 +55,7 @@ if(global.super.linterna && global.super.luz && !global.oculto && (global.super.
 gpu_set_blendmode(bm_normal);surface_reset_target();
 // 0.86: gradacion verde azulada de todo el escenario (multiplicar) antes de la oscuridad.
 // v1.1: en las salas seguras, calida (lampara encendida): el contraste dice "aqui estas a salvo".
-if(tlc_mapa_activo()){gpu_set_blendmode_ext(bm_dest_colour,bm_zero);draw_set_alpha(1);draw_set_color(tlc_mapa_segura()?make_color_rgb(255,226,188):make_color_rgb(196,228,214));draw_rectangle(0,0,_gw,_gh,false);gpu_set_blendmode(bm_normal);}
+if(tlc_mapa_activo()){gpu_set_blendmode_ext(bm_dest_colour,bm_zero);draw_set_alpha(1);draw_set_color(tlc_mapa_segura()?make_color_rgb(255,226,188):tlc_mapa_tinte());draw_rectangle(0,0,_gw,_gh,false);gpu_set_blendmode(bm_normal);}
 draw_set_alpha(1);draw_set_color(c_white);draw_surface(sombra,0,0);
 tlc_mapa_resplandor(_cx,_cy,_sx,_sy);   // color de las fuentes de luz y pulso rojo del jefe
 tlc_miedo_draw_gui(_cx,_cy,_sx,_sy);   // 0.84: ojos de la silueta en la oscuridad

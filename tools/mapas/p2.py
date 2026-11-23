@@ -19,6 +19,7 @@ def P(tx, ty):
 
 P2 = {
     'room': 'rm_p2', 'parpadeo': ['210', 'GAL', '215'], 'w': 128, 'h': 58, 'piso': 'P2', 'nombre': 'P2 / I+D Y SERVICIO MEDICO',
+    'tinte': (206, 232, 222),   # v1.1 (fase 4): paleta del piso: blanco clinico
     'oscuridad': 0.92, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
     # v1.1: pilotos rojos de emergencia en los pasillos (la identidad del piso); con batería, siguen en los apagones.

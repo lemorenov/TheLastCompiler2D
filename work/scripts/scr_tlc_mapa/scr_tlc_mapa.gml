@@ -652,6 +652,12 @@ function tlc_luz_rota(_semilla) {
     }
     return 0.6;
 }
+/// v1.1 (fase 4): paleta del piso (tools/mapas/*.py, 'tinte'); multiplica todo el escenario en obj_tlc_luz.
+function tlc_mapa_tinte() {
+    var _d=global.mapa_actual;
+    if(!tlc_mapa_activo() || !variable_struct_exists(_d,"tinte"))return make_color_rgb(196,228,214);
+    return make_color_rgb(_d.tinte[0],_d.tinte[1],_d.tinte[2]);
+}
 /// v1.1 (como la v2): circulo de luz suave con el degradado spr_luz (radio 64 px a escala 1, origen al centro).
 function tlc_luz_suave(_x,_y,_rx,_ry,_col,_alfa) {
     draw_sprite_ext(spr_luz,0,_x,_y,_rx/64,_ry/64,0,_col,_alfa);

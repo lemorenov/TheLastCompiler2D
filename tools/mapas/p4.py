@@ -18,6 +18,7 @@ def P(tx, ty):
 
 P4 = {
     'room': 'rm_p4', 'parpadeo': ['411', '421', 'PS'], 'w': 128, 'h': 58, 'piso': 'P4', 'nombre': 'P4 / INFRAESTRUCTURA Y TI',
+    'tinte': (168, 196, 236),   # v1.1 (fase 4): paleta del piso: azul de servidores
     'oscuridad': 0.9, 'segura': False, 'padre': '',
     'inicio': (1608, 856),
     'zonas': [

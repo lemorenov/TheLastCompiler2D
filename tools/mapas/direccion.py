@@ -16,6 +16,7 @@ from .plantilla import M
 
 DIRECCION = {
     'room': 'rm_direccion', 'w': 40, 'h': 24, 'piso': 'P5', 'nombre': 'P5 / DESPACHO PRIVADO DEL DIRECTOR',
+    'tinte': (214, 198, 176),   # v1.1 (fase 4): paleta del piso: madera del despacho
     'oscuridad': 0.86, 'segura': False, 'padre': 'rm_p5', 'marca_padre': (1864, 120),
     'inicio': (72, 296),
     'zonas': [

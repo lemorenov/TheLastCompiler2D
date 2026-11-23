@@ -19,6 +19,7 @@ def auto(x, y, horizontal=False):
 
 SOTANO = {
     'room': 'rm_sotano', 'parpadeo': ['PKA', 'BOM', 'PKB'], 'w': 128, 'h': 58, 'piso': 'S1', 'nombre': 'SOTANO / PARQUEADERO',
+    'tinte': (186, 186, 180),   # v1.1 (fase 4): paleta del piso: hormigon
     'oscuridad': 0.95, 'segura': False, 'padre': '',
     'inicio': (568, 440),
     'zonas': [

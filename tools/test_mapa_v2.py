@@ -130,7 +130,8 @@ def validar(piso):
     LLAVES_GLOBALES.update(llaves)
 
     # Cada zona no secreta se alcanza, salvo las que dependen de llaves de pisos futuros.
-    futuras = {p[0] for p in piso['puertas'] if p[3] == 'llave' and p[4] in LLAVES_FUTURAS}
+    # v1.1 (fase 4): las salas atrancadas ('atrancada') no se abren nunca: como las de llaves futuras.
+    futuras = {p[0] for p in piso['puertas'] if p[3] == 'llave' and p[4] in LLAVES_FUTURAS | {'atrancada'}}
     for zid, nombre, (x, y, w, h), _s, sec in piso['zonas']:
         celdas = {(xx, yy) for yy in range(y, y + h) for xx in range(x, x + w)}
         if sec:
@@ -264,6 +265,25 @@ for p in gen.PISOS:
             _tx, _ty = (_l[0] - 8) // gen.T, (_l[1] - 8) // gen.T
             check(zona_de(p, _tx, _ty)[0] in PASILLOS, f'rm_p2: piloto fuera de un pasillo en ({_tx}, {_ty})')
 check((gen.WORK / 'sprites/spr_luz/spr_luz.yy').exists(), 'falta spr_luz (tools/generar_ambiente.py)')
+# v1.1 (fase 4): sangre solo donde cuenta algo (escenas a mano), P5 sin energia y salas atrancadas vacias.
+from mapas import decoracion as _deco  # noqa: E402
+_nombre_de = {v: k for k, v in gen.DECO_INDICE.items()}
+for p in gen.PISOS:
+    _d = gen.datos_room(p, gen.construir(p))
+    _sangre = sum(1 for e in _d['deco'] if _nombre_de[e[2]] in _deco.SANGRIENTOS)
+    _escenas = sum(1 for e in _deco.ESCENAS.get(p['room'], []) if e[0] in _deco.SANGRIENTOS)
+    check(_sangre <= _escenas, f"{p['room']}: {_sangre} manchas de sangre y solo {_escenas} en las escenas")
+    check(len(_d['tinte']) == 3, f"{p['room']}: sin paleta")
+    if p.get('sin_energia'):
+        check(not _d['parpadeo'] and not any(l[3] == 'pantalla' for l in _d['luces']), f"{p['room']}: sin energia pero con luces")
+    for zona, x, fila, tipo, llave in p['puertas']:
+        if llave != 'atrancada':
+            continue
+        _z = [z for z in p['zonas'] if z[0] == zona][0]
+        zx, zy, zw, zh = _z[2]
+        dentro = [e[0] for e in p['elementos'] if zx * gen.T <= e[2] < (zx + zw) * gen.T and zy * gen.T <= e[3] < (zy + zh) * gen.T]
+        check(not dentro, f"{p['room']}: objetos dentro de la sala atrancada {zona}: {dentro}")
+pruebas.append('fase 4: sangre solo en escenas, paleta por piso, P5 sin energia y salas atrancadas vacias')
 pruebas.append('luces v2: pilotos rojos en los pasillos de P2, lámpara cálida en las salas seguras y spr_luz')
 
 print(json.dumps({'tipo': 'Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker',

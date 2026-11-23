@@ -18,6 +18,7 @@ def P(tx, ty):
 
 P3 = {
     'room': 'rm_p3', 'parpadeo': ['309', '320', 'PN'], 'w': 128, 'h': 58, 'piso': 'P3', 'nombre': 'P3 / ADMINISTRACION Y ARCHIVO',
+    'tinte': (226, 206, 166),   # v1.1 (fase 4): paleta del piso: ocre de archivo
     'oscuridad': 0.9, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
     'zonas': [

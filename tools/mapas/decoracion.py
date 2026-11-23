@@ -59,6 +59,8 @@ SIN_SANGRE = {('rm_p5', '501')}
 ESCENAS = {
     # 0.78: escenas recolocadas para el mapa v3 y ampliadas (cada sala cuenta algo).
     'rm_p5': [
+        # v1.1 (fase 4): barricadas por fuera de las salas atrancadas (videoconferencia 515 y terraza 535).
+        ('barricada', 113, 40, 0), ('barricada', 117, 41, 180), ('huella_mano', 112, 39, 0),
         # Open plan: alguien fue arrastrado hacia los banos; un companero cubierto entre los cubiculos.
         ('sangre_arrastre', 38, 33, 180), ('sangre_arrastre', 36, 33, 175), ('huella_mano', 35, 29, 0),
         ('cadaver_cubierto', 62, 35, 10), ('sangre_charco', 63, 36, 0), ('monitor_roto', 54, 28, 30),
@@ -215,7 +217,8 @@ def generar(piso, sol, indice, capas):
         # 0.78: mas ambientacion (antes area/45 y area/110).
         n_deco = 1 if segura else max(2, min(22, round(area / 30)))
         n_obj = 0 if segura else max(1, min(8, round(area / 70)))
-        sin_sangre = segura or (room, zid) in SIN_SANGRE
+        # v1.1 (fase 4): la sangre ya no se reparte al azar; solo la de las ESCENAS, que cuenta algo.
+        sin_sangre = True
         celdas = [(xx, yy) for yy in range(y, y + h) for xx in range(x, x + w)]
         R.shuffle(celdas)
         for lista, cuantos, es_obj in ((sueloD, n_deco, False), (objetos, n_obj, True)):

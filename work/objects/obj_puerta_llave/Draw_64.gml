@@ -63,7 +63,10 @@ if (jugador_cerca) {
             draw_set_color(c_yellow);
 
             mensaje = "Necesitas: " + tlc_f2_key_name(llave_necesaria);
+            // v1.1 (fase 4): salas atrancadas desde fuera, con algo encerrado dentro. No tienen llave.
+            if (llave_necesaria == "atrancada") mensaje = "Atrancada desde fuera. Algo respira al otro lado.";
         }
+        else if (llave_necesaria == "atrancada") mensaje = "E - Examinar la barricada";
     }
 
     // ====================================

@@ -16,7 +16,12 @@ def cubiculos(x0, y0, cols, filas, paso_x=6, paso_y=7):
 
 
 P5 = {
-    'room': 'rm_p5', 'parpadeo': ['507', '510', 'PS'], 'w': 128, 'h': 58, 'piso': 'P5', 'nombre': 'P5 / DESARROLLO DE SOFTWARE',
+    # v1.1 (fase 4): la regla de P5 es el apagon total (el primer contacto): sin fluorescentes ni pantallas;
+    # solo la linterna, el circulo de Alan y dos pilotos rojos que marcan la sala segura y la escalera.
+    'sin_energia': True,
+    'luces': [(81, 41, 90, 'piloto'), (99, 41, 90, 'piloto')],
+    'room': 'rm_p5', 'parpadeo': [], 'w': 128, 'h': 58, 'piso': 'P5', 'nombre': 'P5 / DESARROLLO DE SOFTWARE',
+    'tinte': (186, 202, 222),   # v1.1 (fase 4): paleta del piso: gris frio de oficina
     'oscuridad': 0.82, 'segura': False, 'padre': '',
     'inicio': (120, 144),
     'zonas': [
@@ -64,10 +69,10 @@ P5 = {
         ('511', 79, 14, 'llave', 'llave_punto_coma'), ('520', 107, 14, 'normal', ''),
         ('505', 7, 19, 'normal', ''), ('507', 42, 19, 'normal', ''), ('507', 64, 19, 'normal', ''),
         ('519', 81, 19, 'electronica', ''), ('523', 97, 19, 'llave', 'llave_archivo'),
-        ('507', 54, 38, 'normal', ''), ('515', 113, 38, 'normal', ''),
+        ('507', 54, 38, 'normal', ''), ('515', 113, 38, 'llave', 'atrancada'),
         ('513', 10, 43, 'electronica', 'tema_fundamentos'), ('514', 31, 43, 'normal', ''),
         ('512', 51, 43, 'electronica', 'tema_poo'), ('516', 76, 43, 'electronica', 'tema_web'),
-        ('535', 116, 43, 'normal', ''),
+        ('535', 116, 43, 'llave', 'atrancada'),   # v1.1 (fase 4): atrancada desde fuera
     ],
     'muros_secretos': [
         ((1, 28, 14, 1), 'secreto_p5_servidor'),
@@ -143,9 +148,9 @@ P5 = {
         ('p5_evacuacion', 'salida', EVAC_X, EVAC_Y, 'Escalera de evacuacion (bajar a P3)', '', 1, 'rm_p3', EVAC_X, EVAC_Y + 16, 'atajo_evacuacion_p5'),
         ('p5_despacho_director', 'salida', 1864, 120, 'Entrar al despacho del director', '', 1, 'rm_direccion', 72, 296, 'llave_bloque'),
         elemento_ascensor('p5'),
+        # v1.1 (fase 4): fuera las notas de relleno (videollamada, post-its, recreativa); quedan las que sirven.
         ('p5_leo', 'nota', 504, 72, 'Leer nota en el escritorio de Leo'),
         ('p5_pizarra', 'nota', 1080, 344, 'Leer la pizarra del open plan'),
-        ('p5_video', 'nota', 1816, 456, 'Mirar la videollamada congelada'),
         ('p5_kanban', 'nota', 968, 584, 'Leer el tablero kanban'),
         ('p5_nevera', 'escondite', 744, 136, 'Ocultarse tras la nevera'),
         ('p5_botiquin', 'pickup', 712, 168, 'Recoger botiquin', 'botiquin', 1),
@@ -169,9 +174,7 @@ P5 = {
         ('p5_planos', 'nota', 1528, 568, 'Leer los planos de la torre'),
         ('p5_aula', 'nota', 328, 744, 'Leer la pizarra del aula'),
         ('p5_balas_aula', 'pickup', 344, 776, 'Recoger municion x8', 'balas', 8),
-        ('p5_ux', 'nota', 1128, 872, 'Leer los post-its del maniqui'),
         ('p5_maniquies', 'escondite', 1128, 760, 'Ocultarse entre los maniquies'),
-        ('p5_recreativa', 'nota', 920, 744, 'Mirar la recreativa'),
         ('p5_jefe', 'nota', 584, 776, 'Leer nota del jefe de desarrollo'),
         # 0.64: profesores invitados a la jornada universidad-empresa (fragmentos de la clave).
         ('prof_aorozco', 'nota', 360, 872, 'Leer la nota de la profesora Orozco'),
@@ -180,14 +183,13 @@ P5 = {
         ('prof_bermon', 'nota', 1352, 168, 'Leer la nota del profesor Bermon'),
         ('p5_armario_jefe', 'escondite', 616, 872, 'Ocultarse en el armario'),
         ('p5_bateria_jefe', 'pickup', 1208, 744, 'Recoger bateria', 'bateria', 1),
-        ('p5_vendas_terraza', 'pickup', 1768, 744, 'Recoger venda', 'cura', 1),
         # Momo (mismos identificadores que en v2).
         ('momo_16', 'pickup', 1320, 56, 'Recoger figura Momo', 'momo', 1),
         ('momo_11', 'pickup', 1144, 888, 'Recoger figura Momo', 'momo', 1),
-        ('momo_03', 'pickup', 1928, 344, 'Recoger figura Momo', 'momo', 1),
+        ('momo_03', 'pickup', 1976, 344, 'Recoger figura Momo', 'momo', 1),   # v1.1: fuera de la 515 atrancada
         ('momo_12', 'pickup', 200, 584, 'Recoger figura Momo', 'momo', 1),
         ('momo_02', 'pickup', 792, 888, 'Recoger figura Momo', 'momo', 1),
-        ('momo_01', 'pickup', 2008, 888, 'Recoger figura Momo', 'momo', 1),
+        ('momo_01', 'pickup', 1992, 664, 'Recoger figura Momo', 'momo', 1),   # v1.1: fuera de la terraza atrancada
     ],
     # (objeto, x_px, y_px[, contenido]) — los tres cajones son el tutorial de los tres tipos de hackeo.
     'objetos': [
@@ -207,7 +209,7 @@ P5 = {
         ('p5_cocina_01', 616, 136, 744, 72),
         ('p5_ux_01', 1064, 776, 1352, 856),
         ('p5_pasillo_02', 968, 648, 1416, 664),
-        ('p5_terraza_01', 1800, 840, 1960, 744),
+        ('p5_terraza_01', 1976, 376, 1976, 600),   # v1.1: la terraza esta atrancada; ronda el pasillo este
     ],
 }
 

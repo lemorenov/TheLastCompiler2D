@@ -1,6 +1,6 @@
 // v1.1: las 21 rooms antiguas y sus enlaces (tlc_f2_rooms, tlc_f2_edges...) se quitaron. Queda lo que vive en el mapa v2:
 // la llave de vigilancia (P5) y los seis expedientes secretos.
-function tlc_f2_keys() {return [["rm_p5", "llave_vigilancia", 1912, 392, "Llave de vigilancia"]];}
+function tlc_f2_keys() {return [["rm_p5", "llave_vigilancia", 1608, 536, "Llave de vigilancia"]];}   // v1.1 (fase 4): en el archivo 523, como dicen los planos
 function tlc_f2_secrets() {return [["rm_p5", 136, 536, "BATTLE CITY", "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."], ["rm_p4", 1944, 552, "HELLO WORLD", "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."], ["rm_p3", 1912, 392, "EL ULTIMO COMPILADOR", "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."], ["rm_p5", 520, 184, "LEO Y EL CAFE", "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."], ["rm_p2", 1704, 72, "PROYECTO R.P.D.", "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."], ["rm_p1", 1672, 536, "SIETE MINUTOS", "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."]];}
 
 function tlc_f2_key_name(_key) {

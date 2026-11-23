@@ -24,6 +24,7 @@ def P(tx, ty):
 
 P1 = {
     'room': 'rm_p1', 'parpadeo': ['101', '111', 'PS'], 'w': 128, 'h': 58, 'piso': 'P1', 'nombre': 'P1 / VESTIBULO',
+    'tinte': (222, 214, 198),   # v1.1 (fase 4): paleta del piso: marmol del vestibulo
     'oscuridad': 0.86, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
     'zonas': [

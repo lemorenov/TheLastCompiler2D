@@ -24,6 +24,8 @@ import pantalla  # noqa: E402
 PISOS = p5.PISOS + direccion.PISOS + p4.PISOS + p3.PISOS + p2.PISOS + p1.PISOS + sotano.PISOS
 T = 16  # px por baldosa
 # Fuentes de luz fijas (ver tlc_luz_fuente): iluminan la oscuridad y tiñen la escena con su color.
+# v1.1 (fase 4): tinte por defecto (verde azulado de la 0.86); cada piso puede tener el suyo.
+TINTE_BASE = (196, 228, 214)
 LUCES = {'calida', 'pantalla', 'fuego', 'baliza', 'faro', 'intermitente', 'relampago', 'emergencia',
          'piloto'}   # v1.1: piloto rojo de emergencia (con batería: sigue encendido en los apagones)
 
@@ -203,7 +205,7 @@ def datos_room(piso, g):
         puertas.append([x * T, fila * T - 24, tipo, llave, zona])
         # Los nombres y números de sala solo se ven en el plano (M). En el escenario, las puertas con llave
         # llevan grabado su símbolo en el muro, como las cerraduras de la comisaría de RE2.
-        if tipo == 'llave':
+        if tipo == 'llave' and llave != 'atrancada':   # v1.1: las atrancadas no llevan simbolo
             simbolo = {'llave_punto_coma': ';', 'llave_bloque': '{ }', 'llave_numeral': '#'}.get(llave, 'o-')
             rotulos.append([x * T + 36, fila * T + 3, simbolo])
     elementos = []
@@ -223,13 +225,17 @@ def datos_room(piso, g):
         elementos.append([clave, tipo, x, y, etiqueta, item, n, dest, dx, dy, req, atajo])
     # Decoracion (spr_tlc_deco) y brillo de equipos: ver tools/mapas/decoracion.py.
     deco, luces_auto = decoracion.generar(piso, ocupacion(piso, g), DECO_INDICE, DECO_CAPA)
+    if piso.get('sin_energia'):
+        luces_auto = []   # v1.1 (fase 4): sin energia no brillan pantallas ni servidores
     if piso['segura'] and not any(l[3] == 'calida' for l in piso.get('luces', [])):
         # v1.1: la sala segura tiene una lámpara cálida en el centro (contraste con el verde frío del piso).
         luces_auto = list(luces_auto) + [(piso['w'] // 2, piso['h'] // 2 - 1, 150, 'calida')]
     marca = piso.get('marca_padre', (0, 0))
     return {
         'w': piso['w'] * T, 'h': piso['h'] * T, 'piso': piso['piso'], 'nombre': piso['nombre'],
-        'oscuridad': piso['oscuridad'], 'segura': piso['segura'], 'padre': piso['padre'], 'mx': marca[0], 'my': marca[1],
+        'oscuridad': piso['oscuridad'], 'segura': piso['segura'],
+        # v1.1 (fase 4): paleta del piso (multiplica el escenario en obj_tlc_luz).
+        'tinte': list(piso.get('tinte', TINTE_BASE)), 'padre': piso['padre'], 'mx': marca[0], 'my': marca[1],
         'zonas': zonas, 'bloques': bloques, 'muros': [list(m) for m in muros], 'secretos': secretos, 'muebles': muebles,
         'puertas': puertas, 'rotulos': rotulos, 'elementos': elementos,
         'objetos': [list(escasez.objeto(o)) for o in piso['objetos']], 'enemigos': [list(en) for en in piso['enemigos']],

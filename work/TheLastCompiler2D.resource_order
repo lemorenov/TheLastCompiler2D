@@ -1,246 +1,54 @@
 {
-  "FolderOrderSettings": [
-    {
-      "name": "Alan",
-      "order": 8,
-      "path": "folders/Alan.yy"
-    },
-    {
-      "name": "Idle",
-      "order": 1,
-      "path": "folders/Alan/Idle.yy"
-    },
-    {
-      "name": "Muebles y Objetos",
-      "order": 9,
-      "path": "folders/Muebles y Objetos.yy"
-    },
-    {
-      "name": "Objetos Muebles y Objetos",
-      "order": 9,
-      "path": "folders/Muebles y Objetos/Objetos Muebles y Objetos.yy"
-    },
-    {
-      "name": "Sprites Muebles y Objetos",
-      "order": 8,
-      "path": "folders/Muebles y Objetos/Sprites Muebles y Objetos.yy"
-    },
-    {
-      "name": "Puertas",
-      "order": 13,
-      "path": "folders/Puertas.yy"
-    },
-    {
-      "name": "Tiles y Escenario",
-      "order": 10,
-      "path": "folders/Tiles y Escenario.yy"
-    }
+  "FolderOrderSettings":[
+    {"name":"Alan","order":8,"path":"folders/Alan.yy",},
+    {"name":"Idle","order":1,"path":"folders/Alan/Idle.yy",},
+    {"name":"Muebles y Objetos","order":9,"path":"folders/Muebles y Objetos.yy",},
+    {"name":"Objetos Muebles y Objetos","order":9,"path":"folders/Muebles y Objetos/Objetos Muebles y Objetos.yy",},
+    {"name":"Sprites Muebles y Objetos","order":8,"path":"folders/Muebles y Objetos/Sprites Muebles y Objetos.yy",},
+    {"name":"Puertas","order":13,"path":"folders/Puertas.yy",},
+    {"name":"Tiles y Escenario","order":10,"path":"folders/Tiles y Escenario.yy",},
   ],
-  "ResourceOrderSettings": [
-    {
-      "name": "obj_alan",
-      "order": 3,
-      "path": "objects/obj_alan/obj_alan.yy"
-    },
-    {
-      "name": "obj_archivador_alan",
-      "order": 2,
-      "path": "objects/obj_archivador_alan/obj_archivador_alan.yy"
-    },
-    {
-      "name": "obj_cajas_alan",
-      "order": 6,
-      "path": "objects/obj_cajas_alan/obj_cajas_alan.yy"
-    },
-    {
-      "name": "obj_cajon_llave",
-      "order": 8,
-      "path": "objects/obj_cajon_llave/obj_cajon_llave.yy"
-    },
-    {
-      "name": "obj_escritorio_alan",
-      "order": 7,
-      "path": "objects/obj_escritorio_alan/obj_escritorio_alan.yy"
-    },
-    {
-      "name": "obj_estanteria_alan",
-      "order": 3,
-      "path": "objects/obj_estanteria_alan/obj_estanteria_alan.yy"
-    },
-    {
-      "name": "obj_gestor_partida",
-      "order": 14,
-      "path": "objects/obj_gestor_partida/obj_gestor_partida.yy"
-    },
-    {
-      "name": "obj_pared",
-      "order": 4,
-      "path": "objects/obj_pared/obj_pared.yy"
-    },
-    {
-      "name": "obj_planta_alan",
-      "order": 5,
-      "path": "objects/obj_planta_alan/obj_planta_alan.yy"
-    },
-    {
-      "name": "obj_popup_objeto",
-      "order": 17,
-      "path": "objects/obj_popup_objeto/obj_popup_objeto.yy"
-    },
-    {
-      "name": "obj_puerta_alan",
-      "order": 4,
-      "path": "objects/obj_puerta_alan/obj_puerta_alan.yy"
-    },
-    {
-      "name": "obj_puerta_llave",
-      "order": 9,
-      "path": "objects/obj_puerta_llave/obj_puerta_llave.yy"
-    },
-    {
-      "name": "obj_silla_alan",
-      "order": 1,
-      "path": "objects/obj_silla_alan/obj_silla_alan.yy"
-    },
-    {
-      "name": "scr_generar_hackeo",
-      "order": 16,
-      "path": "scripts/scr_generar_hackeo/scr_generar_hackeo.yy"
-    },
-    {
-      "name": "spr_alan_hitbox",
-      "order": 2,
-      "path": "sprites/spr_alan_hitbox/spr_alan_hitbox.yy"
-    },
-    {
-      "name": "spr_alan_idle_down",
-      "order": 1,
-      "path": "sprites/spr_alan_idle_down/spr_alan_idle_down.yy"
-    },
-    {
-      "name": "spr_alan_idle_left",
-      "order": 3,
-      "path": "sprites/spr_alan_idle_left/spr_alan_idle_left.yy"
-    },
-    {
-      "name": "spr_alan_idle_up",
-      "order": 2,
-      "path": "sprites/spr_alan_idle_up/spr_alan_idle_up.yy"
-    },
-    {
-      "name": "spr_alan_walk_left",
-      "order": 2,
-      "path": "sprites/spr_alan_walk_left/spr_alan_walk_left.yy"
-    },
-    {
-      "name": "spr_alan_walk_right",
-      "order": 3,
-      "path": "sprites/spr_alan_walk_right/spr_alan_walk_right.yy"
-    },
-    {
-      "name": "spr_alan_walk_up",
-      "order": 1,
-      "path": "sprites/spr_alan_walk_up/spr_alan_walk_up.yy"
-    },
-    {
-      "name": "spr_alan",
-      "order": 1,
-      "path": "sprites/spr_alan/spr_alan.yy"
-    },
-    {
-      "name": "spr_cajas_alan",
-      "order": 1,
-      "path": "sprites/spr_cajas_alan/spr_cajas_alan.yy"
-    },
-    {
-      "name": "spr_escritorio_alan",
-      "order": 2,
-      "path": "sprites/spr_escritorio_alan/spr_escritorio_alan.yy"
-    },
-    {
-      "name": "spr_estanteria_alan",
-      "order": 3,
-      "path": "sprites/spr_estanteria_alan/spr_estanteria_alan.yy"
-    },
-    {
-      "name": "spr_llave_archivo",
-      "order": 8,
-      "path": "sprites/spr_llave_archivo/spr_llave_archivo.yy"
-    },
-    {
-      "name": "spr_pared",
-      "order": 2,
-      "path": "sprites/spr_pared/spr_pared.yy"
-    },
-    {
-      "name": "spr_pc_alan",
-      "order": 4,
-      "path": "sprites/spr_pc_alan/spr_pc_alan.yy"
-    },
-    {
-      "name": "spr_planta_alan",
-      "order": 5,
-      "path": "sprites/spr_planta_alan/spr_planta_alan.yy"
-    },
-    {
-      "name": "spr_puerta_alan",
-      "order": 6,
-      "path": "sprites/spr_puerta_alan/spr_puerta_alan.yy"
-    },
-    {
-      "name": "spr_silla_alan",
-      "order": 7,
-      "path": "sprites/spr_silla_alan/spr_silla_alan.yy"
-    },
-    {
-      "name": "spr_suelo",
-      "order": 3,
-      "path": "sprites/spr_suelo/spr_suelo.yy"
-    },
-    {
-      "name": "spr_tile_pared_oficina",
-      "order": 2,
-      "path": "sprites/spr_tile_pared_oficina/spr_tile_pared_oficina.yy"
-    },
-    {
-      "name": "spr_tile_suelo_agrietado",
-      "order": 1,
-      "path": "sprites/spr_tile_suelo_agrietado/spr_tile_suelo_agrietado.yy"
-    },
-    {
-      "name": "spr_tiles_pared",
-      "order": 5,
-      "path": "sprites/spr_tiles_pared/spr_tiles_pared.yy"
-    },
-    {
-      "name": "spr_tiles_suelo_oficina",
-      "order": 3,
-      "path": "sprites/spr_tiles_suelo_oficina/spr_tiles_suelo_oficina.yy"
-    },
-    {
-      "name": "Sprite26",
-      "order": 15,
-      "path": "sprites/Sprite26/Sprite26.yy"
-    },
-    {
-      "name": "tls_pared_oficina",
-      "order": 12,
-      "path": "tilesets/tls_pared_oficina/tls_pared_oficina.yy"
-    },
-    {
-      "name": "tls_pared",
-      "order": 6,
-      "path": "tilesets/tls_pared/tls_pared.yy"
-    },
-    {
-      "name": "tls_suelo_1_oficina",
-      "order": 11,
-      "path": "tilesets/tls_suelo_1_oficina/tls_suelo_1_oficina.yy"
-    },
-    {
-      "name": "tls_suelo",
-      "order": 4,
-      "path": "tilesets/tls_suelo/tls_suelo.yy"
-    }
-  ]
+  "ResourceOrderSettings":[
+    {"name":"obj_alan","order":3,"path":"objects/obj_alan/obj_alan.yy",},
+    {"name":"obj_archivador_alan","order":2,"path":"objects/obj_archivador_alan/obj_archivador_alan.yy",},
+    {"name":"obj_cajas_alan","order":6,"path":"objects/obj_cajas_alan/obj_cajas_alan.yy",},
+    {"name":"obj_cajon_llave","order":8,"path":"objects/obj_cajon_llave/obj_cajon_llave.yy",},
+    {"name":"obj_escritorio_alan","order":7,"path":"objects/obj_escritorio_alan/obj_escritorio_alan.yy",},
+    {"name":"obj_estanteria_alan","order":3,"path":"objects/obj_estanteria_alan/obj_estanteria_alan.yy",},
+    {"name":"obj_gestor_partida","order":14,"path":"objects/obj_gestor_partida/obj_gestor_partida.yy",},
+    {"name":"obj_pared","order":4,"path":"objects/obj_pared/obj_pared.yy",},
+    {"name":"obj_planta_alan","order":5,"path":"objects/obj_planta_alan/obj_planta_alan.yy",},
+    {"name":"obj_popup_objeto","order":17,"path":"objects/obj_popup_objeto/obj_popup_objeto.yy",},
+    {"name":"obj_puerta_alan","order":4,"path":"objects/obj_puerta_alan/obj_puerta_alan.yy",},
+    {"name":"obj_puerta_llave","order":9,"path":"objects/obj_puerta_llave/obj_puerta_llave.yy",},
+    {"name":"obj_silla_alan","order":1,"path":"objects/obj_silla_alan/obj_silla_alan.yy",},
+    {"name":"scr_generar_hackeo","order":16,"path":"scripts/scr_generar_hackeo/scr_generar_hackeo.yy",},
+    {"name":"spr_alan_hitbox","order":2,"path":"sprites/spr_alan_hitbox/spr_alan_hitbox.yy",},
+    {"name":"spr_alan_idle_down","order":1,"path":"sprites/spr_alan_idle_down/spr_alan_idle_down.yy",},
+    {"name":"spr_alan_idle_left","order":3,"path":"sprites/spr_alan_idle_left/spr_alan_idle_left.yy",},
+    {"name":"spr_alan_idle_up","order":2,"path":"sprites/spr_alan_idle_up/spr_alan_idle_up.yy",},
+    {"name":"spr_alan_walk_left","order":2,"path":"sprites/spr_alan_walk_left/spr_alan_walk_left.yy",},
+    {"name":"spr_alan_walk_right","order":3,"path":"sprites/spr_alan_walk_right/spr_alan_walk_right.yy",},
+    {"name":"spr_alan_walk_up","order":1,"path":"sprites/spr_alan_walk_up/spr_alan_walk_up.yy",},
+    {"name":"spr_alan","order":1,"path":"sprites/spr_alan/spr_alan.yy",},
+    {"name":"spr_cajas_alan","order":1,"path":"sprites/spr_cajas_alan/spr_cajas_alan.yy",},
+    {"name":"spr_escritorio_alan","order":2,"path":"sprites/spr_escritorio_alan/spr_escritorio_alan.yy",},
+    {"name":"spr_estanteria_alan","order":3,"path":"sprites/spr_estanteria_alan/spr_estanteria_alan.yy",},
+    {"name":"spr_llave_archivo","order":8,"path":"sprites/spr_llave_archivo/spr_llave_archivo.yy",},
+    {"name":"spr_pared","order":2,"path":"sprites/spr_pared/spr_pared.yy",},
+    {"name":"spr_pc_alan","order":4,"path":"sprites/spr_pc_alan/spr_pc_alan.yy",},
+    {"name":"spr_planta_alan","order":5,"path":"sprites/spr_planta_alan/spr_planta_alan.yy",},
+    {"name":"spr_puerta_alan","order":6,"path":"sprites/spr_puerta_alan/spr_puerta_alan.yy",},
+    {"name":"spr_silla_alan","order":7,"path":"sprites/spr_silla_alan/spr_silla_alan.yy",},
+    {"name":"spr_suelo","order":3,"path":"sprites/spr_suelo/spr_suelo.yy",},
+    {"name":"spr_tile_pared_oficina","order":2,"path":"sprites/spr_tile_pared_oficina/spr_tile_pared_oficina.yy",},
+    {"name":"spr_tile_suelo_agrietado","order":1,"path":"sprites/spr_tile_suelo_agrietado/spr_tile_suelo_agrietado.yy",},
+    {"name":"spr_tiles_pared","order":5,"path":"sprites/spr_tiles_pared/spr_tiles_pared.yy",},
+    {"name":"spr_tiles_suelo_oficina","order":3,"path":"sprites/spr_tiles_suelo_oficina/spr_tiles_suelo_oficina.yy",},
+    {"name":"Sprite26","order":15,"path":"sprites/Sprite26/Sprite26.yy",},
+    {"name":"tls_pared_oficina","order":12,"path":"tilesets/tls_pared_oficina/tls_pared_oficina.yy",},
+    {"name":"tls_pared","order":6,"path":"tilesets/tls_pared/tls_pared.yy",},
+    {"name":"tls_suelo_1_oficina","order":11,"path":"tilesets/tls_suelo_1_oficina/tls_suelo_1_oficina.yy",},
+    {"name":"tls_suelo","order":4,"path":"tilesets/tls_suelo/tls_suelo.yy",},
+  ],
 }

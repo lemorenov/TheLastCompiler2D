@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10726,
+      "comprobaciones": 10727,
       "errores": [],
       "recursos": 290
     },
@@ -233,10 +233,12 @@
     "ok": true,
     "result": {
       "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
-      "passed": 24,
+      "passed": 27,
       "pruebas": [
         "rm_p5: 511 queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p5: 25 zonas, 48 elementos, 7 enemigos",
+        "rm_p5: 515 queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_p5: 535 queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_p5: 25 zonas, 44 elementos, 7 enemigos",
         "rm_p5_s1: 1 zonas, 7 elementos, 0 enemigos",
         "rm_direccion: 4 zonas, 12 elementos, 0 enemigos",
         "rm_p4: 409 queda cerrada hasta conseguir su llave en un piso posterior",
@@ -258,6 +260,7 @@
         "6 salidas con requisito, todos obtenibles en la campa\u00f1a",
         "20 figuras Momo en el mapa v2 (momo_01 a momo_20)",
         "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)",
+        "fase 4: sangre solo en escenas, paleta por piso, P5 sin energia y salas atrancadas vacias",
         "luces v2: pilotos rojos en los pasillos de P2, l\u00e1mpara c\u00e1lida en las salas seguras y spr_luz"
       ],
       "errores": []
@@ -275,7 +278,7 @@
       "passed": 12,
       "pruebas": [
         "38 fotogramas deterministas y registrados",
-        "rm_p5: 304 decorados (25 de escena), 3 luces",
+        "rm_p5: 307 decorados (28 de escena), 2 luces",
         "rm_p5_s1: 1 decorados (0 de escena), 2 luces",
         "rm_direccion: 44 decorados (6 de escena), 6 luces",
         "rm_p4: 296 decorados (19 de escena), 9 luces",
