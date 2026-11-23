@@ -4,7 +4,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 // Variante: GameMaker devuelve pointer_null (simulado con un Symbol) por cada null de JSON.
 const POINTER_NULL=Symbol('pointer_null');
 let files=new Map(),handles=new Map(),hid=1,failRename=false;
-const c={global:{},variable_global_exists:k=>Object.hasOwn(c.global,k),noone:-4,rm_security:10,rm_inicio:11,rm_oficina_alan:12,rm_pasillo:13,rm_recepcion:14,obj_alan:1,
+const c={global:{},variable_global_exists:k=>Object.hasOwn(c.global,k),noone:-4,rm_p5_s1:10,rm_inicio:11,rm_p4:12,rm_p5:13,rm_p4_s2:14,obj_alan:1,
  array_create:(n,v)=>Array(n).fill(v),is_undefined:v=>v===undefined,is_ptr:v=>typeof v==='symbol',is_struct:v=>v!==null&&typeof v==='object'&&!Array.isArray(v),is_array:Array.isArray,
  is_nan:Number.isNaN,is_infinity:v=>v===Infinity||v===-Infinity,is_real:v=>typeof v==='number',is_bool:v=>typeof v==='boolean',is_string:v=>typeof v==='string',array_length:v=>v.length,
  variable_struct_exists:(v,k)=>Object.hasOwn(v,k),variable_struct_get:(v,k)=>v[k],variable_struct_set:(v,k,x)=>v[k]=x,variable_struct_get_names:Object.keys,
@@ -21,6 +21,8 @@ const c={global:{},variable_global_exists:k=>Object.hasOwn(c.global,k),noone:-4,
  tlc_snapshot_enemies:()=>{},tlc_init:()=>{}
 };
 c.tlc_sonido=()=>{};
+// v1.1: sin rooms antiguas; las salas seguras del mapa v2 son el refugio (rm_p5_s1=10, rm_p4_s2=14).
+Object.assign(c,{tlc_mapa_get:n=>(n==='rm_p5_s1'||n==='rm_p4_s2')?{piso:n==='rm_p5_s1'?'P5':'P4',segura:true}:undefined,tlc_mapa_segura:()=>c.room===10||c.room===14,tlc_sala_guardado_valida:n=>n==='rm_p5_s1'||n==='rm_p4_s2',tlc_mapa_es_nombre:n=>['rm_p5','rm_p5_s1','rm_p4','rm_p4_s2','rm_sotano'].includes(n)});
 vm.createContext(c);require('./mapa_mocks.cjs')(c);require('./f2_harness.cjs')(c);
 for(const file of ['scr_tlc_supervivencia','scr_tlc_guardado','scr_tlc_perfil','scr_tlc_audio'])vm.runInContext(fs.readFileSync('work/scripts/'+file+'/'+file+'.gml','utf8').replace(/\bmod\b/g,'%'),c,{filename:file+'.gml'});
 let tests=[];function test(name,fn){fn();tests.push(name);}
@@ -32,7 +34,7 @@ test('P0-1: mochila vacia por completo tambien se guarda y carga',()=>{reset();a
 test('P0-1: la normalizacion no acepta basura en la mochila',()=>{const d={super:{inv:[POINTER_NULL,'texto',{item:'balas',n:1}]}};c.tlc_save_normalizar(d);assert.strictEqual(d.super.inv[0],undefined);assert.equal(d.super.inv[1],'texto');c.tlc_save_normalizar(undefined);c.tlc_save_normalizar({super:5});});
 test('P1-2: Room Start da margen solo si hay jugador',()=>{const s=read('objects/obj_gestor_partida/Other_4.gml');assert(/if\(instance_exists\(_alan\)\)global\.invulnerable=45;/.test(s));assert(s.indexOf('var _alan=')<s.indexOf('global.invulnerable=45'));});
 test('P1-3: N tras morir conserva la dificultad',()=>{const hud=read('scripts/scr_tlc_hud/scr_tlc_hud.gml');const g={global:{menu:'juego',muerto:true,super:{dificultad:3}},ord:s=>s.charCodeAt(0),keyboard_check_pressed:k=>k===78,tlc_ranuras_input:()=>false,tlc_cargar:()=>false,tlc_ranuras_actualizar:()=>{},room_goto:()=>{}};g.tlc_nueva_partida=()=>{g.global.super={dificultad:1};g.global.muerto=false;};vm.createContext(g);vm.runInContext(hud.split(' mod ').join(' % '),g);assert(g.tlc_panel_input());assert.equal(g.global.super.dificultad,3);});
-test('Textos de acceso senalan el lugar correcto',()=>{const m=read('scripts/scr_tlc_mundo/scr_tlc_mundo.gml');assert(!m.includes('tras la puerta del laboratorio'));assert(!m.includes('llave del archivo de recepcion'));assert(!m.includes('tarjeta de P4'));assert(m.includes('Esta en cuarentena'));assert(m.includes('Esta en vigilancia'));});
+test('Textos de acceso senalan el lugar correcto',()=>{const m=read('scripts/scr_tlc_mundo/scr_tlc_mundo.gml');assert(!m.includes('tras la puerta del laboratorio'));assert(!m.includes('llave del archivo de recepcion'));assert(!m.includes('tarjeta de P4'));const d=read('scripts/scr_tlc_diario/scr_tlc_diario.gml');assert(d.includes('unidad de cuarentena 215'));assert(d.includes('Vigilancia 109'));});   // v1.1: las pistas del mapa v2 estan en el diario
 test('Menu Extras: ninguna linea a menos de 20 px de otra',()=>{const g=read('scripts/scr_tlc_titulo/scr_tlc_titulo.gml');const block=g.slice(g.indexOf('function tlc_menu_extras_draw'),g.indexOf('function tlc_menu_creditos_draw'));
  // 0.66: tres tarjetas (base + _i*paso, con lineas en _y+a) y lineas fijas draw_text(40,y).
  const [,base,paso]=block.match(/var _y=(\d+)\+_i\*(\d+)/).map(Number);const offs=[...block.matchAll(/draw_text(?:_transformed)?\(56,_y\+(\d+),/g)].map(m=>+m[1]);

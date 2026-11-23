@@ -108,10 +108,6 @@ function tlc_extras_desbloqueados() {
 function tlc_armadura_activa() {
     return variable_global_exists("perfil") && global.perfil.armadura;
 }
-function tlc_momo_spawn() {
- var _i=tlc_f2_room_index(room_get_name(room));if(_i<0)return;
- var _p=tlc_f2_momos()[_i];tlc_spawn_element(tlc_momo_id(_i+1),"pickup",_p[0],_p[1],"Recoger figura Momo","momo");
-}
 
 function tlc_traje_dibujar(_a) {
     if(global.perfil.traje!="elegante")return;

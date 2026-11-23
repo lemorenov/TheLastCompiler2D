@@ -11,7 +11,7 @@ var _sx=_gw/camera_get_view_width(_cam),_sy=_gh/camera_get_view_height(_cam);
 var _ox=_a.x,_oy=_a.y-8,_ax=(_ox-_cx)*_sx,_ay=(_oy-_cy)*_sy;
 if(!surface_set_target(sombra))exit;
 // 0.86: la oscuridad es verde azulada, no negra (ambiente de instalacion abandonada).
-draw_clear_alpha(make_color_rgb(2,12,12),tlc_mapa_activo()?global.mapa_actual.oscuridad:(room==rm_oficina_alan?0.32:0.72));
+draw_clear_alpha(make_color_rgb(2,12,12),tlc_mapa_activo()?global.mapa_actual.oscuridad:0.72);
 gpu_set_blendmode_ext(bm_zero,bm_inv_src_alpha);
 draw_set_color(c_white);
 // 0.86 / v1.1 (como la v2): circulo de luz tenue alrededor de Alan con el degradado spr_luz (se ve el suelo
@@ -20,7 +20,6 @@ gpu_set_texfilter(true);draw_set_alpha(1);
 tlc_luz_suave(_ax,_ay,96*_sx,82*_sy,c_white,0.9);
 tlc_luz_suave(_ax,_ay,28*_sx,28*_sy,c_white,0.6);
 gpu_set_texfilter(false);
-if(room==rm_security || room==rm_recepcion){draw_set_alpha(1);draw_rectangle(-_cx*_sx,-_cy*_sy,(192-_cx)*_sx,(room_height-_cy)*_sy,false);}
 tlc_mapa_luces(_cx,_cy,_sx,_sy);   // fluorescentes dañados del mapa v2
 if(global.super.linterna && global.super.luz && !global.oculto && (global.super.dificultad!=3 || global.super.bateria>0)) {
  var _alc=(variable_struct_exists(global.super,"linterna_plus") && global.super.linterna_plus)?272:208;

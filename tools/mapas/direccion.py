@@ -63,6 +63,8 @@ DIRECCION = {
         ('dir_disco_caja', 'pickup', 56, 168, 'Recoger disco de respaldo', 'disco', 1),
         ('dir_cura', 'pickup', 104, 296, 'Recoger botiquin', 'botiquin', 1),
         ('dir_balas_ak', 'pickup', 584, 120, 'Reclamar reserva AK x60', 'balas_ak', 60),
+        # v1.1: la figura Momo 10 la ponía el sistema de las rooms antiguas (tlc_momo_spawn); ahora es del mapa.
+        ('momo_10', 'pickup', 560, 288, 'Recoger figura Momo', 'momo', 1),
     ],
     'objetos': [],
     'enemigos': [],

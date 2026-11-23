@@ -6,9 +6,7 @@ function tlc_etapa() {
     if(tlc_llave("pase_recepcion"))return 4;
     if(tlc_llave("fusible_p2"))return 3;
     if(tlc_llave("tarjeta_p3"))return 2;
-    if((variable_struct_exists(global.visitados,"rm_escaleras") && global.visitados.rm_escaleras)
-       || (variable_struct_exists(global.visitados,"rm_infraestructura") && global.visitados.rm_infraestructura)
-       || (variable_struct_exists(global.visitados,"rm_p4") && global.visitados.rm_p4))return 1;
+    if(variable_struct_exists(global.visitados,"rm_p4") && global.visitados.rm_p4)return 1;
     return 0;
 }
 function tlc_objetivo() {
@@ -20,16 +18,9 @@ function tlc_objetivo() {
 }
 function tlc_ruta_objetivo(_destino) {
     var _actual=room_get_name(room);
-    if(tlc_f2_extra(_actual))return "Explora esta sala. La salida inferior izquierda vuelve al sector principal.";
-    if(_destino=="rm_hemeroteca" && _actual=="rm_datos")return "La puerta de hemeroteca esta al norte del ala este; requiere llave del almacen P4.";
-    if(_destino=="rm_cuarentena" && _actual=="rm_laboratorio")return "Entra a enfermeria por el norte del ala este y busca la llave de cuarentena.";
-    if(_destino=="rm_vigilancia" && _actual=="rm_recepcion")return "Entra a vigilancia por el norte del ala este. Llave: archivo de proyectos 523 de P5.";
-
     if(_actual==_destino)return "Estas en el sector del objetivo.";
     switch(_actual) {
-        case "rm_oficina_alan":return "Hackea la puerta central y usa la salida sur hacia Security.";
         case "rm_p5":
-            if(_destino=="rm_vigilancia" && !tlc_llave("llave_vigilancia"))return "La llave de vigilancia esta en el archivo de proyectos 523 (pasillo norte, ala este). Se abre con la llave del archivo.";
             if(!global.super.linterna || !global.super.cuchillo)return "Revisa los tres cajones de tu oficina 501 (E). Cada uno pide un diagnostico distinto.";
             return "Guardado y baul: sala segura 518 (pasillo sur). Escalera de servicio 524: al sur, junto a la terraza.";
         case "rm_p5_s1":return "Sal al pasillo sur. La escalera de servicio 524 esta al fondo del ala este.";
@@ -54,21 +45,6 @@ function tlc_ruta_objetivo(_destino) {
         case "rm_p3":
             if(!tlc_llave("fusible_p2"))return "Hemeroteca 306: pasillo norte. Se abre con la llave de hemeroteca del almacen 404 de P4.";
             return "Con el fusible, baja a P2 por la escalera de servicio 524 (sur).";
-        case "rm_security":return "Recoge equipo y guarda. Sal por el extremo inferior derecho al pasillo.";
-        case "rm_pasillo":return "Cruza el pasillo hasta la escalera del extremo inferior derecho.";
-        case "rm_escaleras":
-            if(_destino=="rm_infraestructura")return "Usa el acceso P4 de la esquina inferior derecha.";
-            if(_destino=="rm_datos" || _destino=="rm_hemeroteca")return "Usa el lector P3 de la esquina superior derecha.";
-            return "Usa el acceso P2 de la esquina inferior izquierda; de alli baja a P1.";
-        case "rm_infraestructura":
-        case "rm_datos":return "Vuelve a las escaleras por la salida inferior izquierda.";
-        case "rm_laboratorio":
-            if(_destino=="rm_recepcion" || _destino=="rm_parqueadero")return "Baja a P1 por la salida inferior derecha del laboratorio.";
-            return "Regresa a las escaleras por la salida inferior izquierda.";
-        case "rm_recepcion":
-            if(_destino=="rm_parqueadero")return "Guarda en el refugio oeste; sal al parqueadero por el sureste.";
-            return "Sube a P2 por la salida inferior izquierda.";
-        case "rm_parqueadero":return "Regresa a P1 por la salida inferior izquierda.";
         case "rm_direccion":return "El despacho es opcional. La puerta doble del recibidor vuelve a la antesala de direccion de P5.";
     }
     return "Consulta el plano con M durante la exploracion.";
@@ -99,7 +75,7 @@ function tlc_diario_input() {
 }
 function tlc_objetivo_hud() {
     if(global.panel!="" || global.ui_owner!=noone || global.muerto || global.popup_objeto_activo || global.oculto)return;
-    if(((room==rm_parqueadero || room==rm_sotano) && tlc_llave("combate_leo") && !tlc_leo_derrotado())
+    if((room==rm_sotano && tlc_llave("combate_leo") && !tlc_leo_derrotado())
        || (room==rm_direccion && tlc_llave("combate_director") && !tlc_director_derrotado()))return;
     if(!variable_global_exists("objetivo_reloj") || global.objetivo_reloj<=0)return;
     var _o=tlc_objetivo(),_a=min(1,global.objetivo_reloj/60)*min(1,(361-global.objetivo_reloj)/30);
@@ -200,11 +176,6 @@ function tlc_resumen_final() {
         "Figuras Momo: "+string(tlc_momo_total())+" / 20   |   Notas de profesores: "+string(tlc_profesores_leidos())+" / 14",
         "Director: "+(tlc_director_derrotado()?"derrotado":"sin enfrentar")+"   |   Recuerdo de Leo: "+(tlc_llave("credencial_leo")?"recogido":"no recogido")
     ];
-}
-
-function tlc_momo_sector(_sector) {
- var _i=tlc_f2_room_index(_sector);if(_i<0)return {recogidos:0,total:0};
- var _k=tlc_momo_id(_i+1);return {recogidos:variable_struct_exists(global.recogidos,_k) && variable_struct_get(global.recogidos,_k)?1:0,total:1};
 }
 
 function tlc_nota_texto(_clave) {

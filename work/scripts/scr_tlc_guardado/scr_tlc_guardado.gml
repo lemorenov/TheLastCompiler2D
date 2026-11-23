@@ -39,8 +39,7 @@ function tlc_save_valid(_d) {
     try {
         // Version 4: mapa v2, baul y zonas visitadas. Las partidas 0.57.x no son compatibles.
         if(!is_struct(_d) || !is_real(_d.version) || _d.version!=4 || !is_string(_d.room) || !tlc_sala_guardado_valida(_d.room))return false;
-        if(_d.room=="rm_security" || _d.room=="rm_recepcion") {if(!tlc_num(_d.x,24,176) || !tlc_num(_d.y,32,320))return false;}
-        else {var _tam=tlc_mapa_tam(_d.room);if(!tlc_num(_d.x,8,_tam[0]-8) || !tlc_num(_d.y,21,_tam[1]-1))return false;}
+        var _tam=tlc_mapa_tam(_d.room);if(!tlc_num(_d.x,8,_tam[0]-8) || !tlc_num(_d.y,21,_tam[1]-1))return false;
         var _s=_d.super;
         if(!is_struct(_s) || _s.maxima!=100 || !tlc_num(_s.vida,1,100)
             || !tlc_num(_s.bateria,0,100) || !tlc_num(_s.cargador,0,8)
@@ -114,8 +113,8 @@ function tlc_save_valid(_d) {
             if(!is_struct(_v)||!is_string(_v.room)||!tlc_num(_v.vida,0,_keys[_i]=="director_boss"?600:(_keys[_i]=="leo_boss"?400:100)))return false;
             var _te=tlc_mapa_tam(_v.room);if(!tlc_num(_v.x,16,_te[0]-16)||!tlc_num(_v.y,24,_te[1]-16))return false;
             if(_keys[_i]=="director_boss" && _v.room!="rm_direccion")return false;
-            if(_keys[_i]=="leo_boss" && _v.room!="rm_parqueadero" && _v.room!="rm_sotano")return false;
-            if(!tlc_f2_extra(_v.room) && _v.room!="rm_security" && _v.room!="rm_pasillo" && _v.room!="rm_infraestructura" && _v.room!="rm_datos" && _v.room!="rm_laboratorio" && _v.room!="rm_recepcion" && _v.room!="rm_parqueadero" && _v.room!="rm_direccion" && !tlc_mapa_es_nombre(_v.room))return false;
+            if(_keys[_i]=="leo_boss" && _v.room!="rm_sotano")return false;
+            if(_v.room!="rm_direccion" && !tlc_mapa_es_nombre(_v.room))return false;   // v1.1: solo salas del mapa v2
         }
         if(floor(_d.ultimo)!=_d.ultimo)return false;
         if(!tlc_num(_d.ultimo,-1,17))return false;
@@ -247,7 +246,7 @@ function tlc_ranura_info(_slot) {
             detalle:_existe?"Archivo incompatible o danado; no se puede cargar.":"Sin partida guardada.",cargable:false};
     }
     var _dificultades=["Facil","Normal","Dificil","Profesional"];
-    var _lugar=_d.room=="rm_recepcion"?"Recepcion / P1":(_d.room=="rm_security"?"Security / P5":"Sala segura / "+tlc_mapa_get(_d.room).piso);
+    var _lugar="Sala segura / "+tlc_mapa_get(_d.room).piso;
     var _fecha="Sin fecha (partida anterior)";
     if(variable_struct_exists(_d,"fecha") && is_string(_d.fecha)) {
         _fecha=string_copy(_d.fecha,1,38);

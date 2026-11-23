@@ -4,7 +4,7 @@ R=Path(__file__).resolve().parents[1]
 reports=[]
 # Superseded modular-art assertions are not applicable to the 0.50 visual rollback.
 excluded={'test_cast054.cjs','test_coherence055.cjs','test_idle053.cjs','test_rig.cjs'}
-commands=[[sys.executable,'tools/validate_project.py','work'],[sys.executable,'tools/test_expansion.py'],[sys.executable,'tools/test_sector.py'],[sys.executable,'tools/test_audio_headers.py'],[sys.executable,'tools/test_audio_assets.py'],[sys.executable,'tools/test_mapa_v2.py'],[sys.executable,'tools/test_decoracion.py'],[sys.executable,'tools/test_limpieza.py'],[sys.executable,'tools/test_alan2.py'],[sys.executable,'tools/test_armas_v2.py']]+[['node',str(p.relative_to(R))] for p in sorted((R/'tools').glob('test_*.cjs')) if p.name not in excluded]
+commands=[[sys.executable,'tools/validate_project.py','work'],[sys.executable,'tools/test_expansion.py'],[sys.executable,'tools/test_audio_headers.py'],[sys.executable,'tools/test_audio_assets.py'],[sys.executable,'tools/test_mapa_v2.py'],[sys.executable,'tools/test_decoracion.py'],[sys.executable,'tools/test_limpieza.py'],[sys.executable,'tools/test_alan2.py'],[sys.executable,'tools/test_armas_v2.py']]+[['node',str(p.relative_to(R))] for p in sorted((R/'tools').glob('test_*.cjs')) if p.name not in excluded]
 # Old 0.54 registration metrics do not describe restored 0.50 assets.
 for cmd in commands:
  r=subprocess.run(cmd,cwd=R,text=True,capture_output=True)

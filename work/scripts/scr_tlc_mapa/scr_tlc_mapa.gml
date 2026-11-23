@@ -24,9 +24,8 @@ function tlc_mapa_activo() {
 function tlc_mapa_segura() {
     return tlc_mapa_activo() && global.mapa_actual.segura;
 }
-/// Rooms donde se puede guardar: refugios antiguos y salas seguras del mapa nuevo.
+/// Rooms donde se puede guardar: las salas seguras del mapa v2.
 function tlc_sala_guardado_valida(_nombre) {
-    if(_nombre=="rm_security" || _nombre=="rm_recepcion")return true;
     var _d=tlc_mapa_get(_nombre);
     return !is_undefined(_d) && _d.segura;
 }

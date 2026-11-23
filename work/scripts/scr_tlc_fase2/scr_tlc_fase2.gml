@@ -1,15 +1,11 @@
-function tlc_f2_rooms() {return ["rm_oficina_alan", "rm_security", "rm_pasillo", "rm_escaleras", "rm_infraestructura", "rm_datos", "rm_laboratorio", "rm_recepcion", "rm_parqueadero", "rm_direccion", "rm_cafeteria", "rm_vestuarios", "rm_mantenimiento", "rm_almacen", "rm_hemeroteca", "rm_reuniones", "rm_enfermeria", "rm_cuarentena", "rm_pruebas", "rm_vigilancia"];}
-function tlc_f2_labels() {return ["Oficina P5", "Security P5", "Pasillo P5", "Escaleras", "Infraestructura P4", "Datos P3", "Laboratorio P2", "Recepcion P1", "Parqueadero", "Direccion", "Cafeteria", "Vestuarios", "Mantenimiento", "Almacen", "Hemeroteca", "Sala de reuniones", "Enfermeria", "Cuarentena", "Sala de pruebas", "Vigilancia"];}
-function tlc_f2_room_index(_name) { var _r=tlc_f2_rooms();for(var _i=0;_i<array_length(_r);_i++)if(_r[_i]==_name)return _i;return -1;}
-function tlc_f2_extra(_name) {return tlc_f2_room_index(_name)>=10;}
-function tlc_f2_edges() {return [["rm_pasillo", "rm_cafeteria", 80, 80, ""], ["rm_cafeteria", "rm_vestuarios", 560, 288, "llave_vestuarios"], ["rm_infraestructura", "rm_mantenimiento", 240, 80, ""], ["rm_mantenimiento", "rm_almacen", 560, 288, "llave_almacen"], ["rm_datos", "rm_hemeroteca", 560, 80, "llave_hemeroteca"], ["rm_oficina_alan", "rm_reuniones", 560, 272, ""], ["rm_laboratorio", "rm_enfermeria", 560, 80, ""], ["rm_enfermeria", "rm_cuarentena", 560, 288, "llave_cuarentena"], ["rm_cuarentena", "rm_pruebas", 560, 288, "llave_pruebas"], ["rm_recepcion", "rm_vigilancia", 560, 80, "llave_vigilancia"]];}
-function tlc_f2_momos() {return [[64, 208], [144, 272], [560, 112], [112, 112], [592, 304], [240, 240], [592, 112], [592, 304], [336, 176], [560, 288], [592, 112], [464, 112], [416, 288], [592, 256], [560, 112], [128, 112], [560, 160], [224, 272], [560, 240], [560, 112]];}
-function tlc_f2_keys() {return [["rm_cafeteria", "llave_vestuarios", 560, 176, "Llave de vestuarios"], ["rm_mantenimiento", "llave_almacen", 480, 176, "Llave del almacen"], ["rm_almacen", "llave_hemeroteca", 592, 80, "Llave de hemeroteca"], ["rm_enfermeria", "llave_cuarentena", 352, 272, "Llave de cuarentena"], ["rm_cuarentena", "llave_pruebas", 560, 176, "Llave de pruebas"], ["rm_p5", "llave_vigilancia", 1912, 392, "Llave de vigilancia"]];}
+// v1.1: las 21 rooms antiguas y sus enlaces (tlc_f2_rooms, tlc_f2_edges...) se quitaron. Queda lo que vive en el mapa v2:
+// la llave de vigilancia (P5) y los seis expedientes secretos.
+function tlc_f2_keys() {return [["rm_p5", "llave_vigilancia", 1912, 392, "Llave de vigilancia"]];}
 function tlc_f2_secrets() {return [["rm_p5", 136, 536, "BATTLE CITY", "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."], ["rm_p4", 1944, 552, "HELLO WORLD", "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."], ["rm_p3", 1912, 392, "EL ULTIMO COMPILADOR", "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."], ["rm_p5", 520, 184, "LEO Y EL CAFE", "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."], ["rm_p2", 1704, 72, "PROYECTO R.P.D.", "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."], ["rm_p1", 1672, 536, "SIETE MINUTOS", "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."]];}
 
 function tlc_f2_key_name(_key) {
  var _k=tlc_f2_keys();for(var _i=0;_i<array_length(_k);_i++)if(_k[_i][1]==_key)return _k[_i][4];
- switch(_key){case "fusible_p2":return "Fusible de emergencia";case "pase_recepcion":return "Pase de recepcion";case "tarjeta_p3":return "Tarjeta de mantenimiento";case "llave_parqueadero":return "Llave del parqueadero";
+ switch(_key){case "fusible_p2":return "Fusible de emergencia";case "pase_recepcion":return "Pase de recepcion";case "tarjeta_p3":return "Tarjeta de mantenimiento";
  case "llave_archivo":return "Llave del archivo";case "llave_punto_coma":return "Llave ;";case "llave_bloque":return "Llave { }";case "llave_numeral":return "Llave #";
  case "modulo_red":return "Modulo de nucleo RED";case "modulo_datos":return "Modulo de nucleo DATOS";case "modulo_logica":return "Modulo de nucleo LOGICA";
  case "monumento_activado":return "el Primer Compilador (faltan modulos)";
@@ -19,15 +15,11 @@ function tlc_f2_key_name(_key) {
 }
 function tlc_f2_key_hint(_key) {
  switch(_key) {
- case "llave_vestuarios":return "Abre los vestuarios desde la cafeteria de P5.";
- case "llave_almacen":return "Abre el almacen al fondo de mantenimiento, P4.";
  case "llave_hemeroteca":return "Abre la hemeroteca 306 de P3, en su pasillo norte. Alli esta el fusible.";
  case "llave_cuarentena":return "Abre la unidad de cuarentena 215 de P2, bajo la galeria del atrio. Alli esta el pase.";
- case "llave_pruebas":return "Abre la sala de pruebas desde cuarentena. Acceso opcional.";
  case "llave_vigilancia":return "Abre vigilancia desde el ala este de recepcion, P1.";
- case "fusible_p2":return "Instalalo en el acceso P2 de las escaleras de servicio.";
- case "pase_recepcion":return "Permite bajar a recepcion desde el laboratorio.";
- case "llave_parqueadero":return "Abre la salida al parqueadero desde recepcion.";
+ case "fusible_p2":return "Instalalo en la escalera de servicio 524 de P3 para bajar a P2.";
+ case "pase_recepcion":return "Permite bajar a P1 por la escalera de servicio 524 de P2.";
  case "modulo_red":case "modulo_datos":case "modulo_logica":return "Encaja en una de las tres ranuras del Primer Compilador, en el atrio de P1. Hacen falta los tres.";
  case "llave_numeral":return "Abre las puertas marcadas con #: almacen 404 de P4 y contabilidad 314 de P3, entre otras.";
  case "llave_punto_coma":return "Abre las puertas marcadas con ;: reuniones Lovelace 511 de P5 y vestuarios 409 de P4.";
@@ -35,7 +27,7 @@ function tlc_f2_key_hint(_key) {
  case "linterna":return "F: encender o apagar. Apunta con el raton. La luz revela lo oculto... y algunos infectados la siguen.";
  case "cuchillo":return "Clic izquierdo: ataque cuerpo a cuerpo. Hace poco ruido; no sirve contra grupos.";
  case "linterna_plus":return "Linterna tactica: el haz llega mas lejos y revela mejor lo oculto.";
- case "tarjeta_p3":return "Activa el lector P3 en las escaleras de servicio.";
+ case "tarjeta_p3":return "Activa el lector de la escalera de servicio 524 de P4 para bajar a P3.";
  case "libro_hackeos":return "Catorce profesores, una solucion para cada cerradura. Al hackear, la respuesta aparece en la terminal.";
  case "llaves_auto":return "Se las prestaste a Leo esta manana. Abren tu carro, en la plaza 17 del sotano.";
  case "credencial_leo":return "La credencial de Leo en LabGit. En la foto del primer dia, los dos sonrien.";
@@ -50,38 +42,11 @@ function tlc_f2_important(_item) {
  || string_pos("modulo_",_item)==1 || _item=="linterna_plus" || _item=="libro_hackeos" || _item=="llaves_auto" || _item=="credencial_leo" || _item=="pistola" || _item=="escopeta" || _item=="mp5" || _item=="magnum" || _item=="linterna";
 }
 function tlc_f2_spawn() {
- var _here=room_get_name(room),_e=tlc_f2_edges();
- for(var _i=0;_i<array_length(_e);_i++) {
-  var _v=_e[_i];
-  if(_here==_v[0]) {
-   var _o=tlc_spawn_element("f2_puerta_"+string(_i),"salida",_v[2],_v[3],tlc_f2_labels()[tlc_f2_room_index(_v[1])],"",1,_v[1],64,272);
-   _o.requiere=_v[4];
-  }
-  if(_here==_v[1])tlc_spawn_element("f2_retorno_"+string(_i),"salida",48,304,"Volver a "+tlc_f2_labels()[tlc_f2_room_index(_v[0])],"",1,_v[0],_v[2],_v[3]+16);
- }
+ var _here=room_get_name(room);
  var _k=tlc_f2_keys();
  for(var _i=0;_i<array_length(_k);_i++)if(_here==_k[_i][0])tlc_spawn_element("f2_"+_k[_i][1],"pickup",_k[_i][2],_k[_i][3],_k[_i][4],_k[_i][1]);
  var _s=tlc_f2_secrets();
  for(var _i=0;_i<array_length(_s);_i++)if(_here==_s[_i][0])tlc_spawn_element("f2_secreto_"+string(_i),"secreto",_s[_i][1],_s[_i][2],"Inspeccionar recuerdo oculto");
- if(room==rm_hemeroteca)tlc_spawn_element("p3_fusible","pickup",560,288,"Recoger fusible de emergencia","fusible_p2");
- if(room==rm_cuarentena)tlc_spawn_element("p2_pase","pickup",400,272,"Recoger pase de recepcion","pase_recepcion");
- if(room==rm_vigilancia)tlc_spawn_element("p1_llave","pickup",560,176,"Recoger llave del parqueadero","llave_parqueadero");
- if(room==rm_vestuarios)tlc_spawn_element("f2_cura_vest","pickup",352,272,"Vendas x2","cura",2);
- if(room==rm_almacen)tlc_spawn_element("f2_balas_alm","pickup",192,112,"Municion x16","balas",16);
- if(room==rm_enfermeria)tlc_spawn_element("f2_botiquin","pickup",240,176,"Botiquin","botiquin");
- if(room==rm_pruebas)tlc_spawn_element("f2_mag_ammo","pickup",464,288,"Municion Magnum x6","balas_magnum",6);
- // Unlockable return loops: only accessible after opening them from the far side.
- if(room==rm_vestuarios) {var _o=tlc_spawn_element("f2_atajo_vest","salida",96,272,"Desatrancar atajo a Security","",1,"rm_security",176,272);_o.atajo="atajo_vestuarios";}
- if(room==rm_security) {var _o=tlc_spawn_element("f2_atajo_sec","salida",176,288,"Atajo a vestuarios","",1,"rm_vestuarios",96,256);_o.requiere="atajo_vestuarios";}
- if(room==rm_vigilancia) {var _o=tlc_spawn_element("f2_atajo_vig","salida",96,272,"Desatrancar atajo a enfermeria","",1,"rm_enfermeria",96,272);_o.atajo="atajo_vigilancia";}
- if(room==rm_enfermeria) {var _o=tlc_spawn_element("f2_atajo_enf","salida",96,288,"Atajo a vigilancia","",1,"rm_vigilancia",96,256);_o.requiere="atajo_vigilancia";}
- // Every new sector has one manageable encounter; cafeteria/reuniones provide breathing room.
- if(room==rm_mantenimiento)tlc_spawn_enemy("f2_tecnico",560,240,416,144);
- if(room==rm_almacen)tlc_spawn_enemy("f2_almacen",336,272,336,80);
- if(room==rm_hemeroteca)tlc_spawn_enemy("f2_archivero",560,176,304,272);
- if(room==rm_cuarentena)tlc_spawn_enemy("f2_paciente",352,240,560,176);
- if(room==rm_pruebas)tlc_spawn_enemy("f2_prueba",400,112,464,288);
- if(room==rm_vigilancia)tlc_spawn_enemy("f2_guardia",560,256,352,144);
 }
 function tlc_f2_secret(_clave) {
  var _s=tlc_f2_secrets();
@@ -153,35 +118,8 @@ function tlc_f2_enemy_draw(_e) {
  draw_sprite_ext(_spr,_e.walk_moving?_e.walk_frame:1,_e.x+_ox,_e.y,1,1,0,_col,1);
 }
 
-function tlc_f2_blood() {
- var _index=tlc_f2_room_index(room_get_name(room));if(_index<0)return;
- var _sprs=[spr_f2_sangre_charco,spr_f2_sangre_gotas,spr_f2_sangre_rastro,spr_f2_sangre_mano];
- // Deterministic positions: stable on revisiting, no effect on AI random state.
- for(var _i=0;_i<12;_i++) {
-  var _x=48+((_index*83+_i*137) mod 544),_y=64+((_index*29+_i*61) mod 240);
-  if((room==rm_security || room==rm_recepcion) && _x<192)continue;
-  if(collision_point(_x,_y,obj_pared,false,true)!=noone)continue;
-  if(_i==3 && room!=rm_security && room!=rm_recepcion && room!=rm_reuniones && room!=rm_cafeteria)
-      draw_sprite_ext(spr_f2_cadaver,0,_x,_y,0.6,0.6,0,c_white,0.9);
-  var _sz=0.45+((_i+_index) mod 4)*0.15;
-  draw_sprite_ext(_sprs[_i mod 4],0,_x,_y,_sz,_sz,(_i*37) mod 360,c_white,0.72);
- }
- draw_set_color(c_white);draw_set_alpha(1);
-}
 function tlc_f2_map_draw() {
- if(tlc_mapa_activo()){tlc_mapa_plano_draw();return;}
- var _r=tlc_f2_rooms(),_labels=tlc_f2_labels();
- draw_set_color(c_white);draw_text(40,70,"EMPRESA / 20 SECTORES   |   MOMO "+string(tlc_momo_total())+"/20");
- for(var _i=0;_i<20;_i++) {
-  var _col=_i div 10,_row=_i mod 10,_x=40+_col*290,_y=99+_row*17;
-  var _here=room_get_name(room)==_r[_i],_visited=variable_struct_exists(global.visitados,_r[_i]) && variable_struct_get(global.visitados,_r[_i]);
-  draw_set_color(_here?c_lime:(_visited?c_white:c_gray));
-  draw_text(_x,_y,(_here?"> ":"  ")+_labels[_i]);
-  var _m=tlc_momo_sector(_r[_i]);draw_text(_x+238,_y,_visited?string(_m.recogidos)+"/1":"?");
- }
- draw_set_color(c_yellow);draw_text(40,274,tlc_objetivo().titulo);draw_set_color(c_white);
- draw_text_ext(40,294,tlc_mapa_pista(),14,548);
- draw_set_color(c_gray);draw_text(40,328,"Verde: aqui | Gris: sin explorar | J: pistas | M/ESC: cerrar");
+ tlc_mapa_plano_draw();   // v1.1: solo el plano del mapa v2
 }
 function tlc_f2_present_draw() {
  draw_set_color(make_color_rgb(10,16,22));draw_rectangle(72,68,568,316,false);

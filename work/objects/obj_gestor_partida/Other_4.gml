@@ -34,15 +34,7 @@ if(instance_exists(_alan))global.invulnerable=45;
 
 if(room==rm_prologo)tlc_prologo_iniciar();
 
-if(room==rm_infraestructura)tlc_aviso(variable_struct_exists(global.llaves,"tarjeta_p3")?"Tarjeta recuperada. El lector de la escalera permite entrar a P3.":"P4: hackea el acceso y recupera la tarjeta del ala este.");
-
-if(room==rm_datos)tlc_aviso(variable_struct_exists(global.llaves,"fusible_p2")?"Fusible recuperado. Usa el acceso P2 de las escaleras.":"P3: el fusible fue trasladado a hemeroteca. Llave: almacen de mantenimiento P4.");
-
-if(room==rm_laboratorio)tlc_aviso("P2: busca enfermeria y cuarentena para recuperar el pase.");
-if(room==rm_recepcion)tlc_aviso("P1: guarda en el refugio. La llave del parqueadero esta en vigilancia.");
-
 if(room==rm_final)tlc_epilogo_iniciar();
-if(room==rm_parqueadero)tlc_aviso("Preparate junto a la entrada. Llama a Leo desde el marcador amarillo.");
 
 if(room==rm_p5 && !tlc_llave("p5_intro")){variable_struct_set(global.llaves,"p5_intro",true);tlc_aviso("15:09. Todo esta a oscuras. Revisa los cajones de tu oficina (E): cada uno pide un diagnostico.");}
 if(room==rm_p4 && !tlc_llave("p4_intro")){variable_struct_set(global.llaves,"p4_intro",true);tlc_aviso("P4 / Infraestructura. La tarjeta de mantenimiento esta en el cuarto electrico 407. Sala segura: 418, pasillo de servicio (oeste).");}

@@ -241,7 +241,7 @@ function tlc_simulacion() {
     return global.menu=="juego" && !global.pausa && !global.muerto
         && global.panel=="" && !global.popup_objeto_activo && !global.cambio_room;
 }
-function tlc_seguro(_x,_y) { return ((room==rm_security || room==rm_recepcion) && _x<192) || tlc_mapa_segura(); }
+function tlc_seguro(_x,_y) { return tlc_mapa_segura(); }
 function tlc_linea_libre(_x1,_y1,_x2,_y2) {
     if (collision_line(_x1,_y1,_x2,_y2,obj_pared,false,true)!=noone) return false;
     for (var _i=0;_i<instance_number(obj_puerta_alan);_i++) {
@@ -485,8 +485,7 @@ function tlc_recogida_aviso(_item,_cantidad,_ok) {
 function tlc_refugio_mensaje(_x,_y) {
     if(!tlc_seguro(_x,_y))return "";
     if(tlc_mapa_segura())return global.mapa_actual.nombre+" | E: portatil y baul";
-    if(tlc_mapa_activo() && global.mapa_actual.segura)return "SALA SEGURA | Guarda en el portatil con E";
-    return (room==rm_security?"REFUGIO / SECURITY P5":"REFUGIO / RECEPCION P1")+" | Guarda en el portatil con E";
+    return "SALA SEGURA | Guarda en el portatil con E";
 }
 
 // ========================================

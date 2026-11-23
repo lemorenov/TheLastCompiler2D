@@ -1,6 +1,7 @@
 // Execute GML drawing functions with captured primitives. Not GameMaker rendering.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
-let ops=[],color='#ffffff';const rooms=['rm_oficina_alan','rm_security','rm_pasillo','rm_escaleras','rm_infraestructura','rm_datos','rm_laboratorio','rm_recepcion','rm_parqueadero'];  // 0.65: rm_direccion ya es del mapa v2 (ver test_jefes)
+let ops=[],color='#ffffff';// v1.1: las rooms antiguas se quitaron; todas las salas jugables son del mapa v2.
+const rooms=['rm_p5','rm_p5_s1','rm_p4','rm_p4_s2','rm_p3','rm_p2','rm_p2_s3','rm_p1','rm_sotano','rm_sotano_s4','rm_direccion'];
 const c={room:rooms[0],array_length:a=>a.length,floor:Math.floor,string:String,
  lengthdir_x:(r,a)=>r*Math.cos(a*Math.PI/180),lengthdir_y:(r,a)=>-r*Math.sin(a*Math.PI/180),
  c_white:'#ffffff',c_silver:'#c0c0c0',draw_set_alpha:()=>{},draw_set_halign:()=>{},draw_set_valign:()=>{},fa_left:0,fa_top:0,
@@ -16,22 +17,18 @@ for(const n of ['comedor','cocina','taquillas','banco_vest','estante','cajas','t
 c.room_get_name=r=>r;c.tlc_f2_blood=()=>{};
 vm.createContext(c);require('./mapa_mocks.cjs')(c);require('./f2_harness.cjs')(c);vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_visual/scr_tlc_visual.gml','utf8').replace(/\bmod\b/g,'%'),c);
 const tests=[],previews=[];function test(n,f){f();tests.push(n);}
+let dibujos=0;c.tlc_mapa_draw=()=>{dibujos++;return true;};
+test('tlc_visual_suelo delega en el mapa v2 (sin dibujo de las rooms antiguas)',()=>{ops=[];c.tlc_visual_suelo();assert.equal(dibujos,1);assert.equal(ops.length,0);});
+test('tlc_visual_pared dibuja un bloque de 16 px',()=>{ops=[];c.tlc_visual_pared(32,48);assert(ops.length>=3);assert(ops.every(o=>o.x>=32&&o.x<=48));});
+{let k=1;for(const key of Object.keys(c))if(key.startsWith('spr_f2_'))c[key]=k++;}   // indices de sprite numericos
+test('tlc_visual_mueble usa el sprite de cada tipo y dibuja algo para los demas',()=>{for(const n of ['mesa','archivo','servidor','banco','estante','camilla','cctv']){ops=[];c.tlc_visual_mueble([16,16,32,32,n]);assert(ops.some(o=>o.type==='sprite'),n);}ops=[];c.tlc_visual_mueble([16,16,32,32,'otro']);assert(ops.length>3);});
+const leer=r=>JSON.parse(fs.readFileSync('work/rooms/'+r+'/'+r+'.yy','utf8').replace(/,(\s*[}\]])/g,'$1'));
 for(const room of rooms){
- c.room=room;const data=JSON.parse(fs.readFileSync('work/rooms/'+room+'/'+room+'.yy','utf8'));
- const instances=data.layers.flatMap(l=>l.instances||[]),blocks=instances.filter(i=>i.objectId.name==='obj_tlc_bloque');
- test(room+': every furniture cell covers an existing solid block',()=>{for(const m of c.tlc_visual_muebles())for(let y=m[1];y<m[1]+m[3];y+=16)for(let x=m[0];x<m[0]+m[2];x+=16)assert(blocks.some(b=>b.x===x&&b.y===y),room+': '+x+','+y);});
- test(room+': deterministic backdrop under 1800 primitives',()=>{ops=[];c.tlc_visual_suelo();const first=JSON.stringify(ops);assert(ops.length<1800);ops=[];c.tlc_visual_suelo();assert.equal(JSON.stringify(ops),first);});
- for(const b of blocks)c.tlc_visual_pared(b.x,b.y);
- previews.push({room,ops:JSON.parse(JSON.stringify(ops))});
- test(room+': preserved campaign instances and their creation order',()=>{
-  const old=JSON.parse(fs.readFileSync('docs/baseline_campaign.json','utf8'))[room];
-  const filter=d=>d.layers.flatMap(l=>l.instances||[]).filter(i=>!['obj_sector_ambiente','obj_oficina_ambiente','obj_tlc_bloque','obj_tlc_obstaculo'].includes(i.objectId.name));
-  assert.deepEqual(filter(data),filter(old));
-  const oldNames=new Set(filter(old).map(i=>i.name));assert.deepEqual(data.instanceCreationOrder.filter(i=>oldNames.has(i.name)),old.instanceCreationOrder.filter(i=>oldNames.has(i.name)));
- });
- test(room+': exactly one floor artist below collision layer',()=>{
+ const data=leer(room);
+ test(room+': exactly one floor artist (obj_sector_ambiente), behind the instances and in front of the background',()=>{
   const layers=data.layers.filter(l=>(l.instances||[]).some(i=>['obj_sector_ambiente','obj_oficina_ambiente'].includes(i.objectId.name)));
   assert.equal(layers.length,1);assert.equal(layers[0].depth,50);
+  const fondo=data.layers.find(l=>l.name==='Background');assert(fondo.depth>layers[0].depth);
  });
 }
 const items=['cura','botiquin','bateria','mapa','linterna','llave_parqueadero','tarjeta_p3','pase_recepcion','fusible_p2','balas','cartuchos','balas_mp5','balas_magnum','balas_ak','cuchillo','pistola','escopeta','mp5','magnum','ak'];

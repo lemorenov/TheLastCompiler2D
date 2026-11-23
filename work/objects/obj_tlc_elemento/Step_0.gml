@@ -41,12 +41,6 @@ switch(tipo) {
             tlc_aviso("El ascensor privado esta bloqueado. No hay salida mientras el director siga en pie.");break;
         }
         if(atajo!="")variable_struct_set(global.llaves,atajo,true);
-        if(room==rm_oficina_alan) {
-            var _door=instance_find(obj_puerta_electronica,0);
-            if(instance_exists(_door)) {
-                if(_door.bloqueada) {tlc_aviso("Primero diagnostica la puerta electronica de la oficina.");break;}
-            }
-        }
         tlc_cambiar_room(destino_room,destino_x,destino_y);break;
     case "guardar":
         global.pending_slot=0;tlc_ranuras_actualizar();global.panel="guardar";global.input_locked=true;break;

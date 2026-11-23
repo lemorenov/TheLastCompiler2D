@@ -394,7 +394,7 @@ function tlc_inv_draw_archivos() {
 /// Jefe en combate en esta sala: {nombre, titulo, inst, color} o undefined.
 function tlc_jefe_activo() {
     if(global.muerto)return undefined;
-    if((room==rm_parqueadero || room==rm_sotano) && tlc_llave("combate_leo")) {
+    if(room==rm_sotano && tlc_llave("combate_leo")) {
         var _l=instance_find(obj_leo_jefe,0);
         if(instance_exists(_l) && _l.vida>0)return {nombre:"LEO",titulo:"Tu mejor amigo. Ya no te reconoce.",inst:_l,color:make_color_rgb(170,40,36)};
     }

@@ -308,7 +308,8 @@ def instancia(nombre, objeto, x, y):
 
 def escribir_room(piso):
     room = piso['room']
-    d = rd(WORK / 'rooms/rm_mantenimiento/rm_mantenimiento.yy')
+    # v1.1: plantilla propia (antes se copiaba rm_mantenimiento, una de las 21 rooms antiguas que se quitaron).
+    d = rd(Path(__file__).resolve().parent / 'mapas' / 'plantilla_room.json')
     d['%Name'] = d['name'] = room
     d['roomSettings']['Width'] = piso['w'] * T
     d['roomSettings']['Height'] = piso['h'] * T

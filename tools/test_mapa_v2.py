@@ -236,6 +236,8 @@ for p in gen.PISOS:
 # Momo: identificadores únicos en todo el mapa nuevo.
 momos = [e[0] for p in gen.PISOS for e in p['elementos'] if len(e) > 5 and e[5] == 'momo']
 check(len(momos) == len(set(momos)), 'Momo duplicados entre rooms')
+check(sorted(momos) == [f'momo_{n:02d}' for n in range(1, 21)], f'Momo: deben estar momo_01 a momo_20 en el mapa ({len(momos)})')
+pruebas.append('20 figuras Momo en el mapa v2 (momo_01 a momo_20)')
 # v1.1: capas de las rooms generadas ordenadas de delante a atrás y con la profundidad fijada; si no, GameMaker
 # las renumera por su orden al recargar y el fondo opaco tapa el suelo dibujado por obj_sector_ambiente.
 for p in gen.PISOS:

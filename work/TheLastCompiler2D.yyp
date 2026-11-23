@@ -244,44 +244,8 @@
     },
     {
       "id": {
-        "name": "rm_almacen",
-        "path": "rooms/rm_almacen/rm_almacen.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_cafeteria",
-        "path": "rooms/rm_cafeteria/rm_cafeteria.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_cuarentena",
-        "path": "rooms/rm_cuarentena/rm_cuarentena.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_datos",
-        "path": "rooms/rm_datos/rm_datos.yy"
-      }
-    },
-    {
-      "id": {
         "name": "rm_direccion",
         "path": "rooms/rm_direccion/rm_direccion.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_enfermeria",
-        "path": "rooms/rm_enfermeria/rm_enfermeria.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_escaleras",
-        "path": "rooms/rm_escaleras/rm_escaleras.yy"
       }
     },
     {
@@ -292,38 +256,8 @@
     },
     {
       "id": {
-        "name": "rm_hemeroteca",
-        "path": "rooms/rm_hemeroteca/rm_hemeroteca.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_infraestructura",
-        "path": "rooms/rm_infraestructura/rm_infraestructura.yy"
-      }
-    },
-    {
-      "id": {
         "name": "rm_inicio",
         "path": "rooms/rm_inicio/rm_inicio.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_laboratorio",
-        "path": "rooms/rm_laboratorio/rm_laboratorio.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_mantenimiento",
-        "path": "rooms/rm_mantenimiento/rm_mantenimiento.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_oficina_alan",
-        "path": "rooms/rm_oficina_alan/rm_oficina_alan.yy"
       }
     },
     {
@@ -376,56 +310,8 @@
     },
     {
       "id": {
-        "name": "rm_parqueadero",
-        "path": "rooms/rm_parqueadero/rm_parqueadero.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_pasillo",
-        "path": "rooms/rm_pasillo/rm_pasillo.yy"
-      }
-    },
-    {
-      "id": {
         "name": "rm_prologo",
         "path": "rooms/rm_prologo/rm_prologo.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_prototipo",
-        "path": "rooms/rm_prototipo/rm_prototipo.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_pruebas",
-        "path": "rooms/rm_pruebas/rm_pruebas.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_recepcion",
-        "path": "rooms/rm_recepcion/rm_recepcion.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_reuniones",
-        "path": "rooms/rm_reuniones/rm_reuniones.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_revision_alan",
-        "path": "rooms/rm_revision_alan/rm_revision_alan.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_security",
-        "path": "rooms/rm_security/rm_security.yy"
       }
     },
     {
@@ -438,18 +324,6 @@
       "id": {
         "name": "rm_sotano",
         "path": "rooms/rm_sotano/rm_sotano.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_vestuarios",
-        "path": "rooms/rm_vestuarios/rm_vestuarios.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "rm_vigilancia",
-        "path": "rooms/rm_vigilancia/rm_vigilancia.yy"
       }
     },
     {
@@ -1970,68 +1844,8 @@
     },
     {
       "roomId": {
-        "name": "rm_oficina_alan",
-        "path": "rooms/rm_oficina_alan/rm_oficina_alan.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_prototipo",
-        "path": "rooms/rm_prototipo/rm_prototipo.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_security",
-        "path": "rooms/rm_security/rm_security.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_pasillo",
-        "path": "rooms/rm_pasillo/rm_pasillo.yy"
-      }
-    },
-    {
-      "roomId": {
         "name": "rm_prologo",
         "path": "rooms/rm_prologo/rm_prologo.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_escaleras",
-        "path": "rooms/rm_escaleras/rm_escaleras.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_infraestructura",
-        "path": "rooms/rm_infraestructura/rm_infraestructura.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_datos",
-        "path": "rooms/rm_datos/rm_datos.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_laboratorio",
-        "path": "rooms/rm_laboratorio/rm_laboratorio.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_recepcion",
-        "path": "rooms/rm_recepcion/rm_recepcion.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_parqueadero",
-        "path": "rooms/rm_parqueadero/rm_parqueadero.yy"
       }
     },
     {
@@ -2044,66 +1858,6 @@
       "roomId": {
         "name": "rm_direccion",
         "path": "rooms/rm_direccion/rm_direccion.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_cafeteria",
-        "path": "rooms/rm_cafeteria/rm_cafeteria.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_vestuarios",
-        "path": "rooms/rm_vestuarios/rm_vestuarios.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_mantenimiento",
-        "path": "rooms/rm_mantenimiento/rm_mantenimiento.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_almacen",
-        "path": "rooms/rm_almacen/rm_almacen.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_hemeroteca",
-        "path": "rooms/rm_hemeroteca/rm_hemeroteca.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_reuniones",
-        "path": "rooms/rm_reuniones/rm_reuniones.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_enfermeria",
-        "path": "rooms/rm_enfermeria/rm_enfermeria.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_cuarentena",
-        "path": "rooms/rm_cuarentena/rm_cuarentena.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_pruebas",
-        "path": "rooms/rm_pruebas/rm_pruebas.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_vigilancia",
-        "path": "rooms/rm_vigilancia/rm_vigilancia.yy"
       }
     },
     {
@@ -2164,12 +1918,6 @@
       "roomId": {
         "name": "rm_sotano_s4",
         "path": "rooms/rm_sotano_s4/rm_sotano_s4.yy"
-      }
-    },
-    {
-      "roomId": {
-        "name": "rm_revision_alan",
-        "path": "rooms/rm_revision_alan/rm_revision_alan.yy"
       }
     }
   ],

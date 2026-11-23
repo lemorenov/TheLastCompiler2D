@@ -1,25 +1,25 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-let keys=new Set(),current='rm_oficina_alan';
+let keys=new Set(),current='rm_p5';
 const c={global:{llaves:{},enemigos:{},visitados:{},perfil:{ak:false},menu:'juego',muerto:false,panel:'',pausa:false,ui_owner:-4,popup_objeto_activo:false,oculto:false,super:{mapa:false}},
  noone:-4,vk_escape:27,vk_right:39,vk_left:37,vk_up:38,vk_down:40,vk_enter:13,vk_tab:9,string:String,ord:s=>s.charCodeAt(0),room:1,room_get_name:()=>current,
  variable_struct_exists:(s,k)=>Object.hasOwn(s,k),variable_struct_get:(s,k)=>s[k],variable_struct_set:(s,k,v)=>s[k]=v,
  keyboard_check_pressed:k=>keys.has(k),min:Math.min,max:Math.max,tlc_aviso:()=>{},tlc_momo_total:()=>0,tlc_armadura_activa:()=>false};
-c.tlc_ranuras_input=()=>false;
+c.tlc_ranuras_input=()=>false;c.tlc_monumento_faltan=()=>'RED (P4)';c.tlc_leo_derrotado=c.tlc_leo_derrotado||(()=>false);
 c.array_length=a=>a.length;c.string_pos=(q,s)=>s.indexOf(q)+1;
 vm.createContext(c);require('./f2_harness.cjs')(c);c.tlc_momo_id=n=>'momo_'+String(n).padStart(2,'0');
 for(const name of ['scr_tlc_mundo','scr_tlc_diario','scr_tlc_hud'])vm.runInContext(fs.readFileSync('work/scripts/'+name+'/'+name+'.gml','utf8').replace(/\bmod\b/g,'%'),c);
 const tests=[];function test(n,f){f();tests.push(n);}
-test('Initial objective leads to service stairs, with office door guidance',()=>{assert.equal(c.tlc_etapa(),0);assert.equal(c.tlc_objetivo().destino,'rm_p4');assert(c.tlc_ruta_objetivo('rm_escaleras').includes('Hackea'));});
-test('False visited/key flags do not advance progress',()=>{c.global.visitados.rm_escaleras=false;c.global.llaves.tarjeta_p3=false;assert.equal(c.tlc_etapa(),0);});
-test('Discovering service stairs sets P4 card objective',()=>{c.global.visitados.rm_escaleras=true;assert.equal(c.tlc_etapa(),1);assert.equal(c.tlc_objetivo().destino,'rm_p4');});
+test('Initial objective leads to service stairs, starting with the office drawers',()=>{assert.equal(c.tlc_etapa(),0);assert.equal(c.tlc_objetivo().destino,'rm_p4');assert(c.tlc_ruta_objetivo('rm_p4').includes('cajones'));});
+test('False visited/key flags do not advance progress',()=>{c.global.visitados.rm_p4=false;c.global.llaves.tarjeta_p3=false;assert.equal(c.tlc_etapa(),0);});
+test('Reaching P4 sets the maintenance card objective',()=>{c.global.visitados.rm_p4=true;assert.equal(c.tlc_etapa(),1);assert.equal(c.tlc_objetivo().destino,'rm_p4');});
 test('Card, fuse, pass and parking key select corresponding goals',()=>{for(const [k,stage,dest] of [['tarjeta_p3',2,'rm_p3'],['fusible_p2',3,'rm_p2'],['pase_recepcion',4,'rm_p1'],['llave_parqueadero',5,'rm_sotano']]){c.global.llaves[k]=true;assert.equal(c.tlc_etapa(),stage);assert.equal(c.tlc_objetivo().destino,dest);}});
 test('Living Leo never unlocks car objective',()=>{c.global.enemigos.leo_boss={vida:1};assert.equal(c.tlc_etapa(),5);});
 test('Defeated Leo selects car and completed story selects finale',()=>{c.global.enemigos.leo_boss.vida=0;assert.equal(c.tlc_etapa(),6);c.global.llaves.campana_completada=true;assert.equal(c.tlc_etapa(),7);});
 test('Loading an earlier snapshot recalculates instead of retaining completion',()=>{c.global.llaves={tarjeta_p3:true};c.global.enemigos={};assert.equal(c.tlc_etapa(),2);});
-test('Director/profile rewards never advance the mandatory route',()=>{c.global.enemigos.director_boss={vida:0};c.global.perfil.ak=true;assert.equal(c.tlc_etapa(),2);current='rm_direccion';assert(c.tlc_ruta_objetivo('rm_datos').includes('opcional'));});
-test('Stair directions match three actual access points',()=>{current='rm_escaleras';assert(c.tlc_ruta_objetivo('rm_infraestructura').includes('inferior derecha'));assert(c.tlc_ruta_objetivo('rm_datos').includes('superior derecha'));assert(c.tlc_ruta_objetivo('rm_laboratorio').includes('inferior izquierda'));});
-test('Backtracking routes from every sector stay connected',()=>{for(const [r,d,word] of [['rm_infraestructura','rm_datos','escaleras'],['rm_datos','rm_recepcion','escaleras'],['rm_laboratorio','rm_recepcion','P1'],['rm_recepcion','rm_parqueadero','sureste'],['rm_parqueadero','rm_datos','P1'],['rm_security','rm_datos','pasillo'],['rm_pasillo','rm_datos','escalera']]){current=r;assert(c.tlc_ruta_objetivo(d).includes(word));}});
-test('Destination room is recognized and reads are side effect free',()=>{current='rm_datos';const before=JSON.stringify(c.global);assert(c.tlc_ruta_objetivo('rm_datos').includes('Estas'));for(let i=0;i<20;i++)c.tlc_objetivo();assert.equal(JSON.stringify(c.global),before);});
+test('Director/profile rewards never advance the mandatory route',()=>{c.global.enemigos.director_boss={vida:0};c.global.perfil.ak=true;assert.equal(c.tlc_etapa(),2);current='rm_direccion';assert(c.tlc_ruta_objetivo('rm_p3').includes('opcional'));});
+test('P4 directions follow the card and the hemeroteca key',()=>{current='rm_p4';c.global.llaves={};assert(c.tlc_ruta_objetivo('rm_p4x').includes('407'));c.global.llaves={tarjeta_p3:true};assert(c.tlc_ruta_objetivo('rm_p3').includes('406'));c.global.llaves={tarjeta_p3:true,llave_hemeroteca:true};assert(c.tlc_ruta_objetivo('rm_p3').includes('524'));c.global.llaves={tarjeta_p3:true};});
+test('Every room of the v2 map has its own directions',()=>{for(const r of ['rm_p5','rm_p5_s1','rm_p4','rm_p4_s2','rm_p3','rm_p2','rm_p2_s3','rm_p1','rm_sotano','rm_sotano_s4','rm_direccion']){current=r;assert(!c.tlc_ruta_objetivo('rm_final').includes('Consulta el plano'),r);}});
+test('Destination room is recognized and reads are side effect free',()=>{current='rm_p3';const before=JSON.stringify(c.global);assert(c.tlc_ruta_objetivo('rm_p3').includes('Estas'));for(let i=0;i<20;i++)c.tlc_objetivo();assert.equal(JSON.stringify(c.global),before);});
 test('J opens objective journal and H opens controls',()=>{keys=new Set([74]);assert(c.tlc_panel_input());assert.equal(c.global.panel,'diario');assert.equal(c.global.diario_pagina,0);assert(c.global.input_locked);c.global.panel='';keys=new Set([72]);assert(c.tlc_panel_input());assert.equal(c.global.diario_pagina,2);});
 test('Page navigation is bounded and consumes input',()=>{keys=new Set([39]);for(let i=0;i<10;i++)c.tlc_panel_input();assert.equal(c.global.diario_pagina,4);keys=new Set([37]);for(let i=0;i<10;i++)c.tlc_panel_input();assert.equal(c.global.diario_pagina,0);assert(c.global.entrada_usada);});
 test('Closing journal from pause preserves pause',()=>{c.global.pausa=true;keys=new Set([27]);assert(c.tlc_panel_input());assert.equal(c.global.panel,'');assert(c.global.pausa);c.global.pausa=false;});
@@ -27,11 +27,11 @@ test('Help cannot interrupt an active hack or hiding',()=>{keys=new Set([72]);c.
 test('Help cannot overwrite inventory, death or narrative menu',()=>{c.global.panel='inventario';c.tlc_panel_input();assert.equal(c.global.panel,'inventario');c.global.panel='';c.global.muerto=true;c.tlc_panel_input();assert.equal(c.global.panel,'');c.global.muerto=false;c.global.menu='principal';assert.equal(c.tlc_panel_input(),false);});
 
 test('Map distinguishes current room, goal, visited and false flags',()=>{
- c.global.llaves={tarjeta_p3:true};c.global.enemigos={};c.global.visitados={rm_security:false,rm_pasillo:true};current='rm_escaleras';
- assert.equal(c.tlc_mapa_estado('rm_escaleras'),'ESTAS AQUI');
+ c.global.llaves={tarjeta_p3:true};c.global.enemigos={};c.global.visitados={rm_p4_s2:false,rm_p5_s1:true};current='rm_p4';
+ assert.equal(c.tlc_mapa_estado('rm_p4'),'ESTAS AQUI');
  assert.equal(c.tlc_mapa_estado('rm_p3'),'OBJETIVO');
- assert.equal(c.tlc_mapa_estado('rm_security'),'Sin explorar');
- assert.equal(c.tlc_mapa_estado('rm_pasillo'),'Visitado');
+ assert.equal(c.tlc_mapa_estado('rm_p4_s2'),'Sin explorar');
+ assert.equal(c.tlc_mapa_estado('rm_p5_s1'),'Visitado');
  current='rm_p3';assert.equal(c.tlc_mapa_estado('rm_p3'),'AQUI / OBJETIVO');
 });
 test('Map gives local hint on arrival and directions before arrival without mutations',()=>{
@@ -70,16 +70,7 @@ test('Final summary (0.69): explored rooms of the v2 map, secrets, Momo, profess
  c.global.enemigos.director_boss={vida:0};c.global.llaves.credencial_leo=true;assert.equal(c.tlc_resumen_final()[4],'Director: derrotado   |   Recuerdo de Leo: recogido');
 });
 
-test('Momo sector counts actual pickups, including false flags and optional empty sector',()=>{
- c.array_length=a=>a.length;c.string_pos=(q,s)=>s.indexOf(q)+1;c.global.recogidos={momo_01:true,momo_02:false,momo_08:true,momo_20:true,unrelated:true};
- const before=JSON.stringify(c.global);
- assert.equal(c.tlc_momo_sector('rm_oficina_alan').recogidos,1);
- assert.equal(c.tlc_momo_sector('rm_recepcion').recogidos,1);
- assert.equal(c.tlc_momo_sector('rm_parqueadero').total,1);
- assert.equal(c.tlc_momo_sector('rm_direccion').total,1);
- let total=0;for(const r of c.tlc_f2_rooms())total+=c.tlc_momo_sector(r).total;
- assert.equal(total,20);assert.equal(JSON.stringify(c.global),before);
-});
+// v1.1: las figuras Momo viven en el mapa v2 (una por id, momo_01 a momo_20): lo comprueba test_mapa_v2.py.
 
 test('Notes archive includes only read flags and restores shared note text',()=>{
  c.global.llaves={leida_pas_nota:true,leida_p3_guia:true,leida_dir_nota:false};

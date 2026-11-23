@@ -5,45 +5,6 @@ function tlc_visual_rect(_x,_y,_w,_h,_r,_g,_b) {
 function tlc_visual_rotulo(_x,_y,_texto,_color) {
     draw_set_color(_color);draw_text_transformed(_x,_y,_texto,0.6,0.6,0);
 }
-function tlc_visual_flecha(_x,_y,_dir) {
-    draw_set_color(make_color_rgb(100,159,139));
-    var _dx=lengthdir_x(14,_dir),_dy=lengthdir_y(14,_dir);
-    draw_line(_x,_y,_x+_dx,_y+_dy);
-    draw_line(_x+_dx,_y+_dy,_x+_dx+lengthdir_x(6,_dir+145),_y+_dy+lengthdir_y(6,_dir+145));
-    draw_line(_x+_dx,_y+_dy,_x+_dx+lengthdir_x(6,_dir-145),_y+_dy+lengthdir_y(6,_dir-145));
-}
-function tlc_visual_muebles() {
- switch(room) {
-case rm_cafeteria:return [[128, 96, 80, 32, "comedor"], [272, 96, 80, 32, "comedor"], [432, 64, 144, 32, "cocina"], [400, 224, 80, 32, "comedor"]];
-case rm_vestuarios:return [[128, 64, 96, 32, "taquillas"], [320, 64, 96, 32, "taquillas"], [480, 64, 96, 32, "taquillas"], [176, 208, 128, 16, "banco_vest"], [416, 208, 128, 16, "banco_vest"]];
-case rm_mantenimiento:return [[128, 64, 128, 32, "taller"], [432, 80, 112, 32, "cajas"], [176, 208, 96, 32, "taller"]];
-case rm_almacen:return [[128, 80, 32, 160, "estante"], [256, 80, 32, 112, "estante"], [400, 112, 32, 144, "estante"], [528, 64, 32, 160, "estante"]];
-case rm_hemeroteca:return [[128, 80, 128, 16, "estante"], [352, 80, 160, 16, "estante"], [224, 160, 128, 16, "estante"], [432, 240, 128, 16, "estante"]];
-case rm_reuniones:return [[224, 128, 208, 64, "reunion"], [80, 64, 80, 32, "cctv"], [496, 208, 80, 32, "estante"]];
-case rm_enfermeria:return [[128, 64, 64, 64, "camilla"], [304, 64, 64, 64, "camilla"], [480, 64, 64, 64, "camilla"], [192, 224, 128, 32, "banco"]];
-case rm_cuarentena:return [[128, 80, 64, 64, "capsula"], [352, 80, 64, 64, "capsula"], [496, 208, 64, 64, "capsula"]];
-case rm_pruebas:return [[128, 112, 96, 64, "capsula"], [352, 208, 96, 32, "consola"], [496, 64, 64, 96, "servidor"]];
-case rm_vigilancia:return [[128, 64, 128, 32, "cctv"], [352, 64, 192, 32, "cctv"], [160, 208, 96, 32, "mesa"], [432, 208, 80, 32, "estante"]];
-
-case rm_oficina_alan:return [[128, 64, 64, 32, "mesa"], [352, 64, 80, 32, "mesa"], [352, 224, 32, 48, "archivo"], [512, 176, 80, 32, "archivo"]];
-case rm_security:return [[432, 160, 128, 16, "cctv"], [224, 64, 48, 32, "archivo"], [224, 224, 80, 32, "mesa"]];
-case rm_pasillo:return [[64, 128, 96, 32, "mesa"], [272, 144, 64, 32, "archivo"], [464, 208, 80, 32, "archivo"]];
-case rm_escaleras:return [[48, 192, 32, 32, "archivo"], [560, 128, 32, 32, "archivo"]];
-case rm_infraestructura:return [[128, 128, 32, 96, "servidor"], [224, 144, 32, 64, "cctv"], [384, 112, 32, 112, "servidor"], [464, 112, 32, 112, "servidor"]];
-case rm_datos:return [[96, 128, 96, 32, "mesa"], [128, 224, 64, 32, "mesa"], [384, 128, 144, 16, "estante"], [432, 208, 144, 16, "estante"]];
-case rm_laboratorio:return [[112, 112, 64, 64, "banco"], [208, 192, 64, 32, "consola"], [384, 144, 64, 64, "banco"], [512, 160, 64, 32, "consola"]];
-case rm_recepcion:return [[288, 128, 112, 16, "mostrador"], [240, 208, 48, 32, "mesa"], [368, 208, 48, 32, "mesa"], [512, 208, 80, 16, "archivo"]];
-case rm_parqueadero:return [[240, 96, 64, 48, "pilar"], [400, 208, 64, 48, "pilar"], [208, 32, 80, 32, "taller"], [432, 32, 96, 32, "taller"]];
-case rm_direccion:return [[240, 112, 96, 32, "reunion"], [400, 208, 64, 48, "archivo"], [144, 144, 48, 48, "reunion"], [528, 160, 64, 32, "archivo"]];
-} return [];
-}
-function tlc_visual_es_mueble(_x,_y) {
-    var _m=tlc_visual_muebles();
-    for(var _i=0;_i<array_length(_m);_i++) {
-        var _r=_m[_i];if(_x>=_r[0] && _x<_r[0]+_r[2] && _y>=_r[1] && _y<_r[1]+_r[3])return true;
-    }
-    return false;
-}
 function tlc_visual_mueble(_m) {
     var _x=_m[0],_y=_m[1],_w=_m[2],_h=_m[3],_tipo=_m[4];
     var _sp=-1;
@@ -102,85 +63,11 @@ function tlc_visual_mueble(_m) {
         for(var _a=2;_a<_w-5;_a+=12)tlc_visual_rect(_x+_a,_y+_h-9,6,4,183,153,70);
     }
 }
+/// v1.1: todas las salas son del mapa v2 (el dibujo de las 21 rooms antiguas se quito).
 function tlc_visual_suelo() {
-    if(tlc_mapa_draw())return;
-    draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
-    var _park=room==rm_parqueadero,_dir=room==rm_direccion;
-    var _index=tlc_f2_room_index(room_get_name(room));
-    var _clinical=room==rm_laboratorio || room==rm_enfermeria || room==rm_cuarentena || room==rm_pruebas;
-    var _wood=_dir || room==rm_reuniones || room==rm_cafeteria;
-    var _base=_park?27:(_clinical?52:38);
-    // Staggered seams and restrained texture, stable across frames and saves.
-    for(var _y=16;_y<336;_y+=32) {
-        for(var _x=16;_x<624;_x+=32) {
-            var _v=((floor(_x/32)*7+floor(_y/32)*11) mod 5);
-            tlc_visual_rect(_x,_y,32,32,_base+_v,(_wood?35:_base+7)+_v,(_wood?31:_base+12)+_v);
-            draw_set_color(_park?make_color_rgb(39,44,48):make_color_rgb(30,40,43));
-            draw_line(_x,_y+31,_x+31,_y+31);
-            if(!_park)draw_line(_x+31,_y,_x+31,_y+31);
-            draw_set_color(make_color_rgb(_base+9,_base+12,_base+14));draw_point(_x+3+_v,_y+4);
-        }
-    }
-    tlc_visual_areas();
-    if(room==rm_oficina_alan || _dir) {
-        var _rx=_dir?160:48,_ry=_dir?160:112,_rw=_dir?420:240,_rh=_dir?160:176;
-        tlc_visual_rect(_rx,_ry,_rw,_rh,_dir?62:29,_dir?40:48,_dir?47:53);
-        draw_set_color(make_color_rgb(111,103,88));draw_rectangle(_rx+4,_ry+4,_rx+_rw-5,_ry+_rh-5,true);
-        draw_rectangle(_rx+7,_ry+7,_rx+_rw-8,_ry+_rh-8,true);
-    }
-    if(room==rm_security || room==rm_recepcion) {
-        tlc_visual_rect(20,20,168,312,34,63,59);
-        for(var _i=28;_i<184;_i+=8)tlc_visual_rect(_i,24,1,304,39,72,65);
-        tlc_visual_rotulo(40,36,"REFUGIO / GUARDADO",make_color_rgb(163,220,179));
-        tlc_visual_rect(22,148,3,44,125,191,147);
-    }
-    if(_park) {
-        for(var _i=0;_i<5;_i++) {
-            var _px=208+_i*80;
-            tlc_visual_rect(_px,32,2,48,137,132,94);tlc_visual_rect(_px,280,2,44,137,132,94);
-            tlc_visual_rotulo(_px+20,42,string(10+_i),make_color_rgb(127,127,107));
-        }
-        for(var _i=160;_i<600;_i+=48)tlc_visual_rect(_i,184,20,2,129,125,90);
-        tlc_visual_rotulo(524,316,"PLAZA 17",make_color_rgb(194,184,128));
-        tlc_visual_rotulo(32,32,"-1 / PARQUEADERO",make_color_rgb(181,183,164));
-        tlc_visual_flecha(176,208,0);
-    } else if(room==rm_escaleras) {
-        for(var _i=0;_i<10;_i++) {
-            tlc_visual_rect(128+_i*16,48,14,88,66+_i*2,73+_i*2,77+_i*2);
-            tlc_visual_rect(352+_i*16,208,14,88,66+_i*2,73+_i*2,77+_i*2);
-        }
-        tlc_visual_rect(120,44,184,3,158,146,101);tlc_visual_rect(344,300,184,3,158,146,101);
-        tlc_visual_rotulo(32,36,"P5 / PASILLO",c_silver);tlc_visual_rotulo(478,238,"P4",c_silver);
-        tlc_visual_rotulo(464,60,"P3 / TARJETA",c_silver);tlc_visual_rotulo(28,244,"P2 / FUSIBLE",c_silver);
-        tlc_visual_rotulo(468,176,"DIRECCION",c_silver);
-    } else {
-        var _titulo="P5 / OFICINAS",_acento=make_color_rgb(116,154,166);
-        if(room==rm_security)_titulo="P5 / SEGURIDAD";
-        if(room==rm_pasillo)_titulo="P5 / EVACUACION";
-        if(room==rm_infraestructura)_titulo="P4 / INFRAESTRUCTURA";
-        if(room==rm_datos)_titulo="P3 / CONSULTA Y ARCHIVO";
-        if(room==rm_laboratorio)_titulo="P2 / DESARROLLO Y ENSAYOS";
-        if(room==rm_recepcion)_titulo="P1 / ATRIO Y RECEPCION";
-        if(_dir){_titulo="DIRECCION / RESERVADO";_acento=make_color_rgb(181,144,132);}
-        if(tlc_f2_extra(room_get_name(room)))_titulo=tlc_f2_labels()[tlc_f2_room_index(room_get_name(room))];
-        tlc_visual_rotulo(room==rm_security || room==rm_recepcion?228:40,36,_titulo,_acento);
-        if(room==rm_oficina_alan)tlc_visual_rotulo(80,105,"ALAN MILLER / SISTEMAS",c_silver);
-        if(room==rm_infraestructura || room==rm_datos || room==rm_laboratorio) {
-            tlc_visual_rotulo(390,36,"ACCESO RESTRINGIDO",make_color_rgb(182,157,100));
-            for(var _i=0;_i<8;_i++)tlc_visual_rect(296+_i*5,156,3,3,157,133,72);
-        }
-        if(room==rm_oficina_alan || room==rm_pasillo || room==rm_security)tlc_visual_flecha(400,264,270);
-    }
-    // Thin papers and scuffs are floor decals, not obstacles or pickups.
-    tlc_visual_rect(268,60,7,4,109,113,103);tlc_visual_rect(279,66,5,3,121,120,106);
-    tlc_visual_rect(266,61,3,1,56,71,72);
-    tlc_visual_zonas();
-    tlc_f2_blood();
-    var _m=tlc_visual_muebles();for(var _i=0;_i<array_length(_m);_i++)tlc_visual_mueble(_m[_i]);
-    draw_set_alpha(1);draw_set_color(c_white);
+    tlc_mapa_draw();
 }
 function tlc_visual_pared(_x,_y) {
-    if(tlc_visual_es_mueble(_x,_y))return;
     tlc_visual_rect(_x,_y,16,16,43,58,62);
     tlc_visual_rect(_x,_y,16,3,88,103,103);
     tlc_visual_rect(_x,_y+13,16,3,24,34,39);
@@ -245,100 +132,6 @@ function tlc_visual_item(_x,_y,_item) {
     draw_set_color(c_white);
 }
 
-function tlc_visual_zonas() {
- switch(room) {
-case rm_oficina_alan:
-tlc_visual_rotulo(40,160,"DESPACHO ALAN",make_color_rgb(145,166,163));
-tlc_visual_rotulo(352,48,"SALA DE REUNION",make_color_rgb(145,166,163));
-tlc_visual_rotulo(352,212,"IMPRESION",make_color_rgb(145,166,163));
-tlc_visual_rotulo(512,160,"ARCHIVO FISICO",make_color_rgb(145,166,163));
-break;
-case rm_security:
-tlc_visual_rotulo(224,40,"CONTROL DE ACCESO",make_color_rgb(145,166,163));
-tlc_visual_rotulo(432,144,"VIDEOVIGILANCIA",make_color_rgb(145,166,163));
-tlc_visual_rotulo(224,208,"REVISION DE EQUIPO",make_color_rgb(145,166,163));
-break;
-case rm_pasillo:
-tlc_visual_rotulo(48,112,"PAUSA / CAFE",make_color_rgb(145,166,163));
-tlc_visual_rotulo(272,128,"SUMINISTROS",make_color_rgb(145,166,163));
-tlc_visual_rotulo(464,192,"EVACUACION",make_color_rgb(145,166,163));
-break;
-case rm_escaleras:
-tlc_visual_rotulo(32,176,"MANTENIMIENTO",make_color_rgb(145,166,163));
-tlc_visual_rotulo(384,144,"DISTRIBUIDOR",make_color_rgb(145,166,163));
-break;
-case rm_infraestructura:
-tlc_visual_rotulo(112,112,"UPS",make_color_rgb(145,166,163));
-tlc_visual_rotulo(208,128,"DIAGNOSTICO",make_color_rgb(145,166,163));
-tlc_visual_rotulo(368,96,"RACK A",make_color_rgb(145,166,163));
-tlc_visual_rotulo(448,96,"RACK B",make_color_rgb(145,166,163));
-tlc_visual_rotulo(368,240,"CUARTO TECNICO",make_color_rgb(145,166,163));
-break;
-case rm_datos:
-tlc_visual_rotulo(80,112,"CONSULTA SQL",make_color_rgb(145,166,163));
-tlc_visual_rotulo(112,208,"DIGITALIZACION",make_color_rgb(145,166,163));
-tlc_visual_rotulo(384,112,"ARCHIVO A",make_color_rgb(145,166,163));
-tlc_visual_rotulo(432,192,"ARCHIVO B",make_color_rgb(145,166,163));
-break;
-case rm_laboratorio:
-tlc_visual_rotulo(96,96,"BANCO DE PRUEBAS",make_color_rgb(145,166,163));
-tlc_visual_rotulo(192,176,"CONTROL",make_color_rgb(145,166,163));
-tlc_visual_rotulo(368,128,"ENSAYOS",make_color_rgb(145,166,163));
-tlc_visual_rotulo(496,144,"INSTRUMENTOS",make_color_rgb(145,166,163));
-break;
-case rm_recepcion:
-tlc_visual_rotulo(272,112,"RECEPCION",make_color_rgb(145,166,163));
-tlc_visual_rotulo(256,192,"SALA DE ESPERA",make_color_rgb(145,166,163));
-tlc_visual_rotulo(512,192,"CONTROL VEHICULAR",make_color_rgb(145,166,163));
-break;
-case rm_parqueadero:
-tlc_visual_rotulo(208,20,"FLOTA",make_color_rgb(145,166,163));
-tlc_visual_rotulo(432,20,"CARGA",make_color_rgb(145,166,163));
-tlc_visual_rotulo(304,256,"CARRIL DE SALIDA",make_color_rgb(145,166,163));
-break;
-case rm_direccion:
-tlc_visual_rotulo(224,96,"DESPACHO",make_color_rgb(145,166,163));
-tlc_visual_rotulo(128,128,"REUNION PRIVADA",make_color_rgb(145,166,163));
-tlc_visual_rotulo(512,144,"DOCUMENTACION",make_color_rgb(145,166,163));
-break;
-}
-}
-
-function tlc_visual_areas() {
-    switch(room) {
-        case rm_oficina_alan:
-            tlc_visual_rect(344,48,120,96,49,47,43);break;
-        case rm_security:
-            tlc_visual_rect(208,48,176,240,37,48,46);
-            tlc_visual_rect(416,128,176,64,32,47,54);break;
-        case rm_pasillo:
-            tlc_visual_rect(32,104,160,80,51,45,39);
-            tlc_visual_rect(240,208,144,112,33,39,43);break;
-        case rm_infraestructura:
-            tlc_visual_rect(352,80,240,160,24,37,46);
-            for(var _i=360;_i<580;_i+=16)tlc_visual_rect(_i,236,8,2,130,111,59);
-            tlc_visual_rect(176,112,32,144,50,65,65);break;
-        case rm_datos:
-            tlc_visual_rect(32,64,256,112,58,51,41);
-            tlc_visual_rect(352,96,256,144,42,38,35);break;
-        case rm_laboratorio:
-            tlc_visual_rect(80,80,112,112,49,67,65);
-            tlc_visual_rect(352,128,128,112,44,65,67);
-            draw_set_color(make_color_rgb(102,128,119));draw_rectangle(356,132,476,236,true);break;
-        case rm_recepcion:
-            tlc_visual_rect(208,64,240,224,62,61,52);
-            draw_set_color(make_color_rgb(118,112,87));draw_rectangle(216,72,440,280,true);
-            draw_circle(328,184,22,true);
-            tlc_visual_rotulo(312,180,"ASI",make_color_rgb(165,157,116));break;
-        case rm_parqueadero:
-            tlc_visual_rect(176,160,432,40,31,34,36);break;
-        case rm_direccion:
-            tlc_visual_rect(112,96,256,128,58,44,42);break;
-    }
-}
-
-/// v1.1 (pantalla como la v2): si la sala es más pequeña que la vista en los dos ejes (las salas seguras, de
-/// 320 x 176), la cámara no sigue a Alan y la sala queda centrada. Devuelve true si la centró.
 function tlc_camara_centrar_sala_pequena() {
     var _cam=view_camera[0];
     var _vw=camera_get_view_width(_cam),_vh=camera_get_view_height(_cam);

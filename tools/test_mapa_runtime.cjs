@@ -34,7 +34,7 @@ function reset(roomId){c.room=roomId;c.tlc_super_reset();c.global.perfil={versio
 
 test('Datos: salas del mapa v2 y sala segura reconocidas',()=>{
  assert(c.tlc_mapa_es_nombre('rm_p5'));assert(c.tlc_mapa_es_nombre('rm_p5_s1'));assert(!c.tlc_mapa_es_nombre('rm_security'));
- assert(c.tlc_sala_guardado_valida('rm_p5_s1'));assert(!c.tlc_sala_guardado_valida('rm_p5'));assert(c.tlc_sala_guardado_valida('rm_recepcion'));
+ assert(c.tlc_sala_guardado_valida('rm_p5_s1'));assert(!c.tlc_sala_guardado_valida('rm_p5'));assert(!c.tlc_sala_guardado_valida('rm_recepcion'));   // v1.1: sin refugios antiguos
  assert.deepEqual(c.tlc_mapa_tam('rm_p5'),[2048,928]);assert.deepEqual(c.tlc_mapa_tam('rm_pasillo'),[640,352]);
 });
 test('Sala segura: tlc_seguro y guardado v4 con pointer_null en mochila y baul',()=>{
@@ -142,7 +142,8 @@ test('M3: P2 con sala segura S3; P1 sin sala segura; acceso al sotano solo con e
  const sal=(r,k)=>c.tlc_mapa_get(r).elementos.find(e=>e[0]===k);
  assert.equal(sal('rm_p1','p1_mantenimiento')[10],'monumento_activado');assert.equal(sal('rm_p1','p1_mantenimiento')[7],'rm_sotano');
  assert.equal(sal('rm_p2','p2_bajar_p1')[10],'pase_recepcion');assert.equal(sal('rm_p3','p3_bajar_p2')[7],'rm_p2');
- const mu=fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8');assert(mu.includes('!tlc_llave("monumento_activado")'));
+ // v1.1: el parqueadero antiguo (que tambien pedia el monumento) ya no existe; el sotano es la unica bajada.
+ const mu=fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8');assert(!mu.includes('rm_parqueadero'));
 });
 test('M3: atajo A2 (escalera mecanica) se abre desde P1 y es reciproco',()=>{
  const e1=c.tlc_mapa_get('rm_p1').elementos.find(e=>e[0]==='p1_mecanica'),e2=c.tlc_mapa_get('rm_p2').elementos.find(e=>e[0]==='p2_mecanica');
