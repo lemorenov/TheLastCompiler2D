@@ -17,6 +17,7 @@ import generar_muebles as mue  # noqa: E402
 import generar_objetos as gob  # noqa: E402
 import adaptar_referencias as ref  # noqa: E402
 import generar_texturas as tex  # noqa: E402
+import generar_ambiente as amb  # noqa: E402
 
 T = 16
 SUELO = {'pasillo': (60, 68, 70), 'moqueta_azul': (44, 56, 76), 'moqueta_gris': (64, 66, 70), 'moqueta_roja': (78, 42, 44),
@@ -67,7 +68,7 @@ def sprite_objeto(obj, _cache={}):
     return _cache[obj]
 
 
-def vista(room, x0, y0, tw, th, esc=3):
+def vista(room, x0, y0, tw, th, esc=3, luz=None):
     piso = next(p for p in gen.PISOS if p['room'] == room)
     g = gen.construir(piso)
     d = gen.datos_room(piso, g)
@@ -100,6 +101,9 @@ def vista(room, x0, y0, tw, th, esc=3):
             im.alpha_composite(spr, (x - spr.width // 2, y - spr.height // 2))
     frames, accs, puertas, _caja = mue.todo()
     bases = {t: k * 16 for k, (t, _p) in enumerate(mue.TIPOS)}
+    vegs = [amb.veg(n) if amb.veg(n).width == 32 else amb.lienzo16(amb.veg(n)) for n in amb.VEG]
+    for x, y, f in d.get('veg', []):   # 0.86
+        im.alpha_composite(vegs[f], (x, y)) if 0 <= x and 0 <= y and x + 32 <= im.width and y + 32 <= im.height else None
     deco(0)
     objs, pars = gob.todo()
     obj_idx = {o[0]: k for k, o in enumerate(gob.OBJETOS)}
@@ -132,9 +136,11 @@ def vista(room, x0, y0, tw, th, esc=3):
         for yy in range(y, y + h, 32):
             for xx in range(x, x + w, 32):
                 im.alpha_composite(muros_t[((xx // 32) + (yy // 32)) % 2].crop((0, 0, min(32, x + w - xx), min(32, y + h - yy))), (xx, yy))
-        im.alpha_composite(Image.new('RGBA', (w, h), (20, 28, 32, 107)), (x, y))
         dr = ImageDraw.Draw(im)
-        dr.rectangle((x, y, x + w - 1, y + min(3, h) - 1), fill=(88, 103, 103))
+        dr.rectangle((x, y, x + w - 1, y + h - 1), outline=(74, 92, 88))
+    caras = [amb.cara(n) for n in amb.CARAS]   # 0.86: cara frontal de los muros
+    for x, y, f in d.get('caras', []):
+        im.alpha_composite(caras[f], (x, y))
     for x, y, f in d.get('pared', []):
         im.alpha_composite(pars[f], (x, y))
     for x, y, w, h, tipo, sol in altos:
@@ -172,6 +178,16 @@ def vista(room, x0, y0, tw, th, esc=3):
             im.alpha_composite(img, (o[1] - ox, o[2] - oy))
     for e in d['elementos']:
         dr.ellipse((e[2] - 3, e[3] - 3, e[2] + 3, e[3] + 3), outline=(120, 200, 255))
+    if luz is not None:   # 0.86: como en el juego: gradacion verdosa, oscuridad verde azulada y circulo de luz
+        import numpy as np
+        a = np.array(im.convert('RGB')).astype(np.float32) * (np.array((196, 228, 214)) / 255)
+        yy, xx = np.mgrid[0:im.height, 0:im.width]
+        lx, ly = luz
+        dist = np.hypot(xx - lx, (yy - ly) / 0.85)
+        claridad = np.clip(1 - dist / 150, 0, 1) ** 0.8 * 0.9 + 0.1
+        oscuro = np.array((2, 12, 12), np.float32)
+        a = a * claridad[..., None] + oscuro * (1 - claridad[..., None])
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGB').convert('RGBA')
     im = im.crop((x0 * T, y0 * T, (x0 + tw) * T, (y0 + th) * T)).resize((tw * T * esc, th * T * esc), Image.NEAREST)
     destino = gen.RAIZ / 'docs' / f'SALA_{room}.png'
     im.convert('RGB').save(destino)
@@ -180,4 +196,5 @@ def vista(room, x0, y0, tw, th, esc=3):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    print(vista(a[0], *(int(v) for v in a[1:5]), *(int(v) for v in a[5:6])))
+    luz = (int(a[6]), int(a[7])) if len(a) >= 8 else None   # x y del circulo de luz, en px del mapa
+    print(vista(a[0], *(int(v) for v in a[1:5]), *(int(v) for v in a[5:6]), luz=luz))

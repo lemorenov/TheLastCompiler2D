@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 20236,
+      "comprobaciones": 20382,
       "errores": [],
-      "recursos": 308
+      "recursos": 310
     },
     "error": ""
   },
@@ -1246,7 +1246,7 @@
     "ok": true,
     "result": {
       "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
-      "passed": 21,
+      "passed": 22,
       "pruebas": [
         "rm_p5: 511 queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: 25 zonas, 48 elementos, 7 enemigos",
@@ -1268,7 +1268,8 @@
         "rm_p3: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p2: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
-        "6 salidas con requisito, todos obtenibles en la campa\u00f1a"
+        "6 salidas con requisito, todos obtenibles en la campa\u00f1a",
+        "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)"
       ],
       "errores": []
     },
@@ -1401,6 +1402,25 @@
         "Oculto o sin el arma: no hay brazos armados (cuerpo normal)",
         "Retratos de cinematicas: v2 si esta activo; clasico con Extras > V",
         "Integracion: interruptor V en Extras, perfil valida el campo y las cinematicas usan tlc_alan_pose"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_ambiente.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 5,
+      "type": "Ambiente 0.86 sobre datos y GML; no GameMaker",
+      "tests": [
+        "Sprites nuevos registrados: 10 caras de muro (16 px) y 16 piezas de vegetacion (32 px)",
+        "Cada planta tiene caras de muro y vegetacion con fotogramas validos",
+        "v1.1: el tejido R.P.D. (matas) solo en P2, donde nacio, y algo en P3; nada en el resto ni en salas seguras",
+        "Orden de dibujo: suelo, vegetacion, decoracion y muebles; muros, sus caras y despues la decoracion de pared",
+        "Luz: oscuridad verde azulada, circulo tenue alrededor de Alan y gradacion verdosa por multiplicacion"
       ]
     },
     "error": ""

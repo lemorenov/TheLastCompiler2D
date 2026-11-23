@@ -18,7 +18,7 @@ def P(tx, ty):
 
 P3 = {
     'room': 'rm_p3', 'parpadeo': ['309', '320', 'PN'], 'w': 128, 'h': 58, 'piso': 'P3', 'nombre': 'P3 / ADMINISTRACION Y ARCHIVO',
-    'oscuridad': 0.66, 'segura': False, 'padre': '',
+    'oscuridad': 0.9, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
     'zonas': [
         ('S6P', 'Camara acorazada de tesoreria', (58, 54, 16, 3), 'hormigon', 'secreto_p3_tesoreria'),

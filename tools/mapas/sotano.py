@@ -19,7 +19,7 @@ def auto(x, y, horizontal=False):
 
 SOTANO = {
     'room': 'rm_sotano', 'parpadeo': ['PKA', 'BOM', 'PKB'], 'w': 128, 'h': 58, 'piso': 'S1', 'nombre': 'SOTANO / PARQUEADERO',
-    'oscuridad': 0.74, 'segura': False, 'padre': '',
+    'oscuridad': 0.95, 'segura': False, 'padre': '',
     'inicio': (568, 440),
     'zonas': [
         ('PKA', 'Parqueadero A', (1, 1, 48, 18), 'asfalto', ''),
@@ -125,7 +125,7 @@ SOTANO = {
 
 S4 = {
     'room': 'rm_sotano_s4', 'w': 20, 'h': 11, 'piso': 'S1', 'nombre': 'SALA SEGURA / GARITA DEL PARQUEADERO',
-    'oscuridad': 0.22, 'segura': True, 'padre': 'rm_sotano', 'marca_padre': (1560, 632),
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_sotano', 'marca_padre': (1560, 632),
     'inicio': (168, 136),
     'zonas': [('S4', 'Garita del parqueadero', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],

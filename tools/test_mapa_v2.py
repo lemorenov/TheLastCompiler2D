@@ -236,6 +236,18 @@ for p in gen.PISOS:
 # Momo: identificadores únicos en todo el mapa nuevo.
 momos = [e[0] for p in gen.PISOS for e in p['elementos'] if len(e) > 5 and e[5] == 'momo']
 check(len(momos) == len(set(momos)), 'Momo duplicados entre rooms')
+# v1.1: capas de las rooms generadas ordenadas de delante a atrás y con la profundidad fijada; si no, GameMaker
+# las renumera por su orden al recargar y el fondo opaco tapa el suelo dibujado por obj_sector_ambiente.
+for p in gen.PISOS:
+    _t = (gen.WORK / 'rooms' / p['room'] / (p['room'] + '.yy')).read_text(encoding='utf-8')
+    _capas = json.loads(re.sub(r',(\s*[}\]])', r'\1', _t))['layers']
+    _prof = [c['depth'] for c in _capas]
+    check(_prof == sorted(_prof) and all(c.get('userdefinedDepth') for c in _capas),
+          f"{p['room']}: capas fuera de orden o sin profundidad fija {[(c['name'], c['depth']) for c in _capas]}")
+    _amb = [c['depth'] for c in _capas if c['name'] == 'Ambiente']
+    _fondo = [c['depth'] for c in _capas if c['name'] == 'Background']
+    check(bool(_amb) and bool(_fondo) and _amb[0] < _fondo[0], f"{p['room']}: el fondo se dibuja encima del suelo")
+pruebas.append(f'{len(gen.PISOS)} rooms generadas con capas en orden (el fondo, detrás del suelo)')
 
 print(json.dumps({'tipo': 'Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker',
                   'passed': len(pruebas), 'pruebas': pruebas, 'errores': errores}, ensure_ascii=False, indent=2))

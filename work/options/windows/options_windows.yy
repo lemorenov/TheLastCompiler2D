@@ -8,7 +8,7 @@
   "option_windows_copyright_info": "",
   "option_windows_copy_exe_to_dest": false,
   "option_windows_d3dswapeffectdiscard": false,
-  "option_windows_description_info": "The Last Compiler 2D - LabGit - version academica 0.85",
+  "option_windows_description_info": "The Last Compiler 2D - LabGit - version academica 0.86",
   "option_windows_disable_sandbox": false,
   "option_windows_display_cursor": true,
   "option_windows_display_name": "The Last Compiler 2D",
@@ -31,7 +31,7 @@
   "option_windows_texture_page": "2048x2048",
   "option_windows_use_raw_mouse": false,
   "option_windows_use_splash": false,
-  "option_windows_version": "0.85.0.0",
+  "option_windows_version": "0.86.0.0",
   "option_windows_vsync": true,
   "resourceType": "GMWindowsOptions",
   "resourceVersion": "2.0"

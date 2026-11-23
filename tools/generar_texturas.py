@@ -82,14 +82,18 @@ def adaptar(img, tinte, brillo, semilla, sucia, blanco=False):
 
 
 def todo():
+    import generar_ambiente as amb   # 0.86: baldosas verdosas y muros claros dibujados a mano (estilo de la referencia)
     lamina = Image.open(ORIGEN / LAMINA).convert('RGB')
     suelos = []
     for tipo, ((c, f), tinte, brillo) in SUELOS.items():
+        if tipo in amb.BALDOSAS:
+            suelos += [amb.baldosa(tipo, False), amb.baldosa(tipo, True)]
+            continue
         base = celda(lamina, c, f)
         bl = tipo in BLANCOS
         suelos.append(adaptar(base, tinte, brillo, 'suelo/' + tipo, False, bl))
         suelos.append(adaptar(ImageOps.mirror(base), tinte, brillo * 0.97, 'suelo2/' + tipo, True, bl))
-    muros = [adaptar(celda(lamina, c, f), t, b, f'muro{k}', k == 1) for k, ((c, f), t, b) in enumerate(MUROS)]
+    muros = [amb.muro_top(0), amb.muro_top(1)]   # 0.86: parte superior clara; la cara frontal va en spr_tlc_cara
     return suelos, muros
 
 

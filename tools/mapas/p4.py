@@ -18,7 +18,7 @@ def P(tx, ty):
 
 P4 = {
     'room': 'rm_p4', 'parpadeo': ['411', '421', 'PS'], 'w': 128, 'h': 58, 'piso': 'P4', 'nombre': 'P4 / INFRAESTRUCTURA Y TI',
-    'oscuridad': 0.7, 'segura': False, 'padre': '',
+    'oscuridad': 0.9, 'segura': False, 'padre': '',
     'inicio': (1608, 856),
     'zonas': [
         ('S8P', 'Boveda de cintas antiguas', (58, 53, 18, 4), 'tecnico', 'secreto_p4_cintas'),
@@ -160,7 +160,7 @@ P4 = {
 
 S2 = {
     'room': 'rm_p4_s2', 'w': 20, 'h': 11, 'piso': 'P4', 'nombre': 'SALA SEGURA / 418 OFICINA DEL TURNO DE TI',
-    'oscuridad': 0.22, 'segura': True, 'padre': 'rm_p4', 'marca_padre': (752, 632),
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p4', 'marca_padre': (752, 632),
     'inicio': (168, 136),
     'zonas': [('418', 'Oficina del turno de TI', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],

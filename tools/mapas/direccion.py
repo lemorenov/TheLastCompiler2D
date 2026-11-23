@@ -16,7 +16,7 @@ from .plantilla import M
 
 DIRECCION = {
     'room': 'rm_direccion', 'w': 40, 'h': 24, 'piso': 'P5', 'nombre': 'P5 / DESPACHO PRIVADO DEL DIRECTOR',
-    'oscuridad': 0.78, 'segura': False, 'padre': 'rm_p5', 'marca_padre': (1864, 120),
+    'oscuridad': 0.86, 'segura': False, 'padre': 'rm_p5', 'marca_padre': (1864, 120),
     'inicio': (72, 296),
     'zonas': [
         ('ARP', 'Archivo privado', (1, 1, 8, 7), 'madera', ''),

@@ -19,7 +19,7 @@ def P(tx, ty):
 
 P2 = {
     'room': 'rm_p2', 'parpadeo': ['210', 'GAL', '215'], 'w': 128, 'h': 58, 'piso': 'P2', 'nombre': 'P2 / I+D Y SERVICIO MEDICO',
-    'oscuridad': 0.7, 'segura': False, 'padre': '',
+    'oscuridad': 0.92, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
     'zonas': [
         ('S9P', 'Sala de rayos sellada', (71, 54, 19, 3), 'clinico', 'secreto_p2_rayos'),
@@ -173,7 +173,7 @@ P2 = {
 
 S3 = {
     'room': 'rm_p2_s3', 'w': 20, 'h': 11, 'piso': 'P2', 'nombre': 'SALA SEGURA / 211 CONSULTORIO MEDICO',
-    'oscuridad': 0.22, 'segura': True, 'padre': 'rm_p2', 'marca_padre': (1848, 280),
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p2', 'marca_padre': (1848, 280),
     'inicio': (168, 136),
     'zonas': [('211', 'Consultorio medico', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],

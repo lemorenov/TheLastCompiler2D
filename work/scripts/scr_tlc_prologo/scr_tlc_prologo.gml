@@ -474,7 +474,9 @@ function tlc_prologo_draw() {
     if(_p.pausa || _p.saltar) {
         draw_set_color(c_black);draw_set_alpha(.9);draw_rectangle(70,93,570,221,false);draw_set_alpha(1);
         draw_set_color(c_white);draw_text(95,113,_p.saltar?(room==rm_final?"Omitir el epilogo y ver el cierre?":"Omitir la introduccion e ir a la oficina?"):"PAUSA");
-        draw_text(95,152,_p.saltar?"ENTER o clic - Omitir     ESC o clic derecho - Seguir leyendo":"ESC o clic derecho - Reanudar     M - Volver al titulo");
+        // v1.1: una opción por línea (en una sola se salía del recuadro).
+        draw_text(95,150,_p.saltar?"ENTER o clic: omitir":"ESC o clic derecho: reanudar");
+        draw_text(95,176,_p.saltar?"ESC o clic derecho: seguir leyendo":"M: volver al titulo");
     }
     tlc_prologo_trans_draw(_p);
     draw_set_color(c_white);draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);

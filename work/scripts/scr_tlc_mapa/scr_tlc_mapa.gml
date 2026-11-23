@@ -189,6 +189,11 @@ function tlc_mapa_draw() {
             else {draw_line(_z[0]+3,_z[1],_z[0]+3,_z[1]+_z[3]);draw_line(_z[0]+_z[2]-4,_z[1],_z[0]+_z[2]-4,_z[1]+_z[3]);}
         }
     }
+    // 0.86: vegetacion que invade el suelo (tejido del Proyecto R.P.D.; tools/mapas/vegetacion.py).
+    if(variable_struct_exists(_d,"veg"))for(var _i=0;_i<array_length(_d.veg);_i++) {
+        var _g=_d.veg[_i];
+        if(tlc_mapa_ve(_g[0],_g[1],32,32,_vx,_vy,_vw,_vh))draw_sprite(spr_tlc_veg,_g[2],_g[0],_g[1]);
+    }
     // 0.67: decoracion generada (spr_tlc_deco); el decorado aleatorio antiguo queda para salas sin datos.
     if(variable_struct_exists(_d,"deco"))tlc_mapa_deco(_d,0,_vx,_vy,_vw,_vh);
     else tlc_mapa_decorado(_d,_vx,_vy,_vw,_vh);
@@ -201,6 +206,11 @@ function tlc_mapa_draw() {
     for(var _i=0;_i<array_length(_d.muros);_i++) {
         var _m=_d.muros[_i];
         if(tlc_mapa_ve(_m[0],_m[1],_m[2],_m[3],_vx,_vy,_vw,_vh))tlc_mapa_muro(_m[0],_m[1],_m[2],_m[3]);
+    }
+    // 0.86: cara frontal de los muros que dan al suelo (vista 3/4): grietas, humedad y hiedra.
+    if(variable_struct_exists(_d,"caras"))for(var _i=0;_i<array_length(_d.caras);_i++) {
+        var _f=_d.caras[_i];
+        if(tlc_mapa_ve(_f[0],_f[1],16,16,_vx,_vy,_vw,_vh))draw_sprite(spr_tlc_cara,_f[2],_f[0],_f[1]);
     }
     // 0.79: decoracion de pared (ventanas, cuadros, relojes, rejillas, sangre...) sobre la cara de los muros.
     if(variable_struct_exists(_d,"pared"))for(var _i=0;_i<array_length(_d.pared);_i++) {
@@ -281,13 +291,11 @@ function tlc_mueble_alto_draw(_m) {
     draw_set_color(c_white);
 }
 function tlc_mapa_muro(_x,_y,_w,_h) {
-    // 0.80: muro con textura de ladrillo y piedra (spr_tlc_muro), oscurecida para que el suelo destaque.
+    // 0.86: parte superior del muro clara (spr_tlc_muro), con un filo oscuro; la cara frontal la pone spr_tlc_cara.
     if(sprite_exists(spr_tlc_muro)) {
         for(var _yy=_y;_yy<_y+_h;_yy+=32)for(var _xx=_x;_xx<_x+_w;_xx+=32)
             draw_sprite_part(spr_tlc_muro,((floor(_xx/32)+floor(_yy/32)) mod 2),0,0,min(32,_x+_w-_xx),min(32,_y+_h-_yy),_xx,_yy);
-        draw_set_alpha(0.42);tlc_visual_rect(_x,_y,_w,_h,20,28,32);draw_set_alpha(1);
-        tlc_visual_rect(_x,_y,_w,min(3,_h),88,103,103);
-        if(_h>4)tlc_visual_rect(_x,_y+_h-3,_w,3,18,24,28);
+        draw_set_color(make_color_rgb(74,92,88));draw_rectangle(_x,_y,_x+_w-1,_y+_h-1,true);
         return;
     }
     tlc_visual_rect(_x,_y,_w,_h,43,58,62);

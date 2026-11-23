@@ -17,7 +17,7 @@ def cubiculos(x0, y0, cols, filas, paso_x=6, paso_y=7):
 
 P5 = {
     'room': 'rm_p5', 'parpadeo': ['507', '510', 'PS'], 'w': 128, 'h': 58, 'piso': 'P5', 'nombre': 'P5 / DESARROLLO DE SOFTWARE',
-    'oscuridad': 0.64, 'segura': False, 'padre': '',
+    'oscuridad': 0.82, 'segura': False, 'padre': '',
     'inicio': (120, 144),
     'zonas': [
         PASILLO_N, PASILLO_S,
@@ -213,7 +213,7 @@ P5 = {
 
 S1 = {
     'room': 'rm_p5_s1', 'w': 20, 'h': 11, 'piso': 'P5', 'nombre': 'SALA SEGURA / 518 CUARTO DE SEGURIDAD',
-    'oscuridad': 0.22, 'segura': True, 'padre': 'rm_p5', 'marca_padre': (1304, 632),
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p5', 'marca_padre': (1304, 632),
     'inicio': (168, 136),
     'zonas': [('518', 'Cuarto de seguridad', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],

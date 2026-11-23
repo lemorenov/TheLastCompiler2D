@@ -24,7 +24,7 @@ def P(tx, ty):
 
 P1 = {
     'room': 'rm_p1', 'parpadeo': ['101', '111', 'PS'], 'w': 128, 'h': 58, 'piso': 'P1', 'nombre': 'P1 / VESTIBULO',
-    'oscuridad': 0.58, 'segura': False, 'padre': '',
+    'oscuridad': 0.86, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
     'zonas': [
         PASILLO_N,

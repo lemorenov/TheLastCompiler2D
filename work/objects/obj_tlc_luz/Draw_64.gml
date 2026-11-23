@@ -10,11 +10,15 @@ var _cam=view_camera[0],_cx=camera_get_view_x(_cam),_cy=camera_get_view_y(_cam);
 var _sx=_gw/camera_get_view_width(_cam),_sy=_gh/camera_get_view_height(_cam);
 var _ox=_a.x,_oy=_a.y-8,_ax=(_ox-_cx)*_sx,_ay=(_oy-_cy)*_sy;
 if(!surface_set_target(sombra))exit;
-draw_clear_alpha(c_black,tlc_mapa_activo()?global.mapa_actual.oscuridad:(room==rm_oficina_alan?0.32:0.72));
+// 0.86: la oscuridad es verde azulada, no negra (ambiente de instalacion abandonada).
+draw_clear_alpha(make_color_rgb(2,12,12),tlc_mapa_activo()?global.mapa_actual.oscuridad:(room==rm_oficina_alan?0.32:0.72));
 gpu_set_blendmode_ext(bm_zero,bm_inv_src_alpha);
 draw_set_color(c_white);
 // Soft local awareness, even with the torch off; no room-sized light leak.
 for(var _h=18;_h>=4;_h-=2){draw_set_alpha(0.12);draw_ellipse(_ax-_h*_sx,_ay-_h*_sy,_ax+_h*_sx,_ay+_h*_sy,false);}
+// 0.86: circulo de luz tenue alrededor de Alan (se ve el suelo cercano aunque la linterna apunte a otro lado).
+for(var _h=72;_h>=24;_h-=4){draw_set_alpha(0.09);   // v1.1: anillos finos, sin escalones visibles
+draw_ellipse(_ax-_h*_sx,_ay-_h*0.85*_sy,_ax+_h*_sx,_ay+_h*0.85*_sy,false);}
 if(room==rm_security || room==rm_recepcion){draw_set_alpha(1);draw_rectangle(-_cx*_sx,-_cy*_sy,(192-_cx)*_sx,(room_height-_cy)*_sy,false);}
 tlc_mapa_luces(_cx,_cy,_sx,_sy);   // fluorescentes dañados del mapa v2
 if(global.super.linterna && global.super.luz && !global.oculto && (global.super.dificultad!=3 || global.super.bateria>0)) {
@@ -49,6 +53,8 @@ if(global.super.linterna && global.super.luz && !global.oculto && (global.super.
  draw_primitive_end();
 }
 gpu_set_blendmode(bm_normal);surface_reset_target();
+// 0.86: gradacion verde azulada de todo el escenario (multiplicar) antes de la oscuridad.
+if(tlc_mapa_activo()){gpu_set_blendmode_ext(bm_dest_colour,bm_zero);draw_set_alpha(1);draw_set_color(make_color_rgb(196,228,214));draw_rectangle(0,0,_gw,_gh,false);gpu_set_blendmode(bm_normal);}
 draw_set_alpha(1);draw_set_color(c_white);draw_surface(sombra,0,0);
 tlc_mapa_resplandor(_cx,_cy,_sx,_sy);   // color de las fuentes de luz y pulso rojo del jefe
 tlc_miedo_draw_gui(_cx,_cy,_sx,_sy);   // 0.84: ojos de la silueta en la oscuridad
