@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 20382,
+      "comprobaciones": 20397,
       "errores": [],
-      "recursos": 310
+      "recursos": 311
     },
     "error": ""
   },
@@ -1246,7 +1246,7 @@
     "ok": true,
     "result": {
       "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
-      "passed": 22,
+      "passed": 23,
       "pruebas": [
         "rm_p5: 511 queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: 25 zonas, 48 elementos, 7 enemigos",
@@ -1269,7 +1269,8 @@
         "rm_p2: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
         "6 salidas con requisito, todos obtenibles en la campa\u00f1a",
-        "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)"
+        "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)",
+        "luces v2: pilotos rojos en los pasillos de P2, l\u00e1mpara c\u00e1lida en las salas seguras y spr_luz"
       ],
       "errores": []
     },
@@ -1287,16 +1288,16 @@
       "pruebas": [
         "38 fotogramas deterministas y registrados",
         "rm_p5: 304 decorados (25 de escena), 3 luces",
-        "rm_p5_s1: 1 decorados (0 de escena), 1 luces",
+        "rm_p5_s1: 1 decorados (0 de escena), 2 luces",
         "rm_direccion: 44 decorados (6 de escena), 6 luces",
         "rm_p4: 296 decorados (19 de escena), 9 luces",
-        "rm_p4_s2: 1 decorados (0 de escena), 1 luces",
+        "rm_p4_s2: 1 decorados (0 de escena), 2 luces",
         "rm_p3: 309 decorados (15 de escena), 1 luces",
-        "rm_p2: 311 decorados (22 de escena), 5 luces",
-        "rm_p2_s3: 1 decorados (0 de escena), 0 luces",
+        "rm_p2: 311 decorados (22 de escena), 15 luces",
+        "rm_p2_s3: 1 decorados (0 de escena), 1 luces",
         "rm_p1: 268 decorados (18 de escena), 1 luces",
         "rm_sotano: 201 decorados (9 de escena), 9 luces",
-        "rm_sotano_s4: 1 decorados (0 de escena), 1 luces"
+        "rm_sotano_s4: 1 decorados (0 de escena), 2 luces"
       ],
       "errores": []
     },

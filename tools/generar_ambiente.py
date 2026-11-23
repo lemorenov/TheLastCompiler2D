@@ -203,6 +203,16 @@ def guardar_sprite(nombre, frames, w, h):
     GA.escribir(nombre, frames, w, h, 0, 0)
 
 
+def luz():
+    """v1.1 (como la v2): degradado radial blanco para los círculos de luz; radio 64 px a escala 1, origen al centro."""
+    yy, xx = np.mgrid[0:128, 0:128]
+    r = np.clip(np.hypot(xx - 63.5, yy - 63.5) / 64, 0, 1)
+    a = np.zeros((128, 128, 4), np.uint8)
+    a[..., :3] = 255
+    a[..., 3] = np.round(255 * (1 - r) ** 1.6).astype(np.uint8)
+    return Image.fromarray(a, 'RGBA')
+
+
 def lienzo16(im):
     c = Image.new('RGBA', (32, 32), (0, 0, 0, 0)); c.alpha_composite(im, (8, 8)); return c
 
@@ -227,6 +237,8 @@ def main():
     if '--check' not in sys.argv:
         guardar_sprite('spr_tlc_cara', caras, 16, 16)
         guardar_sprite('spr_tlc_veg', vegs, 32, 32)
+        import generar_alan as GA
+        GA.escribir('spr_luz', [luz()], 128, 128, 64, 64)   # v1.1: luces suaves (obj_tlc_luz, scr_tlc_mapa)
         vista().convert('RGB').save(HERE.parent / 'docs' / 'AMBIENTE.png')
     print(json.dumps({'generado': '--check' not in sys.argv, 'caras': len(caras), 'vegetacion': len(vegs), 'baldosas': len(BALDOSAS)}))
 

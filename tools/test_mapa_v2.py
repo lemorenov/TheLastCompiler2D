@@ -248,6 +248,21 @@ for p in gen.PISOS:
     _fondo = [c['depth'] for c in _capas if c['name'] == 'Background']
     check(bool(_amb) and bool(_fondo) and _amb[0] < _fondo[0], f"{p['room']}: el fondo se dibuja encima del suelo")
 pruebas.append(f'{len(gen.PISOS)} rooms generadas con capas en orden (el fondo, detrás del suelo)')
+# v1.1: luces de la v2. Pilotos rojos en los pasillos de P2 (sobre suelo libre) y lámpara cálida en cada sala segura.
+for p in gen.PISOS:
+    _g = gen.construir(p)
+    _d = gen.datos_room(p, _g)
+    _tipos = [l[3] for l in _d['luces']]
+    if p['segura']:
+        check('calida' in _tipos, f"{p['room']}: la sala segura no tiene lámpara cálida")
+    if p['room'] == 'rm_p2':
+        _pil = [l for l in _d['luces'] if l[3] == 'piloto']
+        check(len(_pil) >= 8, 'rm_p2: faltan pilotos rojos de emergencia en los pasillos')
+        for _l in _pil:
+            _tx, _ty = (_l[0] - 8) // gen.T, (_l[1] - 8) // gen.T
+            check(zona_de(p, _tx, _ty)[0] in PASILLOS, f'rm_p2: piloto fuera de un pasillo en ({_tx}, {_ty})')
+check((gen.WORK / 'sprites/spr_luz/spr_luz.yy').exists(), 'falta spr_luz (tools/generar_ambiente.py)')
+pruebas.append('luces v2: pilotos rojos en los pasillos de P2, lámpara cálida en las salas seguras y spr_luz')
 
 print(json.dumps({'tipo': 'Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker',
                   'passed': len(pruebas), 'pruebas': pruebas, 'errores': errores}, ensure_ascii=False, indent=2))

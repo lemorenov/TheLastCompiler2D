@@ -21,6 +21,10 @@ P2 = {
     'room': 'rm_p2', 'parpadeo': ['210', 'GAL', '215'], 'w': 128, 'h': 58, 'piso': 'P2', 'nombre': 'P2 / I+D Y SERVICIO MEDICO',
     'oscuridad': 0.92, 'segura': False, 'padre': '',
     'inicio': (1592, 856),
+    # v1.1: pilotos rojos de emergencia en los pasillos (la identidad del piso); con batería, siguen en los apagones.
+    'luces': [(8, 16, 80, 'piloto'), (30, 16, 80, 'piloto'), (52, 16, 80, 'piloto'), (84, 16, 80, 'piloto'),
+              (104, 16, 80, 'piloto'), (124, 16, 80, 'piloto'), (78, 40, 80, 'piloto'), (98, 40, 80, 'piloto'),
+              (118, 40, 80, 'piloto'), (123, 28, 80, 'piloto')],
     'zonas': [
         ('S9P', 'Sala de rayos sellada', (71, 54, 19, 3), 'clinico', 'secreto_p2_rayos'),
         PASILLO_N,

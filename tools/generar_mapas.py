@@ -24,7 +24,8 @@ import pantalla  # noqa: E402
 PISOS = p5.PISOS + direccion.PISOS + p4.PISOS + p3.PISOS + p2.PISOS + p1.PISOS + sotano.PISOS
 T = 16  # px por baldosa
 # Fuentes de luz fijas (ver tlc_luz_fuente): iluminan la oscuridad y tiñen la escena con su color.
-LUCES = {'calida', 'pantalla', 'fuego', 'baliza', 'faro', 'intermitente', 'relampago', 'emergencia'}
+LUCES = {'calida', 'pantalla', 'fuego', 'baliza', 'faro', 'intermitente', 'relampago', 'emergencia',
+         'piloto'}   # v1.1: piloto rojo de emergencia (con batería: sigue encendido en los apagones)
 
 
 def rd(path):
@@ -222,6 +223,9 @@ def datos_room(piso, g):
         elementos.append([clave, tipo, x, y, etiqueta, item, n, dest, dx, dy, req, atajo])
     # Decoracion (spr_tlc_deco) y brillo de equipos: ver tools/mapas/decoracion.py.
     deco, luces_auto = decoracion.generar(piso, ocupacion(piso, g), DECO_INDICE, DECO_CAPA)
+    if piso['segura'] and not any(l[3] == 'calida' for l in piso.get('luces', [])):
+        # v1.1: la sala segura tiene una lámpara cálida en el centro (contraste con el verde frío del piso).
+        luces_auto = list(luces_auto) + [(piso['w'] // 2, piso['h'] // 2 - 1, 150, 'calida')]
     marca = piso.get('marca_padre', (0, 0))
     return {
         'w': piso['w'] * T, 'h': piso['h'] * T, 'piso': piso['piso'], 'nombre': piso['nombre'],

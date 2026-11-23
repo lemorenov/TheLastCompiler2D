@@ -33,7 +33,8 @@ test('Orden de dibujo: suelo, vegetacion, decoracion y muebles; muros, sus caras
 });
 test('Luz: oscuridad verde azulada, circulo tenue alrededor de Alan y gradacion verdosa por multiplicacion',()=>{
  const l=fs.readFileSync('work/objects/obj_tlc_luz/Draw_64.gml','utf8');
- assert(l.includes('draw_clear_alpha(make_color_rgb(2,12,12)'));assert(l.includes('for(var _h=72;_h>=24;_h-=4)'));
+ assert(l.includes('draw_clear_alpha(make_color_rgb(2,12,12)'));assert(l.includes('tlc_luz_suave(_ax,_ay,96*_sx,82*_sy,c_white,0.9)'),'circulo suave de la v2 (spr_luz)');assert(!l.includes('draw_ellipse('),'sin anillos con escalones');
+ assert(l.includes('tlc_mapa_segura()?make_color_rgb(255,226,188)'),'sala segura calida');
  assert(l.includes('gpu_set_blendmode_ext(bm_dest_colour,bm_zero)'));
  assert(l.indexOf('bm_dest_colour')<l.indexOf('draw_surface(sombra,0,0)'),'la gradacion va antes de la oscuridad');
  assert(l.includes('*tlc_miedo_linterna()'),'el miedo constante (0.84) sigue');

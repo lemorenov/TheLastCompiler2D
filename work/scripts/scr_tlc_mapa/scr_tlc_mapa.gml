@@ -653,25 +653,33 @@ function tlc_luz_rota(_semilla) {
     }
     return 0.6;
 }
+/// v1.1 (como la v2): circulo de luz suave con el degradado spr_luz (radio 64 px a escala 1, origen al centro).
+function tlc_luz_suave(_x,_y,_rx,_ry,_col,_alfa) {
+    draw_sprite_ext(spr_luz,0,_x,_y,_rx/64,_ry/64,0,_col,_alfa);
+}
+/// Las fuentes con bateria o fuego propio no se apagan en los apagones (tlc_miedo_luz).
+function tlc_luz_con_bateria(_tipo) {
+    return _tipo=="relampago" || _tipo=="emergencia" || _tipo=="fuego" || _tipo=="piloto";
+}
 /// Dentro de la superficie de oscuridad (blend de resta): ilumina las zonas con fluorescentes.
 function tlc_mapa_luces(_cx,_cy,_sx,_sy) {
     if(!tlc_mapa_activo())return;
     var _d=global.mapa_actual;
+    gpu_set_texfilter(true);
     if(variable_struct_exists(_d,"luces"))for(var _i=0;_i<array_length(_d.luces);_i++) {
         var _l=_d.luces[_i],_a=tlc_luz_fuente(_l[3],_i);
-        if(_l[3]!="relampago" && _l[3]!="emergencia" && _l[3]!="fuego")_a*=tlc_miedo_luz();   // 0.84: apagon
+        if(!tlc_luz_con_bateria(_l[3]))_a*=tlc_miedo_luz();   // 0.84: apagon
         if(_a<=0)continue;
         var _lx=(_l[0]-_cx)*_sx,_ly=(_l[1]-_cy)*_sy;
         if(_l[3]=="relampago") {
             // El relampago entra por todo el ventanal: una franja ancha bajo la ventana.
             draw_set_alpha(_a*0.7);draw_rectangle(_lx-_l[2]*_sx,_ly-8*_sy,_lx+_l[2]*_sx,_ly+_l[2]*0.7*_sy,false);continue;
         }
-        // Halo suave: cuatro elipses concentricas restan oscuridad (mas en el centro).
-        for(var _k=4;_k>=1;_k--) {
-            var _r=_l[2]*_k/4;
-            draw_set_alpha(_a*0.3);draw_ellipse(_lx-_r*_sx,_ly-_r*_sy,_lx+_r*_sx,_ly+_r*_sy,false);
-        }
+        // v1.1: halo con degradado suave (antes, cuatro elipses con escalones).
+        // Los pilotos abren poco la oscuridad: su luz es sobre todo el tinte rojo (tlc_mapa_resplandor).
+        draw_set_alpha(1);tlc_luz_suave(_lx,_ly,_l[2]*_sx,_l[2]*_sy,c_white,min(1,_a*(_l[3]=="piloto"?0.6:1.1)));
     }
+    gpu_set_texfilter(false);
     if(!variable_struct_exists(_d,"parpadeo")){draw_set_alpha(1);return;}
     for(var _i=0;_i<array_length(_d.parpadeo);_i++) {
         if(tlc_jefe_apagon(_d.parpadeo[_i]))continue;
@@ -702,6 +710,8 @@ function tlc_luz_fuente(_tipo,_i) {
             var _h=(((_t div 110)*7919)+_i*131) mod (_jefe?41:113);
             return _h==0?0.95:(_h==1?0.45:0);
         case "emergencia":return _jefe?0.35+0.25*sin(_t/260):0;
+        // v1.1: piloto rojo de emergencia, tenue y con un latido lento; cada uno a su ritmo.
+        case "piloto":return 0.32+0.12*sin(_t/700+_i*1.7);
     }
     return 0;
 }
@@ -715,6 +725,7 @@ function tlc_luz_color(_tipo) {
         case "intermitente":return make_color_rgb(255,150,30);
         case "relampago":return make_color_rgb(150,170,255);
         case "emergencia":return make_color_rgb(210,15,15);
+        case "piloto":return make_color_rgb(225,28,22);
     }
     return c_white;
 }
@@ -722,14 +733,16 @@ function tlc_luz_color(_tipo) {
 function tlc_mapa_resplandor(_cx,_cy,_sx,_sy) {
     if(!tlc_mapa_activo() || !variable_struct_exists(global.mapa_actual,"luces"))return;
     var _d=global.mapa_actual;
-    gpu_set_blendmode(bm_add);
+    gpu_set_blendmode(bm_add);gpu_set_texfilter(true);
     for(var _i=0;_i<array_length(_d.luces);_i++) {
         var _l=_d.luces[_i],_a=tlc_luz_fuente(_l[3],_i);
-        if(_a<=0 || _l[3]=="relampago" || _l[3]=="emergencia")continue;
-        var _c=tlc_luz_color(_l[3]),_k=_a*0.32;
-        var _col=make_color_rgb(colour_get_red(_c)*_k,colour_get_green(_c)*_k,colour_get_blue(_c)*_k);
-        draw_circle_colour((_l[0]-_cx)*_sx,(_l[1]-_cy)*_sy,_l[2]*0.8*_sx,_col,c_black,false);
+        if(!tlc_luz_con_bateria(_l[3]))_a*=tlc_miedo_luz();   // v1.1: en el apagon tampoco queda el color
+        if(_a<=0 || _l[3]=="relampago")continue;
+        // v1.1: resplandor con el degradado suave; los pilotos y la emergencia tiñen de rojo su tramo de pasillo.
+        var _k=_l[3]=="piloto"?1:(_l[3]=="emergencia"?0.55:0.36);
+        tlc_luz_suave((_l[0]-_cx)*_sx,(_l[1]-_cy)*_sy,_l[2]*0.85*_sx,_l[2]*0.85*_sy,tlc_luz_color(_l[3]),_a*_k);
     }
+    gpu_set_texfilter(false);draw_set_alpha(1);
     var _j=tlc_jefe_activo();
     if(!is_undefined(_j)) {
         var _p=0.5+0.5*sin(current_time/260);
