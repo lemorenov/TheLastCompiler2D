@@ -4,6 +4,7 @@ const c={global:{llaves:{},muerto:false,panel:''},rm_direccion:30,rm_sotano:31,r
  obj_director:1,obj_leo_jefe:2,instancias:{},array_length:a=>a.length,make_color_rgb:(r,g,b)=>[r,g,b],sin:Math.sin,max:Math.max,
  is_undefined:v=>v===undefined,variable_struct_exists:(s,k)=>Object.hasOwn(s,k)};
 c.instance_find=o=>c.instancias[o];c.instance_exists=v=>!!v;c.tlc_llave=k=>c.global.llaves[k]===true;
+c.variable_global_exists=c.variable_global_exists||(k=>false);   // v1.1: el relampago mira la tormenta (scr_tlc_lluvia)
 vm.createContext(c);
 // Extrae funciones concretas de un script (las demas necesitarian todo el motor).
 function cargar(script,nombres){

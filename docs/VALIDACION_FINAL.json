@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10727,
+      "comprobaciones": 10774,
       "errores": [],
-      "recursos": 290
+      "recursos": 296
     },
     "error": ""
   },
@@ -36,7 +36,7 @@
       "passed": 3,
       "type": "Metadata regression, not GameMaker import",
       "tests": [
-        "Missing tags rejected in all 28 sounds",
+        "Missing tags rejected in all 33 sounds",
         "Generator produces valid type-first resources",
         "WAV data unchanged by regeneration"
       ]
@@ -50,8 +50,8 @@
     ],
     "ok": true,
     "result": {
-      "type": "28 WAV resources, format/duration/headroom/fades/references; not listening or engine",
-      "passed": 28,
+      "type": "33 WAV resources, format/duration/headroom/fades/references; not listening or engine",
+      "passed": 33,
       "assets": [
         {
           "asset": "snd_tlc_alarma",
@@ -144,6 +144,18 @@
           "rms": 0.1474
         },
         {
+          "asset": "snd_tlc_lluvia_dentro",
+          "seconds": 8.0,
+          "peak": 0.65,
+          "rms": 0.1511
+        },
+        {
+          "asset": "snd_tlc_lluvia_fuera",
+          "seconds": 8.0,
+          "peak": 0.65,
+          "rms": 0.1312
+        },
+        {
           "asset": "snd_tlc_magnum",
           "seconds": 0.44997732426303855,
           "peak": 0.65,
@@ -214,6 +226,24 @@
           "seconds": 1.4,
           "peak": 0.65,
           "rms": 0.079
+        },
+        {
+          "asset": "snd_tlc_trueno_cerca",
+          "seconds": 6.0,
+          "peak": 0.65,
+          "rms": 0.0866
+        },
+        {
+          "asset": "snd_tlc_trueno_largo",
+          "seconds": 7.0,
+          "peak": 0.65,
+          "rms": 0.0987
+        },
+        {
+          "asset": "snd_tlc_trueno_lejos",
+          "seconds": 5.0,
+          "peak": 0.65,
+          "rms": 0.0925
         },
         {
           "asset": "snd_tlc_zumbido",
@@ -919,6 +949,30 @@
         "Cleanup before initialization does not read an unset variable",
         "Cleanup releases a live surface once and clears the handle",
         "Cleanup accepts a surface already lost by the graphics device"
+      ]
+    },
+    "error": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools\\test_lluvia.cjs"
+    ],
+    "ok": true,
+    "result": {
+      "passed": 10,
+      "type": "GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker",
+      "tests": [
+        "Dentro del edificio suena la lluvia apagada, una sola voz en bucle",
+        "En la terraza (suelo exterior) se funde a la lluvia normal y la de dentro se apaga",
+        "Sala segura y sotano: la tormenta llega mas baja; bajo tierra, sin relampago",
+        "Trueno cercano: destello primero, doble parpadeo y el sonido despues",
+        "Trueno lejano mas suave; la pausa congela los truenos pendientes",
+        "Titulo: lluvia de fondo; prologo y muerte: silencio",
+        "Vista de habitacion: pasillos y zonas abiertas no son habitaciones",
+        "Al entrar en una sala: corte con fundido; en el umbral de la puerta se conserva la vista",
+        "Sala pequena: camara centrada en ella; sala grande: sigue a Alan sin salirse",
+        "La mascara tapa lo de fuera de la sala y nada en los pasillos"
       ]
     },
     "error": ""

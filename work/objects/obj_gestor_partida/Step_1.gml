@@ -1,4 +1,5 @@
 tlc_raton_actualizar();   // v1.1: el ratón en la interfaz (scr_tlc_raton)
+tlc_camara_step();   // v1.1: vista de habitación (scr_tlc_visual)
 if(tlc_audio_input())exit;
 if(room==rm_prologo || room==rm_final){tlc_prologo_step();exit;}
 // Begin Step: seleccion unica y bloqueo independiente del orden de Step.

@@ -26,9 +26,10 @@ def guardar(clave, senal):
     carpeta = WORK / 'sounds' / nombre
     carpeta.mkdir(parents=True, exist_ok=True)
     senal = senal - np.mean(senal)
-    fade = min(220, len(senal) // 4)
-    senal[:fade] *= np.linspace(0, 1, fade)
-    senal[-fade:] *= np.linspace(1, 0, fade)
+    if clave not in BUCLES:   # v1.1: los bucles (lluvia) ya empalman sin cortes; un fundido haria un bache
+        fade = min(220, len(senal) // 4)
+        senal[:fade] *= np.linspace(0, 1, fade)
+        senal[-fade:] *= np.linspace(1, 0, fade)
     senal = senal / max(1, np.max(np.abs(senal)) / .65)
     with wave.open(str(carpeta / (nombre + '.wav')), 'wb') as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE)
@@ -175,6 +176,91 @@ def chirrido():
     x = t(1.3); f = 520 + 180 * np.sin(x * 2.4) + 60 * np.sin(x * 17)
     s = np.sin(2 * np.pi * np.cumsum(f) / RATE) * (0.6 + 0.4 * np.sin(x * 31) ** 2)
     return s * np.clip(x / .2, 0, 1) * np.clip((1.3 - x) / .3, 0, 1) * .35
+
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# v1.1: tormenta. La lluvia suena distinta dentro del edificio (apagada, tras los ventanales) y fuera (terraza).
+# Los truenos se oyen en los dos sitios; el relampago lo dibuja obj_tlc_luz (scr_tlc_lluvia).
+BUCLES = {'lluvia_fuera', 'lluvia_dentro'}
+
+
+def _paso_bajo(x, a):
+    """Filtro paso bajo de un polo (a cerca de 1 = mas apagado)."""
+    y = np.empty_like(x); v = 0.0
+    for i in range(len(x)):
+        v = a * v + (1 - a) * x[i]; y[i] = v
+    return y
+
+
+def _bucle(senal, xf):
+    """Empalma el final con el principio (fundido cruzado de xf muestras): el bucle no se nota."""
+    n = len(senal) - xf
+    out = senal[:n].copy()
+    r = np.linspace(0, 1, xf)
+    out[:xf] = senal[:xf] * r + senal[n:] * (1 - r)
+    return out
+
+
+def _gotas(g, n, cuantas, dur_gota, fuerza):
+    s = np.zeros(n)
+    for _ in range(cuantas):
+        i = int(g.integers(0, n - dur_gota)); k = np.arange(dur_gota)
+        s[i:i + dur_gota] += g.normal(0, 1, dur_gota) * np.exp(-k / (dur_gota / 5)) * g.uniform(.2, 1) * fuerza
+    return s
+
+
+@sonido
+def lluvia_fuera():
+    """Lluvia fuerte al aire libre (terraza): siseo ancho, miles de gotas y el agua que corre por el suelo."""
+    g = np.random.default_rng(1101); n = round(RATE * 9); xf = RATE
+    siseo = g.normal(0, 1, n)
+    siseo = siseo - _paso_bajo(siseo, .6) * .6            # mas brillo: gotas finas
+    masa = _paso_bajo(g.normal(0, 1, n), .985) * 9          # el rumor grave de la lluvia
+    gotas = _gotas(g, n, 2600, 40, .9)
+    onda = 1 + .12 * np.sin(np.arange(n) / RATE * 2 * np.pi * .23)   # rafagas suaves
+    return _bucle((siseo * .45 + masa * .5 + gotas * .6) * onda, xf)
+
+
+@sonido
+def lluvia_dentro():
+    """La misma tormenta desde dentro: apagada por los cristales, con golpes en el ventanal y un canalon."""
+    g = np.random.default_rng(1102); n = round(RATE * 9); xf = RATE
+    ruido = _paso_bajo(_paso_bajo(g.normal(0, 1, n), .93), .9) * 4
+    cristal = _paso_bajo(_gotas(g, n, 700, 90, 1.0), .6)    # gotas gruesas contra el ventanal
+    canalon = _paso_bajo(g.normal(0, 1, n), .97) * (1 + .5 * np.sin(np.arange(n) / RATE * 2 * np.pi * 1.7)) * 3
+    onda = 1 + .15 * np.sin(np.arange(n) / RATE * 2 * np.pi * .19)
+    return _bucle((ruido * .6 + cristal * .5 + canalon * .25) * onda, xf)
+
+
+def _rumor(g, x, ataque, caida, a):
+    r = _paso_bajo(_paso_bajo(g.normal(0, 1, len(x)), a), a)
+    am = 1 + .6 * np.abs(_paso_bajo(g.normal(0, 1, len(x)), .9995) * 40)   # el retumbar que va y viene
+    env = np.clip(x / ataque, 0, 1) * np.exp(-np.clip(x - ataque, 0, None) / caida)
+    return r * am * env
+
+
+@sonido
+def trueno_cerca():
+    """Rayo cercano: un chasquido seco y el retumbar largo."""
+    g = np.random.default_rng(1201); x = t(6.0)
+    chasquido = g.normal(0, 1, len(x)) * np.exp(-x / .05)
+    chasquido = chasquido - _paso_bajo(chasquido, .8)
+    return chasquido * .9 + _rumor(g, x, .25, 1.6, .985) * 30
+
+
+@sonido
+def trueno_lejos():
+    """Trueno lejano: solo el rumor grave que crece y se apaga."""
+    g = np.random.default_rng(1202); x = t(5.0)
+    return _rumor(g, x, .9, 1.3, .992) * 30
+
+
+@sonido
+def trueno_largo():
+    """Trueno que rueda de un lado a otro del cielo."""
+    g = np.random.default_rng(1203); x = t(7.0)
+    return _rumor(g, x, .6, 2.4, .99) * 30 + _rumor(g, x, 2.2, 1.2, .99) * 20
 
 
 if __name__ == '__main__':

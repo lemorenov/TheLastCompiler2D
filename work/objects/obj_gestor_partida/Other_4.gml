@@ -28,6 +28,7 @@ global.destino=undefined;
 // v1.1: las salas seguras (320 x 176) son más pequeñas que la vista de 384 x 216: la cámara deja de seguir a Alan
 // y centra la sala en la pantalla, en vez de pegarla arriba a la izquierda con una franja negra.
 tlc_camara_centrar_sala_pequena();
+tlc_vista_reiniciar();   // v1.1: vista de habitación: la cámara salta a su sitio
 if(room!=rm_inicio)global.objetivo_reloj=300;
 // Margen al entrar: un enemigo guardado junto a la puerta no golpea antes de reaccionar.
 if(instance_exists(_alan))global.invulnerable=45;

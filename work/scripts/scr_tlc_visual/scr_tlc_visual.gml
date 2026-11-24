@@ -149,3 +149,73 @@ function tlc_camara_centrar_sala_pequena() {
     camera_set_view_pos(_cam,floor((room_width-_vw)/2),floor((room_height-_vh)/2));
     return true;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// v1.1: VISTA DE HABITACION. Al entrar en una sala se ve solo esa sala, como en las salas seguras: la camara se queda
+// dentro de ella (centrada si cabe en la pantalla) y todo lo de fuera, a oscuras. En pasillos, vestibulos y zonas
+// abiertas la camara sigue a Alan. Al cruzar de una a otra hay un corte con un fundido corto (como las puertas de RE).
+
+/// Zonas que no son una habitacion: pasillos, vestibulos de ascensores, parqueaderos y las que el piso marque.
+function tlc_sala_es_abierta(_z) {
+    if(_z[6]=="pasillo" || _z[6]=="asfalto")return true;
+    var _id=_z[4];
+    if(_id=="ASC" || _id=="VES" || _id=="PKA" || _id=="PKAC" || _id=="PKAE" || _id=="PKB" || _id=="PEA" || _id=="RAM" || _id=="DES")return true;
+    var _d=global.mapa_actual;
+    if(variable_struct_exists(_d,"abiertas"))for(var _i=0;_i<array_length(_d.abiertas);_i++)if(_d.abiertas[_i]==_id)return true;
+    return false;
+}
+function tlc_vista_init() {
+    if(!variable_global_exists("sala_vista"))global.sala_vista={id:"",rect:undefined,fundido:0,salto:true};
+}
+/// Al empezar una room: la camara salta a su sitio sin deslizarse y se olvida la sala anterior.
+function tlc_vista_reiniciar() {
+    tlc_vista_init();
+    global.sala_vista.id="?";global.sala_vista.rect=undefined;global.sala_vista.salto=true;global.sala_vista.fundido=0;
+}
+/// Detecta en que habitacion esta Alan. En el umbral de una puerta (muro) se conserva la vista anterior.
+function tlc_vista_actualizar(_a) {
+    var _v=global.sala_vista;
+    var _z=tlc_mapa_zona_en(global.mapa_actual,_a.x,_a.y);
+    if(is_undefined(_z))return;
+    var _nuevo=tlc_sala_es_abierta(_z)?"":_z[4];
+    if(_nuevo==_v.id)return;
+    var _antes=_v.id;
+    _v.id=_nuevo;
+    // El marco incluye el muro que rodea la sala (y su cara 3/4, encima).
+    _v.rect=_nuevo==""?undefined:[_z[0]-16,_z[1]-16,_z[0]+_z[2]+16,_z[1]+_z[3]+16];
+    if(_antes!="?"){_v.salto=true;_v.fundido=1;}
+}
+/// Camara del mapa (Begin Step de obj_gestor_partida).
+function tlc_camara_step() {
+    tlc_vista_init();
+    var _v=global.sala_vista;
+    _v.fundido=max(0,_v.fundido-0.09);
+    if(!tlc_mapa_activo() || global.menu!="juego")return;
+    var _a=instance_find(obj_alan,0);if(!instance_exists(_a))return;
+    tlc_vista_actualizar(_a);
+    var _cam=view_camera[0],_vw=camera_get_view_width(_cam),_vh=camera_get_view_height(_cam);
+    camera_set_view_target(_cam,noone);
+    var _x0=0,_y0=0,_x1=room_width,_y1=room_height;
+    if(!is_undefined(_v.rect)){_x0=max(0,_v.rect[0]);_y0=max(0,_v.rect[1]);_x1=min(room_width,_v.rect[2]);_y1=min(room_height,_v.rect[3]);}
+    var _tx=(_x1-_x0<=_vw)?(_x0+_x1-_vw)/2:clamp(_a.x-_vw/2,_x0,_x1-_vw);
+    var _ty=(_y1-_y0<=_vh)?(_y0+_y1-_vh)/2:clamp(_a.y-8-_vh/2,_y0,_y1-_vh);
+    var _cx=camera_get_view_x(_cam),_cy=camera_get_view_y(_cam);
+    if(_v.salto){_cx=_tx;_cy=_ty;_v.salto=false;}
+    else {_cx=lerp(_cx,_tx,0.25);_cy=lerp(_cy,_ty,0.25);if(abs(_cx-_tx)<0.5)_cx=_tx;if(abs(_cy-_ty)<0.5)_cy=_ty;}
+    camera_set_view_pos(_cam,round(_cx),round(_cy));
+}
+/// En la GUI, sobre la oscuridad y bajo el HUD: tapa todo lo que queda fuera de la habitacion y el fundido del corte.
+function tlc_vista_draw_gui(_cx,_cy,_sx,_sy,_gw,_gh) {
+    if(!variable_global_exists("sala_vista") || !tlc_mapa_activo())return;
+    var _v=global.sala_vista;
+    draw_set_color(c_black);draw_set_alpha(1);
+    if(!is_undefined(_v.rect)) {
+        var _l=(_v.rect[0]-_cx)*_sx,_t=(_v.rect[1]-_cy)*_sy,_r=(_v.rect[2]-_cx)*_sx,_b=(_v.rect[3]-_cy)*_sy;
+        if(_l>0)draw_rectangle(0,0,_l-1,_gh,false);
+        if(_r<_gw)draw_rectangle(_r,0,_gw,_gh,false);
+        if(_t>0)draw_rectangle(_l,0,_r,_t-1,false);
+        if(_b<_gh)draw_rectangle(_l,_b,_r,_gh,false);
+    }
+    if(_v.fundido>0){draw_set_alpha(_v.fundido);draw_rectangle(0,0,_gw,_gh,false);draw_set_alpha(1);}
+    draw_set_color(c_white);
+}

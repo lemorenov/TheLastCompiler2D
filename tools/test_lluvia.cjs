@@ -1,0 +1,104 @@
+// v1.1: tormenta (scr_tlc_lluvia) y vista de habitación (scr_tlc_visual). Ejecuta el GML real con simulaciones;
+// no es GameMaker: no se escucha el sonido ni se ve la imagen.
+const fs = require('fs'), vm = require('vm'), assert = require('assert');
+let voces = new Map(), siguiente = 1, sonados = [], azar = 0.5;
+const zonas = [
+  [0, 0, 400, 100, 'PN', 'Pasillo norte', 'pasillo', ''],
+  [0, 120, 200, 120, '501', 'Oficina', 'moqueta_azul', ''],
+  [220, 120, 600, 300, '507', 'Open plan', 'moqueta_gris', ''],
+  [0, 260, 200, 100, '535', 'Terraza', 'exterior', ''],
+];
+const c = {
+  global: { menu: 'juego', muerto: false, pausa: false, mapa_actual: { zonas, segura: false, piso: 'P3' },
+    perfil: { audio: { silencio: false, general: 1, efectos: 1, ambiente: 1 } } },
+  room: 5, rm_inicio: 1, rm_prologo: 2, rm_final: 3, rm_p3: 5, room_width: 1024, room_height: 640,
+  snd_tlc_lluvia_dentro: 'dentro', snd_tlc_lluvia_fuera: 'fuera', obj_alan: 9, c_black: 0, c_white: 1,
+  variable_global_exists: k => Object.hasOwn(c.global, k), variable_struct_exists: (s, k) => Object.hasOwn(s, k),
+  is_undefined: v => v === undefined, instance_exists: o => !!o, array_length: a => a.length,
+  array_push: (a, ...v) => a.push(...v), array_delete: (a, i, n) => a.splice(i, n),
+  max: Math.max, min: Math.min, abs: Math.abs, round: Math.round, clamp: (v, a, b) => Math.min(b, Math.max(a, v)),
+  lerp: (a, b, t) => a + (b - a) * t, random: n => azar * n, irandom_range: (a, b) => Math.round(a + (b - a) * azar),
+  choose: (...v) => v[0],
+  audio_play_sound: (s, p, loop, gain) => { const id = siguiente++; voces.set(id, { s, loop, gain, playing: true }); return id; },
+  audio_is_playing: id => voces.get(id)?.playing, audio_stop_sound: id => { if (voces.get(id)) voces.get(id).playing = false; },
+  audio_sound_gain: (id, g) => { voces.get(id).gain = g; },
+  tlc_audio_ganancia: () => 1, tlc_mapa_activo: () => true,
+  tlc_sonido_vol: (s, v) => sonados.push({ s, v }),
+  view_camera: [0], camera_get_view_width: () => 384, camera_get_view_height: () => 216,
+};
+let cam = { x: 0, y: 0, objetivo: 'alan' };
+Object.assign(c, { camera_set_view_target: (k, o) => cam.objetivo = o, camera_set_view_pos: (k, x, y) => { cam.x = x; cam.y = y; },
+  camera_get_view_x: () => cam.x, camera_get_view_y: () => cam.y, noone: -4 });
+const alan = { x: 100, y: 50 };
+c.instance_find = () => alan;
+c.tlc_mapa_zona_en = (d, x, y) => d.zonas.find(z => x >= z[0] && x < z[0] + z[2] && y >= z[1] && y < z[1] + z[3]);
+vm.createContext(c);
+vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_lluvia/scr_tlc_lluvia.gml', 'utf8'), c);
+// Solo las funciones de la vista de habitación de scr_tlc_visual.
+const vis = fs.readFileSync('work/scripts/scr_tlc_visual/scr_tlc_visual.gml', 'utf8');
+for (const n of ['tlc_sala_es_abierta', 'tlc_vista_init', 'tlc_vista_reiniciar', 'tlc_vista_actualizar', 'tlc_camara_step', 'tlc_vista_draw_gui']) {
+  const i = vis.indexOf('function ' + n + '('); assert(i >= 0, n);
+  let j = vis.indexOf('{', i) + 1, nivel = 1; for (; nivel; j++) { if (vis[j] === '{') nivel++; if (vis[j] === '}') nivel--; }
+  vm.runInContext(vis.slice(i, j), c);
+}
+const tests = []; function test(n, f) { f(); tests.push(n); }
+const pasos = n => { for (let i = 0; i < n; i++) c.tlc_lluvia_step(); };
+const L = () => c.global.lluvia;
+
+test('Dentro del edificio suena la lluvia apagada, una sola voz en bucle', () => {
+  pasos(200); assert(L().dentro > 0 && voces.get(L().dentro).loop && voces.get(L().dentro).s === 'dentro');
+  assert.equal(L().fuera, -1); const n = siguiente; pasos(50); assert.equal(siguiente, n, 'no abre voces nuevas');
+});
+test('En la terraza (suelo exterior) se funde a la lluvia normal y la de dentro se apaga', () => {
+  alan.x = 100; alan.y = 300; pasos(300);
+  assert(L().al_aire); assert(voces.get(L().fuera).gain > 0.8); assert.equal(L().dentro, -1);
+  alan.x = 100; alan.y = 150; pasos(300); assert(!L().al_aire); assert.equal(L().fuera, -1);
+});
+test('Sala segura y sotano: la tormenta llega mas baja; bajo tierra, sin relampago', () => {
+  c.global.mapa_actual.segura = true; assert.equal(c.tlc_lluvia_filtro(), 0.55); c.global.mapa_actual.segura = false;
+  c.global.mapa_actual.piso = 'S1'; assert.equal(c.tlc_lluvia_filtro(), 0.3);
+  L().flash = 1; assert.equal(c.tlc_lluvia_destello(), 0); c.global.mapa_actual.piso = 'P3';
+  assert(Math.abs(c.tlc_lluvia_destello() - 0.22) < 1e-9);
+});
+test('Trueno cercano: destello primero, doble parpadeo y el sonido despues', () => {
+  azar = 0.1; sonados = []; L().espera = 1; L().flash = 0; c.tlc_lluvia_step();
+  assert(L().flash > 0.9); assert.equal(sonados.length, 0, 'la luz llega antes que el sonido');
+  pasos(40); assert(sonados.some(s => s.s === 'trueno_cerca'));
+  assert(L().espera >= 60 * 20 && L().espera <= 60 * 50);
+});
+test('Trueno lejano mas suave; la pausa congela los truenos pendientes', () => {
+  azar = 0.9; sonados = []; L().espera = 1; c.tlc_lluvia_step(); c.global.pausa = true; pasos(300);
+  assert.equal(sonados.length, 0); c.global.pausa = false; pasos(120);
+  assert(sonados.length === 1 && sonados[0].s === 'trueno_lejos' && sonados[0].v < 0.6);
+});
+test('Titulo: lluvia de fondo; prologo y muerte: silencio', () => {
+  c.room = 1; c.global.menu = 'titulo'; pasos(200); assert(L().fuera > 0); assert.equal(L().dentro, -1);
+  c.room = 2; c.global.menu = 'juego'; pasos(400); assert.equal(L().fuera, -1); assert.equal(L().dentro, -1);
+  c.room = 5; c.global.muerto = true; pasos(400); assert.equal(L().dentro, -1); c.global.muerto = false;
+});
+test('Vista de habitacion: pasillos y zonas abiertas no son habitaciones', () => {
+  assert(c.tlc_sala_es_abierta(zonas[0])); assert(!c.tlc_sala_es_abierta(zonas[1]));
+  assert(c.tlc_sala_es_abierta([0, 0, 1, 1, 'ASC', '', 'marmol', '']));
+  c.global.mapa_actual.abiertas = ['507']; assert(c.tlc_sala_es_abierta(zonas[2])); delete c.global.mapa_actual.abiertas;
+});
+test('Al entrar en una sala: corte con fundido; en el umbral de la puerta se conserva la vista', () => {
+  c.tlc_vista_reiniciar(); alan.x = 100; alan.y = 50; c.tlc_camara_step();
+  assert.equal(c.global.sala_vista.id, ''); assert.equal(c.global.sala_vista.fundido, 0);
+  alan.y = 110; c.tlc_camara_step(); assert.equal(c.global.sala_vista.id, '', 'umbral: sigue el pasillo');
+  alan.y = 150; c.tlc_camara_step(); assert.equal(c.global.sala_vista.id, '501');
+  assert.deepEqual(c.global.sala_vista.rect, [-16, 104, 216, 256]); assert(c.global.sala_vista.fundido > 0.8);
+  assert.equal(cam.objetivo, -4, 'la camara deja de seguir sola a Alan');
+});
+test('Sala pequena: camara centrada en ella; sala grande: sigue a Alan sin salirse', () => {
+  c.global.sala_vista.salto = true; c.tlc_camara_step();
+  assert.equal(cam.x, -84, 'centrada: (0 + 216 - 384) / 2'); assert.equal(cam.y, Math.round((104 + 256 - 216) / 2));
+  alan.x = 300; alan.y = 200; c.tlc_camara_step(); c.global.sala_vista.salto = true; alan.x = 800; alan.y = 400; c.tlc_camara_step();
+  assert.equal(c.global.sala_vista.id, '507'); assert.equal(cam.x, 836 - 384); assert.equal(cam.y, 436 - 216);
+});
+test('La mascara tapa lo de fuera de la sala y nada en los pasillos', () => {
+  let rects = []; Object.assign(c, { draw_set_color: () => {}, draw_set_alpha: () => {}, draw_rectangle: (...a) => rects.push(a) });
+  c.global.sala_vista.fundido = 0; c.tlc_vista_draw_gui(0, 0, 1, 1, 640, 360);
+  assert(rects.length >= 2 && rects.every(r => r[0] >= 0));
+  rects = []; c.global.sala_vista.rect = undefined; c.tlc_vista_draw_gui(0, 0, 1, 1, 640, 360); assert.equal(rects.length, 0);
+});
+console.log(JSON.stringify({ passed: tests.length, type: 'GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker', tests }, null, 1));

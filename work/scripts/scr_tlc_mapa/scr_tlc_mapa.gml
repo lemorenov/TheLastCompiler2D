@@ -711,6 +711,8 @@ function tlc_luz_fuente(_tipo,_i) {
         case "baliza":return (_jefe?0.4:0.2)+(_jefe?0.55:0.4)*max(0,sin(_t/(_jefe?120:200)+_i));
         case "intermitente":return (((_t div 450)+_i) mod 2)==0?0.55:0;
         case "relampago":
+            // v1.1: los ventanales se encienden con el relampago de la tormenta (scr_tlc_lluvia).
+            if(variable_global_exists("lluvia") && room!=rm_direccion)return global.lluvia.flash*0.95;
             // Destellos breves e irregulares; durante el combate con el director, mas seguidos.
             var _h=(((_t div 110)*7919)+_i*131) mod (_jefe?41:113);
             return _h==0?0.95:(_h==1?0.45:0);
