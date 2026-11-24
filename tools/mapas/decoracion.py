@@ -53,31 +53,27 @@ REGLAS['moqueta_gris'] = REGLAS['moqueta_azul']
 REGLAS['moqueta_roja'] = REGLAS['moqueta_azul']
 
 # Zonas donde no debe haber sangre: el arranque tranquilo de la oficina de Alan.
-SIN_SANGRE = {('rm_p5', '501')}
+SIN_SANGRE = {('rm_p5', 'OFA')}   # v1.1: la oficina de Alan (plano fiel)
 
 # Escenas colocadas a mano: (nombre, x, y en baldosas, angulo). Se ajustan a la baldosa libre mas cercana.
 ESCENAS = {
     # 0.78: escenas recolocadas para el mapa v3 y ampliadas (cada sala cuenta algo).
     'rm_p5': [
-        # v1.1 (fase 4): barricadas por fuera de las salas atrancadas (videoconferencia 515 y terraza 535).
-        ('barricada', 113, 40, 0), ('barricada', 117, 41, 180), ('huella_mano', 112, 39, 0),
-        # Open plan: alguien fue arrastrado hacia los banos; un companero cubierto entre los cubiculos.
-        ('sangre_arrastre', 38, 33, 180), ('sangre_arrastre', 36, 33, 175), ('huella_mano', 35, 29, 0),
-        ('cadaver_cubierto', 62, 35, 10), ('sangre_charco', 63, 36, 0), ('monitor_roto', 54, 28, 30),
-        # Pasillo sur: huellas hacia la escalera de servicio.
-        ('huellas_sangre', 80, 41, 0), ('huellas_sangre', 86, 41, 5), ('huellas_sangre', 92, 41, 0),
+        # v1.1 (plano fiel): alguien fue arrastrado por el pasillo central hasta los banos.
+        ('sangre_arrastre', 16, 24, 180), ('sangre_arrastre', 11, 24, 175), ('huellas_sangre', 7, 32, 90),
+        ('huella_mano', 12, 37, 0),
+        # Pasillo sur: un companero cubierto junto a la plaza.
+        ('cadaver_cubierto', 41, 36, 10), ('sangre_charco', 42, 37, 0),
+        # Plaza: alguien esperaba un ascensor que nunca llego.
+        ('maletin', 31, 25, 120), ('sangre_charco_p', 35, 25, 0),
+        # Sala de juntas: la reunion de las 15:00 acabo en desbandada.
+        ('silla_volcada', 33, 11, 40), ('papeles', 30, 12, 0), ('silla_volcada', 37, 4, 200),
+        # Presidencia: la secretaria intento atrancar la puerta del despacho.
+        ('papeles_sangre', 55, 10, 0), ('sangre_salpicadura', 56, 12, 0),
         # Despacho de Leo: su maletin abierto y papeles.
-        ('maletin', 24, 9, 20), ('papeles', 27, 7, 0),
-        # Cocina: vasos rotos y el dispensador volcado.
-        ('dispensador_volcado', 44, 9, 0), ('cristales', 40, 9, 0),
-        # Antesala de direccion: la secretaria intento atrancar la puerta del despacho.
-        ('sangre_salpicadura', 113, 8, 0), ('papeles_sangre', 106, 7, 0), ('silla_volcada', 110, 10, 40),
-        # Vestibulo de ascensores: alguien esperaba un ascensor que nunca llego.
-        ('huellas_sangre', 63, 12, 90), ('sangre_charco_p', 66, 8, 0), ('maletin', 60, 7, 120),
-        # Estudio web: el ultimo becario.
-        ('cadaver_cubierto', 84, 54, 200), ('sangre_charco', 85, 55, 0), ('teclado_cafe', 81, 52, 0),
-        # Videoconferencia: sillas volcadas y la pantalla rota.
-        ('silla_volcada', 112, 30, 0), ('silla_volcada', 116, 31, 150), ('cristales', 114, 27, 0),
+        ('maletin', 12, 19, 20), ('papeles', 16, 20, 0),
+        # Terraza: charcos de lluvia y una copa rota.
+        ('charco_agua', 26, 45, 0), ('charco_agua', 41, 44, 0), ('cristales', 32, 41, 0),
     ],
     'rm_p4': [
         # Banos inundados: todo el suelo encharcado.
@@ -162,6 +158,8 @@ def _ocupadas(piso):
         o |= {(tx + dx, ty + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     for _z, x, fila, _t, _l in piso['puertas']:
         o |= {(x + dx, fila + dy) for dx in (-1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)}
+    for _z, x, y, _t, _l in piso.get('puertas_v', []):
+        o |= {(x + dx, y + dy) for dx in (-2, -1, 0, 1, 2) for dy in (-1, 0, 1, 2)}
     for ob in piso['objetos']:
         tx, ty = ob[1] // T, ob[2] // T
         o |= {(tx + dx, ty + dy) for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)}

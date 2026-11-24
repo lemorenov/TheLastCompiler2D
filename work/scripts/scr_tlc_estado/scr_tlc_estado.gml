@@ -92,6 +92,11 @@ function tlc_puerta_init(_tipo) {
     // 0.78: sprite propio por tipo; la mascara de colision sigue siendo la del sprite provisional.
     mask_index = spr_puerta_alan;
     sprite_index = _tipo=="electronica" ? spr_tlc_puerta_electronica : (_tipo=="llave" ? spr_tlc_puerta_llave : spr_tlc_puerta_normal);
+    // v1.1: puerta en un muro vertical (mapa fiel al plano): la hoja se ve de canto y tapa un hueco de 1 x 2 baldosas.
+    if (variable_instance_exists(id, "vertical") && vertical) {
+        mask_index = spr_puerta_v_mascara;
+        sprite_index = _tipo=="electronica" ? spr_tlc_puerta_v_electronica : (_tipo=="llave" ? spr_tlc_puerta_v_llave : spr_tlc_puerta_v_normal);
+    }
     image_speed = 0;
     tlc_puerta_imagen();
     depth = -y;

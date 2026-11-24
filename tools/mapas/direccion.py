@@ -17,7 +17,7 @@ from .plantilla import M
 DIRECCION = {
     'room': 'rm_direccion', 'w': 40, 'h': 24, 'piso': 'P5', 'nombre': 'P5 / DESPACHO PRIVADO DEL DIRECTOR',
     'tinte': (214, 198, 176),   # v1.1 (fase 4): paleta del piso: madera del despacho
-    'oscuridad': 0.86, 'segura': False, 'padre': 'rm_p5', 'marca_padre': (1864, 120),
+    'oscuridad': 0.86, 'segura': False, 'padre': 'rm_p5', 'marca_padre': (920, 328),
     'inicio': (72, 296),
     'zonas': [
         ('ARP', 'Archivo privado', (1, 1, 8, 7), 'madera', ''),
@@ -53,7 +53,7 @@ DIRECCION = {
     ],
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere)
     'elementos': [
-        ('dir_volver', 'salida', 40, 264, 'Volver a la antesala de direccion (P5)', '', 1, 'rm_p5', 1816, 120, ''),
+        ('dir_volver', 'salida', 40, 264, 'Volver al despacho del director (P5)', '', 1, 'rm_p5', 904, 328, ''),
         ('dir_encuentro', 'director', 392, 200, 'Inspeccionar el despacho del director'),
         ('dir_nota', 'nota', 120, 248, 'Leer memorando de direccion'),   # 0.82: en el recibidor, fuera del radio del jefe
         ('dir_pistola', 'pickup', 56, 120, 'Recoger pistola de escolta', 'pistola', 1),

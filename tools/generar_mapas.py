@@ -27,7 +27,7 @@ T = 16  # px por baldosa
 # v1.1 (fase 4): tinte por defecto (verde azulado de la 0.86); cada piso puede tener el suyo.
 TINTE_BASE = (196, 228, 214)
 LUCES = {'calida', 'pantalla', 'fuego', 'baliza', 'faro', 'intermitente', 'relampago', 'emergencia',
-         'piloto'}   # v1.1: piloto rojo de emergencia (con batería: sigue encendido en los apagones)
+         'piloto', 'aplique'}   # v1.1: piloto rojo de emergencia (con batería: sigue encendido en los apagones)
 
 
 def rd(path):
@@ -55,6 +55,8 @@ def construir(piso):
         tallar(v)
     for zona, x, fila, _tipo, _llave in piso['puertas']:
         tallar((x, fila, 2, 1))
+    for zona, x, y, _tipo, _llave in piso.get('puertas_v', []):
+        tallar((x, y, 1, 2))   # v1.1: puerta en un muro vertical (1 x 2 baldosas)
     for rect, _clave in piso['muros_secretos']:
         tallar(rect, 'S')
     for b in piso['bloques']:
@@ -63,6 +65,14 @@ def construir(piso):
             for xx in range(x, x + rw):
                 assert g[yy][xx] == '#', f"{piso['room']}: bloque {b[0]} pisa suelo"
                 g[yy][xx] = 'B'
+    if piso.get('contorno'):
+        # v1.1: solo es muro lo que toca el suelo (tambien en diagonal); lo demas, vacio negro (' '). Asi el
+        # contorno escalonado del edificio sigue a las salas, como en el plano del usuario.
+        for yy in range(h):
+            for xx in range(w):
+                if g[yy][xx] == '#' and not any(0 <= yy + dy < h and 0 <= xx + dx < w and g[yy + dy][xx + dx] in '.SB'
+                                                for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                    g[yy][xx] = ' '
     return g
 
 
@@ -71,6 +81,10 @@ def _amueblar_todos():
     # Objetos que scr_tlc_fase2 coloca en estas rooms (expedientes y llaves): no se tapan.
     f2 = (WORK / 'scripts/scr_tlc_fase2/scr_tlc_fase2.gml').read_text(encoding='utf-8')
     for piso in PISOS:
+        if piso.get('a_mano') and not piso.get('_amueblado'):
+            # v1.1: los pisos fieles al plano se amueblan a mano; solo pasan los objetos a su version adaptada.
+            piso['muebles'] = [_adaptado(m) for m in piso['muebles']]
+            piso['_amueblado'] = True
         if not piso.get('_amueblado'):
             r = piso['room']
             extra = [(int(a), int(b)) for a, b in re.findall(rf'\["{r}", (\d+), (\d+), "', f2)]
@@ -157,6 +171,8 @@ def preview(piso, g):
     for zona, x, fila, tipo, _ in piso['puertas']:
         c = {'normal': 'D', 'electronica': 'E', 'llave': 'K'}[tipo]
         filas[fila][x] = filas[fila][x + 1] = c
+    for zona, x, y, tipo, _ in piso.get('puertas_v', []):
+        filas[y][x] = filas[y + 1][x] = {'normal': 'D', 'electronica': 'E', 'llave': 'K'}[tipo]
     for e in piso['elementos']:
         tx, ty = e[2] // T, e[3] // T
         filas[ty][tx] = {'salida': '>', 'pickup': '*', 'nota': 'n', 'escondite': 'H', 'guardar': 'G',
@@ -208,6 +224,12 @@ def datos_room(piso, g):
         if tipo == 'llave' and llave != 'atrancada':   # v1.1: las atrancadas no llevan simbolo
             simbolo = {'llave_punto_coma': ';', 'llave_bloque': '{ }', 'llave_numeral': '#'}.get(llave, 'o-')
             rotulos.append([x * T + 36, fila * T + 3, simbolo])
+    for zona, x, y, tipo, llave in piso.get('puertas_v', []):
+        # v1.1: puerta en muro vertical: origen arriba del hueco; sexto campo = 1 (scr_tlc_mapa).
+        puertas.append([x * T, y * T, tipo, llave, zona, 1])
+        if tipo == 'llave' and llave != 'atrancada':
+            simbolo = {'llave_punto_coma': ';', 'llave_bloque': '{ }', 'llave_numeral': '#'}.get(llave, 'o-')
+            rotulos.append([x * T - 2, y * T - 14, simbolo])
     elementos = []
     for e in piso['elementos']:
         e = escasez.elemento(e)
@@ -245,7 +267,9 @@ def datos_room(piso, g):
         'luces': [luz(l) for l in list(piso.get('luces', [])) + luces_auto],
         'deco': deco,
         # 0.79: decoracion de pared (spr_tlc_pared), sobre la cara de los muros.
-        'pared': [[x, y, PARED_INDICE.index(n)] for x, y, n in paredes.paredes(piso, g)],
+        # v1.1: los pisos fieles al plano traen su propia decoracion de pared ('pared_fija', en px).
+        'pared': [[x, y, PARED_INDICE.index(n)] for x, y, n in (piso['pared_fija'] if 'pared_fija' in piso
+                                                                   else paredes.paredes(piso, g))],
         # 0.86: cara frontal de los muros (vista 3/4) y vegetación sobre el suelo (tools/mapas/vegetacion.py).
         'caras': vegetacion.caras(piso, g),
         'veg': vegetacion.vegetacion(piso, g),

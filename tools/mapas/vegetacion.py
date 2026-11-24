@@ -20,7 +20,7 @@ MATAS, MATOJOS, MUSGO, HOJAS, GRIETAS_SUELO = [0, 1, 2, 3, 4, 5], [6, 7, 8, 9], 
 
 
 # Salas donde no crece: la oficina de Alan, donde empieza el juego (el tejido aun no ha subido hasta alli).
-SIN_VEGETACION = {('rm_p5', '501')}
+SIN_VEGETACION = {('rm_p5', 'OFA')}   # v1.1: la oficina de Alan (plano fiel)
 
 
 def crecimiento(piso):

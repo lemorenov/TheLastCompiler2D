@@ -29,7 +29,8 @@ let restored=null,obstructed=true;
 Object.assign(c,{is_undefined:v=>v===undefined,obj_infectado:90,room_get_name:()=> 'rm_pasillo',
  collision_rectangle:()=>obstructed?123:-4,instance_create_depth:(x,y,d,o,props)=>{restored=props.restore;return props;}});
 c.global.enemigos.compat={vida:17,x:432,y:272,room:'rm_pasillo'};
-c.tlc_spawn_enemy('compat',448,272,560,272);assert.equal(restored.x,448);assert.equal(restored.vida,17);
+c.room_width=640;c.room_height=352;c.tlc_spawn_enemy('compat',448,272,560,272);assert.equal(restored.x,448);assert.equal(restored.vida,17);
+obstructed=false;c.global.enemigos.compat={vida:17,x:1900,y:840,room:'rm_pasillo'};c.tlc_spawn_enemy('compat',448,272,560,272);assert.equal(restored.x,448,'v1.1: fuera de la sala vuelve a su sitio');obstructed=true;c.global.enemigos.compat={vida:17,x:432,y:272,room:'rm_pasillo'};
 obstructed=false;c.tlc_spawn_enemy('compat',448,272,560,272);assert.equal(restored.x,432);
 c.global.enemigos.compat.vida=0;restored=null;c.tlc_spawn_enemy('compat',448,272,560,272);assert.equal(restored,null);
 console.log(JSON.stringify({type:'Simulated GML, not engine',passed:24,tests:['Rooms antiguas rechazadas; salas del mapa v2 aceptadas','Sin refugio antiguo en la rejilla de la IA','Finale checks','Director requires archive key','Director requires maintenance card','Both keys permit entry','Defeated director gives rewards without respawn','Living director starts new attempt','Obstructed legacy enemy repositions preserving HP','Clear legacy position retained','Dead enemy never respawns']},null,2));

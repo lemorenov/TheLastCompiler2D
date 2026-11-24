@@ -35,7 +35,8 @@ function reset(roomId){c.room=roomId;c.tlc_super_reset();c.global.perfil={versio
 test('Datos: salas del mapa v2 y sala segura reconocidas',()=>{
  assert(c.tlc_mapa_es_nombre('rm_p5'));assert(c.tlc_mapa_es_nombre('rm_p5_s1'));assert(!c.tlc_mapa_es_nombre('rm_security'));
  assert(c.tlc_sala_guardado_valida('rm_p5_s1'));assert(!c.tlc_sala_guardado_valida('rm_p5'));assert(!c.tlc_sala_guardado_valida('rm_recepcion'));   // v1.1: sin refugios antiguos
- assert.deepEqual(c.tlc_mapa_tam('rm_p5'),[2048,928]);assert.deepEqual(c.tlc_mapa_tam('rm_pasillo'),[640,352]);
+ assert.deepEqual(c.tlc_mapa_tam('rm_p5'),[976,784]);   // v1.1: P5 fiel al plano del usuario
+ assert.deepEqual(c.tlc_mapa_tam('rm_pasillo'),[640,352]);
 });
 test('Sala segura: tlc_seguro y guardado v4 con pointer_null en mochila y baul',()=>{
  reset(c.rm_p5_s1);assert(c.tlc_seguro(alan.x,alan.y));c.tlc_inv_add('balas',10);c.tlc_baul_add('cura',3);
@@ -72,19 +73,21 @@ test('Validacion: partidas v3, baul con objetos ajenos y coordenadas fuera de la
  assert(prueba(()=>{}));
  assert(!prueba(d=>d.version=3));assert(!prueba(d=>d.room='rm_p5'));assert(!prueba(d=>d.x=400));
  assert(!prueba(d=>d.baul[2]={item:'pistola',n:1}));assert(!prueba(d=>d.baul.length=12));assert(!prueba(d=>delete d.zonas));
- assert(prueba(d=>d.enemigos.p5_x={vida:10,x:1900,y:840,room:'rm_p5'}));
- assert(!prueba(d=>d.enemigos.p5_x={vida:10,x:2100,y:840,room:'rm_p5'}));
+ assert(prueba(d=>d.enemigos.p5_x={vida:10,x:500,y:580,room:'rm_p5'}));   // v1.1: P5 fiel (976 x 784)
+ assert(prueba(d=>d.enemigos.p5_x={vida:10,x:2100,y:840,room:'rm_p5'}),'v1.1: fuera del mapa nuevo vuelve a su sitio; la partida vale');
+ assert(!prueba(d=>d.enemigos.p5_x={vida:10,x:'lejos',y:840,room:'rm_p5'}));
  assert(prueba(d=>d.super.inv[0]={item:'disco',n:2}));
 });
 test('Secretos: contador y numeros de zona',()=>{
- reset(c.rm_p5);c.global.llaves={secreto_p5_servidor:true,secreto_p5_panico:false,p5_intro:true};assert.equal(c.tlc_mapa_secretos_total(),1);
+ // v1.1: el P5 fiel al plano no tiene salas secretas; el contador es global.
+ reset(c.rm_p5);c.global.llaves={secreto_p4_cintas:true,secreto_p4_rpd:false,p5_intro:true};assert.equal(c.tlc_mapa_secretos_total(),1);
  assert(c.tlc_mapa_es_numero('501'));assert(!c.tlc_mapa_es_numero('ASC'));assert(!c.tlc_mapa_es_numero(''));
 });
 test('Plano: zona pendiente si queda un objeto visible sin recoger (los Momo no cuentan)',()=>{
- reset(c.rm_p5);const d=c.tlc_mapa_get('rm_p5');const z519=d.zonas.find(z=>z[4]==='519'),z512=d.zonas.find(z=>z[4]==='512');
- assert(c.tlc_mapa_zona_pendiente(d,z519));['p5_pistola','p5_balas_idf','p5_bateria_idf'].forEach(k=>c.global.recogidos[k]=true);
+ reset(c.rm_p5);const d=c.tlc_mapa_get('rm_p5');const z519=d.zonas.find(z=>z[4]==='OFD'),z512=d.zonas.find(z=>z[4]==='TER');   // v1.1: oficina D (pistola) y terraza
+ assert(c.tlc_mapa_zona_pendiente(d,z519));['p5_pistola','p5_balas_idf'].forEach(k=>c.global.recogidos[k]=true);c.global.recogidos.p5_botiquin=true;
  assert(!c.tlc_mapa_zona_pendiente(d,z519));assert(!c.tlc_mapa_zona_pendiente(d,z512));
- assert.equal(c.tlc_mapa_zona_en(d,120,144)[4],'501');
+ assert.equal(c.tlc_mapa_zona_en(d,232,152)[4],'OFA');
 });
 test('Cajones tutoriales: un reto valido por modalidad (seleccion, orden, terminal)',()=>{
  load('scr_tlc_banco');load('scr_generar_hackeo');c.clamp=(v,a,b)=>Math.min(b,Math.max(a,v));c.global.hack_bolsa=[];c.global.hack_ultimo=-1;c.irandom=n=>0;c.array_resize=(a,n)=>{a.length=n;};
@@ -113,17 +116,17 @@ test('M2: P4 con sala segura propia; P3 sin sala segura (tramo de tension)',()=>
 test('0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el sotano (evacuacion, ascensores, escalera de servicio)',()=>{
  const pick=(r,id,col)=>{const z=(c.tlc_mapa_get(r)[col]).find(z=>z[4]===id);assert(z,r+' sin '+id);return JSON.stringify(z.slice(0,4));};
  for(const [id,col] of [['ASC','zonas'],['EVAC','bloques'],['ASCB','bloques']]) {
-  const ref=pick('rm_p5',id,col);for(const r of ['rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano'])assert.equal(pick(r,id,col),ref,r+' '+id);
+  // v1.1: el P5 ya sigue el plano del usuario (su nucleo se comprueba abajo); los demas, hasta convertirse, entre si.
+  const ref=pick('rm_p4',id,col);for(const r of ['rm_p3','rm_p2','rm_p1','rm_sotano'])assert.equal(pick(r,id,col),ref,r+' '+id);
  }
- const ref=pick('rm_p5','524','zonas');for(const r of ['rm_p4','rm_p3','rm_p2','rm_p1'])assert.equal(pick(r,'524','zonas'),ref,r+' 524');
- const asc=c.tlc_mapa_get('rm_p5').zonas.find(z=>z[4]==='ASC'),w=c.tlc_mapa_get('rm_p5').w;
- assert(asc[1]<16*16,'ascensores en la parte superior');assert(Math.abs(asc[0]+asc[2]/2-w/2)<4*16,'ascensores centrados');
+ const ref=pick('rm_p4','524','zonas');for(const r of ['rm_p3','rm_p2','rm_p1'])assert.equal(pick(r,'524','zonas'),ref,r+' 524');
+ const asc=c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB'),w=c.tlc_mapa_get('rm_p5').w;assert.equal(asc[6],'nucleo_2asc');
+ assert(asc[1]<24*16,'ascensores en la mitad superior');assert(Math.abs(asc[0]+asc[2]/2-w/2)<4*16,'ascensores centrados');
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano'])assert(c.tlc_mapa_get(r).elementos.some(e=>e[1]==='ascensor'),r+': boton de llamada');
 });
 test('M2: atajo A1 reciproco entre P3 y P5 (se abre desde P3)',()=>{
- const e3=c.tlc_mapa_get('rm_p3').elementos.find(e=>e[0]==='p3_evacuacion'),e5=c.tlc_mapa_get('rm_p5').elementos.find(e=>e[0]==='p5_evacuacion');
- assert.equal(e3[11],'atajo_evacuacion_p5');assert.equal(e3[10],'');assert.equal(e5[10],'atajo_evacuacion_p5');
- assert.equal(e3[7],'rm_p5');assert.equal(e5[7],'rm_p3');
+ // v1.1: el P5 fiel al plano del usuario no tiene escalera de evacuacion: el atajo P3-P5 se quito.
+ assert(!c.tlc_mapa_get('rm_p3').elementos.some(e=>e[0]==='p3_evacuacion'));
 });
 test('M2: escaleras de servicio encadenadas P5 -> P4 (libre) -> P3 (tarjeta) -> P2 (fusible)',()=>{
  const sal=(r,dest)=>c.tlc_mapa_get(r).elementos.find(e=>e[1]==='salida'&&e[7]===dest);

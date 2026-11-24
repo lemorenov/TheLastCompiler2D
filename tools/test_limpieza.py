@@ -20,7 +20,7 @@ notas_todas = {e[0] for p in gen.PISOS for e in p['elementos'] if e[1] == 'nota'
 
 # Salas secretas: 12, cada una con su pared, una pista alcanzable (la valida test_mapa_v2) y algo dentro.
 secretos = [(p, z) for p in gen.PISOS for z in p['zonas'] if z[4]]
-check(len(secretos) == 12, f'se esperaban 12 salas secretas y hay {len(secretos)}')
+check(len(secretos) == 10, f'se esperaban 10 salas secretas y hay {len(secretos)}')   # v1.1: el P5 fiel al plano no tiene
 for p, (zid, nombre, (x, y, w, h), _s, clave) in secretos:
     paredes = [e for e in p['elementos'] if e[1] == 'pared_secreta' and e[0] == clave]
     check(len(paredes) == 1, f'{p["room"]}: {clave} sin elemento pared_secreta unico')
@@ -45,7 +45,7 @@ pruebas.append('documentos de los secretos nuevos, con pista en otra nota')
 # Contadores y textos: nada fijo ni del mapa antiguo.
 datos = (scripts / 'scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml').read_text(encoding='utf-8')
 lista = re.search(r'function tlc_mapa_secretos_lista\(\) \{\s*return (\[[^\]]*\]);', datos)
-check(lista and len(json.loads(lista.group(1))) == 12, 'tlc_mapa_secretos_lista no tiene las 12 salas')
+check(lista and len(json.loads(lista.group(1))) == 10, 'tlc_mapa_secretos_lista no tiene las 10 salas')
 check(datos.count('function tlc_mapa_secretos_lista') == 1, 'tlc_mapa_secretos_lista duplicada')
 for rel in ['scr_tlc_hud/scr_tlc_hud.gml', 'scr_tlc_mapa/scr_tlc_mapa.gml']:
     t = (scripts / rel).read_text(encoding='utf-8')

@@ -13,7 +13,7 @@ function tlc_objetivo() {
     var _etapa=tlc_etapa();
     var _titulos=["Encuentra la escalera de servicio","Recupera la tarjeta de mantenimiento","Recupera el fusible de emergencia","Busca el pase de recepcion","Activa el Primer Compilador","Encuentra a Leo","Regresa al carro","De vuelta con Sofia"];
     var _destinos=["rm_p4","rm_p4","rm_p3","rm_p2","rm_p1","rm_sotano","rm_sotano","rm_final"];
-    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en la sala segura 518 y baja por la escalera de servicio 524.","La tarjeta esta en el cuarto electrico 407 de P4, en la banda central del ala oeste, tras una puerta electronica.","El fusible esta en la hemeroteca 306 de P3. Su llave esta en el almacen 404 de P4, que se abre con la llave # del taller 406.","El pase esta en la unidad de cuarentena 215 de P2, al sur de la sala de espera. Su llave esta en la enfermeria 210.","Encaja los tres modulos (RED de P4, DATOS de P3, LOGICA de P2) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita S4 (parqueadero B) y llama a Leo con E.","Recoge las llaves que Leo dejo caer. El carro esta en la plaza 17, al este del parqueadero B.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
+    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","La tarjeta esta en el cuarto electrico 407 de P4, en la banda central del ala oeste, tras una puerta electronica.","El fusible esta en la hemeroteca 306 de P3. Su llave esta en el almacen 404 de P4, que se abre con la llave # del taller 406.","El pase esta en la unidad de cuarentena 215 de P2, al sur de la sala de espera. Su llave esta en la enfermeria 210.","Encaja los tres modulos (RED de P4, DATOS de P3, LOGICA de P2) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita S4 (parqueadero B) y llama a Leo con E.","Recoge las llaves que Leo dejo caer. El carro esta en la plaza 17, al este del parqueadero B.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
     return {etapa:_etapa,titulo:_titulos[_etapa],destino:_destinos[_etapa],pista:_pistas[_etapa]};
 }
 function tlc_ruta_objetivo(_destino) {
@@ -22,8 +22,8 @@ function tlc_ruta_objetivo(_destino) {
     switch(_actual) {
         case "rm_p5":
             if(!global.super.linterna || !global.super.cuchillo)return "Revisa los tres cajones de tu oficina 501 (E). Cada uno pide un diagnostico distinto.";
-            return "Guardado y baul: sala segura 518 (pasillo sur). Escalera de servicio 524: al sur, junto a la terraza.";
-        case "rm_p5_s1":return "Sal al pasillo sur. La escalera de servicio 524 esta al fondo del ala este.";
+            return "Guardado y baul: cuarto de seguridad (oficina D, al este de la plaza). Escaleras de emergencia: ala oeste.";
+        case "rm_p5_s1":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
         case "rm_p4":
             if(!tlc_llave("tarjeta_p3"))return "Cuarto electrico 407: banda central del ala oeste, puerta electronica desde el pasillo norte.";
             if(!tlc_llave("llave_hemeroteca"))return "Taller 406 (sur): llave #. Con ella, almacen 404: llave de hemeroteca. Luego baja a P3.";
@@ -99,7 +99,7 @@ function tlc_diario_draw() {
             draw_text_ext(32,131,_o.pista,17,566);
             draw_set_color(c_yellow);draw_text(32,183,"DESDE TU UBICACION");draw_set_color(c_white);
             draw_text_ext(32,207,tlc_ruta_objetivo(_o.destino),17,566);
-            draw_set_color(c_gray);draw_text(32,261,"Guardar es manual: salas seguras 518 (P5), 418 (P4), 211 (P2) y garita S4 (sotano).");
+            draw_set_color(c_gray);draw_text(32,261,"Guardar es manual: salas seguras: cuarto de seguridad (P5), 418 (P4), 211 (P2) y garita S4 (sotano).");
             draw_text(32,281,"El diario pausa la accion; abrir un hackeo no la pausa.");break;
         case 1:
             var _hitos=["Llegar a la escalera de servicio","Conseguir tarjeta P3","Recuperar fusible P2","Conseguir pase P1","Activar el Primer Compilador","Resolver encuentro con Leo","Alcanzar el carro"];
@@ -355,7 +355,7 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="p5_planos") {
             global.nota_titulo="PLANOS DE LA TORRE / LABGIT";
-            global.nota_texto="Planta tipo: nucleo en el centro del lado norte, con escalera de evacuacion y tres ascensores. Escalera de servicio en la esquina sureste de cada piso. El vestibulo de P1 tiene un lucernario sobre el monumento al Primer Compilador.\n\nA lapiz: 'llave de vigilancia P1 -> en este archivo'.";
+            global.nota_texto="Planta de direccion: nucleo con dos ascensores en el centro, frente a la plaza del logo. Escaleras de emergencia en el ala oeste y terraza al sur. Las plantas de abajo repiten el casco.\n\nA lapiz: 'llave de vigilancia P1 -> en este archivo'.";
         }
         if(_clave=="p5_ux") {
             global.nota_titulo="POST-ITS DEL MANIQUI";

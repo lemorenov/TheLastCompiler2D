@@ -55,7 +55,8 @@ function tlc_mapa_spawn() {
         var _p=_d.puertas[_i],_obj=obj_puerta_alan;
         if(_p[2]=="electronica")_obj=obj_puerta_electronica;
         if(_p[2]=="llave")_obj=obj_puerta_llave;
-        instance_create_depth(_p[0],_p[1],-_p[1],_obj,{llave_req:_p[3]});
+        // v1.1: sexto campo = puerta en muro vertical (tools/generar_puertas_v.py).
+        instance_create_depth(_p[0],_p[1],-_p[1],_obj,{llave_req:_p[3],vertical:array_length(_p)>5 && _p[5]==1});
     }
     for(var _i=0;_i<array_length(_d.objetos);_i++) {
         var _o=_d.objetos[_i],_idx=asset_get_index(_o[0]);
@@ -343,6 +344,21 @@ function tlc_mapa_bloque(_b) {
             tlc_visual_rect(_ax+18,_ay-12,12,6,30,30,30);tlc_visual_rect(_ax+21,_ay-11,6,4,150,40,40);
         }
         tlc_visual_rotulo(_x+16,_y+2,"ASCENSORES FUERA DE SERVICIO",make_color_rgb(180,170,140));
+    } else if(_b[6]=="nucleo_2asc") {
+        // v1.1 (plano del usuario): nucleo con dos ascensores centrados, indicadores azules apagados, librerias a los
+        // lados y un aplique junto a cada puerta. Las puertas miran al sur, a la plaza del logo.
+        tlc_visual_rect(_x,_y,_w,_h,34,36,42);tlc_visual_rect(_x+2,_y+2,_w-4,10,70,72,80);
+        tlc_visual_rect(_x+4,_y+_h-46,_w-8,44,52,54,62);
+        for(var _s=0;_s<2;_s++){var _lx=_s==0?_x+10:_x+_w-58;tlc_visual_rect(_lx,_y+_h-44,48,40,62,44,30);
+            for(var _f=0;_f<3;_f++){tlc_visual_rect(_lx+3,_y+_h-41+_f*13,42,10,40,28,20);
+                for(var _k=0;_k<7;_k++)tlc_visual_rect(_lx+5+_k*6,_y+_h-40+_f*13,4,8,90+(_k*37 mod 90),60+(_k*23 mod 60),50);}}
+        var _cx=_x+_w/2;
+        for(var _i=0;_i<2;_i++) {
+            var _ax=_cx-50+_i*56;
+            tlc_visual_rect(_ax-3,_y+_h-44,50,44,90,94,100);tlc_visual_rect(_ax,_y+_h-40,44,40,118,124,132);
+            tlc_visual_rect(_ax+21,_y+_h-40,2,40,60,64,70);tlc_visual_rect(_ax+14,_y+_h-52,16,6,20,24,30);
+            tlc_visual_rect(_ax+17,_y+_h-51,10,4,40,70,110);   // indicador sin corriente
+        }
     } else if(_b[6]=="evacuacion_s") {
         // 0.77: escalera de evacuacion del nucleo superior; la puerta cortafuegos abre al pasillo norte (sur del bloque).
         tlc_visual_rect(_x+4,_y+4,_w-8,_h-8,58,60,58);
@@ -399,6 +415,32 @@ function tlc_mapa_mueble(_m) {
         draw_sprite(spr_tlc_objeto,_ob,_x,_y);draw_set_color(c_white);return;
     }
     switch(_t) {
+        case "logo_n":
+            // v1.1 (plano del usuario): el logo N de LabGit grabado en el marmol de la plaza (octogono y la N).
+            draw_set_color(make_color_rgb(120,116,110));
+            var _ocx=_x+_w/2,_ocy=_y+_h/2,_or=min(_w,_h)/2-2;
+            for(var _k=0;_k<8;_k++){var _a1=_k*45+22.5,_a2=_a1+45;
+                draw_line_width(_ocx+lengthdir_x(_or,_a1),_ocy+lengthdir_y(_or,_a1),_ocx+lengthdir_x(_or,_a2),_ocy+lengthdir_y(_or,_a2),2);}
+            var _n=_or*0.45;
+            draw_line_width(_ocx-_n,_ocy+_n,_ocx-_n,_ocy-_n,4);draw_line_width(_ocx-_n,_ocy-_n,_ocx+_n,_ocy+_n,4);
+            draw_line_width(_ocx+_n,_ocy+_n,_ocx+_n,_ocy-_n,4);
+            draw_set_color(c_white);return;
+        case "jardinera":
+            // v1.1: jardinera de madera con planta (plaza y terraza del plano).
+            tlc_visual_rect(_x+1,_y+_h-10,_w-2,10,92,62,40);tlc_visual_rect(_x+1,_y+_h-10,_w-2,2,128,90,58);
+            for(var _k=0;_k<max(2,_w div 6);_k++){var _px=_x+4+_k*((_w-8)/max(1,(_w div 6)-1));
+                draw_set_color(make_color_rgb(46,96,46));draw_circle(_px,_y+_h-14,6,false);
+                draw_set_color(make_color_rgb(70,130,60));draw_circle(_px-1,_y+_h-16,4,false);}
+            draw_set_color(c_white);return;
+        case "mesa_redonda":
+            // v1.1: mesa redonda de terraza con cuatro sillas.
+            var _mx=_x+_w/2,_my=_y+_h/2;
+            draw_set_color(make_color_rgb(60,40,28));
+            draw_rectangle(_mx-3,_y,_mx+3,_y+5,false);draw_rectangle(_mx-3,_y+_h-5,_mx+3,_y+_h,false);
+            draw_rectangle(_x,_my-3,_x+5,_my+3,false);draw_rectangle(_x+_w-5,_my-3,_x+_w,_my+3,false);
+            draw_set_color(make_color_rgb(40,30,24));draw_circle(_mx,_my,min(_w,_h)/2-5,false);
+            draw_set_color(make_color_rgb(120,96,70));draw_circle(_mx,_my-1,min(_w,_h)/2-6,false);
+            draw_set_color(c_white);return;
         case "cubiculo":
             tlc_visual_rect(_x,_y,_w,_h,72,78,80);tlc_visual_rect(_x+2,_y+2,_w-4,_h-4,96,82,64);
             tlc_visual_rect(_x+_w/2-1,_y,2,_h,58,64,66);tlc_visual_rect(_x,_y+_h/2-1,_w,2,58,64,66);
@@ -719,6 +761,13 @@ function tlc_luz_fuente(_tipo,_i) {
         case "emergencia":return _jefe?0.35+0.25*sin(_t/260):0;
         // v1.1: piloto rojo de emergencia, tenue y con un latido lento; cada uno a su ritmo.
         case "piloto":return 0.32+0.12*sin(_t/700+_i*1.7);
+        // v1.1: aplique de pared sin corriente (apagon): casi siempre apagado; cada pocos segundos chisporrotea
+        // un instante, cada uno a su ritmo.
+        case "aplique":
+            var _per=5000+((_i*977) mod 6000),_f=(_t+_i*1733) mod _per;
+            if(_f>420)return 0;
+            var _k=((_f div 60)*31+_i*7) mod 5;
+            return _k<2?0:(_k==4?0.75:0.45);
     }
     return 0;
 }
@@ -733,6 +782,7 @@ function tlc_luz_color(_tipo) {
         case "relampago":return make_color_rgb(150,170,255);
         case "emergencia":return make_color_rgb(210,15,15);
         case "piloto":return make_color_rgb(225,28,22);
+        case "aplique":return make_color_rgb(255,200,130);
     }
     return c_white;
 }

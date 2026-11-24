@@ -68,7 +68,8 @@ test('0.79: objetos sueltos y decoracion de pared: indices generados, dibujo en 
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano']){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5);assert(/pared:\[\[/.test(datos.slice(i,j)),r+': decoracion de pared');}
  const p5=datos.slice(datos.indexOf('case "rm_p5"'),datos.indexOf('case "rm_p5_s1"'));
- for(const t of ['escritorio_alan','ref_cafetera2','ref_nevera','ref_mesa_cristal','ref_planta','ref_computador','ref_mesa_vidrio','ref_expendedora_snacks'])assert(p5.includes('"'+t+'"'),'P5: '+t);
+ // v1.1: el P5 sigue el plano del usuario: logo de la plaza, jardineras, mesas de la terraza, juntas y banos.
+ for(const t of ['logo_n','jardinera','mesa_redonda','reunion','alfombra','inodoro','barandilla','nucleo_2asc'])assert(p5.includes('"'+t+'"'),'P5: '+t);
 });
 test('0.80: objetos adaptados con volumen, coches, suelos y muros con textura',()=>{
  vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_ref_datos/scr_tlc_ref_datos.gml','utf8'),c);

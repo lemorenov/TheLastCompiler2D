@@ -27,7 +27,7 @@ POR_SUELO = {
     'seguridad': ['reloj', 'corcho'],
 }
 HORROR = ['sangre_pared', 'mano_pared', 'grieta']
-SIN_HORROR = {('rm_p5', '501')}
+SIN_HORROR = {('rm_p5', 'OFA')}   # v1.1: la oficina de Alan (plano fiel)
 
 
 def paredes(piso, g):

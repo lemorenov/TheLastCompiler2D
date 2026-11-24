@@ -49,6 +49,9 @@ def bfs(piso, sol, inicio, llaves, secretos_abiertos):
     for zona, x, fila, tipo, llave in piso['puertas']:
         if tipo == 'llave' and llave not in llaves:
             bloqueo[(x, fila)] = bloqueo[(x + 1, fila)] = True
+    for zona, x, y, tipo, llave in piso.get('puertas_v', []):
+        if tipo == 'llave' and llave not in llaves:
+            bloqueo[(x, y)] = bloqueo[(x, y + 1)] = True
     abiertos = set()
     for (x, y, w, h), clave in piso['muros_secretos']:
         if clave in secretos_abiertos:
@@ -99,6 +102,11 @@ def validar(piso):
             check(libre(sol, xx, fila - 1) and libre(sol, xx, fila + 1),
                   f'{room}: puerta {zona} en ({x},{fila}) obstruida por un mueble o muro')
 
+    # v1.1: puertas en muros verticales (planos fieles): suelo libre a izquierda y derecha.
+    for zona, x, y, tipo, llave in piso.get('puertas_v', []):
+        for yy in (y, y + 1):
+            check(libre(sol, x - 1, yy) and libre(sol, x + 1, yy),
+                  f'{room}: puerta vertical {zona} en ({x},{y}) obstruida por un mueble o muro')
     # Progresión: las llaves que se obtienen en el piso abren las puertas correspondientes.
     llaves = set()
     cajones = [o for o in piso['objetos'] if o[0] == 'obj_cajon_llave']

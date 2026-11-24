@@ -111,7 +111,9 @@ function tlc_save_valid(_d) {
         for(var _i=0;_i<array_length(_keys);_i++) {
             var _v=variable_struct_get(_d.enemigos,_keys[_i]);
             if(!is_struct(_v)||!is_string(_v.room)||!tlc_num(_v.vida,0,_keys[_i]=="director_boss"?600:(_keys[_i]=="leo_boss"?400:100)))return false;
-            var _te=tlc_mapa_tam(_v.room);if(!tlc_num(_v.x,16,_te[0]-16)||!tlc_num(_v.y,24,_te[1]-16))return false;
+            // v1.1: si el mapa cambio de tamano, un infectado guardado fuera vuelve a su sitio (tlc_spawn_enemy);
+            // la partida no se pierde por eso. Solo se exige que la posicion sea un numero.
+            if(!tlc_num(_v.x,-100000,100000)||!tlc_num(_v.y,-100000,100000))return false;
             if(_keys[_i]=="director_boss" && _v.room!="rm_direccion")return false;
             if(_keys[_i]=="leo_boss" && _v.room!="rm_sotano")return false;
             if(_v.room!="rm_direccion" && !tlc_mapa_es_nombre(_v.room))return false;   // v1.1: solo salas del mapa v2

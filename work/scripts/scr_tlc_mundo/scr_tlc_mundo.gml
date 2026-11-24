@@ -43,7 +43,8 @@ function tlc_spawn_enemy(_key,_x,_y,_px,_py) {
     if (variable_struct_exists(global.enemigos,_key)) _r=variable_struct_get(global.enemigos,_key);
     if (!is_undefined(_r)) {if (_r.vida<=0) return;}
     // Older saves may place a living enemy inside newly solid furniture.
-    if(!is_undefined(_r) && collision_rectangle(_r.x-4,_r.y-3,_r.x+3,_r.y,obj_pared,false,true)!=noone)
+    if(!is_undefined(_r) && (_r.x<16 || _r.y<16 || _r.x>room_width-16 || _r.y>room_height-16   // v1.1: mapa rediseñado
+        || collision_rectangle(_r.x-4,_r.y-3,_r.x+3,_r.y,obj_pared,false,true)!=noone))
         _r={vida:_r.vida,x:_x,y:_y,room:room_get_name(room)};
     return instance_create_depth(_x,_y,-_y,obj_infectado,
         {clave:_key,patrulla_x:_px,patrulla_y:_py,restore:_r});

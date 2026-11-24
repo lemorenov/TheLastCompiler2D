@@ -1867,6 +1867,30 @@
         "name": "scr_tlc_lluvia",
         "path": "scripts/scr_tlc_lluvia/scr_tlc_lluvia.yy"
       }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_v_normal",
+        "path": "sprites/spr_tlc_puerta_v_normal/spr_tlc_puerta_v_normal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_v_electronica",
+        "path": "sprites/spr_tlc_puerta_v_electronica/spr_tlc_puerta_v_electronica.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_v_llave",
+        "path": "sprites/spr_tlc_puerta_v_llave/spr_tlc_puerta_v_llave.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_puerta_v_mascara",
+        "path": "sprites/spr_puerta_v_mascara/spr_puerta_v_mascara.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

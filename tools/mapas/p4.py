@@ -104,7 +104,7 @@ P4 = {
     ],
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere, atajo)
     'elementos': [
-        ('p4_subir_p5', 'salida', 1544, 808, 'Subir a P5 por la escalera de servicio', '', 1, 'rm_p5', 1608, 856, ''),
+        ('p4_subir_p5', 'salida', 1544, 808, 'Subir a P5 por la escalera de servicio', '', 1, 'rm_p5', 56, 408, ''),
         ('p4_bajar_p3', 'salida', 1640, 808, 'Bajar a P3 (lector de tarjeta)', '', 1, 'rm_p3', 1592, 856, 'tarjeta_p3'),
         ('p4_s2_entrada', 'salida', 752, 632, 'Entrar a la oficina del turno de TI 418', '', 1, 'rm_p4_s2', 168, 136, ''),
         elemento_ascensor('p4'),

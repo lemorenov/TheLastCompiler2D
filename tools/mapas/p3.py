@@ -119,7 +119,7 @@ P3 = {
         ('prof_tabares', 'nota', *P(44, 22), 'Leer la nota de la profesora Tabares'),
         ('p3_subir_p4', 'salida', 1544, 808, 'Subir a P4 por la escalera de servicio', '', 1, 'rm_p4', 1592, 760, ''),
         ('p3_bajar_p2', 'salida', 1640, 808, 'Bajar a P2 (instalar fusible)', '', 1, 'rm_p2', 1592, 856, 'fusible_p2'),
-        ('p3_evacuacion', 'salida', EVAC_X, EVAC_Y, 'Desatrancar la evacuacion y subir a P5', '', 1, 'rm_p5', EVAC_X, EVAC_Y + 16, '', 'atajo_evacuacion_p5'),
+        # v1.1: sin atajo de evacuacion a P5 (el P5 fiel al plano del usuario no tiene escalera de evacuacion).
         elemento_ascensor('p3'),
         ('p3_fusible', 'pickup', *P(41, 12), 'Recoger fusible de emergencia', 'fusible_p2', 1),
         ('p3_modulo_datos', 'pickup', 1768, 584, 'Recoger modulo de nucleo DATOS', 'modulo_datos', 1),
