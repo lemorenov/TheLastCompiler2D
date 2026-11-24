@@ -5,6 +5,7 @@ function tlc_perfil_valido(_p) {
     if(variable_struct_exists(_p,"rpd") && !is_bool(_p.rpd))return false;
     if(variable_struct_exists(_p,"leo") && !is_bool(_p.leo))return false;
     if(variable_struct_exists(_p,"alan_v2") && !is_bool(_p.alan_v2))return false;
+    if(variable_struct_exists(_p,"pantalla_completa") && !is_bool(_p.pantalla_completa))return false;
     var _a=variable_struct_exists(_p,"ak"),_e=variable_struct_exists(_p,"elegante"),_t=variable_struct_exists(_p,"traje");
     if(_a!=_e || _a!=_t)return false;
     if(!_a)return true;
@@ -34,7 +35,17 @@ function tlc_perfil_init() {
     if(!variable_struct_exists(global.perfil,"rpd"))global.perfil.rpd=false;
     if(!variable_struct_exists(global.perfil,"leo"))global.perfil.leo=false;
     if(!variable_struct_exists(global.perfil,"alan_v2"))global.perfil.alan_v2=true;
+    if(!variable_struct_exists(global.perfil,"pantalla_completa"))global.perfil.pantalla_completa=false;
     global.perfil_pendiente=false;
+    if(global.perfil.pantalla_completa)window_set_fullscreen(true);   // v1.1: se recuerda entre partidas
+}
+/// v1.1: pantalla completa (F11 en cualquier momento, o en Opciones). Se guarda en el perfil.
+function tlc_pantalla_alternar() {
+    tlc_perfil_init();
+    global.perfil.pantalla_completa=!global.perfil.pantalla_completa;
+    window_set_fullscreen(global.perfil.pantalla_completa);
+    global.perfil_pendiente=true;
+    if(!tlc_perfil_guardar())tlc_aviso("Pantalla cambiada. No se pudo guardar la preferencia.");
 }
 function tlc_perfil_guardar() {
     var _file="tlc_perfil_v1.json",_tmp=_file+".tmp",_bak=_file+".bak",_h=-1;

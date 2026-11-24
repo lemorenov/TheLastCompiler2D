@@ -1834,18 +1834,6 @@
     },
     {
       "id": {
-        "name": "snd_tlc_lluvia_fuera",
-        "path": "sounds/snd_tlc_lluvia_fuera/snd_tlc_lluvia_fuera.yy"
-      }
-    },
-    {
-      "id": {
-        "name": "snd_tlc_lluvia_dentro",
-        "path": "sounds/snd_tlc_lluvia_dentro/snd_tlc_lluvia_dentro.yy"
-      }
-    },
-    {
-      "id": {
         "name": "snd_tlc_trueno_cerca",
         "path": "sounds/snd_tlc_trueno_cerca/snd_tlc_trueno_cerca.yy"
       }
@@ -1890,6 +1878,12 @@
       "id": {
         "name": "spr_puerta_v_mascara",
         "path": "sprites/spr_puerta_v_mascara/spr_puerta_v_mascara.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_lluvia",
+        "path": "sounds/snd_tlc_lluvia/snd_tlc_lluvia.yy"
       }
     }
   ],

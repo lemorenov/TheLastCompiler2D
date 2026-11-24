@@ -210,11 +210,13 @@ function tlc_vista_draw_gui(_cx,_cy,_sx,_sy,_gw,_gh) {
     var _v=global.sala_vista;
     draw_set_color(c_black);draw_set_alpha(1);
     if(!is_undefined(_v.rect)) {
-        var _l=(_v.rect[0]-_cx)*_sx,_t=(_v.rect[1]-_cy)*_sy,_r=(_v.rect[2]-_cx)*_sx,_b=(_v.rect[3]-_cy)*_sy;
-        if(_l>0)draw_rectangle(0,0,_l-1,_gh,false);
-        if(_r<_gw)draw_rectangle(_r,0,_gw,_gh,false);
-        if(_t>0)draw_rectangle(_l,0,_r,_t-1,false);
-        if(_b<_gh)draw_rectangle(_l,_b,_r,_gh,false);
+        // Coordenadas enteras y rectangulos que se solapan: al escalar la GUI a la ventana no queda ninguna rendija
+        // (antes se veian lineas finas en las uniones).
+        var _l=floor((_v.rect[0]-_cx)*_sx),_t=floor((_v.rect[1]-_cy)*_sy),_r=ceil((_v.rect[2]-_cx)*_sx),_b=ceil((_v.rect[3]-_cy)*_sy);
+        if(_l>0)draw_rectangle(-2,-2,_l,_gh+2,false);
+        if(_r<_gw)draw_rectangle(_r,-2,_gw+2,_gh+2,false);
+        if(_t>0)draw_rectangle(_l-2,-2,_r+2,_t,false);
+        if(_b<_gh)draw_rectangle(_l-2,_b,_r+2,_gh+2,false);
     }
     if(_v.fundido>0){draw_set_alpha(_v.fundido);draw_rectangle(0,0,_gw,_gh,false);draw_set_alpha(1);}
     draw_set_color(c_white);

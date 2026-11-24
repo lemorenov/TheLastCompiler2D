@@ -69,7 +69,7 @@ test('0.79: objetos sueltos y decoracion de pared: indices generados, dibujo en 
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano']){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5);assert(/pared:\[\[/.test(datos.slice(i,j)),r+': decoracion de pared');}
  const p5=datos.slice(datos.indexOf('case "rm_p5"'),datos.indexOf('case "rm_p5_s1"'));
  // v1.1: el P5 sigue el plano del usuario: logo de la plaza, jardineras, mesas de la terraza, juntas y banos.
- for(const t of ['logo_n','jardinera','mesa_redonda','reunion','alfombra','inodoro','barandilla','nucleo_2asc'])assert(p5.includes('"'+t+'"'),'P5: '+t);
+ for(const t of ['logo_n','jardinera','mesa_redonda','inodoro','lavabo','barandilla','nucleo_2asc'])assert(p5.includes('"'+t+'"'),'P5: '+t);
 });
 test('0.80: objetos adaptados con volumen, coches, suelos y muros con textura',()=>{
  vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_ref_datos/scr_tlc_ref_datos.gml','utf8'),c);

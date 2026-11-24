@@ -12,14 +12,17 @@ const c = {
   global: { menu: 'juego', muerto: false, pausa: false, mapa_actual: { zonas, segura: false, piso: 'P3' },
     perfil: { audio: { silencio: false, general: 1, efectos: 1, ambiente: 1 } } },
   room: 5, rm_inicio: 1, rm_prologo: 2, rm_final: 3, rm_p3: 5, room_width: 1024, room_height: 640,
-  snd_tlc_lluvia_dentro: 'dentro', snd_tlc_lluvia_fuera: 'fuera', obj_alan: 9, c_black: 0, c_white: 1,
+  snd_tlc_lluvia: 'lluvia', obj_alan: 9, c_black: 0, c_white: 1, exp: Math.exp, ln: Math.log, floor: Math.floor, ceil: Math.ceil,
   variable_global_exists: k => Object.hasOwn(c.global, k), variable_struct_exists: (s, k) => Object.hasOwn(s, k),
   is_undefined: v => v === undefined, instance_exists: o => !!o, array_length: a => a.length,
   array_push: (a, ...v) => a.push(...v), array_delete: (a, i, n) => a.splice(i, n),
   max: Math.max, min: Math.min, abs: Math.abs, round: Math.round, clamp: (v, a, b) => Math.min(b, Math.max(a, v)),
   lerp: (a, b, t) => a + (b - a) * t, random: n => azar * n, irandom_range: (a, b) => Math.round(a + (b - a) * azar),
   choose: (...v) => v[0],
-  audio_play_sound: (s, p, loop, gain) => { const id = siguiente++; voces.set(id, { s, loop, gain, playing: true }); return id; },
+  audio_play_sound_on: (em, s, loop, p, gain) => { const id = siguiente++; voces.set(id, { s, loop, gain, em, playing: true }); return id; },
+  audio_sound_set_track_position: (id, t) => { voces.get(id).pos = t; },
+  AudioEffectType: { LPF2: 'lpf2' }, audio_effect_create: (t, p) => ({ tipo: t, ...p }),
+  audio_bus_create: () => ({ effects: [] }), audio_emitter_create: () => 77, audio_emitter_bus: (e, b) => { c.bus_del_emisor = b; },
   audio_is_playing: id => voces.get(id)?.playing, audio_stop_sound: id => { if (voces.get(id)) voces.get(id).playing = false; },
   audio_sound_gain: (id, g) => { voces.get(id).gain = g; },
   tlc_audio_ganancia: () => 1, tlc_mapa_activo: () => true,
@@ -45,14 +48,18 @@ const tests = []; function test(n, f) { f(); tests.push(n); }
 const pasos = n => { for (let i = 0; i < n; i++) c.tlc_lluvia_step(); };
 const L = () => c.global.lluvia;
 
-test('Dentro del edificio suena la lluvia apagada, una sola voz en bucle', () => {
-  pasos(200); assert(L().dentro > 0 && voces.get(L().dentro).loop && voces.get(L().dentro).s === 'dentro');
-  assert.equal(L().fuera, -1); const n = siguiente; pasos(50); assert.equal(siguiente, n, 'no abre voces nuevas');
+test('Dentro del edificio: la grabacion suena en bucle por el emisor con el filtro paso bajo cerrado', () => {
+  pasos(300); const v = voces.get(L().voz);
+  assert(v && v.loop && v.s === 'lluvia' && v.em === 77, 'una voz en el emisor filtrado');
+  assert(v.pos >= 0 && v.pos <= 840, 'empieza en un punto al azar de la grabacion');
+  assert.equal(c.bus_del_emisor.effects[0], L().filtro); assert.equal(L().filtro.tipo, 'lpf2');
+  assert(L().filtro.cutoff < 800, 'apagada tras los cristales: ' + L().filtro.cutoff);
+  const n = siguiente; pasos(50); assert.equal(siguiente, n, 'no abre voces nuevas');
 });
-test('En la terraza (suelo exterior) se funde a la lluvia normal y la de dentro se apaga', () => {
-  alan.x = 100; alan.y = 300; pasos(300);
-  assert(L().al_aire); assert(voces.get(L().fuera).gain > 0.8); assert.equal(L().dentro, -1);
-  alan.x = 100; alan.y = 150; pasos(300); assert(!L().al_aire); assert.equal(L().fuera, -1);
+test('En la terraza (suelo exterior) el filtro se abre poco a poco y suena normal', () => {
+  alan.x = 100; alan.y = 300; c.tlc_lluvia_step(); assert(L().filtro.cutoff < 1000, 'no salta de golpe');
+  pasos(300); assert(L().al_aire); assert(L().filtro.cutoff > 15000); assert(voces.get(L().voz).gain > 0.8);
+  alan.x = 100; alan.y = 150; pasos(300); assert(!L().al_aire); assert(L().filtro.cutoff < 800);
 });
 test('Sala segura y sotano: la tormenta llega mas baja; bajo tierra, sin relampago', () => {
   c.global.mapa_actual.segura = true; assert.equal(c.tlc_lluvia_filtro(), 0.55); c.global.mapa_actual.segura = false;
@@ -72,9 +79,9 @@ test('Trueno lejano mas suave; la pausa congela los truenos pendientes', () => {
   assert(sonados.length === 1 && sonados[0].s === 'trueno_lejos' && sonados[0].v < 0.6);
 });
 test('Titulo: lluvia de fondo; prologo y muerte: silencio', () => {
-  c.room = 1; c.global.menu = 'titulo'; pasos(200); assert(L().fuera > 0); assert.equal(L().dentro, -1);
-  c.room = 2; c.global.menu = 'juego'; pasos(400); assert.equal(L().fuera, -1); assert.equal(L().dentro, -1);
-  c.room = 5; c.global.muerto = true; pasos(400); assert.equal(L().dentro, -1); c.global.muerto = false;
+  c.room = 1; c.global.menu = 'titulo'; pasos(300); assert(L().voz > 0); assert(L().filtro.cutoff > 15000, 'en el titulo, sin filtro');
+  c.room = 2; c.global.menu = 'juego'; pasos(400); assert.equal(L().voz, -1);
+  c.room = 5; c.global.muerto = true; pasos(400); assert.equal(L().voz, -1); c.global.muerto = false;
 });
 test('Vista de habitacion: pasillos y zonas abiertas no son habitaciones', () => {
   assert(c.tlc_sala_es_abierta(zonas[0])); assert(!c.tlc_sala_es_abierta(zonas[1]));
@@ -98,7 +105,9 @@ test('Sala pequena: camara centrada en ella; sala grande: sigue a Alan sin salir
 test('La mascara tapa lo de fuera de la sala y nada en los pasillos', () => {
   let rects = []; Object.assign(c, { draw_set_color: () => {}, draw_set_alpha: () => {}, draw_rectangle: (...a) => rects.push(a) });
   c.global.sala_vista.fundido = 0; c.tlc_vista_draw_gui(0, 0, 1, 1, 640, 360);
-  assert(rects.length >= 2 && rects.every(r => r[0] >= 0));
+  assert(rects.length >= 2, 'tapa lo de fuera');
+  // v1.1: sin rendijas: los rectangulos se solapan y cubren hasta el borde de la sala con coordenadas enteras.
+  assert(rects.every(r => r.slice(0, 4).every(Number.isInteger)));
   rects = []; c.global.sala_vista.rect = undefined; c.tlc_vista_draw_gui(0, 0, 1, 1, 640, 360); assert.equal(rects.length, 0);
 });
 console.log(JSON.stringify({ passed: tests.length, type: 'GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker', tests }, null, 1));

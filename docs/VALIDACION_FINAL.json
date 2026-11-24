@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10856,
+      "comprobaciones": 10853,
       "errores": [],
-      "recursos": 300
+      "recursos": 299
     },
     "error": ""
   },
@@ -36,7 +36,7 @@
       "passed": 3,
       "type": "Metadata regression, not GameMaker import",
       "tests": [
-        "Missing tags rejected in all 33 sounds",
+        "Missing tags rejected in all 32 sounds",
         "Generator produces valid type-first resources",
         "WAV data unchanged by regeneration"
       ]
@@ -50,8 +50,8 @@
     ],
     "ok": true,
     "result": {
-      "type": "33 WAV resources, format/duration/headroom/fades/references; not listening or engine",
-      "passed": 33,
+      "type": "32 sound resources, format/duration/headroom/fades/references; not listening or engine",
+      "passed": 32,
       "assets": [
         {
           "asset": "snd_tlc_alarma",
@@ -144,16 +144,9 @@
           "rms": 0.1474
         },
         {
-          "asset": "snd_tlc_lluvia_dentro",
-          "seconds": 8.0,
-          "peak": 0.65,
-          "rms": 0.1511
-        },
-        {
-          "asset": "snd_tlc_lluvia_fuera",
-          "seconds": 8.0,
-          "peak": 0.65,
-          "rms": 0.1312
+          "asset": "snd_tlc_lluvia",
+          "seconds": 899.866,
+          "formato": "mp3 en streaming"
         },
         {
           "asset": "snd_tlc_magnum",
@@ -267,7 +260,7 @@
       "pruebas": [
         "rm_p5: PRE queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: DES queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p5: 26 zonas, 33 elementos, 5 enemigos",
+        "rm_p5: 26 zonas, 32 elementos, 5 enemigos",
         "rm_p5_s1: 1 zonas, 7 elementos, 0 enemigos",
         "rm_direccion: 4 zonas, 12 elementos, 0 enemigos",
         "rm_p4: 409 queda cerrada hasta conseguir su llave en un piso posterior",
@@ -286,11 +279,11 @@
         "rm_p3: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p2: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
-        "5 salidas con requisito, todos obtenibles en la campa\u00f1a",
+        "5 salidas con requisito, todos obtenibles en la campa\u00c3\u00b1a",
         "20 figuras Momo en el mapa v2 (momo_01 a momo_20)",
-        "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)",
+        "11 rooms generadas con capas en orden (el fondo, detr\u00c3\u00a1s del suelo)",
         "fase 4: sangre solo en escenas, paleta por piso, P5 sin energia y salas atrancadas vacias",
-        "luces v2: pilotos rojos en los pasillos de P2, l\u00e1mpara c\u00e1lida en las salas seguras y spr_luz"
+        "luces v2: pilotos rojos en los pasillos de P2, l\u00c3\u00a1mpara c\u00c3\u00a1lida en las salas seguras y spr_luz"
       ],
       "errores": []
     },
@@ -307,7 +300,7 @@
       "passed": 12,
       "pruebas": [
         "38 fotogramas deterministas y registrados",
-        "rm_p5: 125 decorados (18 de escena), 23 luces",
+        "rm_p5: 11 decorados (11 de escena), 23 luces",
         "rm_p5_s1: 1 decorados (0 de escena), 2 luces",
         "rm_direccion: 44 decorados (6 de escena), 6 luces",
         "rm_p4: 296 decorados (19 de escena), 9 luces",
@@ -962,8 +955,8 @@
       "passed": 10,
       "type": "GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker",
       "tests": [
-        "Dentro del edificio suena la lluvia apagada, una sola voz en bucle",
-        "En la terraza (suelo exterior) se funde a la lluvia normal y la de dentro se apaga",
+        "Dentro del edificio: la grabacion suena en bucle por el emisor con el filtro paso bajo cerrado",
+        "En la terraza (suelo exterior) el filtro se abre poco a poco y suena normal",
         "Sala segura y sotano: la tormenta llega mas baja; bajo tierra, sin relampago",
         "Trueno cercano: destello primero, doble parpadeo y el sonido despues",
         "Trueno lejano mas suave; la pausa congela los truenos pendientes",

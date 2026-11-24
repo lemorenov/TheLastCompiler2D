@@ -182,7 +182,7 @@ def chirrido():
 # ---------------------------------------------------------------------------------------------------------------
 # v1.1: tormenta. La lluvia suena distinta dentro del edificio (apagada, tras los ventanales) y fuera (terraza).
 # Los truenos se oyen en los dos sitios; el relampago lo dibuja obj_tlc_luz (scr_tlc_lluvia).
-BUCLES = {'lluvia_fuera', 'lluvia_dentro'}
+BUCLES = set()   # v1.1: sin bucles procedurales (la lluvia es una grabacion)
 
 
 def _paso_bajo(x, a):
@@ -210,27 +210,7 @@ def _gotas(g, n, cuantas, dur_gota, fuerza):
     return s
 
 
-@sonido
-def lluvia_fuera():
-    """Lluvia fuerte al aire libre (terraza): siseo ancho, miles de gotas y el agua que corre por el suelo."""
-    g = np.random.default_rng(1101); n = round(RATE * 9); xf = RATE
-    siseo = g.normal(0, 1, n)
-    siseo = siseo - _paso_bajo(siseo, .6) * .6            # mas brillo: gotas finas
-    masa = _paso_bajo(g.normal(0, 1, n), .985) * 9          # el rumor grave de la lluvia
-    gotas = _gotas(g, n, 2600, 40, .9)
-    onda = 1 + .12 * np.sin(np.arange(n) / RATE * 2 * np.pi * .23)   # rafagas suaves
-    return _bucle((siseo * .45 + masa * .5 + gotas * .6) * onda, xf)
-
-
-@sonido
-def lluvia_dentro():
-    """La misma tormenta desde dentro: apagada por los cristales, con golpes en el ventanal y un canalon."""
-    g = np.random.default_rng(1102); n = round(RATE * 9); xf = RATE
-    ruido = _paso_bajo(_paso_bajo(g.normal(0, 1, n), .93), .9) * 4
-    cristal = _paso_bajo(_gotas(g, n, 700, 90, 1.0), .6)    # gotas gruesas contra el ventanal
-    canalon = _paso_bajo(g.normal(0, 1, n), .97) * (1 + .5 * np.sin(np.arange(n) / RATE * 2 * np.pi * 1.7)) * 3
-    onda = 1 + .15 * np.sin(np.arange(n) / RATE * 2 * np.pi * .19)
-    return _bucle((ruido * .6 + cristal * .5 + canalon * .25) * onda, xf)
+# v1.1: la lluvia es ahora una grabacion real (tools/agregar_lluvia.py); aqui quedan los truenos.
 
 
 def _rumor(g, x, ataque, caida, a):

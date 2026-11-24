@@ -136,7 +136,7 @@ function tlc_menu_items() {
         {id:"nueva",nombre:"NUEVA PARTIDA",activo:true,desc:"Empieza desde el principio: 7:00 a. m., en casa de Alan y Sofia."},
         {id:"cargar",nombre:"CARGAR PARTIDA",activo:true,desc:"Elige una de las tres ranuras de guardado."},
         {id:"extras",nombre:"EXTRAS",activo:true,desc:"Trajes y recompensas desbloqueados: "+string(tlc_extras_desbloqueados())+" / 4."},
-        {id:"opciones",nombre:"OPCIONES",activo:true,desc:"Volumen de la musica y de los efectos."},
+        {id:"opciones",nombre:"OPCIONES",activo:true,desc:"Volumen del sonido y pantalla completa (F11)."},
         {id:"creditos",nombre:"CREDITOS",activo:true,desc:"Equipo, universidad y agradecimientos."},
         {id:"salir",nombre:"SALIR",activo:true,desc:"Cierra el juego."}
     ];

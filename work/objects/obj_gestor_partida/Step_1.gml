@@ -1,4 +1,5 @@
 tlc_raton_actualizar();   // v1.1: el ratón en la interfaz (scr_tlc_raton)
+if(keyboard_check_pressed(vk_f11))tlc_pantalla_alternar();   // v1.1: pantalla completa
 tlc_camara_step();   // v1.1: vista de habitación (scr_tlc_visual)
 if(tlc_audio_input())exit;
 if(room==rm_prologo || room==rm_final){tlc_prologo_step();exit;}

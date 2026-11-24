@@ -257,7 +257,9 @@ def datos_room(piso, g):
         'w': piso['w'] * T, 'h': piso['h'] * T, 'piso': piso['piso'], 'nombre': piso['nombre'],
         'oscuridad': piso['oscuridad'], 'segura': piso['segura'],
         # v1.1 (fase 4): paleta del piso (multiplica el escenario en obj_tlc_luz).
-        'tinte': list(piso.get('tinte', TINTE_BASE)), 'padre': piso['padre'], 'mx': marca[0], 'my': marca[1],
+        'tinte': list(piso.get('tinte', TINTE_BASE)),
+        # v1.1: zonas que no son habitaciones aunque no sean pasillo (la plaza de los ascensores): sin vista de sala.
+        'abiertas': list(piso.get('abiertas', [])), 'padre': piso['padre'], 'mx': marca[0], 'my': marca[1],
         'zonas': zonas, 'bloques': bloques, 'muros': [list(m) for m in muros], 'secretos': secretos, 'muebles': muebles,
         'puertas': puertas, 'rotulos': rotulos, 'elementos': elementos,
         'objetos': [list(escasez.objeto(o)) for o in piso['objetos']], 'enemigos': [list(en) for en in piso['enemigos']],

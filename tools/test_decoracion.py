@@ -53,7 +53,8 @@ for piso in gen.PISOS:
     if piso['segura']:
         check(not any(e[2] in sangre for e in deco), f'{room}: una sala segura no debe tener sangre')
     else:
-        check(len(deco) >= 25, f'{room}: decoracion escasa ({len(deco)})')
+        # v1.1: los pisos fieles al plano llevan solo las escenas a mano (la decoracion se rehara con objetos nuevos).
+        check(len(deco) >= (8 if piso.get('sin_deco_auto') else 25), f'{room}: decoracion escasa ({len(deco)})')
     for zid, _n, (x, y, w, h), _s, _sec in piso['zonas']:
         if (room, zid) in decoracion.SIN_SANGRE:
             check(not any(e[2] in sangre and x <= e[0] // T < x + w and y <= e[1] // T < y + h for e in deco),

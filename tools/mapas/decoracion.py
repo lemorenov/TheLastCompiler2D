@@ -66,12 +66,6 @@ ESCENAS = {
         ('cadaver_cubierto', 41, 36, 10), ('sangre_charco', 42, 37, 0),
         # Plaza: alguien esperaba un ascensor que nunca llego.
         ('maletin', 31, 25, 120), ('sangre_charco_p', 35, 25, 0),
-        # Sala de juntas: la reunion de las 15:00 acabo en desbandada.
-        ('silla_volcada', 33, 11, 40), ('papeles', 30, 12, 0), ('silla_volcada', 37, 4, 200),
-        # Presidencia: la secretaria intento atrancar la puerta del despacho.
-        ('papeles_sangre', 55, 10, 0), ('sangre_salpicadura', 56, 12, 0),
-        # Despacho de Leo: su maletin abierto y papeles.
-        ('maletin', 12, 19, 20), ('papeles', 16, 20, 0),
         # Terraza: charcos de lluvia y una copa rota.
         ('charco_agua', 26, 45, 0), ('charco_agua', 41, 44, 0), ('cristales', 32, 41, 0),
     ],
@@ -205,8 +199,8 @@ def generar(piso, sol, indice, capas):
         else:
             raise ValueError(f'{room}: escena {nombre} en ({x},{y}) sin baldosa libre cerca')
 
-    # 2. Reglas por suelo.
-    for zid, _nombre, (x, y, w, h), suelo, secreto in piso['zonas']:
+    # 2. Reglas por suelo. v1.1: los pisos con 'sin_deco_auto' (fieles al plano) solo llevan las escenas a mano.
+    for zid, _nombre, (x, y, w, h), suelo, secreto in ([] if piso.get('sin_deco_auto') else piso['zonas']):
         if suelo not in REGLAS:
             continue
         sueloD, objetos = REGLAS[suelo]

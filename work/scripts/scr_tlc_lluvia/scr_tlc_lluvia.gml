@@ -1,12 +1,24 @@
 /// v1.1: la tormenta. Lluvia todo el tiempo, truenos de vez en cuando y relampagos.
-/// - Dentro del edificio la lluvia suena apagada (tras los ventanales): snd_tlc_lluvia_dentro.
-/// - Al aire libre (zonas con suelo "exterior", como la terraza) suena tal cual: snd_tlc_lluvia_fuera.
+/// - La lluvia es una grabacion real (snd_tlc_lluvia, 15 min, aportada por el usuario). Suena en un emisor con un
+///   filtro paso bajo (audio_effect LPF2): dentro del edificio el filtro la apaga como tras los ventanales; al aire
+///   libre (zonas con suelo "exterior", como la terraza) se abre y suena tal cual. El corte se desliza al cruzar.
 /// - Las salas seguras (sin ventanas) la oyen menos y bajo tierra (sotano) casi nada, sin relampagos.
 /// La llama tlc_audio_step (scr_tlc_audio); el destello lo dibuja obj_tlc_luz con tlc_lluvia_destello.
 
 function tlc_lluvia_init() {
     if(variable_global_exists("lluvia"))return;
-    global.lluvia={dentro:-1,fuera:-1,nd:0,nf:0,espera:60*irandom_range(10,20),flash:0,flash2:0,cola:[],al_aire:false};
+    global.lluvia={voz:-1,nivel:0,corte:20000,espera:60*irandom_range(10,20),flash:0,flash2:0,cola:[],al_aire:false,
+        bus:undefined,filtro:undefined,emisor:-1};
+}
+/// Emisor con su bus y el filtro paso bajo (una sola vez).
+function tlc_lluvia_audio_init() {
+    var _l=global.lluvia;
+    if(_l.emisor!=-1)return;
+    _l.bus=audio_bus_create();
+    _l.filtro=audio_effect_create(AudioEffectType.LPF2,{cutoff:20000,q:0.7});
+    _l.bus.effects[0]=_l.filtro;
+    _l.emisor=audio_emitter_create();
+    audio_emitter_bus(_l.emisor,_l.bus);
 }
 /// Alan esta al aire libre: en una zona del mapa con suelo "exterior".
 function tlc_lluvia_al_aire(_a) {
@@ -22,13 +34,19 @@ function tlc_lluvia_filtro() {
     if(_d.piso=="S1" || (variable_struct_exists(_d,"bajo_tierra") && _d.bajo_tierra))return 0.3;
     return 1;
 }
-/// Mantiene un bucle sonando al volumen pedido; lo para cuando ya no se oye.
-function tlc_lluvia_voz(_voz,_snd,_nivel) {
+/// Mantiene la grabacion sonando en el emisor filtrado al volumen pedido; la para cuando ya no se oye.
+/// Empieza en un punto al azar de los 15 minutos: cada partida suena distinta.
+function tlc_lluvia_voz(_voz,_nivel) {
     if(_nivel<0.002) {
         if(_voz!=-1)audio_stop_sound(_voz);
         return -1;
     }
-    if(_voz==-1 || !audio_is_playing(_voz))return audio_play_sound(_snd,0,true,_nivel);
+    if(_voz==-1 || !audio_is_playing(_voz)) {
+        tlc_lluvia_audio_init();
+        var _v=audio_play_sound_on(global.lluvia.emisor,snd_tlc_lluvia,true,0,_nivel);
+        audio_sound_set_track_position(_v,random(840));
+        return _v;
+    }
     audio_sound_gain(_voz,_nivel,0);
     return _voz;
 }
@@ -38,17 +56,19 @@ function tlc_lluvia_step() {
     var _juego=global.menu=="juego" && !global.muerto && room!=rm_prologo && room!=rm_final;
     var _titulo=room==rm_inicio;
     var _a=instance_find(obj_alan,0);
-    var _td=0,_tf=0,_filtro=tlc_lluvia_filtro();
+    var _nv=0,_corte=20000,_filtro=tlc_lluvia_filtro();
     _l.al_aire=false;
-    if(_titulo)_tf=0.3;   // la torre bajo la lluvia, en la pantalla de titulo
+    if(_titulo)_nv=0.3;   // la torre bajo la lluvia, en la pantalla de titulo (sin filtro: fuera)
     else if(_juego) {
         _l.al_aire=tlc_lluvia_al_aire(_a);
-        if(_l.al_aire)_tf=0.85;else _td=0.7*_filtro;
+        if(_l.al_aire)_nv=0.85;
+        else {_nv=0.75*_filtro;_corte=_filtro>0.5?(_filtro<1?420:650):300;}   // tras los cristales; menos sin ventanas
     }
-    // Fundido entre dentro y fuera (al cruzar la puerta de la terraza).
-    _l.nd=lerp(_l.nd,_td*_g,0.04);_l.nf=lerp(_l.nf,_tf*_g,0.04);
-    _l.dentro=tlc_lluvia_voz(_l.dentro,snd_tlc_lluvia_dentro,_l.nd);
-    _l.fuera=tlc_lluvia_voz(_l.fuera,snd_tlc_lluvia_fuera,_l.nf);
+    // Cambio gradual al cruzar la puerta de la terraza: volumen y corte del filtro se deslizan.
+    _l.nivel=lerp(_l.nivel,_nv*_g,0.04);
+    _l.corte=exp(lerp(ln(_l.corte),ln(_corte),0.05));
+    _l.voz=tlc_lluvia_voz(_l.voz,_l.nivel);
+    if(!is_undefined(_l.filtro))_l.filtro.cutoff=_l.corte;
     // Relampago: un destello que se apaga solo y, a veces, un segundo parpadeo.
     _l.flash=max(0,_l.flash-0.05);
     if(_l.flash2>0){_l.flash2--;if(_l.flash2==0)_l.flash=max(_l.flash,0.75);}

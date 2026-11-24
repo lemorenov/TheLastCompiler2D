@@ -12,7 +12,7 @@ Opcional: despacho de Leo (oficina B, hackeo web), sala de juntas (hackeo POO), 
 despacho del director (llave { }, desde P2) y la terraza bajo la lluvia.
 """
 from .plantilla import M
-from mapas_v5.p3_fiel import ZONAS, PUERTAS_V as _PV, APLIQUES, W, H
+from mapas_v5.p3_fiel import ZONAS, APLIQUES, W, H
 
 T = 16
 
@@ -28,23 +28,29 @@ NOMBRE = {'OFA': 'Oficina A / Alan', 'OFB': 'Oficina B / Leo / prof. Montes', 'O
           'OFD': 'Oficina D / cuarto de seguridad', 'JUN': 'Sala de juntas / prof. Zapata y prof. Bermon',
           'PRE': 'Presidencia / prof. A. Orozco',
           'DES': 'Despacho del director', 'ESC': 'Escaleras de emergencia', 'TER': 'Terraza'}
-ZONAS_P5 = [(z, NOMBRE.get(z, n), r, SUELO.get(z, s), sec) for z, n, r, s, sec in ZONAS]
+# v1.1 (revision del usuario): los pasos junto a la plaza son pasillos abiertos de arriba abajo (sin puerta en medio
+# del pasillo): van desde el pasillo central hasta el pasillo sur.
+RECT = {'VC1': (20, 26, 3, 10), 'VC2': (42, 26, 3, 10)}
+ZONAS_P5 = [(z, NOMBRE.get(z, n), RECT.get(z, r), SUELO.get(z, s), sec) for z, n, r, s, sec in ZONAS]
 
 # Puertas: las del plano, con su tipo según la historia.
 PUERTAS = [
-    ('OFB', 14, 22, 'electronica', ''),           # segunda entrada: un hackeo del piso
+    ('OFB', 14, 22, 'electronica', 'tema_web'),   # su unica puerta, al pasillo central
     ('JUN', 25, 14, 'electronica', 'tema_poo'), ('JUN', 38, 14, 'electronica', ''),
     ('PRE', 54, 14, 'llave', 'llave_bloque'),          # presidencia <-> despacho del director
     ('DES', 51, 22, 'llave', 'llave_bloque'),
-    ('VC1', 21, 26, 'normal', ''), ('VC2', 43, 26, 'normal', ''),
     ('BAH', 12, 38, 'normal', ''), ('BAM', 51, 38, 'normal', ''),
     ('TER', 30, 38, 'normal', ''), ('TER', 32, 38, 'normal', ''),   # puertas dobles de cristal
 ]
-TIPO_V = {('OFA', 9, 9): ('electronica', ''), ('OFB', 9, 18): ('electronica', 'tema_web'),
-          ('PRE', 45, 9): ('electronica', 'tema_fundamentos'), ('DES', 45, 18): ('llave', 'llave_bloque'),
-          ('OFC', 9, 30): ('llave', 'llave_archivo'), ('OFC', 19, 31): ('llave', 'llave_archivo'),
-          ('OFD', 45, 31): ('normal', ''), ('OFD', 55, 30): ('normal', ''), ('ESC', 5, 23): ('normal', '')}
-PUERTAS_V = [(z, x, y, *TIPO_V[(z, x, y)]) for z, x, y in _PV]
+# Puertas en muros verticales. v1.1 (revision del usuario): una puerta por oficina, la que da al pasillo principal;
+# fuera las segundas puertas sin sentido (oficina B por el oeste, C por el este, D por el oeste, despacho por el oeste).
+PUERTAS_V = [
+    ('OFA', 9, 9, 'electronica', ''),                    # oficina de Alan: tutorial
+    ('PRE', 45, 9, 'electronica', 'tema_fundamentos'),
+    ('OFC', 9, 30, 'llave', 'llave_archivo'),
+    ('OFD', 55, 30, 'normal', ''),
+    ('ESC', 5, 23, 'normal', ''),
+]
 
 
 def silla(x, y):
@@ -53,7 +59,8 @@ def silla(x, y):
 
 P5 = {
     'room': 'rm_p5', 'w': W, 'h': H, 'piso': 'P5', 'nombre': 'P5 / DIRECCION Y DESARROLLO',
-    'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [],
+    'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
+    'abiertas': ['PLZ', 'PLS'],   # la plaza de los ascensores y su salida son paso, no habitacion
     'tinte': (186, 202, 222),   # v1.1 (fase 4): paleta del piso: gris frio de oficina
     'oscuridad': 0.86, 'segura': False, 'padre': '',
     'inicio': P(14, 9),
@@ -65,34 +72,12 @@ P5 = {
     'muros_secretos': [],
     # Apliques sin corriente (chisporrotean) y dos pilotos rojos que guían: sala segura y escaleras.
     'luces': [(x, y, 70, 'aplique') for x, y in APLIQUES] + [(50, 25, 80, 'piloto'), (7, 24, 80, 'piloto')],
+    # v1.1 (revision del usuario): oficinas vacias, solo con lo necesario (escritorio y PC de Alan, cajones y cajas
+    # son objetos); la decoracion de las salas se rehara con objetos nuevos. Quedan banos, plaza y terraza.
     'muebles': [
-        # Oficina A (Alan): escritorio, PC y cajones son objetos propios; librerias, sofa, planta, alfombra.
-        M(10, 4, 2, 1, 'estante'), M(10, 6, 1, 1, 'planta'), M(12, 8, 5, 3, 'alfombra', False), M(16, 9, 2, 2, 'sofa'),
-        M(18, 11, 1, 1, 'planta'),
-        # Oficina B (Leo)
-        M(13, 15, 4, 2, 'mesa'), silla(14, 17), silla(15, 17), M(10, 13, 3, 1, 'estante'), M(16, 13, 3, 1, 'estante'),
-        M(10, 15, 1, 2, 'archivo'), M(18, 20, 1, 1, 'planta'),
-        # Oficina C (archivo de proyectos)
-        M(13, 28, 4, 2, 'mesa'), silla(14, 30), M(10, 27, 3, 1, 'estante'), M(16, 27, 3, 1, 'estante'),
-        M(11, 32, 1, 2, 'archivo'), M(18, 33, 1, 1, 'planta'),
-        # Oficina D (cuarto de seguridad): monitores, mesa y taquillas
-        M(49, 28, 4, 2, 'mesa'), silla(50, 30), M(46, 27, 3, 1, 'cctv'), M(52, 27, 3, 1, 'estante'),
-        M(54, 32, 1, 2, 'taquillas'), M(46, 33, 1, 1, 'planta'),
-        # Sala de juntas: mesa larga con sillas, pantalla con el logo, librerias en las esquinas y plantas
-        M(28, 6, 9, 4, 'reunion'), *[silla(28 + k * 2, 5) for k in range(5)], *[silla(28 + k * 2, 10) for k in range(5)],
-        M(30, 2, 5, 1, 'pantalla', False), M(25, 2, 3, 1, 'estante'), M(37, 2, 3, 1, 'estante'),
-        M(24, 5, 1, 1, 'planta'), M(40, 5, 1, 1, 'planta'), M(24, 12, 1, 1, 'planta'), M(40, 12, 1, 1, 'planta'),
-        # Presidencia: libreria, escritorio, alfombra, sofa, archivadores en la pared este y plantas
-        M(46, 4, 4, 1, 'estante'), M(51, 6, 4, 2, 'mesa'), silla(52, 5), M(49, 9, 8, 3, 'alfombra', False),
-        M(48, 12, 4, 1, 'sofa'), M(58, 7, 1, 4, 'archivo'), M(46, 12, 1, 1, 'planta'), M(58, 12, 1, 1, 'planta'),
-        # Despacho del director
-        M(46, 15, 4, 1, 'estante'), M(51, 17, 4, 2, 'mesa'), silla(52, 16), M(50, 19, 6, 2, 'alfombra', False),
-        M(58, 16, 1, 4, 'archivo'), M(46, 20, 1, 1, 'planta'),
         # Plaza: el logo N en el marmol y las jardineras
         M(29, 28, 7, 6, 'logo_n', False), M(24, 23, 2, 2, 'jardinera'), M(39, 23, 2, 2, 'jardinera'),
         M(26, 31, 2, 2, 'jardinera'), M(37, 31, 2, 2, 'jardinera'),
-        # Pasillo oeste: librerias contra la fachada y plantas
-        M(3, 7, 1, 6, 'estante'), M(3, 30, 1, 5, 'estante'), M(4, 14, 1, 1, 'planta'),
         # Banos: inodoros y lavabos
         M(8, 42, 2, 2, 'inodoro'), M(16, 42, 2, 2, 'inodoro'), M(11, 43, 4, 1, 'lavabo'),
         M(47, 42, 2, 2, 'inodoro'), M(55, 42, 2, 2, 'inodoro'), M(50, 43, 4, 1, 'lavabo'),
@@ -109,7 +94,7 @@ P5 = {
         ('p5_despacho_director', 'salida', *P(57, 20), 'Pasar al despacho privado del director', '', 1, 'rm_direccion', 72, 296, ''),
         ('p5_ascensor', 'ascensor', *P(32, 24), 'Llamar al ascensor'),
         # Notas que sirven (historia, ruta o aprendizaje)
-        ('p5_leo', 'nota', *P(15, 18), 'Leer nota en el escritorio de Leo'),
+        ('p5_leo', 'nota', *P(15, 18), 'Leer la nota de Leo'),
         ('p5_pizarra', 'nota', *P(32, 3), 'Leer la pizarra de la sala de juntas'),
         ('p5_planos', 'nota', *P(15, 30), 'Leer los planos de la torre'),
         ('p5_aula', 'nota', *P(17, 31), 'Leer las notas de la capacitacion'),
@@ -134,7 +119,6 @@ P5 = {
         # Escondites
         ('p5_banos', 'escondite', *P(9, 40), 'Ocultarse en un cubiculo'),
         ('p5_banos_m', 'escondite', *P(56, 40), 'Ocultarse en un cubiculo'),
-        ('p5_armario_juntas', 'escondite', *P(26, 3), 'Ocultarse tras la libreria'),
         # Momo (mismos identificadores; se reducen cuando la torre pase a 3 pisos)
         ('momo_16', 'pickup', *P(17, 21), 'Recoger figura Momo', 'momo', 1),
         ('momo_11', 'pickup', *P(58, 4), 'Recoger figura Momo', 'momo', 1),
@@ -150,7 +134,7 @@ P5 = {
         ('obj_cajon_llave', 292, 111, 'cuchillo'),
         ('obj_cajon_llave', 316, 111, 'llave_archivo'),
         ('obj_cajon_llave', 924, 111, 'caja:balas:16'),   # caja fuerte de la presidencia
-        ('obj_cajon_llave', 196, 447, 'cajon:cura:2'),     # archivador del archivo de proyectos
+        ('obj_cajon_llave', 196, 479, 'cajon:cura:2'),     # archivador del archivo de proyectos (dentro de la sala)
     ],
     # (clave, x, y, patrulla_x, patrulla_y) en px
     'enemigos': [
