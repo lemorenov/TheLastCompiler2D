@@ -127,10 +127,17 @@ def dibujar(F, g):
     for z, x, y, t, l in F.PUERTAS_V:
         d.rectangle((x * E + 3, y * E, x * E + E - 4, (y + 2) * E - 1), fill=PUERTA[t])
     for (x, y, w, h, tipo, s) in F.MUEBLES:
+        if tipo == 'malla':   # malla de la jaula: se ve a través
+            for k in range(0, E, 4):
+                d.line((x * E + k, y * E, x * E + k, y * E + E - 1), fill=(150, 160, 172))
+                d.line((x * E, y * E + k, x * E + E - 1, y * E + k), fill=(150, 160, 172))
+            continue
         d.rectangle((x * E + 2, y * E + 2, (x + w) * E - 3, (y + h) * E - 3), fill=MUEBLE.get(tipo, (70, 60, 52)), outline=(20, 20, 24))
         if tipo == 'servidor':
             for k in range(x * E + 5, (x + w) * E - 4, 6):
                 d.rectangle((k, y * E + 5, k + 1, y * E + 6), fill=(80, 170, 255))
+    for (x, y, w, h, _l) in getattr(F, 'REJAS', []):
+        d.rectangle((x * E, y * E + 5, (x + w) * E - 1, y * E + E - 6), fill=PUERTA['llave'])
     for (x, y, r, tipo) in F.LUCES:
         col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
@@ -175,6 +182,8 @@ def dibujar(F, g):
                ((255, 60, 60), 'Z infectado'), ((90, 170, 255), 'LED de servidores (luz)'),
                ((230, 40, 30), 'piloto rojo de emergencia'), ((255, 255, 255), '> escaleras / salidas')]
     leyenda += getattr(F, 'LEYENDA_EXTRA', [])
+    if getattr(F, 'REJAS', None):
+        leyenda += [((150, 160, 172), 'malla de la jaula (se ve a traves)')]
     for col, txt in leyenda:
         d.rectangle((px, yy + 2, px + 10, yy + 12), fill=col); d.text((px + 16, yy), txt, fill=(220, 220, 220), font=f); yy += 16
     yy += 10
