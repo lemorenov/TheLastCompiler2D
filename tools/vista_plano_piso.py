@@ -135,7 +135,7 @@ def dibujar(F, g):
         col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
     for zid, nombre, (x, y, w, h), _s, _sec in F.ZONAS:
-        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT'):
+        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE'):
             continue
         celda = zid[0] == 'C' and zid[1:].isdigit()      # celdas de aislamiento: solo el número
         lineas = [zid[1:]] if celda else partir(d, nombre.split(' / ')[0], fb, w * E - 10)
@@ -180,7 +180,7 @@ def dibujar(F, g):
     yy += 10
     d.text((px, yy), 'Salas', fill=(255, 255, 255), font=fg); yy += 22
     for zid, nombre, _r, _s, _sec in F.ZONAS:
-        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT'):
+        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE'):
             continue
         if zid[0] == 'C' and zid[1:].isdigit():
             if zid != 'C1':
