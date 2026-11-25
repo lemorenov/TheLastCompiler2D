@@ -44,6 +44,7 @@ function tlc_sonido_vol(_nombre,_vol) {
 function tlc_audio_step() {
     tlc_audio_init();
     tlc_lluvia_step();   // v1.1: la tormenta (scr_tlc_lluvia)
+    tlc_zumbido_step();   // v1.1: el zumbido de los servidores del Piso 2
     var _fx=tlc_audio_ganancia(false);
     var _detener=global.pausa || global.muerto || global.menu!="juego" || room==rm_prologo || room==rm_final;
     for(var _i=array_length(global.audio_voces)-1;_i>=0;_i--) {

@@ -1885,6 +1885,12 @@
         "name": "snd_tlc_lluvia",
         "path": "sounds/snd_tlc_lluvia/snd_tlc_lluvia.yy"
       }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_zumbido_servidores",
+        "path": "sounds/snd_tlc_zumbido_servidores/snd_tlc_zumbido_servidores.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

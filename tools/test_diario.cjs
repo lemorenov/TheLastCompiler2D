@@ -17,7 +17,7 @@ test('Living Leo never unlocks car objective',()=>{c.global.enemigos.leo_boss={v
 test('Defeated Leo selects car and completed story selects finale',()=>{c.global.enemigos.leo_boss.vida=0;assert.equal(c.tlc_etapa(),6);c.global.llaves.campana_completada=true;assert.equal(c.tlc_etapa(),7);});
 test('Loading an earlier snapshot recalculates instead of retaining completion',()=>{c.global.llaves={tarjeta_p3:true};c.global.enemigos={};assert.equal(c.tlc_etapa(),2);});
 test('Director/profile rewards never advance the mandatory route',()=>{c.global.enemigos.director_boss={vida:0};c.global.perfil.ak=true;assert.equal(c.tlc_etapa(),2);current='rm_direccion';assert(c.tlc_ruta_objetivo('rm_p3').includes('opcional'));});
-test('P4 directions follow the card and the hemeroteca key',()=>{current='rm_p4';c.global.llaves={};assert(c.tlc_ruta_objetivo('rm_p4x').includes('407'));c.global.llaves={tarjeta_p3:true};assert(c.tlc_ruta_objetivo('rm_p3').includes('406'));c.global.llaves={tarjeta_p3:true,llave_hemeroteca:true};assert(c.tlc_ruta_objetivo('rm_p3').includes('524'));c.global.llaves={tarjeta_p3:true};});
+test('Piso 2: las pistas siguen la cadena taller, almacen, archivo, cuadro y servidores',()=>{current='rm_p4';c.global.llaves={};assert(c.tlc_ruta_objetivo('rm_p4x').includes('Taller'));c.global.llaves={llave_numeral:true};assert(c.tlc_ruta_objetivo('rm_p4x').includes('Almacen'));c.global.llaves={llave_numeral:true,llave_hemeroteca:true,fusible_p2:true};assert(c.tlc_ruta_objetivo('rm_p4x').includes('Cuadro'));c.global.llaves={llave_numeral:true,llave_hemeroteca:true,fusible_p2:true,energia_servidores:true,tarjeta_p3:true};assert(c.tlc_ruta_objetivo('rm_p4x').includes('escaleras'));c.global.llaves={tarjeta_p3:true};});
 test('Every room of the v2 map has its own directions',()=>{for(const r of ['rm_p5','rm_p5_s1','rm_p4','rm_p4_s2','rm_p3','rm_p2','rm_p2_s3','rm_p1','rm_sotano','rm_sotano_s4','rm_direccion']){current=r;assert(!c.tlc_ruta_objetivo('rm_final').includes('Consulta el plano'),r);}});
 test('Destination room is recognized and reads are side effect free',()=>{current='rm_p3';const before=JSON.stringify(c.global);assert(c.tlc_ruta_objetivo('rm_p3').includes('Estas'));for(let i=0;i<20;i++)c.tlc_objetivo();assert.equal(JSON.stringify(c.global),before);});
 test('J opens objective journal and H opens controls',()=>{keys=new Set([74]);assert(c.tlc_panel_input());assert.equal(c.global.panel,'diario');assert.equal(c.global.diario_pagina,0);assert(c.global.input_locked);c.global.panel='';keys=new Set([72]);assert(c.tlc_panel_input());assert.equal(c.global.diario_pagina,2);});
@@ -36,7 +36,7 @@ test('Map distinguishes current room, goal, visited and false flags',()=>{
 });
 test('Map gives local hint on arrival and directions before arrival without mutations',()=>{
  const before=JSON.stringify(c.global);current='rm_p3';assert.equal(c.tlc_mapa_pista(),c.tlc_objetivo().pista);
- current='rm_p4';assert(c.tlc_mapa_pista().includes('406'));
+ current='rm_p4';assert(c.tlc_mapa_pista().includes('Taller'));   // v1.1: Piso 2
  assert.equal(JSON.stringify(c.global),before);
 });
 

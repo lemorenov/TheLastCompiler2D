@@ -98,3 +98,32 @@ function tlc_lluvia_destello() {
     if(global.lluvia.al_aire)return global.lluvia.flash*0.6;
     return tlc_lluvia_filtro()>0.5?global.lluvia.flash*0.22:0;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// v1.1 (Piso 2): EL ZUMBIDO DE LOS SERVIDORES. Las salas con suelo "rejilla" (la sala de servidores) zumban: el sonido
+// sube al acercarse y, cerca de ellas, tus pasos apenas se oyen y los infectados de dentro oyen peor (scr_tlc_mundo).
+
+/// 1 dentro de una sala de servidores; baja hasta 0 a _margen px de ella (0 = solo dentro).
+function tlc_zumbido_factor(_x,_y,_margen) {
+    if(!tlc_mapa_activo())return 0;
+    var _d=global.mapa_actual,_mejor=0;
+    for(var _i=0;_i<array_length(_d.zonas);_i++) {
+        var _z=_d.zonas[_i];
+        if(_z[6]!="rejilla")continue;
+        var _dx=max(_z[0]-_x,0,_x-(_z[0]+_z[2])),_dy=max(_z[1]-_y,0,_y-(_z[1]+_z[3]));
+        var _dist=sqrt(_dx*_dx+_dy*_dy);
+        if(_dist<=0)return 1;
+        if(_margen>0)_mejor=max(_mejor,1-_dist/_margen);
+    }
+    return _mejor;
+}
+function tlc_zumbido_step() {
+    if(!variable_global_exists("zumbido"))global.zumbido={voz:-1,nivel:0};
+    var _z=global.zumbido,_obj=0;
+    var _a=instance_find(obj_alan,0);
+    if(global.menu=="juego" && !global.muerto && instance_exists(_a))_obj=0.55*tlc_zumbido_factor(_a.x,_a.y,256);
+    _z.nivel=lerp(_z.nivel,_obj*tlc_audio_ganancia(true),0.05);
+    if(_z.nivel<0.002){if(_z.voz!=-1)audio_stop_sound(_z.voz);_z.voz=-1;return;}
+    if(_z.voz==-1 || !audio_is_playing(_z.voz))_z.voz=audio_play_sound(snd_tlc_zumbido_servidores,0,true,_z.nivel);
+    else audio_sound_gain(_z.voz,_z.nivel,0);
+}

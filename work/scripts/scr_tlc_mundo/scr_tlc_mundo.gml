@@ -146,6 +146,7 @@ function tlc_enemy_detecta(_e,_a) {
 }
 function tlc_enemy_oye(_e) {
     var _radio=global.ruido.radio*(_e.sentido=="oido"?1.5:1);
+    _radio*=1-0.5*tlc_zumbido_factor(_e.x,_e.y,0);   // v1.1 (Piso 2): entre los racks tampoco ellos oyen bien
     return point_distance(_e.x,_e.y,global.ruido.x,global.ruido.y)<=_radio;
 }
 /// v1.1 (la amenaza): velocidad de Alan en px por fotograma. Caminar 1,7; con Shift, sigilo 0,9 (sin ruido);
@@ -171,5 +172,6 @@ function tlc_pasos(_a,_moving,_sigilo,_correr=false) {
     _a.paso_reloj=_correr?12:18;tlc_sonido("paso");
     // Un paso no sustituye un disparo o una alarma todavia activos. Corriendo, el radio casi se dobla.
     var _radio=_correr?176:96;
+    _radio*=1-0.65*tlc_zumbido_factor(_a.x,_a.y,64);   // v1.1 (Piso 2): el zumbido de los servidores tapa tus pasos
     if(global.ruido.tiempo<=0 || global.ruido.radio<=_radio)tlc_ruido(_a.x,_a.y,_radio,_correr?28:20);
 }

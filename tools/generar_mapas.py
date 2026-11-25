@@ -27,7 +27,7 @@ T = 16  # px por baldosa
 # v1.1 (fase 4): tinte por defecto (verde azulado de la 0.86); cada piso puede tener el suyo.
 TINTE_BASE = (196, 228, 214)
 LUCES = {'calida', 'pantalla', 'fuego', 'baliza', 'faro', 'intermitente', 'relampago', 'emergencia',
-         'piloto', 'aplique'}   # v1.1: piloto rojo de emergencia (con batería: sigue encendido en los apagones)
+         'piloto', 'aplique', 'led'}   # v1.1: piloto rojo de emergencia (con batería: sigue encendido en los apagones)
 
 
 def rd(path):

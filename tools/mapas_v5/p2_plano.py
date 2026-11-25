@@ -41,7 +41,7 @@ ZONAS = [
     ('SEG', 'Cuarto de seguridad', (46, 27, 9, 8), 'seguridad', ''),
     ('LSO', 'Lab. de sistemas operativos / prof. Uribe', (7, 39, 12, 6), 'vinilo', ''),
     ('RES', 'Centro de respaldo / prof. Tabares', (20, 39, 25, 9), 'tecnico', ''),
-    ('PRO', 'Gestion de proyectos / prof. Sepulveda', (46, 39, 12, 6), 'moqueta_gris', ''),
+    ('PRO', 'Innovacion y tendencias / prof. Palacios', (46, 39, 12, 6), 'moqueta_gris', ''),
 ]
 BLOQUES = [('ASCB', 'Ascensores (2)', (23, 17, 19, 6), 'nucleo_2asc')]
 VANOS = [(41, 6, 1, 7)]   # el archivo general es una sola nave: norte y ala este unidas
@@ -53,7 +53,7 @@ PUERTAS = [
     ('SRV', 31, 26, 'llave', 'energia_servidores'),           # sin energía hasta poner el fusible
     ('LSO', 12, 38, 'electronica', 'tema_so'),
     ('RES', 31, 38, 'electronica', 'tema_bd'),
-    ('PRO', 51, 38, 'electronica', 'tema_proyectos'),
+    ('PRO', 51, 38, 'electronica', 'tema_tendencias'),
 ]
 # Puertas en muros verticales: (zona, x del muro, primera fila, tipo, llave)
 PUERTAS_V = [
@@ -79,8 +79,8 @@ MUEBLES = [
     M(47, 16, 3, 2, 'cajas'), M(55, 16, 3, 2, 'cajas'), M(12, 28, 5, 2, 'taller'),
 ]
 # Luces: LED de los racks (pantalla), pilotos rojos (escaleras, cuarto de seguridad y cuadro eléctrico).
-LUCES = [(25, 30, 60, 'pantalla'), (40, 30, 60, 'pantalla'), (25, 33, 60, 'pantalla'), (40, 33, 60, 'pantalla'),
-         (14, 7, 50, 'pantalla'), (7, 24, 80, 'piloto'), (50, 25, 80, 'piloto'), (21, 13, 60, 'piloto')]
+LUCES = [(25, 30, 60, 'led'), (40, 30, 60, 'led'), (25, 33, 60, 'led'), (40, 33, 60, 'led'),
+         (14, 7, 50, 'led'), (7, 24, 80, 'piloto'), (50, 25, 80, 'piloto'), (21, 13, 60, 'piloto')]
 # Objetos de la historia (para el plano): (texto, x, y, tipo)
 CLAVE = [
     ('llave #', 11, 33, 'objeto'), ('llave archivo gral.', 57, 19, 'objeto'), ('fusible', 55, 11, 'objeto'),

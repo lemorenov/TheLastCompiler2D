@@ -55,6 +55,13 @@ switch(tipo) {
             tlc_aviso("Los tres modulos encajan. El Primer Compilador arranca y se abre el acceso de mantenimiento de su base.");
         } else tlc_aviso("El Primer Compilador tiene tres ranuras. Faltan: "+tlc_monumento_faltan()+".");
         break;
+    case "cuadro":
+        // v1.1 (Piso 2): el cuadro electrico de la sala de servidores. Con el fusible vuelve la energia y su puerta se abre.
+        if(tlc_llave("energia_servidores")){tlc_aviso("El cuadro zumba. La sala de servidores tiene energia.");break;}
+        if(!tlc_llave("fusible_p2")){tlc_aviso("Cuadro electrico de la sala de servidores: falta un fusible. Tiene que haber uno de repuesto en el archivo general.");break;}
+        variable_struct_set(global.llaves,"energia_servidores",true);tlc_sonido("hack_ok");
+        tlc_aviso("Pones el fusible. Los racks vuelven a la vida: la puerta de la sala de servidores tiene energia.");
+        break;
     case "baul":
         global.panel="baul";global.baul_lado=0;global.baul_cursor=0;global.input_locked=true;break;
     case "pared_secreta":

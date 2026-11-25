@@ -6,6 +6,7 @@ const c={global:{ruido:{x:0,y:0,radio:0,tiempo:0,serial:0},invulnerable:0,muerto
  clamp:(v,l,h)=>Math.max(l,Math.min(h,v)),is_undefined:v=>v===undefined,instance_exists:e=>!!e&&typeof e==='object',
  variable_global_exists:k=>Object.hasOwn(c.global,k),tlc_sonido:()=>{},
  floor:Math.floor,min:Math.min,max:Math.max};
+c.tlc_zumbido_factor=()=>0;   // v1.1: el zumbido del Piso 2 se prueba en test_lluvia.cjs
 vm.createContext(c);
 const leer=n=>fs.readFileSync('work/scripts/'+n+'/'+n+'.gml','utf8');
 vm.runInContext(leer('scr_tlc_mundo'),c);

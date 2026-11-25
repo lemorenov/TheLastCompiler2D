@@ -29,6 +29,12 @@ if(tipo=="pickup" && item=="momo") {
     tlc_visual_rect(x,y-26,1,24,43,61,62);tlc_visual_rect(x-3,y-14,1,4,192,184,143);
     for(var _i=0;_i<3;_i++)tlc_visual_rect(x-7,y-23+_i*3,12,1,48,68,68);
 }
+else if(tipo=="cuadro") {
+    // v1.1: panel electrico de pared con su piloto: rojo sin fusible, verde con energia.
+    tlc_visual_rect(x-9,y-26,19,24,58,62,66);tlc_visual_rect(x-7,y-24,15,20,82,88,94);
+    for(var _i=0;_i<4;_i++)tlc_visual_rect(x-5+_i*3,y-20,2,8,40,44,48);
+    if(tlc_llave("energia_servidores"))tlc_visual_rect(x-1,y-9,3,3,80,230,120);else tlc_visual_rect(x-1,y-9,3,3,220,60,50);
+}
 else if(tipo=="monumento") {
     // El dibujo es el propio monumento (mueble del mapa).
 }

@@ -58,7 +58,8 @@ P3 = {
     'puertas': [
         ('301', 8, 14, 'normal', ''), ('304', 24, 14, 'normal', ''), ('306', 40, 14, 'llave', 'llave_hemeroteca'),
         ('312', 80, 14, 'llave', 'llave_bloque'), ('318', 98, 14, 'electronica', 'tema_proyectos'), ('302', 116, 14, 'normal', ''),
-        ('305', 9, 19, 'normal', ''), ('319', 33, 19, 'electronica', 'tema_bd'), ('311', 79, 19, 'normal', ''),
+        ('305', 9, 19, 'normal', ''), ('319', 33, 19, 'electronica', ''),   # v1.1: bases de datos pasa al Piso 2 (prof. Tabares)
+        ('311', 79, 19, 'normal', ''),
         ('305', 9, 38, 'normal', ''), ('307', 100, 38, 'electronica', ''), ('314', 118, 38, 'llave', 'llave_numeral'),
         ('309', 9, 43, 'normal', ''), ('315', 30, 43, 'electronica', 'tema_auditoria'), ('303', 49, 43, 'normal', ''),
         ('316', 65, 43, 'normal', ''), ('320', 81, 43, 'normal', ''), ('321', 116, 43, 'normal', ''),
@@ -116,8 +117,7 @@ P3 = {
         ('prof_valencia', 'nota', 392, 856, 'Leer la nota del profesor Valencia'),
         ('prof_sepulveda', 'nota', 1176, 184, 'Leer la nota del profesor Sepulveda'),
         ('prof_cardona', 'nota', 1608, 168, 'Leer la nota de la profesora Cardona'),
-        ('prof_tabares', 'nota', *P(44, 22), 'Leer la nota de la profesora Tabares'),
-        ('p3_subir_p4', 'salida', 1544, 808, 'Subir a P4 por la escalera de servicio', '', 1, 'rm_p4', 1592, 760, ''),
+        ('p3_subir_p4', 'salida', 1544, 808, 'Subir al Piso 2 por la escalera de servicio', '', 1, 'rm_p4', 56, 376, ''),
         ('p3_bajar_p2', 'salida', 1640, 808, 'Bajar a P2 (instalar fusible)', '', 1, 'rm_p2', 1592, 856, 'fusible_p2'),
         # v1.1: sin atajo de evacuacion a P5 (el P5 fiel al plano del usuario no tiene escalera de evacuacion).
         elemento_ascensor('p3'),

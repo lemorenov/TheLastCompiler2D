@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10853,
+      "comprobaciones": 10860,
       "errores": [],
-      "recursos": 299
+      "recursos": 300
     },
     "error": ""
   },
@@ -36,7 +36,7 @@
       "passed": 3,
       "type": "Metadata regression, not GameMaker import",
       "tests": [
-        "Missing tags rejected in all 32 sounds",
+        "Missing tags rejected in all 33 sounds",
         "Generator produces valid type-first resources",
         "WAV data unchanged by regeneration"
       ]
@@ -50,8 +50,8 @@
     ],
     "ok": true,
     "result": {
-      "type": "32 sound resources, format/duration/headroom/fades/references; not listening or engine",
-      "passed": 32,
+      "type": "33 sound resources, format/duration/headroom/fades/references; not listening or engine",
+      "passed": 33,
       "assets": [
         {
           "asset": "snd_tlc_alarma",
@@ -243,6 +243,12 @@
           "seconds": 0.9,
           "peak": 0.65,
           "rms": 0.0908
+        },
+        {
+          "asset": "snd_tlc_zumbido_servidores",
+          "seconds": 6.0,
+          "peak": 0.65,
+          "rms": 0.1795
         }
       ]
     },
@@ -256,30 +262,29 @@
     "ok": true,
     "result": {
       "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
-      "passed": 26,
+      "passed": 25,
       "pruebas": [
         "rm_p5: PRE queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: DES queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p5: 26 zonas, 32 elementos, 5 enemigos",
+        "rm_p5: 26 zonas, 33 elementos, 5 enemigos",
         "rm_p5_s1: 1 zonas, 7 elementos, 0 enemigos",
         "rm_direccion: 4 zonas, 12 elementos, 0 enemigos",
-        "rm_p4: 409 queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p4: 21 zonas, 39 elementos, 7 enemigos",
+        "rm_p4: 21 zonas, 32 elementos, 7 enemigos",
         "rm_p4_s2: 1 zonas, 5 elementos, 0 enemigos",
         "rm_p3: 312 queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p3: 24 zonas, 37 elementos, 7 enemigos",
+        "rm_p3: 24 zonas, 36 elementos, 7 enemigos",
         "rm_p2: 22 zonas, 42 elementos, 7 enemigos",
         "rm_p2_s3: 1 zonas, 5 elementos, 0 enemigos",
         "rm_p1: 105 queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p1: 22 zonas, 33 elementos, 8 enemigos",
-        "rm_sotano: 12 zonas, 20 elementos, 4 enemigos",
+        "rm_sotano: 12 zonas, 19 elementos, 4 enemigos",
         "rm_sotano_s4: 1 zonas, 6 elementos, 0 enemigos",
         "rm_p5: 3 objetos de fase 2 reubicados y alcanzables",
         "rm_p4: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p3: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p2: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
-        "5 salidas con requisito, todos obtenibles en la campa\u00c3\u00b1a",
+        "4 salidas con requisito, todos obtenibles en la campa\u00c3\u00b1a",
         "20 figuras Momo en el mapa v2 (momo_01 a momo_20)",
         "11 rooms generadas con capas en orden (el fondo, detr\u00c3\u00a1s del suelo)",
         "fase 4: sangre solo en escenas, paleta por piso, P5 sin energia y salas atrancadas vacias",
@@ -303,7 +308,7 @@
         "rm_p5: 11 decorados (11 de escena), 23 luces",
         "rm_p5_s1: 1 decorados (0 de escena), 2 luces",
         "rm_direccion: 44 decorados (6 de escena), 6 luces",
-        "rm_p4: 296 decorados (19 de escena), 9 luces",
+        "rm_p4: 10 decorados (10 de escena), 8 luces",
         "rm_p4_s2: 1 decorados (0 de escena), 2 luces",
         "rm_p3: 309 decorados (15 de escena), 1 luces",
         "rm_p2: 311 decorados (22 de escena), 15 luces",
@@ -326,7 +331,7 @@
       "tipo": "Limpieza M5 0.69 (estatico); no GameMaker",
       "passed": 3,
       "pruebas": [
-        "10 salas secretas con muro, pista y contenido",
+        "8 salas secretas con muro, pista y contenido",
         "documentos de los secretos nuevos, con pista en otra nota",
         "contadores calculados y textos actualizados"
       ],
@@ -615,7 +620,7 @@
         "Defeated Leo selects car and completed story selects finale",
         "Loading an earlier snapshot recalculates instead of retaining completion",
         "Director/profile rewards never advance the mandatory route",
-        "P4 directions follow the card and the hemeroteca key",
+        "Piso 2: las pistas siguen la cadena taller, almacen, archivo, cuadro y servidores",
         "Every room of the v2 map has its own directions",
         "Destination room is recognized and reads are side effect free",
         "J opens objective journal and H opens controls",
@@ -952,7 +957,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 10,
+      "passed": 11,
       "type": "GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker",
       "tests": [
         "Dentro del edificio: la grabacion suena en bucle por el emisor con el filtro paso bajo cerrado",
@@ -964,7 +969,8 @@
         "Vista de habitacion: pasillos y zonas abiertas no son habitaciones",
         "Al entrar en una sala: corte con fundido; en el umbral de la puerta se conserva la vista",
         "Sala pequena: camara centrada en ella; sala grande: sigue a Alan sin salirse",
-        "La mascara tapa lo de fuera de la sala y nada en los pasillos"
+        "La mascara tapa lo de fuera de la sala y nada en los pasillos",
+        "Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con la distancia"
       ]
     },
     "error": ""

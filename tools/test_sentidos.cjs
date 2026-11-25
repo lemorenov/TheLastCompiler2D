@@ -8,6 +8,7 @@ const c={global:{oculto:false,super:{linterna:true,luz:true,dificultad:1,bateria
  obj_alan:1,obj_infectado:2,instance_exists:()=>true,instance_number:()=>1,instance_find:obj=>obj===1?a:e,
  tlc_llave:()=>false,tlc_ruido:(x,y,radio,tiempo)=>{noiseCalls++;c.global.ruido={x,y,radio,tiempo,serial:noiseCalls};}};
 c.tlc_sonido=()=>{};
+c.tlc_zumbido_factor=()=>0;   // v1.1: el zumbido del Piso 2 se prueba en test_lluvia.cjs
 vm.createContext(c);vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8'),c);
 c.tlc_llave=()=>false;
 const tests=[];function test(n,f){f();tests.push(n);}

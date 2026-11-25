@@ -182,7 +182,7 @@ def chirrido():
 # ---------------------------------------------------------------------------------------------------------------
 # v1.1: tormenta. La lluvia suena distinta dentro del edificio (apagada, tras los ventanales) y fuera (terraza).
 # Los truenos se oyen en los dos sitios; el relampago lo dibuja obj_tlc_luz (scr_tlc_lluvia).
-BUCLES = set()   # v1.1: sin bucles procedurales (la lluvia es una grabacion)
+BUCLES = {'zumbido_servidores'}   # v1.1: el zumbido de los servidores (Piso 2) suena en bucle
 
 
 def _paso_bajo(x, a):
@@ -241,6 +241,20 @@ def trueno_largo():
     """Trueno que rueda de un lado a otro del cielo."""
     g = np.random.default_rng(1203); x = t(7.0)
     return _rumor(g, x, .6, 2.4, .99) * 30 + _rumor(g, x, 2.2, 1.2, .99) * 20
+
+
+
+@sonido
+def zumbido_servidores():
+    """v1.1 (Piso 2): la sala de servidores. Zumbido electrico grave (50 y 100 Hz), soplido de los ventiladores y un
+    pitido agudo muy bajo. Bucle de 6 s que empalma sin cortes."""
+    g = np.random.default_rng(1301); n = round(RATE * 7); xf = RATE; x = np.arange(n) / RATE
+    hum = np.sin(2 * np.pi * 50 * x) * .5 + np.sin(2 * np.pi * 100 * x) * .35 + np.sin(2 * np.pi * 150 * x) * .12
+    hum *= 1 + .08 * np.sin(2 * np.pi * .5 * x)
+    aire = _paso_bajo(g.normal(0, 1, n), .9) * 1.6
+    aire *= 1 + .2 * np.sin(2 * np.pi * 7.3 * x)            # las aspas de los ventiladores
+    pitido = np.sin(2 * np.pi * 3150 * x) * .03
+    return _bucle(hum * .7 + aire * .5 + pitido, xf)
 
 
 if __name__ == '__main__':

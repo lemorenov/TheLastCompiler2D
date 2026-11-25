@@ -90,7 +90,7 @@ P5 = {
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere, atajo)
     'elementos': [
         ('p5_s1_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_p5_s1', 168, 136, ''),
-        ('p5_escalera_servicio', 'salida', *P(3, 26), 'Bajar a P4 por las escaleras de emergencia', '', 1, 'rm_p4', 1608, 856, ''),
+        ('p5_escalera_servicio', 'salida', *P(3, 26), 'Bajar al Piso 2 por las escaleras de emergencia', '', 1, 'rm_p4', 56, 376, ''),
         ('p5_despacho_director', 'salida', *P(57, 20), 'Pasar al despacho privado del director', '', 1, 'rm_direccion', 72, 296, ''),
         ('p5_ascensor', 'ascensor', *P(32, 24), 'Llamar al ascensor'),
         # Notas que sirven (historia, ruta o aprendizaje)
@@ -116,6 +116,8 @@ P5 = {
         ('p5_bateria_banos', 'pickup', *P(52, 41), 'Recoger bateria', 'bateria', 1),
         ('p5_disco_archivo', 'pickup', *P(12, 33), 'Recoger disco de respaldo', 'disco', 1),
         ('p5_linterna_plus', 'pickup', *P(48, 17), 'Recoger linterna tactica', 'linterna_plus', 1),
+        # v1.1: el modulo RED pasa al Piso 3 (en el Piso 2 va el de DATOS).
+        ('p5_modulo_red', 'pickup', *P(56, 11), 'Recoger modulo de nucleo RED', 'modulo_red', 1),
         # Escondites
         ('p5_banos', 'escondite', *P(9, 40), 'Ocultarse en un cubiculo'),
         ('p5_banos_m', 'escondite', *P(56, 40), 'Ocultarse en un cubiculo'),

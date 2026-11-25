@@ -1,175 +1,113 @@
-"""P4 — Infraestructura y TI. Mapa v3 (0.77).
+"""Piso 2 — Infraestructura y archivo (v1.1). Va en la room rm_p4 mientras la torre se convierte a 3 pisos: es la planta a
+la que bajan las escaleras de emergencia del Piso 3 (rm_p5).
 
-Identidad: piso técnico, frío azulado, ruido de ventiladores y LEDs de racks.
-Cambios respecto a v2 (petición del usuario, 4 nov):
-- Núcleo común arriba al centro (plantilla.py). El centro de datos ocupa ahora el ala noroeste.
-- Ya no hay un gran vidrio negro sobre el atrio: la sala de operaciones conserva un lucernario pequeño
-  (vidrio iluminado, se ve el vestíbulo de P1 debajo).
-- Puertas electrónicas repartidas: 401 NOC (norte), 407 cuarto eléctrico (centro oeste), 415 sysadmin (centro este).
-Unidades: baldosas de 16 px.
+Plano aprobado por el usuario: tools/mapas_v5/p2_plano.py (docs/planos_v5/PLANO_P2_PLANO.png). Mismo edificio que el
+Piso 3 (contorno, núcleo de dos ascensores, escaleras de emergencia y cuarto de seguridad en su sitio); por dentro, técnico:
+sala de servidores donde arriba está la plaza, archivo general en laberinto donde arriba están juntas y presidencia y
+centro de respaldo donde arriba está la terraza.
+Regla: el zumbido de los servidores tapa tus pasos... y los de ellos (scr_tlc_lluvia, tlc_zumbido_*; scr_tlc_mundo).
+Puzle: taller (llave #) -> almacén (llave del archivo general) -> archivo (fusible) -> cuadro eléctrico (energía) ->
+sala de servidores (módulo DATOS y tarjeta) -> escaleras abajo con la tarjeta.
 """
-from .plantilla import (M, NUCLEO, ZONA_ASC, VANOS_NUCLEO, ESCALERA_SERVICIO, VANO_SERVICIO, PASILLO_N, PASILLO_S,
-                        muebles_asc, elemento_ascensor)
+from .plantilla import M
+from mapas_v5 import p2_plano as PL
+
+T = 16
 
 
 def P(tx, ty):
-    return tx * 16 + 8, ty * 16 + 8
+    return tx * T + 8, ty * T + 8
 
 
 P4 = {
-    'room': 'rm_p4', 'parpadeo': ['411', '421', 'PS'], 'w': 128, 'h': 58, 'piso': 'P4', 'nombre': 'P4 / INFRAESTRUCTURA Y TI',
-    'tinte': (168, 196, 236),   # v1.1 (fase 4): paleta del piso: azul de servidores
+    'room': 'rm_p4', 'w': PL.W, 'h': PL.H, 'piso': 'P4', 'nombre': 'PISO 2 / INFRAESTRUCTURA Y ARCHIVO',
+    'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
+    'tinte': (168, 196, 236),   # azul de servidores
     'oscuridad': 0.9, 'segura': False, 'padre': '',
-    'inicio': (1608, 856),
-    'zonas': [
-        ('S8P', 'Boveda de cintas antiguas', (58, 53, 18, 4), 'tecnico', 'secreto_p4_cintas'),
-        PASILLO_N, PASILLO_S,
-        # Fila norte
-        ('411', 'Centro de datos / prof. Palacios', (1, 1, 48, 13), 'tecnico', ''),
-        ZONA_ASC,
-        ('401', 'NOC / Centro de monitoreo / prof. Aristizabal', (72, 1, 28, 13), 'tecnico', ''),
-        ('402', 'Help desk', (101, 1, 26, 13), 'vinilo', ''),
-        # Banda central
-        ('410', 'Sala de operaciones', (1, 20, 38, 18), 'rejilla', ''),
-        ('407', 'Cuarto electrico', (40, 20, 14, 10), 'tecnico', ''),
-        ('412', 'Sala de baterias UPS', (55, 20, 24, 18), 'tecnico', ''),
-        ('413', 'Laboratorio de redes', (80, 20, 24, 18), 'vinilo', ''),
-        ('415', 'Administrador de sistemas / prof. Uribe', (105, 20, 22, 8), 'moqueta_gris', ''),
-        ('419', 'Servidores antiguos', (105, 29, 11, 9), 'tecnico', ''),
-        ('S3P', 'Laboratorio R.P.D.', (117, 29, 10, 9), 'moqueta_roja', 'secreto_p4_rpd'),
-        # Fila sur
-        ('406', 'Taller de mantenimiento', (1, 44, 22, 13), 'hormigon', ''),
-        ('404', 'Almacen de hardware', (24, 44, 16, 13), 'hormigon', ''),
-        ('409', 'Vestuarios tecnicos', (41, 44, 16, 13), 'baldosa', ''),
-        ('416', 'Cintoteca', (58, 44, 18, 8), 'tecnico', ''),
-        ('421', 'Banos inundados', (77, 44, 13, 13), 'baldosa', ''),
-        ('524', 'Escalera de servicio', ESCALERA_SERVICIO, 'hormigon', ''),
-        ('420', 'Montacargas', (108, 44, 19, 13), 'hormigon', ''),
-    ],
-    'bloques': NUCLEO + [('418', 'Oficina del turno de TI', (40, 31, 14, 7), 'sala_segura')],
-    'vanos': [*VANOS_NUCLEO, VANO_SERVICIO],
-    'puertas': [
-        ('411', 24, 14, 'normal', ''), ('401', 85, 14, 'electronica', 'tema_redes'), ('402', 112, 14, 'normal', ''),
-        ('410', 10, 19, 'normal', ''), ('407', 46, 19, 'electronica', ''), ('412', 66, 19, 'normal', ''),
-        ('413', 90, 19, 'normal', ''), ('415', 112, 19, 'electronica', 'tema_so'),
-        ('410', 26, 38, 'normal', ''), ('412', 70, 38, 'normal', ''), ('419', 109, 38, 'normal', ''),
-        ('406', 10, 43, 'normal', ''), ('404', 31, 43, 'llave', 'llave_numeral'),
-        ('409', 48, 43, 'llave', 'llave_punto_coma'), ('416', 66, 43, 'normal', ''),
-        ('421', 82, 43, 'normal', ''), ('420', 116, 43, 'normal', ''),
-    ],
-    'muros_secretos': [((74, 52, 2, 1), 'secreto_p4_cintas'), ((116, 29, 1, 9), 'secreto_p4_rpd')],
-    'muebles': [
-        # 411 Centro de datos: filas de racks con pasillos fríos y calientes; climatizador al fondo
-        M(4, 3, 18, 2, 'servidor'), M(26, 3, 18, 2, 'servidor'), M(4, 7, 18, 2, 'servidor'),
-        M(26, 7, 18, 2, 'servidor'), M(4, 11, 18, 2, 'servidor'), M(26, 11, 18, 2, 'servidor'),
-        M(46, 1, 3, 4, 'crac'),
-        *muebles_asc(),
-        # 401 NOC
-        M(72, 1, 28, 1, 'cctv'), M(74, 5, 10, 2, 'consola'), M(86, 5, 10, 2, 'consola'), M(74, 9, 10, 2, 'consola'),
-        # 402 Help desk
-        M(104, 8, 12, 1, 'mostrador'), M(120, 2, 1, 9, 'estante'), M(103, 2, 2, 2, 'cajas'), M(106, 2, 2, 2, 'cajas'),
-        M(110, 3, 6, 2, 'mesa'),
-        # 410 Sala de operaciones: consolas, mesa de planos y un lucernario pequeño sobre el atrio
-        M(14, 26, 10, 6, 'vidrio'), M(3, 21, 8, 2, 'consola'), M(28, 21, 8, 2, 'consola'), M(3, 34, 6, 2, 'mesa'),
-        M(30, 33, 5, 3, 'cajas'), M(1, 20, 1, 1, 'planta'),
-        # 407 Cuarto eléctrico
-        M(41, 27, 12, 2, 'servidor'), M(51, 21, 2, 4, 'servidor'),
-        # 412 Sala de baterías UPS
-        M(57, 22, 2, 14, 'servidor'), M(62, 22, 2, 14, 'servidor'), M(74, 22, 3, 3, 'crac'), M(73, 33, 4, 3, 'cajas'),
-        # 413 Laboratorio de redes
-        M(82, 23, 8, 2, 'mesa'), M(93, 23, 8, 2, 'mesa'), M(82, 30, 8, 2, 'mesa'), M(101, 28, 2, 6, 'servidor'),
-        M(93, 34, 6, 1, 'estante'),
-        # 415 Administrador de sistemas
-        M(108, 22, 5, 2, 'mesa'), M(122, 21, 2, 5, 'servidor'), M(117, 25, 4, 2, 'sofa'),
-        # 419 Servidores antiguos y laboratorio R.P.D.
-        M(106, 30, 2, 6, 'servidor'), M(110, 30, 2, 5, 'servidor'),
-        M(119, 30, 4, 3, 'capsula'), M(118, 36, 6, 1, 'cctv'),
-        # 406 Taller
-        M(2, 45, 8, 2, 'taller'), M(13, 45, 8, 2, 'taller'), M(2, 53, 3, 3, 'cajas'), M(21, 47, 1, 8, 'estante'),
-        # 404 Almacén
-        M(26, 47, 1, 8, 'estante'), M(30, 47, 1, 7, 'estante'), M(34, 47, 1, 8, 'estante'), M(38, 47, 1, 8, 'estante'),
-        # 409 Vestuarios técnicos
-        M(42, 45, 2, 8, 'taquillas'), M(54, 45, 2, 8, 'taquillas'), M(46, 50, 6, 1, 'banco_vest'),
-        # 416 Cintoteca
-        M(60, 46, 14, 3, 'servidor'), M(60, 53, 14, 1, 'estante'),
-        # 421 Baños inundados
-        M(78, 45, 2, 2, 'inodoro'), M(85, 45, 2, 2, 'inodoro'), M(88, 45, 2, 2, 'inodoro'), M(78, 55, 6, 1, 'lavabo'),
-        M(79, 49, 9, 5, 'charco', False),
-        # 524 Escalera
-        M(95, 48, 8, 7, 'escalera', False),
-        # 420 Montacargas
-        M(118, 45, 8, 8, 'montacargas'), M(110, 46, 3, 3, 'cajas'),
-        # Pasillos
-        M(1, 15, 1, 1, 'planta'), M(126, 15, 1, 1, 'planta'),
-    ],
+    'inicio': P(3, 24),
+    'zonas': list(PL.ZONAS),
+    'bloques': list(PL.BLOQUES),
+    'vanos': list(PL.VANOS),
+    'puertas': list(PL.PUERTAS),
+    'puertas_v': list(PL.PUERTAS_V),
+    'muros_secretos': [],
+    'luces': list(PL.LUCES),
+    'muebles': list(PL.MUEBLES),
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere, atajo)
     'elementos': [
-        ('p4_subir_p5', 'salida', 1544, 808, 'Subir a P5 por la escalera de servicio', '', 1, 'rm_p5', 56, 408, ''),
-        ('p4_bajar_p3', 'salida', 1640, 808, 'Bajar a P3 (lector de tarjeta)', '', 1, 'rm_p3', 1592, 856, 'tarjeta_p3'),
-        ('p4_s2_entrada', 'salida', 752, 632, 'Entrar a la oficina del turno de TI 418', '', 1, 'rm_p4_s2', 168, 136, ''),
-        elemento_ascensor('p4'),
-        ('p4_tarjeta', 'pickup', *P(48, 24), 'Recoger tarjeta de mantenimiento', 'tarjeta_p3', 1),
-        ('p4_modulo_red', 'pickup', 1256, 184, 'Recoger modulo de nucleo RED', 'modulo_red', 1),
-        ('p4_noc', 'nota', 1528, 56, 'Mirar las camaras del atrio'),
-        ('p4_llave_numeral', 'pickup', 264, 840, 'Recoger llave #', 'llave_numeral', 1),
-        ('p4_llave_hemeroteca', 'pickup', 456, 872, 'Recoger llave de hemeroteca', 'llave_hemeroteca', 1),
-        ('p4_balas_almacen', 'pickup', 584, 728, 'Recoger municion x16', 'balas', 16),
-        ('p4_vendas_almacen', 'pickup', 520, 888, 'Recoger vendas x2', 'cura', 2),
-        ('p4_cartuchos_vest', 'pickup', 712, 888, 'Recoger cartuchos x4', 'cartuchos', 4),
-        ('p4_disco_cintas', 'pickup', 1032, 808, 'Recoger disco de respaldo', 'disco', 1),
-        ('p4_kit_cintas', 'pickup', 1056, 808, 'Recoger kit de puenteo', 'kit_puenteo', 1),
-        ('p4_cintas', 'nota', 952, 808, 'Leer el registro de copias'),
-        ('diario_tecnico_1', 'nota', 792, 840, 'Leer un diario olvidado en la banca'),   # 0.83: diario de Tomas (1/4)
-        ('secreto_p4_cintas', 'pared_secreta', 1208, 824, 'Examinar el panel del fondo', '', 1, '', 0, 0, 'leida_p4_cintas'),
-        ('p4_cinta_0001', 'nota', 1000, 888, 'Leer la etiqueta de la cinta 0001'),
-        ('p4_magnum_boveda', 'pickup', 1160, 888, 'Recoger municion Magnum x6', 'balas_magnum', 6),
-        ('p4_banos', 'escondite', 1272, 840, 'Ocultarse en un cubiculo'),
-        ('p4_bateria_banos', 'pickup', 1416, 872, 'Recoger bateria', 'bateria', 1),
-        ('p4_balas_help', 'pickup', 1960, 200, 'Recoger municion x8', 'balas', 8),
-        ('p4_helpdesk', 'nota', 1704, 104, 'Leer los tickets pendientes'),
-        ('p4_sysadmin', 'nota', 1768, 408, 'Usar el PC del administrador'),
-        ('prof_aristizabal', 'nota', 1528, 136, 'Leer la nota de la profesora Aristizabal'),
-        ('prof_uribe', 'nota', 1992, 424, 'Leer la nota de la profesora Uribe'),
-        ('prof_palacios', 'nota', *P(46, 12), 'Leer la nota del profesor Palacios'),
-        ('secreto_p4_rpd', 'pared_secreta', 1848, 536, 'Examinar el rack 7', '', 1, '', 0, 0, 'leida_p4_sysadmin'),
-        ('p4_lucernario', 'nota', *P(18, 24), 'Mirar hacia abajo a traves del vidrio'),
-        ('p4_racks', 'escondite', *P(24, 9), 'Ocultarse entre los racks'),
-        ('p4_vendas_dc', 'pickup', *P(45, 6), 'Recoger vendas x2', 'cura', 2),
-        ('p4_bateria_dc', 'pickup', *P(2, 13), 'Recoger bateria', 'bateria', 1),
-        ('p4_balas_ups', 'pickup', *P(67, 34), 'Recoger municion x8', 'balas', 8),
-        ('p4_redes', 'escondite', *P(97, 36), 'Ocultarse tras el armario de red'),
-        ('p4_montacargas', 'salida', 1944, 872, 'Bajar en el montacargas al sotano', '', 1, 'rm_sotano', 1560, 440, 'monumento_activado'),
-        ('momo_04', 'pickup', 2008, 200, 'Recoger figura Momo', 'momo', 1),
-        ('momo_05', 'pickup', *P(35, 29), 'Recoger figura Momo', 'momo', 1),
-        ('momo_13', 'pickup', 2008, 488, 'Recoger figura Momo', 'momo', 1),
-        ('momo_14', 'pickup', *P(60, 21), 'Recoger figura Momo', 'momo', 1),
+        ('p4_subir_p5', 'salida', *P(3, 18), 'Subir al Piso 3 por las escaleras de emergencia', '', 1, 'rm_p5', 56, 376, ''),
+        ('p4_bajar_p3', 'salida', *P(3, 26), 'Bajar por las escaleras de emergencia (lector de tarjeta)', '', 1, 'rm_p3',
+         1592, 856, 'tarjeta_p3'),
+        ('p4_s2_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_p4_s2', 168, 136, ''),
+        ('p4_ascensor', 'ascensor', *P(31, 24), 'Llamar al ascensor'),
+        ('p4_cuadro', 'cuadro', *P(21, 6), 'Revisar el cuadro electrico de la sala de servidores'),
+        # La cadena del piso
+        ('p4_llave_numeral', 'pickup', *P(11, 33), 'Recoger llave #', 'llave_numeral', 1),
+        ('p4_llave_hemeroteca', 'pickup', *P(57, 19), 'Recoger llave del archivo general', 'llave_hemeroteca', 1),
+        ('p4_fusible', 'pickup', *P(55, 11), 'Recoger fusible de repuesto', 'fusible_p2', 1),
+        ('p4_modulo_datos', 'pickup', *P(32, 33), 'Recoger modulo de nucleo DATOS', 'modulo_datos', 1),
+        ('p4_tarjeta', 'pickup', *P(43, 34), 'Recoger tarjeta de mantenimiento', 'tarjeta_p3', 1),
+        # Armas y recursos (escasos)
+        ('p4_escopeta', 'pickup', *P(16, 19), 'Recoger escopeta', 'escopeta', 1),
+        ('p4_cartuchos_noc', 'pickup', *P(17, 19), 'Recoger cartuchos x4', 'cartuchos', 4),
+        ('p4_balas_almacen', 'pickup', *P(50, 20), 'Recoger municion x16', 'balas', 16),
+        ('p4_vendas_lso', 'pickup', *P(9, 43), 'Recoger vendas x2', 'cura', 2),
+        ('p4_bateria_taller', 'pickup', *P(17, 33), 'Recoger bateria', 'bateria', 1),
+        ('p4_kit_cintas', 'pickup', *P(33, 47), 'Recoger kit de puenteo', 'kit_puenteo', 1),
+        ('p4_disco_cintas', 'pickup', *P(43, 47), 'Recoger disco de respaldo', 'disco', 1),
+        # Notas que sirven
+        ('p4_noc', 'nota', *P(14, 8), 'Mirar las camaras del edificio'),
+        ('p4_sysadmin', 'nota', *P(14, 13), 'Usar el PC del administrador'),
+        ('p4_cintas', 'nota', *P(30, 43), 'Leer el registro de copias'),
+        ('p4_cinta_0001', 'nota', *P(25, 43), 'Leer la etiqueta de la cinta 0001'),
+        ('diario_tecnico_1', 'nota', *P(13, 31), 'Leer un diario olvidado en el banco de trabajo'),   # Tomas (1/4)
+        # Profesores (4), cada uno detras del hackeo de su materia
+        ('prof_aristizabal', 'nota', *P(17, 14), 'Leer la nota de la profesora Aristizabal'),
+        ('prof_uribe', 'nota', *P(17, 43), 'Leer la nota de la profesora Uribe'),
+        ('prof_tabares', 'nota', *P(43, 42), 'Leer la nota del profesor Tabares'),
+        ('prof_palacios', 'nota', *P(56, 43), 'Leer la nota del profesor Palacios'),
+        # Escondites
+        ('p4_racks', 'escondite', *P(30, 30), 'Ocultarse entre los racks'),
+        ('p4_archivo', 'escondite', *P(40, 12), 'Ocultarse entre las estanterias'),
+        # Momo (mismos identificadores que en el P4 anterior)
+        ('momo_04', 'pickup', *P(58, 5), 'Recoger figura Momo', 'momo', 1),
+        ('momo_05', 'pickup', *P(27, 12), 'Recoger figura Momo', 'momo', 1),
+        ('momo_13', 'pickup', *P(58, 34), 'Recoger figura Momo', 'momo', 1),
+        ('momo_14', 'pickup', *P(10, 5), 'Recoger figura Momo', 'momo', 1),
     ],
     'objetos': [
-        ('obj_cajon_llave', 2012, 63, 'caja:balas_magnum:6'),  # 0.78: contenedor con botin (hackeo del banco)
-        ('obj_cajon_llave', 1660, 367, 'cajon:balas:8'),  # 0.78: contenedor con botin (hackeo del banco)
+        ('obj_cajon_llave', 300, 111, 'caja:balas_magnum:6'),   # caja fuerte del NOC
+        ('obj_cajon_llave', 860, 287, 'cajon:balas:8'),         # archivador del almacen
     ],
+    # (clave, x, y, patrulla_x, patrulla_y) en px
     'enemigos': [
-        ('p4_dc_01', *P(24, 6), *P(24, 16)),
-        ('p4_dc_02', *P(2, 9), *P(65, 17)),
-        ('p4_luc_01', *P(4, 25), *P(36, 30)),
-        ('p4_ps_01', 328, 648, 1416, 664),
-        ('p4_noc_01', 1448, 200, 1208, 200),
-        ('p4_taller_01', 88, 808, 296, 888),
-        ('p4_redes_01', *P(84, 27), *P(99, 32)),
+        ('p4_srv_01', *P(24, 30), *P(40, 30)),
+        ('p4_srv_02', *P(40, 33), *P(24, 33)),
+        ('p4_archivo_01', *P(30, 7), *P(30, 12)),     # el que acecha entre las estanterias
+        ('p4_archivo_02', *P(52, 10), *P(44, 8)),
+        ('p4_taller_01', *P(14, 31), *P(11, 28)),
+        ('p4_ban_01', *P(15, 24), *P(50, 24)),
+        ('p4_ps_01', *P(10, 36), *P(55, 36)),
     ],
 }
+# Ventanas de la fachada norte (sobre el NOC y el archivo), como en el Piso 3.
+P4['pared_fija'] = (
+    [[x * T, 3 * T, 'ventana_i' if k % 2 == 0 else 'ventana_d'] for k, x in enumerate(range(11, 17))]
+    + [[x * T, 1 * T, 'ventana_i' if k % 2 == 0 else 'ventana_d'] for k, x in enumerate(range(29, 35))]
+    + [[x * T, 3 * T, 'ventana_i' if k % 2 == 0 else 'ventana_d'] for k, x in enumerate(range(48, 54))]
+)
 
 S2 = {
-    'room': 'rm_p4_s2', 'w': 20, 'h': 11, 'piso': 'P4', 'nombre': 'SALA SEGURA / 418 OFICINA DEL TURNO DE TI',
-    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p4', 'marca_padre': (752, 632),
+    'room': 'rm_p4_s2', 'w': 20, 'h': 11, 'piso': 'P4', 'nombre': 'SALA SEGURA / CUARTO DE SEGURIDAD DEL PISO 2',
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p4', 'marca_padre': P(51, 31),
     'inicio': (168, 136),
-    'zonas': [('418', 'Oficina del turno de TI', (1, 1, 18, 9), 'seguridad', '')],
+    'zonas': [('418', 'Cuarto de seguridad', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],
     'muebles': [
         M(2, 1, 10, 1, 'cctv'), M(3, 3, 6, 2, 'consola'), M(14, 1, 4, 2, 'servidor'), M(15, 6, 3, 3, 'sofa'),
     ],
     'elementos': [
-        ('p4s2_salida', 'salida', 168, 152, 'Salir al pasillo de servicio de P4', '', 1, 'rm_p4', 752, 648, ''),
+        ('p4s2_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad del Piso 2', '', 1, 'rm_p4', *P(51, 32), ''),
         ('p4s2_guardar', 'guardar', 72, 120, 'Guardar partida (portatil)'),
         ('p4s2_baul', 'baul', 200, 56, 'Abrir el baul de suministros'),
         ('p4s2_vendas', 'pickup', 120, 136, 'Recoger vendas x2', 'cura', 2),

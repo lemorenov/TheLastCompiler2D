@@ -80,7 +80,7 @@ test('Validacion: partidas v3, baul con objetos ajenos y coordenadas fuera de la
 });
 test('Secretos: contador y numeros de zona',()=>{
  // v1.1: el P5 fiel al plano no tiene salas secretas; el contador es global.
- reset(c.rm_p5);c.global.llaves={secreto_p4_cintas:true,secreto_p4_rpd:false,p5_intro:true};assert.equal(c.tlc_mapa_secretos_total(),1);
+ reset(c.rm_p5);c.global.llaves={secreto_p3_tesoreria:true,secreto_p3_boveda:false,p5_intro:true};assert.equal(c.tlc_mapa_secretos_total(),1);
  assert(c.tlc_mapa_es_numero('501'));assert(!c.tlc_mapa_es_numero('ASC'));assert(!c.tlc_mapa_es_numero(''));
 });
 test('Plano: zona pendiente si queda un objeto visible sin recoger (los Momo no cuentan)',()=>{
@@ -117,9 +117,9 @@ test('0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el s
  const pick=(r,id,col)=>{const z=(c.tlc_mapa_get(r)[col]).find(z=>z[4]===id);assert(z,r+' sin '+id);return JSON.stringify(z.slice(0,4));};
  for(const [id,col] of [['ASC','zonas'],['EVAC','bloques'],['ASCB','bloques']]) {
   // v1.1: el P5 ya sigue el plano del usuario (su nucleo se comprueba abajo); los demas, hasta convertirse, entre si.
-  const ref=pick('rm_p4',id,col);for(const r of ['rm_p3','rm_p2','rm_p1','rm_sotano'])assert.equal(pick(r,id,col),ref,r+' '+id);
+  const ref=pick('rm_p3',id,col);for(const r of ['rm_p2','rm_p1','rm_sotano'])assert.equal(pick(r,id,col),ref,r+' '+id);
  }
- const ref=pick('rm_p4','524','zonas');for(const r of ['rm_p3','rm_p2','rm_p1'])assert.equal(pick(r,'524','zonas'),ref,r+' 524');
+ const ref=pick('rm_p3','524','zonas');for(const r of ['rm_p2','rm_p1'])assert.equal(pick(r,'524','zonas'),ref,r+' 524');
  const asc=c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB'),w=c.tlc_mapa_get('rm_p5').w;assert.equal(asc[6],'nucleo_2asc');
  assert(asc[1]<24*16,'ascensores en la mitad superior');assert(Math.abs(asc[0]+asc[2]/2-w/2)<4*16,'ascensores centrados');
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano'])assert(c.tlc_mapa_get(r).elementos.some(e=>e[1]==='ascensor'),r+': boton de llamada');
@@ -165,8 +165,8 @@ test('M4: sotano con garita S4 (guardar antes de Leo) y Leo valido en el guardad
 });
 test('M4: el monumento abre el sotano y devuelve la energia al montacargas de P4; Leo y la plaza 17 en el parqueadero B',()=>{
  const sal=(r,k)=>c.tlc_mapa_get(r).elementos.find(e=>e[0]===k);
- assert.equal(sal('rm_p4','p4_montacargas')[7],'rm_sotano');assert.equal(sal('rm_p4','p4_montacargas')[10],'monumento_activado');
- assert.equal(sal('rm_sotano','sot_montacargas')[7],'rm_p4');assert.equal(sal('rm_sotano','sot_subir_p1')[7],'rm_p1');
+ // v1.1: el Piso 2 nuevo no tiene montacargas; al sotano solo se baja por el monumento.
+ assert(!sal('rm_p4','p4_montacargas'));assert(!sal('rm_sotano','sot_montacargas'));assert.equal(sal('rm_sotano','sot_subir_p1')[7],'rm_p1');
  const d=c.tlc_mapa_get('rm_sotano'),pkb=d.zonas.find(z=>z[4]==='PKB');const dentro=e=>e[2]>=pkb[0]&&e[2]<pkb[0]+pkb[2]&&e[3]>=pkb[1]&&e[3]<pkb[1]+pkb[3];
  assert(dentro(sal('rm_sotano','park_leo')));assert(dentro(sal('rm_sotano','park_auto')));assert.equal(sal('rm_sotano','park_auto')[1],'auto');
  const mu=fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8');assert(mu.includes('if(room==rm_sotano)')&&mu.includes('tlc_spawn_leo(584,776)'));

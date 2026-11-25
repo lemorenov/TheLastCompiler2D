@@ -123,6 +123,9 @@ def validar(piso):
         if {'modulo_red', 'modulo_datos', 'modulo_logica'} <= llaves and any(
                 e[1] == 'monumento' and (e[2] // T, e[3] // T) in alcance for e in piso['elementos']):
             nuevas |= {'monumento_activado'} - llaves
+        # v1.1 (Piso 2): el cuadro electrico, con el fusible, da energia a la sala de servidores.
+        if 'fusible_p2' in llaves and any(e[1] == 'cuadro' and (e[2] // T, e[3] // T) in alcance for e in piso['elementos']):
+            nuevas |= {'energia_servidores'} - llaves
         if not nuevas:
             break
         llaves |= nuevas

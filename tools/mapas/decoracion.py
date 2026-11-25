@@ -70,19 +70,13 @@ ESCENAS = {
         ('charco_agua', 26, 45, 0), ('charco_agua', 41, 44, 0), ('cristales', 32, 41, 0),
     ],
     'rm_p4': [
-        # Banos inundados: todo el suelo encharcado.
-        ('charco_agua', 79, 47, 0), ('charco_agua', 83, 50, 40), ('charco_agua', 86, 54, 80), ('charco_agua', 80, 53, 120),
-        ('senal_mojado', 84, 46, 0),
-        # Centro de datos: un rack quemado.
-        ('quemadura', 30, 6, 0), ('cables', 32, 6, 90), ('extintor', 33, 9, 40),
-        # Taller: aceite y cajas.
-        ('mancha_aceite', 10, 52, 0), ('caja_carton', 18, 46, 0),
-        # Sala de operaciones: el tecnico de guardia no llego a la sala segura.
-        ('cadaver_cubierto', 20, 35, 30), ('sangre_charco', 21, 36, 0), ('casquillos', 24, 34, 0), ('huella_mano', 12, 33, 0),
-        # Baterias UPS: un cortocircuito y cables pelados.
-        ('quemadura', 68, 30, 0), ('cables', 70, 27, 0), ('extintor', 72, 31, 200),
-        # Vestibulo de ascensores: escombros del techo.
-        ('escombros', 62, 10, 0), ('escombros', 66, 6, 90),
+        # v1.1 (Piso 2): el tecnico de guardia no llego al cuarto de seguridad; rastro desde la sala de servidores.
+        ('sangre_arrastre', 33, 24, 0), ('sangre_arrastre', 40, 24, 0), ('huella_mano', 46, 25, 0),
+        ('cadaver_cubierto', 52, 36, 30), ('sangre_charco', 53, 37, 0), ('casquillos', 48, 36, 0),
+        # Sala de servidores: un rack quemado y cables pelados.
+        ('quemadura', 31, 28, 0), ('cables', 32, 30, 90), ('extintor', 33, 32, 40),
+        # Taller: aceite en el suelo.
+        ('mancha_aceite', 15, 32, 0),
     ],
     'rm_p3': [
         # Deposito y hemeroteca: archivos tirados por el suelo.

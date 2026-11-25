@@ -87,7 +87,7 @@ SOTANO = {
     ],
     'elementos': [
         ('sot_subir_p1', 'salida', 568, 392, 'Subir por el acceso de mantenimiento (P1)', '', 1, 'rm_p1', 568, 408, ''),
-        ('sot_montacargas', 'salida', 1608, 456, 'Subir en el montacargas a P4', '', 1, 'rm_p4', 1880, 872, ''),
+        # v1.1: el montacargas ya no sube (el Piso 2 nuevo no tiene montacargas).
         ('sot_s4_entrada', 'salida', 1560, 632, 'Entrar a la garita del parqueadero (S4)', '', 1, 'rm_sotano_s4', 168, 136, ''),
         ('park_leo', 'encuentro', 1000, 776, 'Llamar a Leo'),
         elemento_ascensor('sot'),

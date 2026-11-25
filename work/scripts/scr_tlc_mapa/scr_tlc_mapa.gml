@@ -706,7 +706,7 @@ function tlc_luz_suave(_x,_y,_rx,_ry,_col,_alfa) {
 }
 /// Las fuentes con bateria o fuego propio no se apagan en los apagones (tlc_miedo_luz).
 function tlc_luz_con_bateria(_tipo) {
-    return _tipo=="relampago" || _tipo=="emergencia" || _tipo=="fuego" || _tipo=="piloto";
+    return _tipo=="relampago" || _tipo=="emergencia" || _tipo=="fuego" || _tipo=="piloto" || _tipo=="led";
 }
 /// Dentro de la superficie de oscuridad (blend de resta): ilumina las zonas con fluorescentes.
 function tlc_mapa_luces(_cx,_cy,_sx,_sy) {
@@ -763,6 +763,8 @@ function tlc_luz_fuente(_tipo,_i) {
         case "piloto":return 0.32+0.12*sin(_t/700+_i*1.7);
         // v1.1: aplique de pared sin corriente (apagon): casi siempre apagado; cada pocos segundos chisporrotea
         // un instante, cada uno a su ritmo.
+        // v1.1 (Piso 2): LED de los racks con energia de respaldo: tenues y titilando, cada rack a su ritmo.
+        case "led":return 0.22+0.1*(((_t div 140)+_i*5) mod 3)+0.05*sin(_t/90+_i);
         case "aplique":
             var _per=5000+((_i*977) mod 6000),_f=(_t+_i*1733) mod _per;
             if(_f>420)return 0;
@@ -783,6 +785,7 @@ function tlc_luz_color(_tipo) {
         case "emergencia":return make_color_rgb(210,15,15);
         case "piloto":return make_color_rgb(225,28,22);
         case "aplique":return make_color_rgb(255,200,130);
+        case "led":return make_color_rgb(70,150,255);
     }
     return c_white;
 }

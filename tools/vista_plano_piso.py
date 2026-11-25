@@ -130,7 +130,7 @@ def dibujar(F, g):
             for k in range(x * E + 5, (x + w) * E - 4, 6):
                 d.rectangle((k, y * E + 5, k + 1, y * E + 6), fill=(80, 170, 255))
     for (x, y, r, tipo) in F.LUCES:
-        col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255)}.get(tipo, (255, 200, 120))
+        col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
     for zid, nombre, (x, y, w, h), _s, _sec in F.ZONAS:
         if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE'):

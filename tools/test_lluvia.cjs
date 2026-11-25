@@ -110,4 +110,13 @@ test('La mascara tapa lo de fuera de la sala y nada en los pasillos', () => {
   assert(rects.every(r => r.slice(0, 4).every(Number.isInteger)));
   rects = []; c.global.sala_vista.rect = undefined; c.tlc_vista_draw_gui(0, 0, 1, 1, 640, 360); assert.equal(rects.length, 0);
 });
+test('Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con la distancia', () => {
+  c.sqrt = Math.sqrt;
+  const antes = c.global.mapa_actual;
+  c.global.mapa_actual = { zonas: [[320, 432, 400, 128, 'SRV', 'Sala de servidores', 'rejilla', '']], segura: false, piso: 'P4' };
+  assert.equal(c.tlc_zumbido_factor(500, 500, 64), 1);
+  assert(Math.abs(c.tlc_zumbido_factor(500, 432 - 32, 64) - 0.5) < 1e-9, 'a medio margen, la mitad');
+  assert.equal(c.tlc_zumbido_factor(500, 300, 64), 0); assert.equal(c.tlc_zumbido_factor(500, 420, 0), 0, 'margen 0: solo dentro');
+  c.global.mapa_actual = antes;
+});
 console.log(JSON.stringify({ passed: tests.length, type: 'GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker', tests }, null, 1));
