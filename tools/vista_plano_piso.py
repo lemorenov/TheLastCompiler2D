@@ -23,7 +23,8 @@ COLOR_CLAVE = {'objeto': (255, 230, 90), 'prof': (150, 255, 160), 'secreto': (25
                'ascensor': (255, 255, 140)}
 MUEBLE = {'servidor': (40, 52, 70), 'estante': (70, 50, 34), 'consola': (40, 60, 70), 'cajas': (110, 84, 56),
           'taller': (80, 70, 60), 'camilla': (200, 206, 210), 'capsula': (70, 120, 110), 'mesa': (150, 156, 160),
-          'archivo': (120, 130, 140), 'cabina': (90, 140, 170), 'banco': (90, 96, 110)}
+          'archivo': (120, 130, 140), 'cabina': (90, 140, 170), 'banco': (90, 96, 110),
+          'escritorio': (132, 104, 78), 'mostrador': (150, 120, 92), 'sofa': (120, 60, 64), 'pantalla': (40, 70, 110)}
 
 
 def fuente(n, negrita=False):
@@ -170,7 +171,7 @@ def dibujar(F, g):
     d.rectangle((F.W * E, 0, F.W * E + PANEL, F.H * E), fill=(24, 26, 32))
     titulo, sub = F.NOMBRE.split(' / ', 1)
     d.text((px, 16), titulo, fill=(255, 255, 255), font=ft)
-    d.text((px, 50), sub.title(), fill=(200, 205, 215), font=fg)
+    d.text((px, 50), sub, fill=(200, 205, 215), font=fg)
     yy = 80
     for lin in partir(d, 'Regla: ' + F.REGLA, f, PANEL - 34):
         d.text((px, yy), lin, fill=(255, 210, 120), font=f); yy += 14
@@ -193,7 +194,7 @@ def dibujar(F, g):
         if zid[0] == 'C' and zid[1:].isdigit():
             if zid != 'C1':
                 continue
-            nombre = 'Celdas de aislamiento 1-6'
+            nombre = nombre.rsplit(' ', 1)[0] + ' 1-6'
         for k, lin in enumerate(partir(d, nombre, f, PANEL - 34)):
             d.text((px + (12 if k else 0), yy), lin, fill=(215, 215, 215), font=f); yy += 13
     yy += 8
