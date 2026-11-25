@@ -114,14 +114,6 @@ def dibujar(F, g):
                 d.rectangle((k * E, j * E, k * E + E - 1, j * E + E - 1), fill=c, outline=tuple(max(0, v - 14) for v in c))
     for (x, y, w, h) in getattr(F, 'VANOS', []):
         d.rectangle((x * E, y * E, (x + w) * E - 1, (y + h) * E - 1), fill=SUELO['madera'])
-    # Tejido R.P.D. (Piso 1): manchas verdes sobre el suelo, solo donde hay suelo.
-    for (x, y, w, h) in getattr(F, 'TEJIDO', []):
-        for k in range(x, x + w):
-            for j in range(y, y + h):
-                if g[j][k] in '.DV':
-                    d.rectangle((k * E, j * E, k * E + E - 1, j * E + E - 1), fill=(52, 92, 58))
-                    if (k * 7 + j * 3) % 4 == 0:
-                        d.ellipse((k * E + 3, j * E + 4, k * E + 11, j * E + 12), fill=(96, 150, 88))
     for y in range(F.H):
         for x in range(F.W):
             if g[y][x] == '#':
@@ -140,10 +132,10 @@ def dibujar(F, g):
             for k in range(x * E + 5, (x + w) * E - 4, 6):
                 d.rectangle((k, y * E + 5, k + 1, y * E + 6), fill=(80, 170, 255))
     for (x, y, r, tipo) in F.LUCES:
-        col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255)}.get(tipo, (255, 200, 120))
+        col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
     for zid, nombre, (x, y, w, h), _s, _sec in F.ZONAS:
-        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE'):
+        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT'):
             continue
         celda = zid[0] == 'C' and zid[1:].isdigit()      # celdas de aislamiento: solo el número
         lineas = [zid[1:]] if celda else partir(d, nombre.split(' / ')[0], fb, w * E - 10)
@@ -182,14 +174,13 @@ def dibujar(F, g):
                ((150, 255, 160), 'nota de profesor'), ((255, 90, 220), 'expediente secreto'),
                ((255, 60, 60), 'Z infectado'), ((90, 170, 255), 'LED de servidores (luz)'),
                ((230, 40, 30), 'piloto rojo de emergencia'), ((255, 255, 255), '> escaleras / salidas')]
-    if getattr(F, 'TEJIDO', None):
-        leyenda += [((96, 150, 88), 'tejido R.P.D. (cruje al pisarlo)'), ((255, 200, 120), 'aplique que parpadea')]
+    leyenda += getattr(F, 'LEYENDA_EXTRA', [])
     for col, txt in leyenda:
         d.rectangle((px, yy + 2, px + 10, yy + 12), fill=col); d.text((px + 16, yy), txt, fill=(220, 220, 220), font=f); yy += 16
     yy += 10
     d.text((px, yy), 'Salas', fill=(255, 255, 255), font=fg); yy += 22
     for zid, nombre, _r, _s, _sec in F.ZONAS:
-        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE'):
+        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT'):
             continue
         if zid[0] == 'C' and zid[1:].isdigit():
             if zid != 'C1':
