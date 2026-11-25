@@ -35,7 +35,7 @@ const MALLA={1:['fundamentos'],2:['poo','tao','economia'],3:['estructuras','arqc
 test('23 materias de la malla, 4 niveles de 5 retos (460)',()=>{
  assert.equal(temas.length,23);assert.equal(todas.length,460);
  for(const t of temas){const b=c.tlc_banco_tema(t);assert.equal(b.niveles.length,4);b.niveles.forEach(n=>assert.equal(n.length,5));assert.equal(typeof b.profesor,'string');}
- for(const [sala,n] of [['rm_p5',6],['rm_p4',5],['rm_p3',10],['rm_p2',3]])assert.equal(c.tlc_banco_temas_sala(sala).length,n);
+ for(const [sala,n] of [['rm_p5',6],['rm_p4',5],['rm_p3',6],['rm_p2',3]])assert.equal(c.tlc_banco_temas_sala(sala).length,n);
  assert.equal(c.tlc_banco_temas_sala('rm_p1').length,23,'sin lista propia: cualquier materia');
  for(const t of ['videojuegos','mineria','nube'])assert(!temas.includes(t),t+' no esta en la malla');
 });

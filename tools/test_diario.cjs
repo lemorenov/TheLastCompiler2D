@@ -12,7 +12,7 @@ const tests=[];function test(n,f){f();tests.push(n);}
 test('Initial objective leads to service stairs, starting with the office drawers',()=>{assert.equal(c.tlc_etapa(),0);assert.equal(c.tlc_objetivo().destino,'rm_p4');assert(c.tlc_ruta_objetivo('rm_p4').includes('cajones'));});
 test('False visited/key flags do not advance progress',()=>{c.global.visitados.rm_p4=false;c.global.llaves.tarjeta_p3=false;assert.equal(c.tlc_etapa(),0);});
 test('Reaching P4 sets the maintenance card objective',()=>{c.global.visitados.rm_p4=true;assert.equal(c.tlc_etapa(),1);assert.equal(c.tlc_objetivo().destino,'rm_p4');});
-test('Card, fuse, pass and parking key select corresponding goals',()=>{for(const [k,stage,dest] of [['tarjeta_p3',2,'rm_p3'],['fusible_p2',3,'rm_p2'],['pase_recepcion',4,'rm_p1'],['llave_parqueadero',5,'rm_sotano']]){c.global.llaves[k]=true;assert.equal(c.tlc_etapa(),stage);assert.equal(c.tlc_objetivo().destino,dest);}});
+test('Card, fuse, pass and parking key select corresponding goals',()=>{for(const [k,stage,dest] of [['tarjeta_p3',2,'rm_p3'],['llave_estudio',3,'rm_p3'],['pase_recepcion',4,'rm_p1'],['llave_parqueadero',5,'rm_sotano']]){c.global.llaves[k]=true;assert.equal(c.tlc_etapa(),stage);assert.equal(c.tlc_objetivo().destino,dest);}});
 test('Living Leo never unlocks car objective',()=>{c.global.enemigos.leo_boss={vida:1};assert.equal(c.tlc_etapa(),5);});
 test('Defeated Leo selects car and completed story selects finale',()=>{c.global.enemigos.leo_boss.vida=0;assert.equal(c.tlc_etapa(),6);c.global.llaves.campana_completada=true;assert.equal(c.tlc_etapa(),7);});
 test('Loading an earlier snapshot recalculates instead of retaining completion',()=>{c.global.llaves={tarjeta_p3:true};c.global.enemigos={};assert.equal(c.tlc_etapa(),2);});

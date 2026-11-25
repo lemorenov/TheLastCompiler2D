@@ -39,7 +39,7 @@ if(room==rm_final)tlc_epilogo_iniciar();
 
 if(room==rm_p5 && !tlc_llave("p5_intro")){variable_struct_set(global.llaves,"p5_intro",true);tlc_aviso("15:09. Todo esta a oscuras. Revisa los cajones de tu oficina (E): cada uno pide un diagnostico.");}
 if(room==rm_p4 && !tlc_llave("p4_intro")){variable_struct_set(global.llaves,"p4_intro",true);tlc_aviso("Piso 2 / Infraestructura y archivo. Los servidores zumban: tapan tus pasos... y los de ellos. Sala segura: cuarto de seguridad (este).");}
-if(room==rm_p3 && !tlc_llave("p3_intro")){variable_struct_set(global.llaves,"p3_intro",true);tlc_aviso("P3 / Administracion y archivo. Aqui no hay sala segura. El fusible esta en la hemeroteca 306.");}
+if(room==rm_p3 && !tlc_llave("p3_intro")){variable_struct_set(global.llaves,"p3_intro",true);tlc_aviso("Piso 1 / Desarrollo de software. Las luces tienen sensor de presencia: si te mueves, se encienden y te ven. Con sigilo (Shift), no. Sala segura: cuarto de seguridad (este).");}
 if(room==rm_p2 && !tlc_llave("p2_intro")){variable_struct_set(global.llaves,"p2_intro",true);tlc_aviso("P2 / I+D y servicio medico. Aqui empezo todo. Sala segura: consultorio 211, pasillo norte.");}
 if(room==rm_p1 && !tlc_llave("p1_intro")){variable_struct_set(global.llaves,"p1_intro",true);tlc_aviso("P1 / Vestibulo. No hagas ruido cerca del comedor. El Primer Compilador esta en el centro del vestibulo.");}
 if(room==rm_sotano && !tlc_llave("sot_intro")){variable_struct_set(global.llaves,"sot_intro",true);tlc_aviso("Sotano. El montacargas vuelve a tener energia. Garita S4: parqueadero B, junto al paso peatonal.");}

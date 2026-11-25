@@ -127,3 +127,38 @@ function tlc_zumbido_step() {
     if(_z.voz==-1 || !audio_is_playing(_z.voz))_z.voz=audio_play_sound(snd_tlc_zumbido_servidores,0,true,_z.nivel);
     else audio_sound_gain(_z.voz,_z.nivel,0);
 }
+/// v1.1 (Piso 1): luces con sensor de presencia. Se encienden cuando Alan se mueve cerca (caminando o corriendo; el
+/// sigilo, por debajo de 1,2 px por fotograma, no las dispara) y se apagan poco a poco unos segundos despues.
+function tlc_sensor_step() {
+    if(!tlc_mapa_activo() || !variable_struct_exists(global.mapa_actual,"luces"))return;
+    var _d=global.mapa_actual,_r=room_get_name(room),_n=array_length(_d.luces);
+    if(!variable_global_exists("sensores") || global.sensores.sala!=_r || array_length(global.sensores.n)!=_n)
+        global.sensores={sala:_r,n:array_create(_n,0),t:array_create(_n,0),ax:-1,ay:-1};
+    var _s=global.sensores,_a=instance_find(obj_alan,0),_v=0;
+    if(instance_exists(_a)) {
+        if(_s.ax>=0)_v=point_distance(_a.x,_a.y,_s.ax,_s.ay);
+        _s.ax=_a.x;_s.ay=_a.y;
+    }
+    for(var _i=0;_i<_n;_i++) {
+        var _l=_d.luces[_i];
+        if(_l[3]!="sensor")continue;
+        if(instance_exists(_a) && _v>1.2 && !global.pausa && point_distance(_a.x,_a.y,_l[0],_l[1])<_l[2]*1.3)_s.t[_i]=150;
+        if(_s.t[_i]>0){_s.t[_i]--;_s.n[_i]=min(1,_s.n[_i]+0.15);}
+        else _s.n[_i]=max(0,_s.n[_i]-0.02);
+    }
+}
+/// Intensidad (0-1) de la luz de sensor _i (0 si no hay estado).
+function tlc_sensor_nivel(_i) {
+    if(!variable_global_exists("sensores") || _i>=array_length(global.sensores.n))return 0;
+    return global.sensores.n[_i];
+}
+/// Cuanto ilumina a (x, y) una luz de sensor encendida (0-1): los infectados lo ven desde mas lejos.
+function tlc_sensor_factor(_x,_y) {
+    if(!tlc_mapa_activo() || !variable_struct_exists(global.mapa_actual,"luces") || !variable_global_exists("sensores"))return 0;
+    var _d=global.mapa_actual,_f=0;
+    for(var _i=0;_i<array_length(_d.luces) && _i<array_length(global.sensores.n);_i++) {
+        var _l=_d.luces[_i];
+        if(_l[3]=="sensor" && point_distance(_x,_y,_l[0],_l[1])<_l[2])_f=max(_f,global.sensores.n[_i]);
+    }
+    return _f;
+}

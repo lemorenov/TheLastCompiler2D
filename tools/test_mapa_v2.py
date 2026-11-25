@@ -165,7 +165,7 @@ def validar(piso):
             check((tx, ty) in alcance, f'{room}: la pista del secreto {clave} no es alcanzable')
         else:
             check((tx, ty) in (total if sec else alcance), f'{room}: elemento {clave} inalcanzable')
-        if tipo == 'salida':
+        if tipo == 'salida' and not piso.get('retirado'):   # v1.1: el P2 antiguo ya no se visita
             destino = e[7]
             req = e[10] if len(e) > 10 else ''
             if req and not req.startswith('atajo_'):
@@ -241,6 +241,8 @@ pruebas.append(f'{len(REQUISITOS)} salidas con requisito, todos obtenibles en la
 # Las salidas de ida y vuelta entre rooms nuevas coinciden.
 salas = {p['room']: p for p in gen.PISOS}
 for p in gen.PISOS:
+    if p.get('retirado'):
+        continue
     for e in p['elementos']:
         if e[1] == 'salida' and e[7] in salas:
             vuelta = [f for f in salas[e[7]]['elementos'] if f[1] == 'salida' and f[7] == p['room']]

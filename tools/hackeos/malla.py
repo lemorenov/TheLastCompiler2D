@@ -583,6 +583,6 @@ TEMAS = construir()
 TEMAS_SALA = {
     'rm_p5': ['fundamentos', 'poo', 'ingsoft', 'ingsoft2', 'web', 'algoritmos'],
     'rm_p4': ['redes', 'so', 'arqcomp', 'tendencias', 'mgti'],
-    'rm_p3': ['bd', 'auditoria', 'tao', 'economia', 'finanzas', 'fepi', 'psi', 'si', 'arquitectura', 'proyectos'],
+    'rm_p3': ['estructuras', 'sic', 'auditoria', 'algoritmos', 'proyectos', 'ingsoft'],   # v1.1: Piso 1, desarrollo de software
     'rm_p2': ['algoritmos', 'estructuras', 'sic'],
 }

@@ -16,9 +16,9 @@ c.instance_destroy=()=>destruidos++;
 vm.runInContext('var id=obj_tlc_obstaculo;',c);
 c.tlc_aviso=t=>avisos.push(t);c.tlc_sonido=s=>sonidos.push(s);
 const tests=[];function test(n,f){f();tests.push(n);}
-const PROFES={villegas:['rm_p1','algoritmos'],bermon:['rm_p5','ingsoft'],duque:['rm_p2','sic'],morozco:['rm_p2','estructuras'],
- uribe:['rm_p4','so'],tabares:['rm_p4','bd'],zapata:['rm_p5','poo'],cardona:['rm_p3','proyectos'],valencia:['rm_p3','auditoria'],
- aristizabal:['rm_p4','redes'],sepulveda:['rm_p3','arquitectura'],montes:['rm_p5','web'],aorozco:['rm_p5','fundamentos'],palacios:['rm_p4','tendencias']};
+const PROFES={villegas:['rm_p1','algoritmos'],bermon:['rm_p5','ingsoft'],duque:['rm_p3','sic'],morozco:['rm_p3','estructuras'],
+ uribe:['rm_p4','so'],tabares:['rm_p4','bd'],zapata:['rm_p5','poo'],cardona:['rm_p1','proyectos'],valencia:['rm_p3','auditoria'],
+ aristizabal:['rm_p4','redes'],sepulveda:['rm_p1','arquitectura'],montes:['rm_p5','web'],aorozco:['rm_p5','fundamentos'],palacios:['rm_p4','tendencias']};
 const zonaDe=(d,x,y)=>d.zonas.find(z=>x>=z[0]&&x<z[0]+z[2]&&y>=z[1]&&y<z[1]+z[3]);
 
 test('Cada profesor tiene su nota en una oficina de su piso marcada en el plano',()=>{
@@ -36,7 +36,7 @@ test('Las puertas electronicas de las oficinas piden la materia de su profesor',
   assert(p[3].startsWith('tema_')&&temas.includes(p[3].slice(5)),p[3]);n++;
   const prof=Object.entries(PROFES).find(([,v])=>v[1]===p[3].slice(5));assert.equal(prof[1][0],sala,'la materia '+p[3]+' esta en el piso del profesor');
  }
- assert.equal(n,11);   // v1.1: el Piso 2 tiene 4 hackeos con tema
+ assert.equal(n,12);   // v1.1: Piso 3 (3), Piso 2 (4), Piso 1 (3) y lobby provisional (2)
 });
 test('Cada nota tiene titulo, texto y su fragmento; juntos forman COMPILA_Y_VIVE',()=>{
  const frag=[];

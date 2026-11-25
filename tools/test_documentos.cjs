@@ -74,7 +74,7 @@ test('Dibujo: soporte, sangre y renglones dentro del area, en la pagina pedida',
 });
 test('El diario de Tomas: cuatro entradas en P4, P3 y P2, en orden de descenso, y la ultima degradada',()=>{
  const d=leer('scr_tlc_mapa_datos');
- for(const [k,r] of [['diario_tecnico_1','rm_p4'],['diario_tecnico_2','rm_p3'],['diario_tecnico_3','rm_p2'],['diario_tecnico_4','rm_p2']]){
+ for(const [k,r] of [['diario_tecnico_1','rm_p4'],['diario_tecnico_2','rm_p3'],['diario_tecnico_3','rm_p3'],['diario_tecnico_4','rm_p3']]){
   const i=d.indexOf('case "'+r+'"'),j=d.indexOf('case "',i+5);assert(d.slice(i,j).includes('"'+k+'","nota"'),k+' en '+r);assert(NOTAS.includes(k),k+' en ARCHIVOS');}
  c.tlc_nota_texto('diario_tecnico_4');assert.equal(c.global.nota_texto,c.global.nota_texto.toLowerCase(),'la ultima entrada ya no usa mayusculas');
  c.tlc_nota_texto('diario_tecnico_3');assert(c.global.nota_texto.includes('simulacro'));c.tlc_nota_texto('diario_tecnico_4');assert(c.global.nota_texto.includes('leo'));

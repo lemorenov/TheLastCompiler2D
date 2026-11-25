@@ -4,16 +4,16 @@ function tlc_etapa() {
     if(tlc_leo_derrotado())return 6;
     if(tlc_llave("monumento_activado") || tlc_llave("llave_parqueadero"))return 5;
     if(tlc_llave("pase_recepcion"))return 4;
-    if(tlc_llave("fusible_p2"))return 3;
+    if(tlc_llave("llave_estudio"))return 3;   // v1.1: el fusible ya es parte del Piso 2
     if(tlc_llave("tarjeta_p3"))return 2;
     if(variable_struct_exists(global.visitados,"rm_p4") && global.visitados.rm_p4)return 1;
     return 0;
 }
 function tlc_objetivo() {
     var _etapa=tlc_etapa();
-    var _titulos=["Encuentra la escalera de servicio","Recupera la tarjeta de mantenimiento","Recupera el fusible de emergencia","Busca el pase de recepcion","Activa el Primer Compilador","Encuentra a Leo","Regresa al carro","De vuelta con Sofia"];
-    var _destinos=["rm_p4","rm_p4","rm_p3","rm_p2","rm_p1","rm_sotano","rm_sotano","rm_final"];
-    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","En el Piso 2, el taller da la llave del almacen, el almacen la del archivo y el archivo el fusible. Con el fusible, el cuadro electrico da energia a la sala de servidores: alli estan la tarjeta y el modulo DATOS.","El fusible esta en la hemeroteca 306 de P3. Su llave esta en el almacen 404 de P4, que se abre con la llave # del taller 406.","El pase esta en la unidad de cuarentena 215 de P2, al sur de la sala de espera. Su llave esta en la enfermeria 210.","Encaja los tres modulos (RED de P4, DATOS de P3, LOGICA de P2) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita S4 (parqueadero B) y llama a Leo con E.","Recoge las llaves que Leo dejo caer. El carro esta en la plaza 17, al este del parqueadero B.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
+    var _titulos=["Encuentra la escalera de servicio","Recupera la tarjeta de mantenimiento","Busca la llave de la zona de estudio","Busca el pase de recepcion","Activa el Primer Compilador","Encuentra a Leo","Regresa al carro","De vuelta con Sofia"];
+    var _destinos=["rm_p4","rm_p4","rm_p3","rm_p3","rm_p1","rm_sotano","rm_sotano","rm_final"];
+    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","En el Piso 2, el taller da la llave del almacen, el almacen la del archivo y el archivo el fusible. Con el fusible, el cuadro electrico da energia a la reja de la jaula de racks: alli estan la tarjeta y el modulo DATOS.","En el Piso 1, el ultimo ticket de la mesa de ayuda dice donde esta la llave de la zona de estudio: en la sala de QA y pruebas (hackeo), junto a las escaleras.","El pase esta en el cubiculo 5 de la zona de estudio (norte del Piso 1). El modulo LOGICA, en el open space del oeste. Con el pase, baja al lobby por las escaleras de emergencia.","Encaja los tres modulos (RED del Piso 3, DATOS del Piso 2, LOGICA del Piso 1) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita S4 (parqueadero B) y llama a Leo con E.","Recoge las llaves que Leo dejo caer. El carro esta en la plaza 17, al este del parqueadero B.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
     return {etapa:_etapa,titulo:_titulos[_etapa],destino:_destinos[_etapa],pista:_pistas[_etapa]};
 }
 function tlc_ruta_objetivo(_destino) {
@@ -26,16 +26,16 @@ function tlc_ruta_objetivo(_destino) {
         case "rm_p5_s1":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
         case "rm_p4":
             if(!tlc_llave("llave_numeral"))return "Taller de mantenimiento (oeste, junto a las escaleras): la llave # abre el almacen.";
-            if(!tlc_llave("llave_hemeroteca"))return "Almacen (este, bajo el archivo): ahi esta la llave del archivo general.";
-            if(!tlc_llave("fusible_p2"))return "Archivo general (norte): el fusible de repuesto esta al fondo del ala este, entre las estanterias.";
-            if(!tlc_llave("energia_servidores"))return "Cuadro electrico (al norte del nucleo): pon el fusible para dar energia a la sala de servidores.";
-            if(!tlc_llave("tarjeta_p3"))return "Sala de servidores (centro): el modulo DATOS y la tarjeta de mantenimiento.";
+            if(!tlc_llave("llave_hemeroteca"))return "Almacen (este, junto a la cafeteria del nucleo): ahi esta la llave del archivo general.";
+            if(!tlc_llave("fusible_p2"))return "Archivo general (norte): el fusible de repuesto esta al fondo, entre las estanterias.";
+            if(!tlc_llave("energia_servidores"))return "Cuadro electrico (pasillo de mantenimiento, ala oeste): pon el fusible para dar energia a la jaula de racks.";
+            if(!tlc_llave("tarjeta_p3"))return "Jaula de racks (sala tecnica, bajo los ascensores): el modulo DATOS y la tarjeta de mantenimiento.";
             return "Con la tarjeta, baja por las escaleras de emergencia del ala oeste.";
         case "rm_p2":
             if(!tlc_llave("modulo_logica"))return "Laboratorio 201 (noroeste, puerta electronica): modulo LOGICA. Sala segura: consultorio 211 (pasillo norte).";
             if(!tlc_llave("pase_recepcion"))return "Enfermeria 210: llave de cuarentena. La cuarentena 215 se abre desde la sala de espera (oeste).";
             return "Baja a P1 por la escalera de servicio 524 (sur) con el pase.";
-        case "rm_p2_s3":return "Sal al pasillo norte de P2. La escalera de servicio 524 esta al sur, por el pasillo transversal este.";
+        case "rm_p2_s3":return "Las escaleras de emergencia del Piso 1 estan en el ala oeste: cruza la cafeteria y el pasillo central.";
         case "rm_p1":
             if(tlc_llave("monumento_activado"))return "El acceso de mantenimiento esta abierto en la base del monumento. Bajalo para llegar al sotano.";
             if(tlc_monumento_faltan()!="")return "Faltan modulos: "+tlc_monumento_faltan()+". Vigilancia 109 los muestra.";
@@ -46,8 +46,10 @@ function tlc_ruta_objetivo(_destino) {
         case "rm_sotano_s4":return "Sal al parqueadero B. Leo te espera al oeste; tu carro, en la plaza 17 al este.";
         case "rm_p4_s2":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
         case "rm_p3":
-            if(!tlc_llave("fusible_p2"))return "Hemeroteca 306: pasillo norte. Se abre con la llave de hemeroteca del almacen 404 de P4.";
-            return "Con el fusible, baja a P2 por la escalera de servicio 524 (sur).";
+            if(!tlc_llave("llave_estudio"))return "Mesa de ayuda (centro): el ultimo ticket. La llave de la zona de estudio esta en la sala de QA (oeste, hackeo).";
+            if(!tlc_llave("pase_recepcion"))return "Zona de estudio (norte de los ascensores): el pase esta en el cubiculo 5.";
+            if(!tlc_llave("modulo_logica"))return "Open space (oeste): el modulo LOGICA. Despues, baja al lobby por las escaleras de emergencia.";
+            return "Con el pase, baja al lobby por las escaleras de emergencia del ala oeste.";
         case "rm_direccion":return "El despacho es opcional. La puerta doble del recibidor vuelve a la antesala de direccion de P5.";
     }
     return "Consulta el plano con M durante la exploracion.";
@@ -231,6 +233,10 @@ function tlc_nota_texto(_clave) {
             global.nota_titulo="REGISTRO DE INCIDENTES / P3";
             global.nota_texto="15:18. Los accesos inferiores perdieron alimentacion. El fusible fue trasladado a hemeroteca. Su llave esta en el almacen de P4.\n\n15:24. Leo cruzo este piso buscando la salida. No respondio cuando lo llamamos.\n\n";
             global.nota_texto+=variable_struct_exists(global.llaves,"fusible_p2")?"Fusible recuperado. Baja a P2 por la escalera de servicio 524.":"La hemeroteca 306 esta en el pasillo norte; su llave, en el almacen 404 de P4 (abre con la llave # del taller).";
+        }
+        if(_clave=="p3_ticket") {
+            global.nota_titulo="TICKET #4127 / MESA DE AYUDA";
+            global.nota_texto="Prioridad: CRITICA. Estado: sin asignar.\n\nAsunto: la zona de estudio se cerro sola con gente dentro.\n\nDescripcion: el cierre de emergencia bloqueo la puerta de la zona de estudio. La llave de repuesto la tiene QA (sala de QA y pruebas, ala oeste, junto a las escaleras); su puerta pide el codigo de siempre.\n\nNota: alguien dejo un pase de recepcion en el cubiculo 5. Sin pase, el control de las escaleras no deja bajar al lobby.";
         }
         if(_clave=="p2_nota") {
             global.nota_titulo="PROTOCOLO DE CIERRE / P2";

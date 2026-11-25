@@ -141,8 +141,10 @@ function tlc_enemy_detecta(_e,_a) {
            && abs(angle_difference(_dir,point_direction(_a.x,_a.y-8,_e.x,_e.y)))<28
            && tlc_linea_libre(_a.x,_a.y-8,_e.x,_e.y))return true;
     }
-    return _d<(_e.sentido=="luz"?56:156)
-        && abs(angle_difference(_e.mirada,point_direction(_e.x,_e.y,_a.x,_a.y)))<75;
+    // v1.1 (Piso 1): bajo una luz de sensor encendida, Alan se ve desde mas lejos y con mas angulo.
+    var _sf=tlc_sensor_factor(_a.x,_a.y);
+    return _d<(_e.sentido=="luz"?56:156)*(1+0.6*_sf)
+        && abs(angle_difference(_e.mirada,point_direction(_e.x,_e.y,_a.x,_a.y)))<75+30*_sf;
 }
 function tlc_enemy_oye(_e) {
     var _radio=global.ruido.radio*(_e.sentido=="oido"?1.5:1);

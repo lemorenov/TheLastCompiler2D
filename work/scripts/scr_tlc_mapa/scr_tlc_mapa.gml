@@ -554,6 +554,12 @@ function tlc_mapa_mueble(_m) {
             tlc_visual_rect(_x,_y,_w,_h,150,156,154);
             for(var _i=0;_i<floor(_h/24);_i++){draw_set_color(make_color_rgb(60,66,70));draw_circle(_x+_w/2,_y+12+_i*24,min(_w,24)/2-3,false);}
             return;
+        case "malla":
+            // v1.1 (Piso 2): malla de la jaula de racks: se ve a traves (poste, travesanos y rombos).
+            draw_set_alpha(0.75);draw_set_color(make_color_rgb(130,140,150));
+            for(var _i=0;_i<=_w;_i+=4)draw_line(_x+_i,_y,_x+_i,_y+_h);
+            for(var _i=0;_i<=_h;_i+=4)draw_line(_x,_y+_i,_x+_w,_y+_i);
+            draw_set_alpha(1);tlc_visual_rect(_x,_y,_w,2,170,176,180);tlc_visual_rect(_x,_y+_h-2,_w,2,90,96,100);return;
         case "barandilla":
             tlc_visual_rect(_x,_y,_w,4,120,126,124);tlc_visual_rect(_x,_y+4,_w,3,30,34,36);
             for(var _i=4;_i<_w;_i+=12)tlc_visual_rect(_x+_i,_y,2,8,90,96,94);
@@ -679,7 +685,7 @@ function tlc_mapa_decorado(_d,_vx,_vy,_vw,_vh) {
 // ---------------------------------------------------------------------------
 /// Módulos que faltan para activar el Primer Compilador (texto vacío si están los tres).
 function tlc_monumento_faltan() {
-    var _n=["modulo_red","modulo_datos","modulo_logica"],_t=["RED (P4)","DATOS (P3)","LOGICA (P2)"],_s="";
+    var _n=["modulo_red","modulo_datos","modulo_logica"],_t=["RED (P3)","DATOS (P2)","LOGICA (P1)"],_s="";
     for(var _i=0;_i<3;_i++)if(!tlc_llave(_n[_i]))_s+=(_s==""?"":", ")+_t[_i];
     return _s;
 }
@@ -765,6 +771,8 @@ function tlc_luz_fuente(_tipo,_i) {
         // un instante, cada uno a su ritmo.
         // v1.1 (Piso 2): LED de los racks con energia de respaldo: tenues y titilando, cada rack a su ritmo.
         case "led":return 0.22+0.1*(((_t div 140)+_i*5) mod 3)+0.05*sin(_t/90+_i);
+        // v1.1 (Piso 1): luz con sensor de presencia: se enciende cuando Alan se mueve cerca (tlc_sensor_step).
+        case "sensor":return 0.9*tlc_sensor_nivel(_i);
         case "aplique":
             var _per=5000+((_i*977) mod 6000),_f=(_t+_i*1733) mod _per;
             if(_f>420)return 0;
@@ -786,6 +794,7 @@ function tlc_luz_color(_tipo) {
         case "piloto":return make_color_rgb(225,28,22);
         case "aplique":return make_color_rgb(255,200,130);
         case "led":return make_color_rgb(70,150,255);
+        case "sensor":return make_color_rgb(225,232,245);
     }
     return c_white;
 }

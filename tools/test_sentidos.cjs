@@ -9,6 +9,7 @@ const c={global:{oculto:false,super:{linterna:true,luz:true,dificultad:1,bateria
  tlc_llave:()=>false,tlc_ruido:(x,y,radio,tiempo)=>{noiseCalls++;c.global.ruido={x,y,radio,tiempo,serial:noiseCalls};}};
 c.tlc_sonido=()=>{};
 c.tlc_zumbido_factor=()=>0;   // v1.1: el zumbido del Piso 2 se prueba en test_lluvia.cjs
+let sf=0;c.tlc_sensor_factor=()=>sf;   // v1.1: luces con sensor del Piso 1 (paso probado en test_lluvia.cjs)
 vm.createContext(c);vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8'),c);
 c.tlc_llave=()=>false;
 const tests=[];function test(n,f){f();tests.push(n);}
@@ -46,5 +47,11 @@ test('Hidden player cannot be hit by pending melee attack',()=>{
 });
 test('Paused Step preserves attack timer',()=>{
  c.paused=true;c.golpe=12;c.enemyStep();assert.equal(c.golpe,12);c.paused=false;
+});
+test('Piso 1: bajo una luz de sensor encendida los infectados ven a Alan desde mas lejos',()=>{
+ const en={x:a.x-200,y:a.y,sentido:'',mirada:0};
+ sf=0;assert(!c.tlc_enemy_detecta(en,a),'a 200 px, a oscuras, no lo ve');
+ sf=1;assert(c.tlc_enemy_detecta(en,a),'con la luz de sensor encendida, si');
+ en.mirada=100;assert(c.tlc_enemy_detecta(en,a),'y con mas angulo');sf=0;assert(!c.tlc_enemy_detecta(en,a));
 });
 console.log(JSON.stringify({type:'GML perception functions in JS simulation; not engine',passed:tests.length,tests},null,2));

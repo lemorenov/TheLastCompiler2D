@@ -70,23 +70,22 @@ ESCENAS = {
         ('charco_agua', 26, 45, 0), ('charco_agua', 41, 44, 0), ('cristales', 32, 41, 0),
     ],
     'rm_p4': [
-        # v1.1 (Piso 2): el tecnico de guardia no llego al cuarto de seguridad; rastro desde la sala de servidores.
+        # v1.1 (Piso 2): el tecnico de guardia no llego al cuarto de seguridad; rastro desde la sala tecnica.
         ('sangre_arrastre', 33, 24, 0), ('sangre_arrastre', 40, 24, 0), ('huella_mano', 46, 25, 0),
         ('cadaver_cubierto', 52, 36, 30), ('sangre_charco', 53, 37, 0), ('casquillos', 48, 36, 0),
-        # Sala de servidores: un rack quemado y cables pelados.
-        ('quemadura', 31, 28, 0), ('cables', 32, 30, 90), ('extintor', 33, 32, 40),
+        # Jaula de racks: un rack quemado y cables pelados; un extintor vacio fuera de la jaula.
+        ('quemadura', 37, 30, 0), ('cables', 32, 32, 90), ('extintor', 21, 28, 40),
         # Taller: aceite en el suelo.
         ('mancha_aceite', 15, 32, 0),
     ],
     'rm_p3': [
-        # Deposito y hemeroteca: archivos tirados por el suelo.
-        ('caja_carton', 95, 25, 10), ('papeles', 98, 25, 0), ('papeles', 104, 33, 0), ('papeles', 37, 6, 0), ('papeles', 45, 8, 0),
-        # Auditoria interna: el maletin de Valencia con la evidencia.
-        ('maletin', 37, 54, 0), ('papeles_sangre', 34, 54, 0),
-        # Mirador: alguien se asomo demasiado.
-        ('cristales', 58, 35, 0), ('cristales', 50, 22, 0), ('sangre_arrastre', 62, 22, 0), ('huella_mano', 49, 26, 0),
-        # Sala de lectura y juntas.
-        ('papeles', 8, 27, 0), ('silla_volcada', 15, 33, 60), ('papeles_sangre', 80, 10, 0), ('sangre_salpicadura', 86, 4, 0),
+        # v1.1 (Piso 1): el open space se vacio de golpe; papeles y sillas por el suelo.
+        ('papeles', 7, 8, 0), ('silla_volcada', 13, 10, 60), ('papeles_sangre', 29, 9, 0),
+        # Pasillo central y sur: alguien cayo junto a la escalera mecanica... y otro no llego al auditorio.
+        ('sangre_arrastre', 20, 24, 0), ('sangre_arrastre', 26, 24, 0), ('huella_mano', 44, 25, 0),
+        ('cadaver_cubierto', 30, 36, 10), ('sangre_charco', 31, 37, 0),
+        # Sala de descanso, mesa de ayuda y cafeteria.
+        ('maletin', 41, 33, 0), ('papeles', 25, 33, 0), ('cristales', 52, 23, 0),
     ],
     'rm_p2': [
         # Cuarentena: bolsas de cadaver alineadas y trajes de proteccion.

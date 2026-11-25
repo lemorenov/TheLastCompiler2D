@@ -192,7 +192,7 @@ function tlc_hud_ecg(_x,_y,_v,_a) {
 // inv_cursor 0-11: mochila; 12 en adelante: objetos clave. Q / E / Tab cambian de pestaña.
 // ------------------------------------------------------------------------------------------
 function tlc_inv_claves() {
-    var _todas=["llave_archivo","tarjeta_p3","llave_numeral","llave_hemeroteca","fusible_p2","llave_cuarentena",
+    var _todas=["llave_archivo","tarjeta_p3","llave_numeral","llave_hemeroteca","fusible_p2","llave_cuarentena","llave_estudio",
         "pase_recepcion","llave_vigilancia","llave_punto_coma","llave_bloque","llave_parqueadero",
         "modulo_red","modulo_datos","modulo_logica","libro_hackeos","llaves_auto","credencial_leo"],_r=[];
     for(var _i=0;_i<array_length(_todas);_i++)if(tlc_llave(_todas[_i]))array_push(_r,_todas[_i]);

@@ -119,4 +119,20 @@ test('Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con
   assert.equal(c.tlc_zumbido_factor(500, 300, 64), 0); assert.equal(c.tlc_zumbido_factor(500, 420, 0), 0, 'margen 0: solo dentro');
   c.global.mapa_actual = antes;
 });
+test('Piso 1: las luces con sensor se encienden al caminar cerca, no con sigilo, y se apagan solas', () => {
+  Object.assign(c, { room_get_name: () => 'rm_p3', array_create: (n, v) => new Array(n).fill(v), point_distance: (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1) });
+  const antes = c.global.mapa_actual; c.global.pausa = false;
+  c.global.mapa_actual = { zonas: [], segura: false, piso: 'P3', luces: [[100, 100, 80, 'sensor'], [0, 0, 50, 'piloto']] };
+  delete c.global.sensores; alan.x = 100; alan.y = 100;
+  for (let i = 0; i < 20; i++) c.tlc_sensor_step();
+  assert.equal(c.tlc_sensor_nivel(0), 0, 'quieto: a oscuras');
+  for (let i = 0; i < 20; i++) { alan.x += 0.9; c.tlc_sensor_step(); }
+  assert.equal(c.tlc_sensor_nivel(0), 0, 'con sigilo (0,9 px) no se dispara');
+  for (let i = 0; i < 10; i++) { alan.x += 1.7; c.tlc_sensor_step(); }
+  assert(c.tlc_sensor_nivel(0) > 0.9, 'caminando, se enciende'); assert(c.tlc_sensor_factor(alan.x, alan.y) > 0.9);
+  assert.equal(c.tlc_sensor_nivel(1), 0, 'los pilotos no son sensores'); assert.equal(c.tlc_sensor_factor(400, 400), 0, 'lejos, no ilumina');
+  for (let i = 0; i < 140; i++) c.tlc_sensor_step(); assert(c.tlc_sensor_nivel(0) > 0.9, 'sigue encendida unos segundos');
+  for (let i = 0; i < 80; i++) c.tlc_sensor_step(); assert.equal(c.tlc_sensor_nivel(0), 0, 'y se apaga sola');
+  c.global.mapa_actual = antes;
+});
 console.log(JSON.stringify({ passed: tests.length, type: 'GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker', tests }, null, 1));

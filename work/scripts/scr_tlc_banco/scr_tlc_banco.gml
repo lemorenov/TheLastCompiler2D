@@ -8,7 +8,7 @@ function tlc_banco_temas_sala(_sala) {
     switch(_sala) {
         case "rm_p5": return ["fundamentos","poo","ingsoft","ingsoft2","web","algoritmos"];
         case "rm_p4": return ["redes","so","arqcomp","tendencias","mgti"];
-        case "rm_p3": return ["bd","auditoria","tao","economia","finanzas","fepi","psi","si","arquitectura","proyectos"];
+        case "rm_p3": return ["estructuras","sic","auditoria","algoritmos","proyectos","ingsoft"];
         case "rm_p2": return ["algoritmos","estructuras","sic"];
     }
     return tlc_banco_temas();

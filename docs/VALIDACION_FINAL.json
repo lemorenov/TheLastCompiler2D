@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10860,
+      "comprobaciones": 10863,
       "errores": [],
       "recursos": 300
     },
@@ -262,33 +262,31 @@
     "ok": true,
     "result": {
       "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
-      "passed": 25,
+      "passed": 23,
       "pruebas": [
         "rm_p5: PRE queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: DES queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: 26 zonas, 33 elementos, 5 enemigos",
         "rm_p5_s1: 1 zonas, 7 elementos, 0 enemigos",
         "rm_direccion: 4 zonas, 12 elementos, 0 enemigos",
-        "rm_p4: 21 zonas, 32 elementos, 7 enemigos",
+        "rm_p4: 26 zonas, 32 elementos, 9 enemigos",
         "rm_p4_s2: 1 zonas, 5 elementos, 0 enemigos",
-        "rm_p3: 312 queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p3: 24 zonas, 36 elementos, 7 enemigos",
-        "rm_p2: 22 zonas, 42 elementos, 7 enemigos",
+        "rm_p3: 29 zonas, 30 elementos, 9 enemigos",
         "rm_p2_s3: 1 zonas, 5 elementos, 0 enemigos",
+        "rm_p2: 22 zonas, 30 elementos, 7 enemigos",
         "rm_p1: 105 queda cerrada hasta conseguir su llave en un piso posterior",
-        "rm_p1: 22 zonas, 33 elementos, 8 enemigos",
+        "rm_p1: 22 zonas, 34 elementos, 8 enemigos",
         "rm_sotano: 12 zonas, 19 elementos, 4 enemigos",
         "rm_sotano_s4: 1 zonas, 6 elementos, 0 enemigos",
         "rm_p5: 3 objetos de fase 2 reubicados y alcanzables",
         "rm_p4: 1 objetos de fase 2 reubicados y alcanzables",
-        "rm_p3: 1 objetos de fase 2 reubicados y alcanzables",
-        "rm_p2: 1 objetos de fase 2 reubicados y alcanzables",
+        "rm_p3: 2 objetos de fase 2 reubicados y alcanzables",
         "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
-        "4 salidas con requisito, todos obtenibles en la campa\u00c3\u00b1a",
+        "3 salidas con requisito, todos obtenibles en la campa\u00f1a",
         "20 figuras Momo en el mapa v2 (momo_01 a momo_20)",
-        "11 rooms generadas con capas en orden (el fondo, detr\u00c3\u00a1s del suelo)",
+        "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)",
         "fase 4: sangre solo en escenas, paleta por piso, P5 sin energia y salas atrancadas vacias",
-        "luces v2: pilotos rojos en los pasillos de P2, l\u00c3\u00a1mpara c\u00c3\u00a1lida en las salas seguras y spr_luz"
+        "luces v2: pilotos rojos en los pasillos de P2, l\u00e1mpara c\u00e1lida en las salas seguras y spr_luz"
       ],
       "errores": []
     },
@@ -308,11 +306,11 @@
         "rm_p5: 11 decorados (11 de escena), 23 luces",
         "rm_p5_s1: 1 decorados (0 de escena), 2 luces",
         "rm_direccion: 44 decorados (6 de escena), 6 luces",
-        "rm_p4: 10 decorados (10 de escena), 8 luces",
+        "rm_p4: 10 decorados (10 de escena), 10 luces",
         "rm_p4_s2: 1 decorados (0 de escena), 2 luces",
-        "rm_p3: 309 decorados (15 de escena), 1 luces",
+        "rm_p3: 11 decorados (11 de escena), 11 luces",
+        "rm_p2_s3: 1 decorados (0 de escena), 2 luces",
         "rm_p2: 311 decorados (22 de escena), 15 luces",
-        "rm_p2_s3: 1 decorados (0 de escena), 1 luces",
         "rm_p1: 268 decorados (18 de escena), 1 luces",
         "rm_sotano: 201 decorados (9 de escena), 9 luces",
         "rm_sotano_s4: 1 decorados (0 de escena), 2 luces"
@@ -331,7 +329,7 @@
       "tipo": "Limpieza M5 0.69 (estatico); no GameMaker",
       "passed": 3,
       "pruebas": [
-        "8 salas secretas con muro, pista y contenido",
+        "6 salas secretas con muro, pista y contenido",
         "documentos de los secretos nuevos, con pista en otra nota",
         "contadores calculados y textos actualizados"
       ],
@@ -957,7 +955,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 11,
+      "passed": 12,
       "type": "GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker",
       "tests": [
         "Dentro del edificio: la grabacion suena en bucle por el emisor con el filtro paso bajo cerrado",
@@ -970,7 +968,8 @@
         "Al entrar en una sala: corte con fundido; en el umbral de la puerta se conserva la vista",
         "Sala pequena: camara centrada en ella; sala grande: sigue a Alan sin salirse",
         "La mascara tapa lo de fuera de la sala y nada en los pasillos",
-        "Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con la distancia"
+        "Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con la distancia",
+        "Piso 1: las luces con sensor se encienden al caminar cerca, no con sigilo, y se apagan solas"
       ]
     },
     "error": ""
@@ -1025,7 +1024,7 @@
     "ok": true,
     "result": {
       "tipo": "Runtime mapa v2 (M1) sobre GML real; primitivas simuladas; no runtime GameMaker",
-      "passed": 26,
+      "passed": 27,
       "tests": [
         "Datos: salas del mapa v2 y sala segura reconocidas",
         "Sala segura: tlc_seguro y guardado v4 con pointer_null en mochila y baul",
@@ -1043,11 +1042,12 @@
         "M2: P4 con sala segura propia; P3 sin sala segura (tramo de tension)",
         "0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el sotano (evacuacion, ascensores, escalera de servicio)",
         "M2: atajo A1 reciproco entre P3 y P5 (se abre desde P3)",
-        "M2: escaleras de servicio encadenadas P5 -> P4 (libre) -> P3 (tarjeta) -> P2 (fusible)",
+        "v1.1: escaleras de emergencia encadenadas Piso 3 -> Piso 2 (libre) -> Piso 1 (tarjeta) -> lobby (pase)",
         "M3: el monumento informa de los modulos que faltan y se activa con los tres",
-        "M3: P2 con sala segura S3; P1 sin sala segura; acceso al sotano solo con el monumento",
-        "M3: atajo A2 (escalera mecanica) se abre desde P1 y es reciproco",
-        "0.77: sin el vacio negro del atrio en P2-P4; P3 tiene un mirador de vidrio y P1 un vestibulo compacto con el monumento",
+        "v1.1: el Piso 1 usa la sala segura rm_p2_s3; el lobby sin sala segura; acceso al sotano solo con el monumento",
+        "v1.1: Piso 2 con la jaula de racks: malla alrededor y una reja que pide la energia del cuadro",
+        "v1.1: sin el atajo de la escalera mecanica al P2 antiguo (ya no se visita)",
+        "0.77: sin el vacio negro del atrio; el Piso 1 tiene luces con sensor y el lobby un vestibulo compacto con el monumento",
         "M4: sotano con garita S4 (guardar antes de Leo) y Leo valido en el guardado del sotano",
         "M4: el monumento abre el sotano y devuelve la energia al montacargas de P4; Leo y la plaza 17 en el parqueadero B",
         "0.62: en el escenario no hay nombres de sala; solo el simbolo de las puertas con llave",
@@ -1174,7 +1174,7 @@
     "ok": true,
     "result": {
       "type": "GML perception functions in JS simulation; not engine",
-      "passed": 18,
+      "passed": 19,
       "tests": [
         "Stable identities assign four variants and keep bosses normal",
         "Beam attracts blue enemy even facing away",
@@ -1193,7 +1193,8 @@
         "Enemy Step investigates heard origin without magically tracking player",
         "Enemy Step ignores noise originating inside refuge",
         "Hidden player cannot be hit by pending melee attack",
-        "Paused Step preserves attack timer"
+        "Paused Step preserves attack timer",
+        "Piso 1: bajo una luz de sensor encendida los infectados ven a Alan desde mas lejos"
       ]
     },
     "error": ""

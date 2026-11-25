@@ -18,6 +18,7 @@ def P(tx, ty):
 
 
 P2 = {
+    'retirado': True,   # v1.1: con la torre de 3 pisos ya no se llega aqui; se quitara al consolidar
     'room': 'rm_p2', 'parpadeo': ['210', 'GAL', '215'], 'w': 128, 'h': 58, 'piso': 'P2', 'nombre': 'P2 / I+D Y SERVICIO MEDICO',
     'tinte': (206, 232, 222),   # v1.1 (fase 4): paleta del piso: blanco clinico
     'oscuridad': 0.92, 'segura': False, 'padre': '',
@@ -62,10 +63,10 @@ P2 = {
     'puertas': [
         ('201', 11, 14, 'electronica', ''), ('202', 30, 14, 'normal', ''),
         ('204', 79, 14, 'normal', ''), ('205', 97, 14, 'llave', 'llave_numeral'), ('206', 117, 14, 'normal', ''),
-        ('203', 49, 19, 'electronica', 'tema_estructuras'), ('208', 72, 19, 'normal', ''), ('210', 98, 19, 'normal', ''),
+        ('203', 49, 19, 'electronica', ''), ('208', 72, 19, 'normal', ''), ('210', 98, 19, 'normal', ''),
         ('208', 80, 38, 'normal', ''), ('210', 100, 38, 'normal', ''), ('212', 115, 38, 'normal', ''),
         ('215', 14, 38, 'llave', 'llave_cuarentena'), ('216', 37, 38, 'normal', ''), ('217', 62, 38, 'normal', ''),
-        ('213', 79, 43, 'normal', ''), ('219', 116, 43, 'electronica', 'tema_sic'),
+        ('213', 79, 43, 'normal', ''), ('219', 116, 43, 'electronica', ''),
     ],
     'muros_secretos': [((76, 53, 3, 1), 'secreto_p2_rayos'), ((38, 3, 1, 9), 'secreto_p2_observacion')],
     'muebles': [
@@ -118,27 +119,19 @@ P2 = {
     ],
     'elementos': [
         # 0.64: profesores invitados a la jornada universidad-empresa (fragmentos de la clave).
-        ('prof_morozco', 'nota', *P(51, 26), 'Leer la nota del profesor Orozco'),
-        ('prof_duque', 'nota', 1768, 728, 'Leer la nota del profesor Duque'),
         ('p2_subir_p3', 'salida', 1544, 808, 'Subir a P3 por la escalera de servicio', '', 1, 'rm_p3', 1592, 760, ''),
         ('p2_bajar_p1', 'salida', 1640, 808, 'Bajar a P1 (control de pase)', '', 1, 'rm_p1', 1592, 856, 'pase_recepcion'),
-        ('p2_s3_entrada', 'salida', 1848, 280, 'Entrar al consultorio medico 211', '', 1, 'rm_p2_s3', 168, 136, ''),
-        ('p2_mecanica', 'salida', *P(37, 33), 'Escalera mecanica (bajar a P1)', '', 1, 'rm_p1', *P(53, 33), 'atajo_mecanica'),
         elemento_ascensor('p2'),
-        ('p2_modulo_logica', 'pickup', 136, 184, 'Recoger modulo de nucleo LOGICA', 'modulo_logica', 1),
         ('p2_llave_bloque_v2', 'pickup', *P(20, 11), 'Recoger llave { }', 'llave_bloque', 1),
         ('p2_nota', 'nota', *P(12, 6), 'Leer protocolo de cierre'),
         ('p2_usabilidad', 'nota', *P(30, 8), 'Leer el informe de la sesion'),
         ('secreto_p2_observacion', 'pared_secreta', *P(36, 7), 'Examinar el espejo', '', 1, '', 0, 0, 'leida_p2_usabilidad'),
         ('p2_observacion', 'nota', *P(44, 10), 'Revisar las grabaciones'),
-        ('diario_tecnico_3', 'nota', 1192, 456, 'Leer el diario del tecnico'),   # 0.83: diario de Tomas (3/4)
-        ('diario_tecnico_4', 'nota', 280, 776, 'Leer el diario manchado de sangre'),   # 0.83: diario de Tomas (4/4)
         ('p2_balas_mp5_obs', 'pickup', *P(46, 4), 'Recoger municion MP5 x24', 'balas_mp5', 24),
         ('p2_mp5', 'pickup', 1960, 888, 'Recoger MP5', 'mp5', 1),
         ('p2_balas_mp5', 'pickup', 1896, 888, 'Recoger municion MP5 x48', 'balas_mp5', 48),
         ('p2_llave_cuarentena', 'pickup', 1736, 360, 'Recoger llave de cuarentena', 'llave_cuarentena', 1),
         ('p2_botiquin', 'pickup', 1496, 584, 'Recoger botiquin', 'botiquin', 1),
-        ('p2_pase', 'pickup', 456, 872, 'Recoger pase de recepcion', 'pase_recepcion', 1),
         ('p2_magnum_ammo', 'pickup', 1480, 168, 'Recoger municion Magnum x6', 'balas_magnum', 6),
         ('p2_vendas_gym', 'pickup', 1048, 872, 'Recoger vendas x2', 'cura', 2),
         ('p2_cartuchos', 'pickup', 1416, 824, 'Recoger cartuchos x4', 'cartuchos', 4),
@@ -156,10 +149,6 @@ P2 = {
         ('p2_cuarentena', 'escondite', 392, 680, 'Ocultarse tras una camilla'),
         ('p2_gym', 'escondite', 1096, 648, 'Ocultarse tras las maquinas'),
         ('p2_radiologia', 'escondite', 1400, 744, 'Ocultarse en la cabina de rayos X'),
-        ('momo_07', 'pickup', 40, 200, 'Recoger figura Momo', 'momo', 1),
-        ('momo_17', 'pickup', 1736, 584, 'Recoger figura Momo', 'momo', 1),
-        ('momo_18', 'pickup', 40, 888, 'Recoger figura Momo', 'momo', 1),
-        ('momo_19', 'pickup', 1704, 200, 'Recoger figura Momo', 'momo', 1),
     ],
     'objetos': [
         ('obj_cajon_llave', 1708, 63, 'caja:balas_mp5:24'),  # 0.78: contenedor con botin (hackeo del banco)
@@ -176,21 +165,5 @@ P2 = {
     ],
 }
 
-S3 = {
-    'room': 'rm_p2_s3', 'w': 20, 'h': 11, 'piso': 'P2', 'nombre': 'SALA SEGURA / 211 CONSULTORIO MEDICO',
-    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p2', 'marca_padre': (1848, 280),
-    'inicio': (168, 136),
-    'zonas': [('211', 'Consultorio medico', (1, 1, 18, 9), 'seguridad', '')],
-    'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],
-    'muebles': [M(2, 2, 3, 4, 'camilla'), M(14, 2, 4, 2, 'mesa'), M(15, 7, 3, 1, 'archivo'), M(7, 1, 5, 1, 'estante')],
-    'elementos': [
-        ('p2s3_salida', 'salida', 168, 152, 'Salir al pasillo norte de P2', '', 1, 'rm_p2', 1848, 264, ''),
-        ('p2s3_guardar', 'guardar', 72, 120, 'Guardar partida (portatil)'),
-        ('p2s3_baul', 'baul', 200, 56, 'Abrir el baul de suministros'),
-        ('p2s3_vendas', 'pickup', 120, 136, 'Recoger vendas x2', 'cura', 2),
-        ('p2s3_sofa', 'sofa', 232, 120, 'Descansar / revisar objetivo'),
-    ],
-    'objetos': [], 'enemigos': [],
-}
-
-PISOS = [P2, S3]
+# v1.1: la sala segura rm_p2_s3 pasa al Piso 1 (tools/mapas/p3.py). Este piso ya no se visita.
+PISOS = [P2]
