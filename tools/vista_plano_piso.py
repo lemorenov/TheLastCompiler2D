@@ -22,7 +22,8 @@ PUERTA = {'normal': (196, 140, 80), 'electronica': (60, 220, 230), 'llave': (240
 COLOR_CLAVE = {'objeto': (255, 230, 90), 'prof': (150, 255, 160), 'secreto': (255, 90, 220), 'salida': (255, 255, 255),
                'ascensor': (255, 255, 140)}
 MUEBLE = {'servidor': (40, 52, 70), 'estante': (70, 50, 34), 'consola': (40, 60, 70), 'cajas': (110, 84, 56),
-          'taller': (80, 70, 60)}
+          'taller': (80, 70, 60), 'camilla': (200, 206, 210), 'capsula': (70, 120, 110), 'mesa': (150, 156, 160),
+          'archivo': (120, 130, 140), 'cabina': (90, 140, 170), 'banco': (90, 96, 110)}
 
 
 def fuente(n, negrita=False):
@@ -112,6 +113,14 @@ def dibujar(F, g):
                 d.rectangle((k * E, j * E, k * E + E - 1, j * E + E - 1), fill=c, outline=tuple(max(0, v - 14) for v in c))
     for (x, y, w, h) in getattr(F, 'VANOS', []):
         d.rectangle((x * E, y * E, (x + w) * E - 1, (y + h) * E - 1), fill=SUELO['madera'])
+    # Tejido R.P.D. (Piso 1): manchas verdes sobre el suelo, solo donde hay suelo.
+    for (x, y, w, h) in getattr(F, 'TEJIDO', []):
+        for k in range(x, x + w):
+            for j in range(y, y + h):
+                if g[j][k] in '.DV':
+                    d.rectangle((k * E, j * E, k * E + E - 1, j * E + E - 1), fill=(52, 92, 58))
+                    if (k * 7 + j * 3) % 4 == 0:
+                        d.ellipse((k * E + 3, j * E + 4, k * E + 11, j * E + 12), fill=(96, 150, 88))
     for y in range(F.H):
         for x in range(F.W):
             if g[y][x] == '#':
@@ -135,7 +144,8 @@ def dibujar(F, g):
     for zid, nombre, (x, y, w, h), _s, _sec in F.ZONAS:
         if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE'):
             continue
-        lineas = partir(d, nombre.split(' / ')[0], fb, w * E - 10)
+        celda = zid[0] == 'C' and zid[1:].isdigit()      # celdas de aislamiento: solo el número
+        lineas = [zid[1:]] if celda else partir(d, nombre.split(' / ')[0], fb, w * E - 10)
         alto = 16 * len(lineas)
         cx, cy = (x + w / 2) * E, (y + h / 2) * E - alto / 2
         for k, lin in enumerate(lineas):
@@ -166,17 +176,24 @@ def dibujar(F, g):
         d.text((px, yy), lin, fill=(255, 210, 120), font=f); yy += 14
     yy += 10
     d.text((px, yy), 'Leyenda', fill=(255, 255, 255), font=fg); yy += 22
-    for col, txt in [((196, 140, 80), 'puerta normal'), ((60, 220, 230), 'puerta de hackeo (tema)'),
-                     ((240, 200, 60), 'puerta con llave o sin energia'), ((255, 230, 90), 'objeto de la historia'),
-                     ((150, 255, 160), 'nota de profesor'), ((255, 90, 220), 'expediente secreto'),
-                     ((255, 60, 60), 'Z infectado'), ((90, 170, 255), 'LED de servidores (luz)'),
-                     ((230, 40, 30), 'piloto rojo de emergencia'), ((255, 255, 255), '> escaleras / salidas')]:
+    leyenda = [((196, 140, 80), 'puerta normal'), ((60, 220, 230), 'puerta de hackeo (tema)'),
+               ((240, 200, 60), 'puerta con llave o sin energia'), ((255, 230, 90), 'objeto de la historia'),
+               ((150, 255, 160), 'nota de profesor'), ((255, 90, 220), 'expediente secreto'),
+               ((255, 60, 60), 'Z infectado'), ((90, 170, 255), 'LED de servidores (luz)'),
+               ((230, 40, 30), 'piloto rojo de emergencia'), ((255, 255, 255), '> escaleras / salidas')]
+    if getattr(F, 'TEJIDO', None):
+        leyenda += [((96, 150, 88), 'tejido R.P.D. (cruje al pisarlo)'), ((255, 200, 120), 'aplique que parpadea')]
+    for col, txt in leyenda:
         d.rectangle((px, yy + 2, px + 10, yy + 12), fill=col); d.text((px + 16, yy), txt, fill=(220, 220, 220), font=f); yy += 16
     yy += 10
     d.text((px, yy), 'Salas', fill=(255, 255, 255), font=fg); yy += 22
     for zid, nombre, _r, _s, _sec in F.ZONAS:
         if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE'):
             continue
+        if zid[0] == 'C' and zid[1:].isdigit():
+            if zid != 'C1':
+                continue
+            nombre = 'Celdas de aislamiento 1-6'
         for k, lin in enumerate(partir(d, nombre, f, PANEL - 34)):
             d.text((px + (12 if k else 0), yy), lin, fill=(215, 215, 215), font=f); yy += 13
     yy += 8
