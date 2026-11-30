@@ -53,7 +53,7 @@ def rejilla(F):
     for _z, x, fila, _t, _l in F.PUERTAS:
         g[fila][x] = g[fila][x + 1] = 'D'
     for _z, x, y, _t, _l in F.PUERTAS_V:
-        g[y][x] = g[y + 1][x] = 'V'
+        g[y][x] = g[y + 1][x] = 'X' if _l == 'atrancada' else 'V'   # atrancada: no se abre
     for _b, _n, (x, y, w, h), _t in F.BLOQUES:
         for yy in range(y, y + h):
             for xx in range(x, x + w):
@@ -61,7 +61,7 @@ def rejilla(F):
                 g[yy][xx] = 'B'
     for y in range(F.H):
         for x in range(F.W):
-            if g[y][x] == ' ' and any(0 <= y + dy < F.H and 0 <= x + dx < F.W and g[y + dy][x + dx] in '.DVBS'
+            if g[y][x] == ' ' and any(0 <= y + dy < F.H and 0 <= x + dx < F.W and g[y + dy][x + dx] in '.DVBSX'
                                       for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
                 g[y][x] = '#'
     return g
@@ -78,7 +78,7 @@ def comprobar(F, g):
             if g[yy][x - 1] != '.' or g[yy][x + 1] != '.':
                 errores.append(f'puerta vertical de {z} en ({x},{y}) sin suelo a ambos lados')
     solido = {(xx, yy) for (x, y, w, h, _t, s) in F.MUEBLES if s for yy in range(y, y + h) for xx in range(x, x + w)}
-    ini = (3, 24)
+    ini = getattr(F, 'INICIO', (3, 24))
     vistos, cola = {ini}, deque([ini])
     while cola:
         x, y = cola.popleft()
@@ -87,6 +87,8 @@ def comprobar(F, g):
             if n not in vistos and n not in solido and g[n[1]][n[0]] in '.DVS':
                 vistos.add(n); cola.append(n)
     for zid, _n, (x, y, w, h), _s, _sec in F.ZONAS:
+        if zid in getattr(F, 'CERRADAS', []):
+            continue
         if not any((xx, yy) in vistos for yy in range(y, y + h) for xx in range(x, x + w)):
             errores.append(f'{zid} no se alcanza')
     for txt, x, y, _t in F.CLAVE:
@@ -151,7 +153,7 @@ def dibujar(F, g):
         col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170), 'relampago': (150, 170, 255)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
     for zid, nombre, (x, y, w, h), _s, _sec in F.ZONAS:
-        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE'):
+        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE', 'PKA2', 'PL1', 'PL2', 'PL3', 'PL4', 'PKC', 'PKW', 'PKE'):
             continue
         celda = zid[0] == 'C' and zid[1:].isdigit()      # celdas de aislamiento: solo el número
         lineas = [zid[1:]] if celda else partir(d, nombre.split(' / ')[0], fb, w * E - 10)
@@ -198,7 +200,7 @@ def dibujar(F, g):
     yy += 10
     d.text((px, yy), 'Salas', fill=(255, 255, 255), font=fg); yy += 22
     for zid, nombre, _r, _s, _sec in F.ZONAS:
-        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE'):
+        if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE', 'PKA2', 'PL1', 'PL2', 'PL3', 'PL4', 'PKC', 'PKW', 'PKE'):
             continue
         if zid[0] == 'C' and zid[1:].isdigit():
             if zid != 'C1':
