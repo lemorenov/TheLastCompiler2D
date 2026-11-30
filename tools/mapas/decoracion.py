@@ -105,14 +105,12 @@ ESCENAS = {
         ('sangre_charco', 84, 55, 0),
     ],
     'rm_p1': [
-        # Vestibulo: la barricada de la manana, ya rota; casquillos junto a recepcion; cristales de la fachada.
-        ('barricada', 30, 53, 0), ('barricada', 42, 53, 180), ('casquillos', 15, 47, 0), ('casquillos', 20, 49, 0),
-        ('cristales', 16, 55, 0), ('cristales', 50, 55, 0), ('cadaver_cubierto', 46, 50, 15), ('sangre_charco', 47, 51, 0),
-        ('maletin', 24, 42, 60), ('maletin', 52, 40, 200), ('folletos', 34, 44, 0),
-        # Comedor de la horda.
-        ('sangre_charco', 12, 6, 0), ('sangre_charco', 26, 11, 0), ('papeles_sangre', 20, 6, 0),
-        # Exposiciones y sucursal bancaria: vitrinas rotas y un atraco a medias.
-        ('cristales', 66, 30, 0), ('papeles', 70, 34, 0), ('papeles', 84, 30, 0), ('casquillos', 80, 28, 0),
+        # v1.1 (lobby): la barricada de la manana ante la fachada, ya rota; cristales y casquillos en el atrio.
+        ('barricada', 27, 45, 0), ('barricada', 37, 45, 180), ('cristales', 30, 46, 0), ('cristales', 35, 46, 0),
+        ('casquillos', 21, 33, 0), ('casquillos', 23, 35, 0), ('cadaver_cubierto', 40, 40, 15), ('sangre_charco', 41, 41, 0),
+        ('maletin', 25, 39, 60), ('folletos', 34, 30, 0),
+        # Comedor y pasillo central.
+        ('sangre_charco', 30, 12, 0), ('papeles_sangre', 27, 7, 0), ('sangre_arrastre', 12, 24, 0),
     ],
     'rm_sotano': [
         ('cono', 60, 17, 0), ('cono', 66, 17, 0), ('mancha_aceite', 30, 5, 0), ('marcas_neumatico', 80, 11, 0),

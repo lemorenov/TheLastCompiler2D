@@ -38,8 +38,8 @@ function tlc_ruta_objetivo(_destino) {
         case "rm_p2_s3":return "Las escaleras de emergencia del Piso 1 estan en el ala oeste: cruza la cafeteria y el pasillo central.";
         case "rm_p1":
             if(tlc_llave("monumento_activado"))return "El acceso de mantenimiento esta abierto en la base del monumento. Bajalo para llegar al sotano.";
-            if(tlc_monumento_faltan()!="")return "Faltan modulos: "+tlc_monumento_faltan()+". Vigilancia 109 los muestra.";
-            return "Examina El Primer Compilador, en el centro del vestibulo.";
+            if(tlc_monumento_faltan()!="")return "Faltan modulos: "+tlc_monumento_faltan()+". Las camaras de Vigilancia (este del atrio) los muestran.";
+            return "Examina El Primer Compilador, en el centro del atrio.";
         case "rm_sotano":
             if(tlc_leo_derrotado())return "Tu carro esta en la plaza 17, al este del parqueadero B.";
             return "Cruza el vestibulo de ascensores al parqueadero B. Garita S4 para guardar; Leo esta al oeste.";

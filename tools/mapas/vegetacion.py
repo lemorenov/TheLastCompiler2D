@@ -12,7 +12,7 @@ import random
 T = 16
 # v1.1: el tejido solo está donde la historia lo explica: P2 (donde nació) y un poco en P3, por los conductos.
 # En el resto de pisos no hay hiedra ni matas (sí grietas, humedad y hojas sueltas).
-CRECIMIENTO = {'P5': 0.0, 'P4': 0.0, 'P3': 0.3, 'P2': 0.9, 'P1': 0.0, 'S1': 0.0}
+CRECIMIENTO = {'P5': 0.0, 'P4': 0.0, 'P3': 0.0, 'P2': 0.9, 'P1': 0.0, 'S1': 0.0}   # v1.1: sin tejido verde en el Piso 1 (rm_p3), a peticion del usuario
 # Índices en generar_ambiente.CARAS
 LISAS, GRIETAS, HUMEDAD, HIEDRA, DESCONCHADA = [0, 1, 2], [3, 4], 5, [6, 7, 8], 9
 # Índices en generar_ambiente.VEG

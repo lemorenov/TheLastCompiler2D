@@ -102,7 +102,8 @@ test('0.81: muebles grandes rellenados con objetos adaptados (unidades), sin sal
   assert(ancho<=Math.floor(m[2]/16)*Math.floor(m[3]/16/bh),m[4]);
  }
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
- assert((new Set(datos.match(/"ref_[a-z0-9_]+"/g)||[])).size>=60,'el mapa usa al menos 60 objetos adaptados distintos');
+ // v1.1: los pisos nuevos van vacios a peticion del usuario (rehara la decoracion); quedan los del sotano y la direccion.
+ assert((new Set(datos.match(/"ref_[a-z0-9_]+"/g)||[])).size>=30,'el mapa usa objetos adaptados distintos');
  assert(!/"(silla_oficina|papelera|lampara_pie|sillon_club|nevera_mini|cafetera|impresora)"/.test(datos),'los objetos de la 0.79 se sustituyeron por los adaptados');
  const p5=fs.readFileSync('tools/mapas/p5.py','utf8');
  const caj=[...p5.matchAll(/\('obj_cajon_llave', (\d+), (\d+), '(linterna|cuchillo|llave_archivo)'\)/g)].map(m=>+m[1]).sort((a,b)=>a-b);

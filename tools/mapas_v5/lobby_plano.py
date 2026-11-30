@@ -10,6 +10,7 @@ pasillos de fachada en su sitio. La distribución es la de una planta baja:
 - Vigilancia (CCTV) ocupa el cuarto de seguridad: aquí no hay sala segura; se abre con la llave de vigilancia del
   Piso 3 y sus cámaras dicen qué módulos faltan.
 - Dos salas secretas: el cuarto del vigilante nocturno y la sala de profesores (el Compendio).
+- En el auditorio, la llave { } del despacho del director (Piso 3, opcional): obliga a volver arriba.
 Regla: los relámpagos entran por la fachada de vidrio e iluminan el atrio un instante: lo ves todo... y ellos a ti.
 Los infectados del lobby son lentos, pero muchos.
 Puzle: con los tres módulos (RED, DATOS, LÓGICA) se activa el monumento y se abre el acceso de mantenimiento de su base,
@@ -79,7 +80,8 @@ PUERTAS_V = [
 # Solo lo que define la planta. La decoración se hará aparte.
 MUEBLES = [
     # Atrio: el monumento y cuatro jardineras
-    M(30, 34, 5, 4, 'monumento'),
+    M(29, 33, 8, 5, 'monumento'),
+    M(20, 47, 25, 1, 'fachada'),   # la fachada de vidrio, por dentro: lluvia, relampagos y las puertas principales
     M(22, 29, 2, 2, 'jardinera'), M(41, 29, 2, 2, 'jardinera'), M(22, 44, 2, 2, 'jardinera'), M(41, 44, 2, 2, 'jardinera'),
     # Recepción: mostrador frente al atrio
     M(16, 28, 1, 6, 'mostrador'),
@@ -99,13 +101,13 @@ MUEBLES = [
 # Fachada de vidrio al sur del atrio (muro de la fila 48): por ahí entran la lluvia y los relámpagos.
 VENTANALES = [(20, 48, 25, 1)]
 LUCES = [(24, 45, 90, 'relampago'), (32, 45, 90, 'relampago'), (40, 45, 90, 'relampago'),
-         (7, 24, 80, 'piloto'), (50, 25, 70, 'piloto'), (50, 28, 60, 'pantalla'), (32, 36, 70, 'piloto')]
+         (7, 24, 80, 'piloto'), (50, 25, 70, 'piloto'), (50, 28, 60, 'led'), (32, 36, 70, 'piloto')]
 LEYENDA_EXTRA = [((150, 170, 255), 'relampago (fachada de vidrio)'), ((120, 200, 230), 'fachada de vidrio'),
                  ((200, 90, 220), 'muro secreto')]
 # Objetos de la historia (para el plano): (texto, x, y, tipo)
 CLAVE = [
-    ('monumento: 3 ranuras', 32, 39, 'objeto'), ('v parqueadero (monumento activo)', 32, 33, 'salida'),
-    ('puertas principales (cerradas)', 32, 47, 'objeto'), ('llave ;', 16, 43, 'objeto'),
+    ('monumento: 3 ranuras', 32, 38, 'objeto'), ('v parqueadero (monumento activo)', 32, 32, 'salida'),
+    ('puertas principales (cerradas)', 32, 46, 'objeto'), ('llave ;', 16, 43, 'objeto'), ('llave { } (direccion P3)', 50, 7, 'objeto'),
     ('mensaje de Sofia', 12, 33, 'objeto'), ('camaras: modulos', 51, 32, 'objeto'), ('Magnum', 13, 20, 'objeto'),
     ('ultimo mensaje de Leo', 57, 17, 'objeto'),
     ('prof.', 49, 12, 'prof'), ('prof.', 17, 15, 'prof'), ('prof.', 58, 12, 'prof'),

@@ -67,6 +67,7 @@ if(ruta_indice>=path_get_number(ruta)) {image_speed=0;exit;}
 var _tx=path_get_point_x(ruta,ruta_indice),_ty=path_get_point_y(ruta,ruta_indice);
 var _angle=point_direction(x,y,_tx,_ty);
 var _speed=tlc_enemy_velocidad(global.super.dificultad,estado);   // v1.1: persiguen casi tan rapido como Alan camina
+if(tlc_mapa_activo() && variable_struct_exists(global.mapa_actual,"lentos"))_speed*=global.mapa_actual.lentos;   // v1.1: el lobby, mas lentos
 _speed=min(_speed,point_distance(x,y,_tx,_ty));
 var _dx=lengthdir_x(_speed,_angle),_dy=lengthdir_y(_speed,_angle);
 var _oldx=x,_oldy=y;

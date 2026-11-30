@@ -18,10 +18,10 @@ test('Cada planta tiene caras de muro y vegetacion con fotogramas validos',()=>{
   assert(c.length>(r==='rm_direccion'?30:100),r+': caras');assert(v.length>0,r+': grietas u hojas en el suelo');
   assert(c.every(f=>f[2]>=0&&f[2]<10&&f[0]%16===0&&f[1]%16===0),r);assert(v.every(f=>f[2]>=0&&f[2]<16),r);}
 });
-test('v1.1: el tejido R.P.D. (matas) solo en P2, donde nacio, y algo en P3; nada en el resto ni en salas seguras',()=>{
+test('v1.1: el tejido R.P.D. (matas) solo en el P2 antiguo, donde nacio; nada en la torre nueva ni en salas seguras',()=>{
  const n=r=>lista(sala(r),'veg').filter(f=>f[2]<10).length;
- assert(n('rm_p2')>20,'P2 invadida');assert(n('rm_p3')>0 && n('rm_p3')<n('rm_p2'),'P3, poco');
- for(const r of ['rm_p5','rm_p4','rm_p1','rm_sotano','rm_direccion','rm_p5_s1','rm_p4_s2','rm_p2_s3','rm_sotano_s4'])assert.equal(n(r),0,r);
+ assert(n('rm_p2')>20,'P2 invadida');
+ for(const r of ['rm_p5','rm_p4','rm_p3','rm_p1','rm_sotano','rm_direccion','rm_p5_s1','rm_p4_s2','rm_p2_s3','rm_sotano_s4'])assert.equal(n(r),0,r);
 });
 test('Orden de dibujo: suelo, vegetacion, decoracion y muebles; muros, sus caras y despues la decoracion de pared',()=>{
  const m=leer('scr_tlc_mapa'),i=k=>{const p=m.indexOf(k);assert(p>=0,k);return p;};

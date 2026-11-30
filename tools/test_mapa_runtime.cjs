@@ -117,11 +117,10 @@ test('0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el s
  const pick=(r,id,col)=>{const z=(c.tlc_mapa_get(r)[col]).find(z=>z[4]===id);assert(z,r+' sin '+id);return JSON.stringify(z.slice(0,4));};
  for(const [id,col] of [['ASC','zonas'],['EVAC','bloques'],['ASCB','bloques']]) {
   // v1.1: el P5 ya sigue el plano del usuario (su nucleo se comprueba abajo); los demas, hasta convertirse, entre si.
-  const ref=pick('rm_p2',id,col);for(const r of ['rm_p1','rm_sotano'])assert.equal(pick(r,id,col),ref,r+' '+id);
+  const ref=pick('rm_p2',id,col);assert.equal(pick('rm_sotano',id,col),ref,'rm_sotano '+id);
  }
- const ref=pick('rm_p2','524','zonas');assert.equal(pick('rm_p1','524','zonas'),ref,'rm_p1 524');
- // v1.1: los pisos 3, 2 y 1 (rm_p5, rm_p4, rm_p3) comparten el nucleo de dos ascensores del plano del usuario.
- for(const r of ['rm_p4','rm_p3'])assert.equal(JSON.stringify(c.tlc_mapa_get(r).bloques.find(z=>z[4]==='ASCB')),JSON.stringify(c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB')),r+' ASCB');
+ // v1.1: los pisos 3, 2, 1 y el lobby (rm_p5, rm_p4, rm_p3, rm_p1) comparten el nucleo de dos ascensores del plano del usuario.
+ for(const r of ['rm_p4','rm_p3','rm_p1'])assert.equal(JSON.stringify(c.tlc_mapa_get(r).bloques.find(z=>z[4]==='ASCB')),JSON.stringify(c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB')),r+' ASCB');
  const asc=c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB'),w=c.tlc_mapa_get('rm_p5').w;assert.equal(asc[6],'nucleo_2asc');
  assert(asc[1]<24*16,'ascensores en la mitad superior');assert(Math.abs(asc[0]+asc[2]/2-w/2)<4*16,'ascensores centrados');
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano'])assert(c.tlc_mapa_get(r).elementos.some(e=>e[1]==='ascensor'),r+': boton de llamada');
@@ -165,7 +164,10 @@ test('0.77: sin el vacio negro del atrio; el Piso 1 tiene luces con sensor y el 
  for(const r of ['rm_p4','rm_p3','rm_p2','rm_p1'])assert(!c.tlc_mapa_get(r).muebles.some(m=>m[4]==='atrio'),r+': sin vacio del atrio');
  const sensores=c.tlc_mapa_get('rm_p3').luces.filter(l=>l[3]==='sensor'),mon=c.tlc_mapa_get('rm_p1').muebles.find(m=>m[4]==='monumento');
  assert(sensores.length>=6&&mon);
- const ves=c.tlc_mapa_get('rm_p1').zonas.find(z=>z[4]==='VES');assert(ves[2]*ves[3]<=44*37*256,'vestibulo compacto');
+ // v1.1: el lobby nuevo: atrio abierto (sin vista de sala) con el monumento dentro y la fachada al sur.
+ const atr=c.tlc_mapa_get('rm_p1').zonas.find(z=>z[4]==='ATR');assert(atr&&atr[2]*atr[3]<=44*37*256,'atrio compacto');
+ assert(c.tlc_mapa_get('rm_p1').abiertas.includes('ATR'));assert(mon[0]>=atr[0]&&mon[1]>=atr[1]&&mon[0]+mon[2]<=atr[0]+atr[2]&&mon[1]+mon[3]<=atr[1]+atr[3],'monumento en el atrio');
+ assert(c.tlc_mapa_get('rm_p1').lentos<1,'infectados lentos en el lobby');assert.equal(c.tlc_mapa_get('rm_p3').lentos,1);
 });
 test('M4: sotano con garita S4 (guardar antes de Leo) y Leo valido en el guardado del sotano',()=>{
  assert(c.tlc_mapa_es_nombre('rm_sotano'));assert(c.tlc_sala_guardado_valida('rm_sotano_s4'));assert(!c.tlc_sala_guardado_valida('rm_sotano'));

@@ -1,7 +1,7 @@
 // v1.1: las 21 rooms antiguas y sus enlaces (tlc_f2_rooms, tlc_f2_edges...) se quitaron. Queda lo que vive en el mapa v2:
 // la llave de vigilancia (P5) y los seis expedientes secretos.
 function tlc_f2_keys() {return [["rm_p5", "llave_vigilancia", 264, 520, "Llave de vigilancia"]];}   // v1.1 (fase 4): en el archivo 523, como dicen los planos
-function tlc_f2_secrets() {return [["rm_p5", 184, 184, "BATTLE CITY", "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."], ["rm_p4", 360, 760, "HELLO WORLD", "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."], ["rm_p3", 344, 200, "EL ULTIMO COMPILADOR", "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."], ["rm_p5", 280, 312, "LEO Y EL CAFE", "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."], ["rm_p3", 712, 648, "PROYECTO R.P.D.", "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."], ["rm_p1", 1672, 536, "SIETE MINUTOS", "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."]];}
+function tlc_f2_secrets() {return [["rm_p5", 184, 184, "BATTLE CITY", "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."], ["rm_p4", 360, 760, "HELLO WORLD", "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."], ["rm_p3", 344, 200, "EL ULTIMO COMPILADOR", "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."], ["rm_p5", 280, 312, "LEO Y EL CAFE", "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."], ["rm_p3", 712, 648, "PROYECTO R.P.D.", "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."], ["rm_p1", 760, 712, "SIETE MINUTOS", "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."]];}
 
 function tlc_f2_key_name(_key) {
  var _k=tlc_f2_keys();for(var _i=0;_i<array_length(_k);_i++)if(_k[_i][1]==_key)return _k[_i][4];
@@ -19,13 +19,13 @@ function tlc_f2_key_hint(_key) {
  case "llave_hemeroteca":return "Abre el archivo general del Piso 2, al norte. Alli esta el fusible.";
  case "llave_estudio":return "Abre la zona de estudio del Piso 1, al norte de los ascensores. En el cubiculo 5 esta el pase.";
  case "llave_cuarentena":return "Abre la unidad de cuarentena 215 de P2, bajo la galeria del atrio. Alli esta el pase.";
- case "llave_vigilancia":return "Abre vigilancia desde el ala este de recepcion, P1.";
+ case "llave_vigilancia":return "Abre Vigilancia, al este del atrio del lobby.";
  case "fusible_p2":return "Ponlo en el cuadro electrico del Piso 2 (ala oeste): da energia a la reja de la jaula de racks.";
  case "pase_recepcion":return "Permite bajar al lobby por las escaleras de emergencia del Piso 1.";
  case "modulo_red":case "modulo_datos":case "modulo_logica":return "Encaja en una de las tres ranuras del Primer Compilador, en el atrio de P1. Hacen falta los tres.";
  case "llave_numeral":return "Abre las puertas marcadas con #: el almacen del Piso 2.";
- case "llave_punto_coma":return "Abre las puertas marcadas con ;: reuniones Lovelace 511 de P5 y vestuarios 409 de P4.";
- case "llave_bloque":return "Abre las puertas marcadas con { }: direccion 521 de P5 y sala de juntas 312 de P3.";
+ case "llave_punto_coma":return "Abre las puertas marcadas con ;: el auditorio del lobby.";
+ case "llave_bloque":return "Abre las puertas marcadas con { }: la presidencia y el despacho del director, en el Piso 3.";
  case "linterna":return "F: encender o apagar. Apunta con el raton. La luz revela lo oculto... y algunos infectados la siguen.";
  case "cuchillo":return "Clic izquierdo: ataque cuerpo a cuerpo. Hace poco ruido; no sirve contra grupos.";
  case "linterna_plus":return "Linterna tactica: el haz llega mas lejos y revela mejor lo oculto.";

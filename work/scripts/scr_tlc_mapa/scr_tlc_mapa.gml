@@ -517,10 +517,15 @@ function tlc_mapa_mueble(_m) {
             for(var _i=0;_i<_w;_i+=16){tlc_visual_rect(_x+_i+2,_y,12,_h,120,124,126);tlc_visual_rect(_x+_i+4,_y+4,8,4,180,60,50);}
             return;
         case "fachada":
-            tlc_visual_rect(_x,_y,_w,_h,30,46,60);
-            draw_set_alpha(0.35);tlc_visual_rect(_x,_y,_w,_h,230,130,60);draw_set_alpha(1);
-            for(var _i=0;_i<_w;_i+=48)tlc_visual_rect(_x+_i,_y,3,_h,20,22,24);
-            tlc_visual_rect(_x+_w/2-40,_y,80,_h,60,40,30);return;
+            // v1.1: la fachada de vidrio del lobby, de noche y con tormenta: lluvia en el cristal, montantes y, en el
+            // centro, las puertas principales cerradas; con el relampago, el cristal se ilumina.
+            tlc_visual_rect(_x,_y,_w,_h,14,20,30);
+            draw_set_color(make_color_rgb(90,110,140));draw_set_alpha(0.55);
+            for(var _i=0;_i<_w;_i+=7){var _ry=(current_time div 25+_i*5) mod max(1,_h);draw_line(_x+_i,_y+_ry,_x+_i-1,_y+min(_h,_ry+4));}
+            draw_set_alpha(1);
+            if(variable_global_exists("lluvia")){draw_set_alpha(0.6*global.lluvia.flash);tlc_visual_rect(_x,_y,_w,_h,190,205,255);draw_set_alpha(1);}
+            for(var _i=0;_i<=_w;_i+=48)tlc_visual_rect(_x+_i,_y,3,_h,40,44,48);
+            tlc_visual_rect(_x+_w/2-40,_y,80,_h,34,30,28);tlc_visual_rect(_x+_w/2-1,_y,2,_h,90,80,60);return;
         case "escenario":
             tlc_visual_rect(_x,_y,_w,_h,92,62,40);tlc_visual_rect(_x,_y+_h-4,_w,4,50,30,20);
             draw_set_alpha(0.4);tlc_visual_rect(_x,_y,_w,6,120,20,30);draw_set_alpha(1);return;

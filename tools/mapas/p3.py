@@ -38,7 +38,7 @@ P3 = {
     'elementos': [
         ('p3_subir_p4', 'salida', *P(3, 18), 'Subir al Piso 2 por las escaleras de emergencia', '', 1, 'rm_p4', 56, 376, ''),
         ('p3_bajar_p1', 'salida', *P(3, 26), 'Bajar al lobby por las escaleras de emergencia (control de pase)', '', 1,
-         'rm_p1', 1592, 856, 'pase_recepcion'),
+         'rm_p1', 56, 328, 'pase_recepcion'),
         ('p3_s3_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_p2_s3', 168, 136, ''),
         ('p3_ascensor', 'ascensor', *P(31, 24), 'Llamar al ascensor'),
         # La cadena del piso

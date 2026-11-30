@@ -138,7 +138,8 @@ def validar(piso):
     contenidos = [o[3] for o in cajones if len(o) > 3]
     check(len(contenidos) == len(set(contenidos)), f'{room}: contenido de cajón repetido')
     total = bfs(piso, sol, (ix, iy), llaves, secretos)
-    LLAVES_GLOBALES.update(llaves)
+    if not piso.get('retirado'):   # v1.1: las llaves de un piso que ya no se visita no cuentan
+        LLAVES_GLOBALES.update(llaves)
 
     # Cada zona no secreta se alcanza, salvo las que dependen de llaves de pisos futuros.
     # v1.1 (fase 4): las salas atrancadas ('atrancada') no se abren nunca: como las de llaves futuras.
@@ -238,6 +239,18 @@ for piso in gen.PISOS:
 for _room, _clave, _req in REQUISITOS:
     check(_req in LLAVES_GLOBALES, f'{_room}: la salida {_clave} exige {_req}, que no se consigue en ningún piso')
 pruebas.append(f'{len(REQUISITOS)} salidas con requisito, todos obtenibles en la campaña')
+# v1.1: toda puerta con llave de un piso en uso se abre con algo que se consigue en un piso en uso.
+_activos = [p for p in gen.PISOS if not p.get('retirado')]
+_conseguibles = {e[5] for p in _activos for e in p['elementos'] if e[1] == 'pickup' and len(e) > 5}
+_conseguibles |= {k for r, ks in F2_LLAVES.items() for k, _x, _y in ks} | {'energia_servidores', 'atrancada'}
+for _p in _activos:   # cajones y cajas: sin contenido dan la llave del archivo; si no, 'tipo:objeto:cantidad'
+    for _o in _p.get('objetos', []):
+        if _o[0] == 'obj_cajon_llave':
+            _conseguibles.add(_o[3].split(':')[1] if len(_o) > 3 and ':' in _o[3] else (_o[3] if len(_o) > 3 else 'llave_archivo'))
+_pedidas = {(p['room'], d[4]) for p in _activos for d in list(p['puertas']) + list(p.get('puertas_v', [])) if d[3] == 'llave'}
+for _r, _k in sorted(_pedidas):
+    check(_k in _conseguibles, f'{_r}: una puerta pide {_k}, que no se consigue en ningun piso en uso')
+pruebas.append(f'{len(_pedidas)} puertas con llave en pisos en uso, todas con su llave conseguible')
 # Las salidas de ida y vuelta entre rooms nuevas coinciden.
 salas = {p['room']: p for p in gen.PISOS}
 for p in gen.PISOS:
