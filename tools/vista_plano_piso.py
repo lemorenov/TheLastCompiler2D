@@ -24,7 +24,8 @@ COLOR_CLAVE = {'objeto': (255, 230, 90), 'prof': (150, 255, 160), 'secreto': (25
 MUEBLE = {'servidor': (40, 52, 70), 'estante': (70, 50, 34), 'consola': (40, 60, 70), 'cajas': (110, 84, 56),
           'taller': (80, 70, 60), 'camilla': (200, 206, 210), 'capsula': (70, 120, 110), 'mesa': (150, 156, 160),
           'archivo': (120, 130, 140), 'cabina': (90, 140, 170), 'banco': (90, 96, 110),
-          'escritorio': (132, 104, 78), 'mostrador': (150, 120, 92), 'sofa': (120, 60, 64), 'pantalla': (40, 70, 110)}
+          'escritorio': (132, 104, 78), 'mostrador': (150, 120, 92), 'sofa': (120, 60, 64), 'pantalla': (40, 70, 110),
+          'monumento': (60, 62, 60), 'jardinera': (60, 110, 60)}
 
 
 def fuente(n, negrita=False):
@@ -45,6 +46,10 @@ def rejilla(F):
         for yy in range(y, y + h):
             for xx in range(x, x + w):
                 g[yy][xx] = '.'
+    for (x, y, w, h), _clave in getattr(F, 'MUROS_SECRETOS', []):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                g[yy][xx] = 'S'
     for _z, x, fila, _t, _l in F.PUERTAS:
         g[fila][x] = g[fila][x + 1] = 'D'
     for _z, x, y, _t, _l in F.PUERTAS_V:
@@ -56,7 +61,7 @@ def rejilla(F):
                 g[yy][xx] = 'B'
     for y in range(F.H):
         for x in range(F.W):
-            if g[y][x] == ' ' and any(0 <= y + dy < F.H and 0 <= x + dx < F.W and g[y + dy][x + dx] in '.DVB'
+            if g[y][x] == ' ' and any(0 <= y + dy < F.H and 0 <= x + dx < F.W and g[y + dy][x + dx] in '.DVBS'
                                       for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
                 g[y][x] = '#'
     return g
@@ -79,7 +84,7 @@ def comprobar(F, g):
         x, y = cola.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (x + dx, y + dy)
-            if n not in vistos and n not in solido and g[n[1]][n[0]] in '.DV':
+            if n not in vistos and n not in solido and g[n[1]][n[0]] in '.DVS':
                 vistos.add(n); cola.append(n)
     for zid, _n, (x, y, w, h), _s, _sec in F.ZONAS:
         if not any((xx, yy) in vistos for yy in range(y, y + h) for xx in range(x, x + w)):
@@ -113,15 +118,19 @@ def dibujar(F, g):
             for j in range(y, y + h):
                 d.rectangle((k * E, j * E, k * E + E - 1, j * E + E - 1), fill=c, outline=tuple(max(0, v - 14) for v in c))
     for (x, y, w, h) in getattr(F, 'VANOS', []):
-        d.rectangle((x * E, y * E, (x + w) * E - 1, (y + h) * E - 1), fill=SUELO['madera'])
+        d.rectangle((x * E, y * E, (x + w) * E - 1, (y + h) * E - 1), fill=SUELO['pasillo'])
     for y in range(F.H):
         for x in range(F.W):
             if g[y][x] == '#':
                 d.rectangle((x * E, y * E, x * E + E - 1, y * E + E - 1), fill=(214, 206, 196), outline=(60, 56, 54))
+            elif g[y][x] == 'S':   # muro secreto: parece muro, con una marca
+                d.rectangle((x * E, y * E, x * E + E - 1, y * E + E - 1), fill=(214, 206, 196), outline=(200, 90, 220), width=2)
             elif g[y][x] == 'B':
                 d.rectangle((x * E, y * E, x * E + E - 1, y * E + E - 1), fill=(46, 48, 56))
     for ex in (29, 33):
         d.rectangle((ex * E, 19 * E, (ex + 3) * E - 4, 23 * E - 2), fill=(120, 124, 132), outline=(200, 205, 215))
+    for (x, y, w, h) in getattr(F, 'VENTANALES', []):   # fachada de vidrio
+        d.rectangle((x * E, y * E + 3, (x + w) * E - 1, y * E + E - 4), fill=(120, 200, 230))
     for z, x, fila, t, l in F.PUERTAS:
         d.rectangle((x * E, fila * E + 3, (x + 2) * E - 1, fila * E + E - 4), fill=PUERTA[t])
     for z, x, y, t, l in F.PUERTAS_V:
@@ -139,7 +148,7 @@ def dibujar(F, g):
     for (x, y, w, h, _l) in getattr(F, 'REJAS', []):
         d.rectangle((x * E, y * E + 5, (x + w) * E - 1, y * E + E - 6), fill=PUERTA['llave'])
     for (x, y, r, tipo) in F.LUCES:
-        col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170)}.get(tipo, (255, 200, 120))
+        col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170), 'relampago': (150, 170, 255)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
     for zid, nombre, (x, y, w, h), _s, _sec in F.ZONAS:
         if zid in ('TO_N', 'TO_M', 'TO_S', 'PNB', 'PCL', 'PCR', 'BAN', 'TE', 'PS', 'ARE', 'ENT', 'PW', 'PSW', 'PSE'):
