@@ -62,7 +62,12 @@ function tlc_lluvia_step() {
     else if(_juego) {
         _l.al_aire=tlc_lluvia_al_aire(_a);
         if(_l.al_aire)_nv=0.85;
-        else {_nv=0.75*_filtro;_corte=_filtro>0.5?(_filtro<1?420:650):300;}   // tras los cristales; menos sin ventanas
+        else {
+            _nv=0.75*_filtro;_corte=_filtro>0.5?(_filtro<1?420:650):300;   // tras los cristales; menos sin ventanas
+            // v1.1 (lobby): junto a la fachada de vidrio la lluvia se oye mas fuerte y menos apagada.
+            var _f=tlc_lluvia_fachada(_a);
+            if(_f>0){_nv+=0.2*_f;_corte=lerp(_corte,3200,_f);}
+        }
     }
     // Cambio gradual al cruzar la puerta de la terraza: volumen y corte del filtro se deslizan.
     _l.nivel=lerp(_l.nivel,_nv*_g,0.04);
@@ -142,7 +147,10 @@ function tlc_sensor_step() {
     for(var _i=0;_i<_n;_i++) {
         var _l=_d.luces[_i];
         if(_l[3]!="sensor")continue;
-        if(instance_exists(_a) && _v>1.2 && !global.pausa && point_distance(_a.x,_a.y,_l[0],_l[1])<_l[2]*1.3)_s.t[_i]=150;
+        if(instance_exists(_a) && _v>1.2 && !global.pausa && point_distance(_a.x,_a.y,_l[0],_l[1])<_l[2]*1.3) {
+            if(_s.t[_i]<=0 && _s.n[_i]<0.05)tlc_sonido_vol("sensor_clic",0.45);   // v1.1: el rele y el fluorescente al encenderse
+            _s.t[_i]=150;
+        }
         if(_s.t[_i]>0){_s.t[_i]--;_s.n[_i]=min(1,_s.n[_i]+0.15);}
         else _s.n[_i]=max(0,_s.n[_i]-0.02);
     }
@@ -161,4 +169,24 @@ function tlc_sensor_factor(_x,_y) {
         if(_l[3]=="sensor" && point_distance(_x,_y,_l[0],_l[1])<_l[2])_f=max(_f,global.sensores.n[_i]);
     }
     return _f;
+}
+/// v1.1 (lobby): cercania (0-1) de Alan a una fachada de vidrio (mueble "fachada"): 1 pegado al cristal, 0 a 12 baldosas.
+function tlc_lluvia_fachada(_a) {
+    if(!tlc_mapa_activo() || !instance_exists(_a) || !variable_struct_exists(global.mapa_actual,"muebles"))return 0;
+    var _ms=global.mapa_actual.muebles,_f=0;
+    for(var _i=0;_i<array_length(_ms);_i++) {
+        var _m=_ms[_i];if(_m[4]!="fachada")continue;
+        var _dx=max(_m[0]-_a.x,0,_a.x-(_m[0]+_m[2])),_dy=max(_m[1]-_a.y,0,_a.y-(_m[1]+_m[3]));
+        _f=max(_f,clamp(1-(sqrt(_dx*_dx+_dy*_dy)-16)/176,0,1));
+    }
+    return _f;
+}
+/// v1.1 (parqueadero): goteo. Cada pocos segundos cae una gota en algun charco, a un volumen distinto.
+function tlc_goteo_step() {
+    if(!variable_global_exists("goteo"))global.goteo={espera:120};
+    if(room!=rm_sotano || global.menu!="juego" || global.pausa || global.muerto)return;
+    global.goteo.espera--;
+    if(global.goteo.espera>0)return;
+    global.goteo.espera=irandom_range(90,360);
+    tlc_sonido_vol("gota",0.12+random(0.25));
 }

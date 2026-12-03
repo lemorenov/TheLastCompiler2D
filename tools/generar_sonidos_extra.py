@@ -257,6 +257,58 @@ def zumbido_servidores():
     return _bucle(hum * .7 + aire * .5 + pitido, xf)
 
 
+
+@sonido
+def sensor_clic():
+    """v1.1 (Piso 1): luz con sensor de presencia. El rele hace clic, el fluorescente parpadea con un tic-tic y arranca con
+    un zumbido corto."""
+    g = np.random.default_rng(1401); x = t(0.46)
+    s = np.zeros(len(x))
+    for ini, a in ((0.0, 1.0), (0.09, .45), (0.15, .35)):   # clic del rele y dos tics del cebador
+        i = int(ini * RATE); k = np.arange(min(300, len(x) - i))
+        s[i:i + len(k)] += g.normal(0, 1, len(k)) * np.exp(-k / 40) * a
+    zumb = (np.sin(2 * np.pi * 100 * x) * .5 + np.sin(2 * np.pi * 200 * x) * .25) * np.clip((x - .15) / .05, 0, 1) * np.exp(-np.clip(x - .2, 0, None) / .12)
+    return s * .9 + zumb * .4
+
+
+@sonido
+def reja_abre():
+    """v1.1 (Piso 2): la reja de la jaula de racks. Golpe seco de la cerradura electrica, chirrido metalico de la reja
+    al correrse y el traqueteo de la malla."""
+    g = np.random.default_rng(1402); x = t(1.8)
+    golpe = g.normal(0, 1, len(x)) * np.exp(-x / .03) + np.sin(2 * np.pi * 90 * x) * np.exp(-x / .08) * .8
+    f = 700 + 500 * np.sin(2 * np.pi * .9 * x) + 120 * np.sin(2 * np.pi * 13 * x)      # chirrido que sube y baja
+    fase = 2 * np.pi * np.cumsum(f) / RATE
+    env = np.clip((x - .25) / .1, 0, 1) * np.exp(-np.clip(x - .35, 0, None) / .6)
+    chirrido = (np.sin(fase) + .4 * np.sin(2.01 * fase)) * env * .35
+    traqueteo = _gotas(g, len(x), 14, 220, .6) * np.clip((x - .3) / .2, 0, 1) * np.exp(-np.clip(x - .4, 0, None) / .7)
+    return golpe * .9 + chirrido + traqueteo
+
+
+@sonido
+def paso_eco():
+    """v1.1 (parqueadero): el eco de un paso en el hormigon. Empieza tras un silencio corto y repite el golpe tres
+    veces, cada vez mas lejos y mas apagado (se suma al paso normal)."""
+    g = np.random.default_rng(1403); x = t(0.9)
+    golpe = _paso_bajo(g.normal(0, 1, 900) * np.exp(-np.arange(900) / 120), .6)
+    s = np.zeros(len(x))
+    for ini, a, filtro in ((0.11, .55, .75), (0.27, .32, .85), (0.46, .18, .92)):
+        i = int(ini * RATE); s[i:i + len(golpe)] += _paso_bajo(golpe, filtro) * a
+    return s
+
+
+@sonido
+def gota():
+    """v1.1 (parqueadero): una gota que cae en un charco, con su pequeno eco."""
+    g = np.random.default_rng(1404); x = t(0.7)
+    f = 1100 + 1500 * np.clip(x / .04, 0, 1)                   # el «plic» sube de tono
+    plic = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-x / .025)
+    s = plic.copy()
+    for ret, a in ((.12, .35), (.25, .15)):
+        i = int(ret * RATE); s[i:] += plic[:len(x) - i] * a
+    return s + g.normal(0, 1, len(x)) * np.exp(-x / .01) * .1
+
+
 if __name__ == '__main__':
     for clave, f in SONIDOS.items():
         guardar(clave, f())

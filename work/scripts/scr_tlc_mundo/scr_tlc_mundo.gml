@@ -174,6 +174,7 @@ function tlc_pasos(_a,_moving,_sigilo,_correr=false) {
     _a.paso_reloj--;
     if(_a.paso_reloj>0)return;
     _a.paso_reloj=_correr?12:18;tlc_sonido("paso");
+    if(room==rm_sotano)tlc_sonido_vol("paso_eco",_correr?0.4:0.25);   // v1.1: el hormigon del parqueadero devuelve el eco
     // Un paso no sustituye un disparo o una alarma todavia activos. Corriendo, el radio casi se dobla.
     var _radio=_correr?176:96;
     _radio*=1-0.65*tlc_zumbido_factor(_a.x,_a.y,64);   // v1.1 (Piso 2): el zumbido de los servidores tapa tus pasos

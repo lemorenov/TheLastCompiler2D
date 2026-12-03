@@ -30,5 +30,5 @@ for p in sorted(Path('work/sounds').glob('snd_tlc_*/*.yy')):
         assert abs(s[0])<.001 and abs(s[-1])<.001
     assert abs(np.mean(s))<.01
     report.append({'asset':d['name'],'seconds':d['duration'],'peak':round(float(np.max(np.abs(s))),4),'rms':round(float(np.sqrt(np.mean(s*s))),4)})
-assert len(report)==33   # zumbido de los servidores; v1.1: tres truenos y la lluvia grabada; 0.83: papel, pagina, pitido; 0.84: 9 sonidos del miedo (generar_sonidos_extra.py)
-print(json.dumps({'type':'33 sound resources, format/duration/headroom/fades/references; not listening or engine', 'passed':33,'assets':report},indent=2))
+assert len(report)==37   # v1.1: sensores, reja, eco y goteo; zumbido de los servidores; v1.1: tres truenos y la lluvia grabada; 0.83: papel, pagina, pitido; 0.84: 9 sonidos del miedo (generar_sonidos_extra.py)
+print(json.dumps({'type':'37 sound resources, format/duration/headroom/fades/references; not listening or engine', 'passed':37,'assets':report},indent=2))

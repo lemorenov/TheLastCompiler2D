@@ -135,4 +135,22 @@ test('Piso 1: las luces con sensor se encienden al caminar cerca, no con sigilo,
   for (let i = 0; i < 80; i++) c.tlc_sensor_step(); assert.equal(c.tlc_sensor_nivel(0), 0, 'y se apaga sola');
   c.global.mapa_actual = antes;
 });
+test('Ambiente: lluvia mas fuerte junto a la fachada del lobby, goteo en el parqueadero y clic de los sensores', () => {
+  const antes = c.global.mapa_actual, sq = c.sqrt; c.sqrt = Math.sqrt;
+  c.global.mapa_actual = { zonas: [], segura: false, piso: 'PB', muebles: [[320, 752, 400, 16, 'fachada', true]] };
+  alan.x = 500; alan.y = 740; assert.equal(c.tlc_lluvia_fachada(alan), 1, 'pegado al cristal');
+  alan.y = 740 - 100; const medio = c.tlc_lluvia_fachada(alan); assert(medio > 0 && medio < 1, 'a 6 baldosas, a medias');
+  alan.y = 300; assert.equal(c.tlc_lluvia_fachada(alan), 0, 'lejos, como en cualquier sala');
+  // Goteo: solo en el parqueadero, cada 1,5 a 6 s.
+  sonados = []; c.rm_sotano = 77; c.room = 77; c.global.menu = 'juego'; c.global.pausa = false; delete c.global.goteo;
+  for (let i = 0; i < 60 * 20; i++) c.tlc_goteo_step();
+  const gotas = sonados.filter(s => s.s === 'gota').length; assert(gotas >= 3 && gotas <= 14, 'gotas: ' + gotas);
+  c.room = 5; sonados = []; for (let i = 0; i < 60 * 20; i++) c.tlc_goteo_step(); assert.equal(sonados.length, 0, 'fuera del sotano, nada');
+  // Sensor: el clic suena al encenderse, no mientras sigue encendida.
+  c.global.mapa_actual = { zonas: [], segura: false, piso: 'P1', luces: [[100, 100, 80, 'sensor']] };
+  delete c.global.sensores; alan.x = 100; alan.y = 100; c.tlc_sensor_step(); sonados = [];
+  for (let i = 0; i < 30; i++) { alan.x += 1.7; c.tlc_sensor_step(); }
+  assert.equal(sonados.filter(s => s.s === 'sensor_clic').length, 1, 'un solo clic al encenderse');
+  c.global.mapa_actual = antes; c.sqrt = sq;
+});
 console.log(JSON.stringify({ passed: tests.length, type: 'GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker', tests }, null, 1));

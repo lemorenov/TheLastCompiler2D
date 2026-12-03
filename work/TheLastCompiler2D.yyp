@@ -1885,6 +1885,30 @@
         "name": "tls_suelo",
         "path": "tilesets/tls_suelo/tls_suelo.yy"
       }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_sensor_clic",
+        "path": "sounds/snd_tlc_sensor_clic/snd_tlc_sensor_clic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_reja_abre",
+        "path": "sounds/snd_tlc_reja_abre/snd_tlc_reja_abre.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_paso_eco",
+        "path": "sounds/snd_tlc_paso_eco/snd_tlc_paso_eco.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_gota",
+        "path": "sounds/snd_tlc_gota/snd_tlc_gota.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

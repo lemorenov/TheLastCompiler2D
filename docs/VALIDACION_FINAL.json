@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10840,
+      "comprobaciones": 10863,
       "errores": [],
-      "recursos": 299
+      "recursos": 303
     },
     "error": ""
   },
@@ -36,7 +36,7 @@
       "passed": 3,
       "type": "Metadata regression, not GameMaker import",
       "tests": [
-        "Missing tags rejected in all 33 sounds",
+        "Missing tags rejected in all 37 sounds",
         "Generator produces valid type-first resources",
         "WAV data unchanged by regeneration"
       ]
@@ -50,8 +50,8 @@
     ],
     "ok": true,
     "result": {
-      "type": "33 sound resources, format/duration/headroom/fades/references; not listening or engine",
-      "passed": 33,
+      "type": "37 sound resources, format/duration/headroom/fades/references; not listening or engine",
+      "passed": 37,
       "assets": [
         {
           "asset": "snd_tlc_alarma",
@@ -114,6 +114,12 @@
           "rms": 0.0842
         },
         {
+          "asset": "snd_tlc_gota",
+          "seconds": 0.7,
+          "peak": 0.65,
+          "rms": 0.0779
+        },
+        {
           "asset": "snd_tlc_guardado",
           "seconds": 0.46503401360544216,
           "peak": 0.26,
@@ -173,6 +179,12 @@
           "rms": 0.0905
         },
         {
+          "asset": "snd_tlc_paso_eco",
+          "seconds": 0.9,
+          "peak": 0.2584,
+          "rms": 0.0072
+        },
+        {
           "asset": "snd_tlc_pistola",
           "seconds": 0.28,
           "peak": 0.65,
@@ -203,6 +215,12 @@
           "rms": 0.099
         },
         {
+          "asset": "snd_tlc_reja_abre",
+          "seconds": 1.8,
+          "peak": 0.65,
+          "rms": 0.0531
+        },
+        {
           "asset": "snd_tlc_respiracion",
           "seconds": 1.5,
           "peak": 0.65,
@@ -213,6 +231,12 @@
           "seconds": 2.2,
           "peak": 0.4968,
           "rms": 0.1589
+        },
+        {
+          "asset": "snd_tlc_sensor_clic",
+          "seconds": 0.46,
+          "peak": 0.65,
+          "rms": 0.0511
         },
         {
           "asset": "snd_tlc_susurro",
@@ -955,7 +979,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 12,
+      "passed": 13,
       "type": "GML real de la tormenta y la vista de habitacion con simulaciones; no GameMaker",
       "tests": [
         "Dentro del edificio: la grabacion suena en bucle por el emisor con el filtro paso bajo cerrado",
@@ -969,7 +993,8 @@
         "Sala pequena: camara centrada en ella; sala grande: sigue a Alan sin salirse",
         "La mascara tapa lo de fuera de la sala y nada en los pasillos",
         "Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con la distancia",
-        "Piso 1: las luces con sensor se encienden al caminar cerca, no con sigilo, y se apagan solas"
+        "Piso 1: las luces con sensor se encienden al caminar cerca, no con sigilo, y se apagan solas",
+        "Ambiente: lluvia mas fuerte junto a la fachada del lobby, goteo en el parqueadero y clic de los sensores"
       ]
     },
     "error": ""
@@ -1024,7 +1049,7 @@
     "ok": true,
     "result": {
       "tipo": "Runtime mapa v2 (M1) sobre GML real; primitivas simuladas; no runtime GameMaker",
-      "passed": 28,
+      "passed": 29,
       "tests": [
         "Datos: salas del mapa v2 y sala segura reconocidas",
         "Sala segura: tlc_seguro y guardado v4 con pointer_null en mochila y baul",
@@ -1051,6 +1076,7 @@
         "M4: sotano con garita S4 (guardar antes de Leo) y Leo valido en el guardado del sotano",
         "M4: el monumento abre el sotano y devuelve la energia al montacargas de P4; Leo y la plaza 17 en el parqueadero B",
         "v1.1 (consolidacion): las partidas con nombres de room de la torre antigua se migran al cargar",
+        "v1.1: barricadas solidas en los cinco niveles (madera en los pisos; hormigon en el parqueadero) y su dibujo",
         "0.62: en el escenario no hay nombres de sala; solo el simbolo de las puertas con llave",
         "0.62: fluorescentes danados por zona (encendido casi siempre, rafagas y tramos apagados)",
         "0.62: extras ocultos: se cuentan solo los desbloqueados"
