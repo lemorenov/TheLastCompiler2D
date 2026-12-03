@@ -35,8 +35,8 @@ const MALLA={1:['fundamentos'],2:['poo','tao','economia'],3:['estructuras','arqc
 test('23 materias de la malla, 4 niveles de 5 retos (460)',()=>{
  assert.equal(temas.length,23);assert.equal(todas.length,460);
  for(const t of temas){const b=c.tlc_banco_tema(t);assert.equal(b.niveles.length,4);b.niveles.forEach(n=>assert.equal(n.length,5));assert.equal(typeof b.profesor,'string');}
- for(const [sala,n] of [['rm_p5',6],['rm_p4',5],['rm_p3',6],['rm_p2',3]])assert.equal(c.tlc_banco_temas_sala(sala).length,n);
- assert.equal(c.tlc_banco_temas_sala('rm_p1').length,23,'sin lista propia: cualquier materia');
+ for(const [sala,n] of [['rm_piso3',6],['rm_piso2',5],['rm_piso1',6]])assert.equal(c.tlc_banco_temas_sala(sala).length,n);
+ assert.equal(c.tlc_banco_temas_sala('rm_lobby').length,23,'sin lista propia: cualquier materia');
  for(const t of ['videojuegos','mineria','nube'])assert(!temas.includes(t),t+' no esta en la malla');
 });
 test('Cada materia esta en su semestre de la malla',()=>{
@@ -48,13 +48,13 @@ test('Semestre N: solo salen materias de los semestres 1 a N',()=>{
  for(let s=1;s<=9;s++){
   c.global.super.semestre=s;c.global.hack_bolsa={};
   for(let i=0;i<60;i++){const r=c.scr_generar_hackeo('');assert(c.tlc_banco_semestre(r.materia)<=s,'semestre '+s+': '+r.materia);}
-  for(const sala of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1'])for(let i=0;i<20;i++){const t=c.tlc_hack_elegir_tema('',sala);assert(c.tlc_banco_semestre(t)<=s,sala+' '+t);}
+  for(const sala of ['rm_piso3','rm_piso2','rm_piso1','rm_lobby'])for(let i=0;i<20;i++){const t=c.tlc_hack_elegir_tema('',sala);assert(c.tlc_banco_semestre(t)<=s,sala+' '+t);}
  }
  c.global.super.semestre=1;
- assert.equal(c.tlc_hack_elegir_tema('bd','rm_p3'),'fundamentos','profesor de 4.o semestre con semestre 1: otra materia');
+ assert.equal(c.tlc_hack_elegir_tema('bd','rm_piso1'),'fundamentos','profesor de 4.o semestre con semestre 1: otra materia');
  assert.equal(c.scr_generar_hackeo('redes').materia,'fundamentos');
- c.global.super.semestre=4;assert.equal(c.tlc_hack_elegir_tema('bd','rm_p3'),'bd');
- const p2=new Set();for(let i=0;i<40;i++)p2.add(c.tlc_hack_elegir_tema('','rm_p2'));assert.deepEqual([...p2].sort(),['algoritmos','estructuras']);
+ c.global.super.semestre=4;assert.equal(c.tlc_hack_elegir_tema('bd','rm_piso1'),'bd');
+ const p1=new Set();for(let i=0;i<60;i++)p1.add(c.tlc_hack_elegir_tema('','rm_piso1'));assert(p1.size>=2&&[...p1].every(t=>c.tlc_banco_temas_sala('rm_piso1').includes(t)),'el Piso 1 pide sus materias');
  delete c.global.super.semestre;assert.equal(c.tlc_hack_semestre(),9,'partida sin semestre: todas');
  c.global.super.semestre=9;
 });

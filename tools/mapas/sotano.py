@@ -1,4 +1,4 @@
-"""Sótano — Parqueadero (v1.1). Va en la room rm_sotano; su sala segura es rm_sotano_s4 (la garita).
+"""Sótano — Parqueadero (v1.1). Va en la room rm_sotano; su sala segura es rm_sotano_segura (la garita).
 
 Plano aprobado por el usuario: tools/mapas_v5/sotano_plano.py (docs/planos_v5/PLANO_SOTANO_PLANO.png), hecho a partir
 de un plano de estacionamiento que aportó el usuario como referencia: plazas numeradas en batería contra los muros,
@@ -34,8 +34,8 @@ SOTANO = {
     'plazas': list(PL.PLAZAS),
     'muebles': list(PL.MUEBLES),
     'elementos': [
-        ('sot_subir_p1', 'salida', *P(32, 40), 'Subir por el acceso de mantenimiento (lobby)', '', 1, 'rm_p1', 520, 504, ''),
-        ('sot_s4_entrada', 'salida', *P(49, 35), 'Entrar a la garita del parqueadero', '', 1, 'rm_sotano_s4', 168, 136, ''),
+        ('sot_subir_p1', 'salida', *P(32, 40), 'Subir por el acceso de mantenimiento (lobby)', '', 1, 'rm_lobby', 520, 504, ''),
+        ('sot_s4_entrada', 'salida', *P(49, 35), 'Entrar a la garita del parqueadero', '', 1, 'rm_sotano_segura', 168, 136, ''),
         ('park_leo', 'encuentro', *P(36, 10), 'Llamar a Leo'),
         ('sot_ascensor', 'ascensor', *P(31, 24), 'Llamar al ascensor'),
         ('park_auto', 'auto', *P(21, 9), 'Subir al carro / Plaza 17'),
@@ -71,7 +71,7 @@ SOTANO = {
 }
 
 S4 = {
-    'room': 'rm_sotano_s4', 'w': 20, 'h': 11, 'piso': 'S1', 'nombre': 'SALA SEGURA / GARITA DEL PARQUEADERO',
+    'room': 'rm_sotano_segura', 'w': 20, 'h': 11, 'piso': 'S1', 'nombre': 'SALA SEGURA / GARITA DEL PARQUEADERO',
     'oscuridad': 0.3, 'segura': True, 'padre': 'rm_sotano', 'marca_padre': P(49, 35),
     'inicio': (168, 136),
     'zonas': [('S4', 'Garita del parqueadero', (1, 1, 18, 9), 'seguridad', '')],

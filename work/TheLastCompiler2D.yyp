@@ -1,354 +1,1992 @@
 {
-  "$GMProject":"v1",
-  "%Name":"TheLastCompiler2D",
-  "AudioGroups":[
-    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+  "$GMProject": "v1",
+  "%Name": "TheLastCompiler2D",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
   ],
-  "configs":{
-    "children":[],
-    "name":"Default",
+  "configs": {
+    "children": [],
+    "name": "Default"
   },
-  "defaultScriptType":1,
-  "Folders":[
-    {"$GMFolder":"","%Name":"Alan","folderPath":"folders/Alan.yy","name":"Alan","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Idle","folderPath":"folders/Alan/Idle.yy","name":"Idle","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Walk","folderPath":"folders/Alan/Walk.yy","name":"Walk","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Muebles y Objetos","folderPath":"folders/Muebles y Objetos.yy","name":"Muebles y Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Objetos Muebles y Objetos","folderPath":"folders/Muebles y Objetos/Objetos Muebles y Objetos.yy","name":"Objetos Muebles y Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Sprites Muebles y Objetos","folderPath":"folders/Muebles y Objetos/Sprites Muebles y Objetos.yy","name":"Sprites Muebles y Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Puertas","folderPath":"folders/Puertas.yy","name":"Puertas","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Tiles y Escenario","folderPath":"folders/Tiles y Escenario.yy","name":"Tiles y Escenario","resourceType":"GMFolder","resourceVersion":"2.0",},
+  "defaultScriptType": 1,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "Alan",
+      "folderPath": "folders/Alan.yy",
+      "name": "Alan",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Idle",
+      "folderPath": "folders/Alan/Idle.yy",
+      "name": "Idle",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Walk",
+      "folderPath": "folders/Alan/Walk.yy",
+      "name": "Walk",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Muebles y Objetos",
+      "folderPath": "folders/Muebles y Objetos.yy",
+      "name": "Muebles y Objetos",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Objetos Muebles y Objetos",
+      "folderPath": "folders/Muebles y Objetos/Objetos Muebles y Objetos.yy",
+      "name": "Objetos Muebles y Objetos",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sprites Muebles y Objetos",
+      "folderPath": "folders/Muebles y Objetos/Sprites Muebles y Objetos.yy",
+      "name": "Sprites Muebles y Objetos",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Puertas",
+      "folderPath": "folders/Puertas.yy",
+      "name": "Puertas",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Tiles y Escenario",
+      "folderPath": "folders/Tiles y Escenario.yy",
+      "name": "Tiles y Escenario",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
   ],
-  "ForcedPrefabProjectReferences":[],
-  "IncludedFiles":[],
-  "isEcma":false,
-  "LibraryEmitters":[],
-  "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2026.0.0.16"
   },
-  "name":"TheLastCompiler2D",
-  "resources":[
-    {"id":{"name":"obj_alan","path":"objects/obj_alan/obj_alan.yy",},},
-    {"id":{"name":"obj_archivador_alan","path":"objects/obj_archivador_alan/obj_archivador_alan.yy",},},
-    {"id":{"name":"obj_cajas_alan","path":"objects/obj_cajas_alan/obj_cajas_alan.yy",},},
-    {"id":{"name":"obj_cajon_llave","path":"objects/obj_cajon_llave/obj_cajon_llave.yy",},},
-    {"id":{"name":"obj_director","path":"objects/obj_director/obj_director.yy",},},
-    {"id":{"name":"obj_escritorio_alan","path":"objects/obj_escritorio_alan/obj_escritorio_alan.yy",},},
-    {"id":{"name":"obj_estanteria_alan","path":"objects/obj_estanteria_alan/obj_estanteria_alan.yy",},},
-    {"id":{"name":"obj_gestor_partida","path":"objects/obj_gestor_partida/obj_gestor_partida.yy",},},
-    {"id":{"name":"obj_infectado","path":"objects/obj_infectado/obj_infectado.yy",},},
-    {"id":{"name":"obj_leo_jefe","path":"objects/obj_leo_jefe/obj_leo_jefe.yy",},},
-    {"id":{"name":"obj_oficina_ambiente","path":"objects/obj_oficina_ambiente/obj_oficina_ambiente.yy",},},
-    {"id":{"name":"obj_pared","path":"objects/obj_pared/obj_pared.yy",},},
-    {"id":{"name":"obj_pc_alan","path":"objects/obj_pc_alan/obj_pc_alan.yy",},},
-    {"id":{"name":"obj_planta_alan","path":"objects/obj_planta_alan/obj_planta_alan.yy",},},
-    {"id":{"name":"obj_popup_objeto","path":"objects/obj_popup_objeto/obj_popup_objeto.yy",},},
-    {"id":{"name":"obj_puerta_alan","path":"objects/obj_puerta_alan/obj_puerta_alan.yy",},},
-    {"id":{"name":"obj_puerta_electronica","path":"objects/obj_puerta_electronica/obj_puerta_electronica.yy",},},
-    {"id":{"name":"obj_puerta_llave","path":"objects/obj_puerta_llave/obj_puerta_llave.yy",},},
-    {"id":{"name":"obj_revision_alan","path":"objects/obj_revision_alan/obj_revision_alan.yy",},},
-    {"id":{"name":"obj_sector_ambiente","path":"objects/obj_sector_ambiente/obj_sector_ambiente.yy",},},
-    {"id":{"name":"obj_silla_alan","path":"objects/obj_silla_alan/obj_silla_alan.yy",},},
-    {"id":{"name":"obj_tlc_bloque","path":"objects/obj_tlc_bloque/obj_tlc_bloque.yy",},},
-    {"id":{"name":"obj_tlc_elemento","path":"objects/obj_tlc_elemento/obj_tlc_elemento.yy",},},
-    {"id":{"name":"obj_tlc_luz","path":"objects/obj_tlc_luz/obj_tlc_luz.yy",},},
-    {"id":{"name":"obj_tlc_obstaculo","path":"objects/obj_tlc_obstaculo/obj_tlc_obstaculo.yy",},},
-    {"id":{"name":"rm_direccion","path":"rooms/rm_direccion/rm_direccion.yy",},},
-    {"id":{"name":"rm_final","path":"rooms/rm_final/rm_final.yy",},},
-    {"id":{"name":"rm_inicio","path":"rooms/rm_inicio/rm_inicio.yy",},},
-    {"id":{"name":"rm_p1","path":"rooms/rm_p1/rm_p1.yy",},},
-    {"id":{"name":"rm_p2_s3","path":"rooms/rm_p2_s3/rm_p2_s3.yy",},},
-    {"id":{"name":"rm_p2","path":"rooms/rm_p2/rm_p2.yy",},},
-    {"id":{"name":"rm_p3","path":"rooms/rm_p3/rm_p3.yy",},},
-    {"id":{"name":"rm_p4_s2","path":"rooms/rm_p4_s2/rm_p4_s2.yy",},},
-    {"id":{"name":"rm_p4","path":"rooms/rm_p4/rm_p4.yy",},},
-    {"id":{"name":"rm_p5_s1","path":"rooms/rm_p5_s1/rm_p5_s1.yy",},},
-    {"id":{"name":"rm_p5","path":"rooms/rm_p5/rm_p5.yy",},},
-    {"id":{"name":"rm_prologo","path":"rooms/rm_prologo/rm_prologo.yy",},},
-    {"id":{"name":"rm_sotano_s4","path":"rooms/rm_sotano_s4/rm_sotano_s4.yy",},},
-    {"id":{"name":"rm_sotano","path":"rooms/rm_sotano/rm_sotano.yy",},},
-    {"id":{"name":"scr_generar_hackeo","path":"scripts/scr_generar_hackeo/scr_generar_hackeo.yy",},},
-    {"id":{"name":"scr_tlc_armas_datos","path":"scripts/scr_tlc_armas_datos/scr_tlc_armas_datos.yy",},},
-    {"id":{"name":"scr_tlc_audio","path":"scripts/scr_tlc_audio/scr_tlc_audio.yy",},},
-    {"id":{"name":"scr_tlc_banco","path":"scripts/scr_tlc_banco/scr_tlc_banco.yy",},},
-    {"id":{"name":"scr_tlc_casa","path":"scripts/scr_tlc_casa/scr_tlc_casa.yy",},},
-    {"id":{"name":"scr_tlc_cine","path":"scripts/scr_tlc_cine/scr_tlc_cine.yy",},},
-    {"id":{"name":"scr_tlc_diario","path":"scripts/scr_tlc_diario/scr_tlc_diario.yy",},},
-    {"id":{"name":"scr_tlc_documento","path":"scripts/scr_tlc_documento/scr_tlc_documento.yy",},},
-    {"id":{"name":"scr_tlc_documentos_datos","path":"scripts/scr_tlc_documentos_datos/scr_tlc_documentos_datos.yy",},},
-    {"id":{"name":"scr_tlc_estado","path":"scripts/scr_tlc_estado/scr_tlc_estado.yy",},},
-    {"id":{"name":"scr_tlc_fase2","path":"scripts/scr_tlc_fase2/scr_tlc_fase2.yy",},},
-    {"id":{"name":"scr_tlc_guardado","path":"scripts/scr_tlc_guardado/scr_tlc_guardado.yy",},},
-    {"id":{"name":"scr_tlc_hud","path":"scripts/scr_tlc_hud/scr_tlc_hud.yy",},},
-    {"id":{"name":"scr_tlc_interaccion","path":"scripts/scr_tlc_interaccion/scr_tlc_interaccion.yy",},},
-    {"id":{"name":"scr_tlc_lluvia","path":"scripts/scr_tlc_lluvia/scr_tlc_lluvia.yy",},},
-    {"id":{"name":"scr_tlc_lobby","path":"scripts/scr_tlc_lobby/scr_tlc_lobby.yy",},},
-    {"id":{"name":"scr_tlc_mapa_datos","path":"scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.yy",},},
-    {"id":{"name":"scr_tlc_mapa","path":"scripts/scr_tlc_mapa/scr_tlc_mapa.yy",},},
-    {"id":{"name":"scr_tlc_miedo","path":"scripts/scr_tlc_miedo/scr_tlc_miedo.yy",},},
-    {"id":{"name":"scr_tlc_muebles_datos","path":"scripts/scr_tlc_muebles_datos/scr_tlc_muebles_datos.yy",},},
-    {"id":{"name":"scr_tlc_mundo","path":"scripts/scr_tlc_mundo/scr_tlc_mundo.yy",},},
-    {"id":{"name":"scr_tlc_objetos_datos","path":"scripts/scr_tlc_objetos_datos/scr_tlc_objetos_datos.yy",},},
-    {"id":{"name":"scr_tlc_perfil","path":"scripts/scr_tlc_perfil/scr_tlc_perfil.yy",},},
-    {"id":{"name":"scr_tlc_prologo","path":"scripts/scr_tlc_prologo/scr_tlc_prologo.yy",},},
-    {"id":{"name":"scr_tlc_raton","path":"scripts/scr_tlc_raton/scr_tlc_raton.yy",},},
-    {"id":{"name":"scr_tlc_ref_datos","path":"scripts/scr_tlc_ref_datos/scr_tlc_ref_datos.yy",},},
-    {"id":{"name":"scr_tlc_supervivencia","path":"scripts/scr_tlc_supervivencia/scr_tlc_supervivencia.yy",},},
-    {"id":{"name":"scr_tlc_texturas_datos","path":"scripts/scr_tlc_texturas_datos/scr_tlc_texturas_datos.yy",},},
-    {"id":{"name":"scr_tlc_titulo","path":"scripts/scr_tlc_titulo/scr_tlc_titulo.yy",},},
-    {"id":{"name":"scr_tlc_visual","path":"scripts/scr_tlc_visual/scr_tlc_visual.yy",},},
-    {"id":{"name":"snd_tlc_alarma","path":"sounds/snd_tlc_alarma/snd_tlc_alarma.yy",},},
-    {"id":{"name":"snd_tlc_ambiente","path":"sounds/snd_tlc_ambiente/snd_tlc_ambiente.yy",},},
-    {"id":{"name":"snd_tlc_arrastre","path":"sounds/snd_tlc_arrastre/snd_tlc_arrastre.yy",},},
-    {"id":{"name":"snd_tlc_chirrido","path":"sounds/snd_tlc_chirrido/snd_tlc_chirrido.yy",},},
-    {"id":{"name":"snd_tlc_cristal","path":"sounds/snd_tlc_cristal/snd_tlc_cristal.yy",},},
-    {"id":{"name":"snd_tlc_cuchillo","path":"sounds/snd_tlc_cuchillo/snd_tlc_cuchillo.yy",},},
-    {"id":{"name":"snd_tlc_error","path":"sounds/snd_tlc_error/snd_tlc_error.yy",},},
-    {"id":{"name":"snd_tlc_escopeta","path":"sounds/snd_tlc_escopeta/snd_tlc_escopeta.yy",},},
-    {"id":{"name":"snd_tlc_gemido","path":"sounds/snd_tlc_gemido/snd_tlc_gemido.yy",},},
-    {"id":{"name":"snd_tlc_golpes","path":"sounds/snd_tlc_golpes/snd_tlc_golpes.yy",},},
-    {"id":{"name":"snd_tlc_guardado","path":"sounds/snd_tlc_guardado/snd_tlc_guardado.yy",},},
-    {"id":{"name":"snd_tlc_hack_ok","path":"sounds/snd_tlc_hack_ok/snd_tlc_hack_ok.yy",},},
-    {"id":{"name":"snd_tlc_herida","path":"sounds/snd_tlc_herida/snd_tlc_herida.yy",},},
-    {"id":{"name":"snd_tlc_jefe","path":"sounds/snd_tlc_jefe/snd_tlc_jefe.yy",},},
-    {"id":{"name":"snd_tlc_latido","path":"sounds/snd_tlc_latido/snd_tlc_latido.yy",},},
-    {"id":{"name":"snd_tlc_lluvia","path":"sounds/snd_tlc_lluvia/snd_tlc_lluvia.yy",},},
-    {"id":{"name":"snd_tlc_magnum","path":"sounds/snd_tlc_magnum/snd_tlc_magnum.yy",},},
-    {"id":{"name":"snd_tlc_pagina","path":"sounds/snd_tlc_pagina/snd_tlc_pagina.yy",},},
-    {"id":{"name":"snd_tlc_papel","path":"sounds/snd_tlc_papel/snd_tlc_papel.yy",},},
-    {"id":{"name":"snd_tlc_paso","path":"sounds/snd_tlc_paso/snd_tlc_paso.yy",},},
-    {"id":{"name":"snd_tlc_pistola","path":"sounds/snd_tlc_pistola/snd_tlc_pistola.yy",},},
-    {"id":{"name":"snd_tlc_pitido","path":"sounds/snd_tlc_pitido/snd_tlc_pitido.yy",},},
-    {"id":{"name":"snd_tlc_puerta","path":"sounds/snd_tlc_puerta/snd_tlc_puerta.yy",},},
-    {"id":{"name":"snd_tlc_recarga","path":"sounds/snd_tlc_recarga/snd_tlc_recarga.yy",},},
-    {"id":{"name":"snd_tlc_recoger","path":"sounds/snd_tlc_recoger/snd_tlc_recoger.yy",},},
-    {"id":{"name":"snd_tlc_respiracion","path":"sounds/snd_tlc_respiracion/snd_tlc_respiracion.yy",},},
-    {"id":{"name":"snd_tlc_secreto","path":"sounds/snd_tlc_secreto/snd_tlc_secreto.yy",},},
-    {"id":{"name":"snd_tlc_susurro","path":"sounds/snd_tlc_susurro/snd_tlc_susurro.yy",},},
-    {"id":{"name":"snd_tlc_trueno_cerca","path":"sounds/snd_tlc_trueno_cerca/snd_tlc_trueno_cerca.yy",},},
-    {"id":{"name":"snd_tlc_trueno_largo","path":"sounds/snd_tlc_trueno_largo/snd_tlc_trueno_largo.yy",},},
-    {"id":{"name":"snd_tlc_trueno_lejos","path":"sounds/snd_tlc_trueno_lejos/snd_tlc_trueno_lejos.yy",},},
-    {"id":{"name":"snd_tlc_zumbido_servidores","path":"sounds/snd_tlc_zumbido_servidores/snd_tlc_zumbido_servidores.yy",},},
-    {"id":{"name":"snd_tlc_zumbido","path":"sounds/snd_tlc_zumbido/snd_tlc_zumbido.yy",},},
-    {"id":{"name":"spr_alan_hitbox","path":"sprites/spr_alan_hitbox/spr_alan_hitbox.yy",},},
-    {"id":{"name":"spr_alan_idle_down","path":"sprites/spr_alan_idle_down/spr_alan_idle_down.yy",},},
-    {"id":{"name":"spr_alan_idle_left","path":"sprites/spr_alan_idle_left/spr_alan_idle_left.yy",},},
-    {"id":{"name":"spr_alan_idle_right","path":"sprites/spr_alan_idle_right/spr_alan_idle_right.yy",},},
-    {"id":{"name":"spr_alan_idle_up","path":"sprites/spr_alan_idle_up/spr_alan_idle_up.yy",},},
-    {"id":{"name":"spr_alan_walk_down","path":"sprites/spr_alan_walk_down/spr_alan_walk_down.yy",},},
-    {"id":{"name":"spr_alan_walk_left","path":"sprites/spr_alan_walk_left/spr_alan_walk_left.yy",},},
-    {"id":{"name":"spr_alan_walk_right","path":"sprites/spr_alan_walk_right/spr_alan_walk_right.yy",},},
-    {"id":{"name":"spr_alan_walk_up","path":"sprites/spr_alan_walk_up/spr_alan_walk_up.yy",},},
-    {"id":{"name":"spr_alan","path":"sprites/spr_alan/spr_alan.yy",},},
-    {"id":{"name":"spr_alan2_elegante_ak","path":"sprites/spr_alan2_elegante_ak/spr_alan2_elegante_ak.yy",},},
-    {"id":{"name":"spr_alan2_elegante_armado","path":"sprites/spr_alan2_elegante_armado/spr_alan2_elegante_armado.yy",},},
-    {"id":{"name":"spr_alan2_elegante_cuchillo","path":"sprites/spr_alan2_elegante_cuchillo/spr_alan2_elegante_cuchillo.yy",},},
-    {"id":{"name":"spr_alan2_elegante_escopeta","path":"sprites/spr_alan2_elegante_escopeta/spr_alan2_elegante_escopeta.yy",},},
-    {"id":{"name":"spr_alan2_elegante_idle","path":"sprites/spr_alan2_elegante_idle/spr_alan2_elegante_idle.yy",},},
-    {"id":{"name":"spr_alan2_elegante_magnum","path":"sprites/spr_alan2_elegante_magnum/spr_alan2_elegante_magnum.yy",},},
-    {"id":{"name":"spr_alan2_elegante_mp5","path":"sprites/spr_alan2_elegante_mp5/spr_alan2_elegante_mp5.yy",},},
-    {"id":{"name":"spr_alan2_elegante_pistola","path":"sprites/spr_alan2_elegante_pistola/spr_alan2_elegante_pistola.yy",},},
-    {"id":{"name":"spr_alan2_elegante_walk","path":"sprites/spr_alan2_elegante_walk/spr_alan2_elegante_walk.yy",},},
-    {"id":{"name":"spr_alan2_original_ak","path":"sprites/spr_alan2_original_ak/spr_alan2_original_ak.yy",},},
-    {"id":{"name":"spr_alan2_original_armado","path":"sprites/spr_alan2_original_armado/spr_alan2_original_armado.yy",},},
-    {"id":{"name":"spr_alan2_original_cuchillo","path":"sprites/spr_alan2_original_cuchillo/spr_alan2_original_cuchillo.yy",},},
-    {"id":{"name":"spr_alan2_original_escopeta","path":"sprites/spr_alan2_original_escopeta/spr_alan2_original_escopeta.yy",},},
-    {"id":{"name":"spr_alan2_original_idle","path":"sprites/spr_alan2_original_idle/spr_alan2_original_idle.yy",},},
-    {"id":{"name":"spr_alan2_original_magnum","path":"sprites/spr_alan2_original_magnum/spr_alan2_original_magnum.yy",},},
-    {"id":{"name":"spr_alan2_original_mp5","path":"sprites/spr_alan2_original_mp5/spr_alan2_original_mp5.yy",},},
-    {"id":{"name":"spr_alan2_original_pistola","path":"sprites/spr_alan2_original_pistola/spr_alan2_original_pistola.yy",},},
-    {"id":{"name":"spr_alan2_original_walk","path":"sprites/spr_alan2_original_walk/spr_alan2_original_walk.yy",},},
-    {"id":{"name":"spr_alan2_rpd_ak","path":"sprites/spr_alan2_rpd_ak/spr_alan2_rpd_ak.yy",},},
-    {"id":{"name":"spr_alan2_rpd_armado","path":"sprites/spr_alan2_rpd_armado/spr_alan2_rpd_armado.yy",},},
-    {"id":{"name":"spr_alan2_rpd_cuchillo","path":"sprites/spr_alan2_rpd_cuchillo/spr_alan2_rpd_cuchillo.yy",},},
-    {"id":{"name":"spr_alan2_rpd_escopeta","path":"sprites/spr_alan2_rpd_escopeta/spr_alan2_rpd_escopeta.yy",},},
-    {"id":{"name":"spr_alan2_rpd_idle","path":"sprites/spr_alan2_rpd_idle/spr_alan2_rpd_idle.yy",},},
-    {"id":{"name":"spr_alan2_rpd_magnum","path":"sprites/spr_alan2_rpd_magnum/spr_alan2_rpd_magnum.yy",},},
-    {"id":{"name":"spr_alan2_rpd_mp5","path":"sprites/spr_alan2_rpd_mp5/spr_alan2_rpd_mp5.yy",},},
-    {"id":{"name":"spr_alan2_rpd_pistola","path":"sprites/spr_alan2_rpd_pistola/spr_alan2_rpd_pistola.yy",},},
-    {"id":{"name":"spr_alan2_rpd_walk","path":"sprites/spr_alan2_rpd_walk/spr_alan2_rpd_walk.yy",},},
-    {"id":{"name":"spr_archivador_alan","path":"sprites/spr_archivador_alan/spr_archivador_alan.yy",},},
-    {"id":{"name":"spr_cajas_alan","path":"sprites/spr_cajas_alan/spr_cajas_alan.yy",},},
-    {"id":{"name":"spr_core_elegante_down","path":"sprites/spr_core_elegante_down/spr_core_elegante_down.yy",},},
-    {"id":{"name":"spr_core_elegante_left","path":"sprites/spr_core_elegante_left/spr_core_elegante_left.yy",},},
-    {"id":{"name":"spr_core_elegante_right","path":"sprites/spr_core_elegante_right/spr_core_elegante_right.yy",},},
-    {"id":{"name":"spr_core_elegante_up","path":"sprites/spr_core_elegante_up/spr_core_elegante_up.yy",},},
-    {"id":{"name":"spr_core_original_down","path":"sprites/spr_core_original_down/spr_core_original_down.yy",},},
-    {"id":{"name":"spr_core_original_left","path":"sprites/spr_core_original_left/spr_core_original_left.yy",},},
-    {"id":{"name":"spr_core_original_right","path":"sprites/spr_core_original_right/spr_core_original_right.yy",},},
-    {"id":{"name":"spr_core_original_up","path":"sprites/spr_core_original_up/spr_core_original_up.yy",},},
-    {"id":{"name":"spr_core_rpd_down","path":"sprites/spr_core_rpd_down/spr_core_rpd_down.yy",},},
-    {"id":{"name":"spr_core_rpd_left","path":"sprites/spr_core_rpd_left/spr_core_rpd_left.yy",},},
-    {"id":{"name":"spr_core_rpd_right","path":"sprites/spr_core_rpd_right/spr_core_rpd_right.yy",},},
-    {"id":{"name":"spr_core_rpd_up","path":"sprites/spr_core_rpd_up/spr_core_rpd_up.yy",},},
-    {"id":{"name":"spr_director_down","path":"sprites/spr_director_down/spr_director_down.yy",},},
-    {"id":{"name":"spr_director_idle_down","path":"sprites/spr_director_idle_down/spr_director_idle_down.yy",},},
-    {"id":{"name":"spr_director_idle_left","path":"sprites/spr_director_idle_left/spr_director_idle_left.yy",},},
-    {"id":{"name":"spr_director_idle_right","path":"sprites/spr_director_idle_right/spr_director_idle_right.yy",},},
-    {"id":{"name":"spr_director_idle_up","path":"sprites/spr_director_idle_up/spr_director_idle_up.yy",},},
-    {"id":{"name":"spr_director_left","path":"sprites/spr_director_left/spr_director_left.yy",},},
-    {"id":{"name":"spr_director_right","path":"sprites/spr_director_right/spr_director_right.yy",},},
-    {"id":{"name":"spr_director_up","path":"sprites/spr_director_up/spr_director_up.yy",},},
-    {"id":{"name":"spr_elegante_down","path":"sprites/spr_elegante_down/spr_elegante_down.yy",},},
-    {"id":{"name":"spr_elegante_idle_down","path":"sprites/spr_elegante_idle_down/spr_elegante_idle_down.yy",},},
-    {"id":{"name":"spr_elegante_idle_left","path":"sprites/spr_elegante_idle_left/spr_elegante_idle_left.yy",},},
-    {"id":{"name":"spr_elegante_idle_right","path":"sprites/spr_elegante_idle_right/spr_elegante_idle_right.yy",},},
-    {"id":{"name":"spr_elegante_idle_up","path":"sprites/spr_elegante_idle_up/spr_elegante_idle_up.yy",},},
-    {"id":{"name":"spr_elegante_left","path":"sprites/spr_elegante_left/spr_elegante_left.yy",},},
-    {"id":{"name":"spr_elegante_right","path":"sprites/spr_elegante_right/spr_elegante_right.yy",},},
-    {"id":{"name":"spr_elegante_up","path":"sprites/spr_elegante_up/spr_elegante_up.yy",},},
-    {"id":{"name":"spr_escritorio_alan","path":"sprites/spr_escritorio_alan/spr_escritorio_alan.yy",},},
-    {"id":{"name":"spr_estanteria_alan","path":"sprites/spr_estanteria_alan/spr_estanteria_alan.yy",},},
-    {"id":{"name":"spr_f2_agua","path":"sprites/spr_f2_agua/spr_f2_agua.yy",},},
-    {"id":{"name":"spr_f2_ak","path":"sprites/spr_f2_ak/spr_f2_ak.yy",},},
-    {"id":{"name":"spr_f2_banco_vest","path":"sprites/spr_f2_banco_vest/spr_f2_banco_vest.yy",},},
-    {"id":{"name":"spr_f2_cadaver","path":"sprites/spr_f2_cadaver/spr_f2_cadaver.yy",},},
-    {"id":{"name":"spr_f2_cajas","path":"sprites/spr_f2_cajas/spr_f2_cajas.yy",},},
-    {"id":{"name":"spr_f2_camilla","path":"sprites/spr_f2_camilla/spr_f2_camilla.yy",},},
-    {"id":{"name":"spr_f2_capsula","path":"sprites/spr_f2_capsula/spr_f2_capsula.yy",},},
-    {"id":{"name":"spr_f2_cctv","path":"sprites/spr_f2_cctv/spr_f2_cctv.yy",},},
-    {"id":{"name":"spr_f2_cocina","path":"sprites/spr_f2_cocina/spr_f2_cocina.yy",},},
-    {"id":{"name":"spr_f2_comedor","path":"sprites/spr_f2_comedor/spr_f2_comedor.yy",},},
-    {"id":{"name":"spr_f2_cuchillo","path":"sprites/spr_f2_cuchillo/spr_f2_cuchillo.yy",},},
-    {"id":{"name":"spr_f2_escopeta","path":"sprites/spr_f2_escopeta/spr_f2_escopeta.yy",},},
-    {"id":{"name":"spr_f2_estante","path":"sprites/spr_f2_estante/spr_f2_estante.yy",},},
-    {"id":{"name":"spr_f2_llave","path":"sprites/spr_f2_llave/spr_f2_llave.yy",},},
-    {"id":{"name":"spr_f2_magnum","path":"sprites/spr_f2_magnum/spr_f2_magnum.yy",},},
-    {"id":{"name":"spr_f2_mp5","path":"sprites/spr_f2_mp5/spr_f2_mp5.yy",},},
-    {"id":{"name":"spr_f2_mueble_archivo","path":"sprites/spr_f2_mueble_archivo/spr_f2_mueble_archivo.yy",},},
-    {"id":{"name":"spr_f2_mueble_banco","path":"sprites/spr_f2_mueble_banco/spr_f2_mueble_banco.yy",},},
-    {"id":{"name":"spr_f2_mueble_mesa","path":"sprites/spr_f2_mueble_mesa/spr_f2_mueble_mesa.yy",},},
-    {"id":{"name":"spr_f2_mueble_servidor","path":"sprites/spr_f2_mueble_servidor/spr_f2_mueble_servidor.yy",},},
-    {"id":{"name":"spr_f2_pistola","path":"sprites/spr_f2_pistola/spr_f2_pistola.yy",},},
-    {"id":{"name":"spr_f2_planta","path":"sprites/spr_f2_planta/spr_f2_planta.yy",},},
-    {"id":{"name":"spr_f2_rejilla","path":"sprites/spr_f2_rejilla/spr_f2_rejilla.yy",},},
-    {"id":{"name":"spr_f2_reunion","path":"sprites/spr_f2_reunion/spr_f2_reunion.yy",},},
-    {"id":{"name":"spr_f2_sangre_charco","path":"sprites/spr_f2_sangre_charco/spr_f2_sangre_charco.yy",},},
-    {"id":{"name":"spr_f2_sangre_gotas","path":"sprites/spr_f2_sangre_gotas/spr_f2_sangre_gotas.yy",},},
-    {"id":{"name":"spr_f2_sangre_mano","path":"sprites/spr_f2_sangre_mano/spr_f2_sangre_mano.yy",},},
-    {"id":{"name":"spr_f2_sangre_rastro","path":"sprites/spr_f2_sangre_rastro/spr_f2_sangre_rastro.yy",},},
-    {"id":{"name":"spr_f2_sofa","path":"sprites/spr_f2_sofa/spr_f2_sofa.yy",},},
-    {"id":{"name":"spr_f2_taller","path":"sprites/spr_f2_taller/spr_f2_taller.yy",},},
-    {"id":{"name":"spr_f2_taquillas","path":"sprites/spr_f2_taquillas/spr_f2_taquillas.yy",},},
-    {"id":{"name":"spr_f2_tarjeta","path":"sprites/spr_f2_tarjeta/spr_f2_tarjeta.yy",},},
-    {"id":{"name":"spr_infectado_down","path":"sprites/spr_infectado_down/spr_infectado_down.yy",},},
-    {"id":{"name":"spr_infectado_idle_down","path":"sprites/spr_infectado_idle_down/spr_infectado_idle_down.yy",},},
-    {"id":{"name":"spr_infectado_idle_left","path":"sprites/spr_infectado_idle_left/spr_infectado_idle_left.yy",},},
-    {"id":{"name":"spr_infectado_idle_right","path":"sprites/spr_infectado_idle_right/spr_infectado_idle_right.yy",},},
-    {"id":{"name":"spr_infectado_idle_up","path":"sprites/spr_infectado_idle_up/spr_infectado_idle_up.yy",},},
-    {"id":{"name":"spr_infectado_left","path":"sprites/spr_infectado_left/spr_infectado_left.yy",},},
-    {"id":{"name":"spr_infectado_right","path":"sprites/spr_infectado_right/spr_infectado_right.yy",},},
-    {"id":{"name":"spr_infectado_up","path":"sprites/spr_infectado_up/spr_infectado_up.yy",},},
-    {"id":{"name":"spr_legs_elegante_idle_down","path":"sprites/spr_legs_elegante_idle_down/spr_legs_elegante_idle_down.yy",},},
-    {"id":{"name":"spr_legs_elegante_idle_left","path":"sprites/spr_legs_elegante_idle_left/spr_legs_elegante_idle_left.yy",},},
-    {"id":{"name":"spr_legs_elegante_idle_right","path":"sprites/spr_legs_elegante_idle_right/spr_legs_elegante_idle_right.yy",},},
-    {"id":{"name":"spr_legs_elegante_idle_up","path":"sprites/spr_legs_elegante_idle_up/spr_legs_elegante_idle_up.yy",},},
-    {"id":{"name":"spr_legs_elegante_walk_down","path":"sprites/spr_legs_elegante_walk_down/spr_legs_elegante_walk_down.yy",},},
-    {"id":{"name":"spr_legs_elegante_walk_left","path":"sprites/spr_legs_elegante_walk_left/spr_legs_elegante_walk_left.yy",},},
-    {"id":{"name":"spr_legs_elegante_walk_right","path":"sprites/spr_legs_elegante_walk_right/spr_legs_elegante_walk_right.yy",},},
-    {"id":{"name":"spr_legs_elegante_walk_up","path":"sprites/spr_legs_elegante_walk_up/spr_legs_elegante_walk_up.yy",},},
-    {"id":{"name":"spr_legs_original_idle_down","path":"sprites/spr_legs_original_idle_down/spr_legs_original_idle_down.yy",},},
-    {"id":{"name":"spr_legs_original_idle_left","path":"sprites/spr_legs_original_idle_left/spr_legs_original_idle_left.yy",},},
-    {"id":{"name":"spr_legs_original_idle_right","path":"sprites/spr_legs_original_idle_right/spr_legs_original_idle_right.yy",},},
-    {"id":{"name":"spr_legs_original_idle_up","path":"sprites/spr_legs_original_idle_up/spr_legs_original_idle_up.yy",},},
-    {"id":{"name":"spr_legs_original_walk_down","path":"sprites/spr_legs_original_walk_down/spr_legs_original_walk_down.yy",},},
-    {"id":{"name":"spr_legs_original_walk_left","path":"sprites/spr_legs_original_walk_left/spr_legs_original_walk_left.yy",},},
-    {"id":{"name":"spr_legs_original_walk_right","path":"sprites/spr_legs_original_walk_right/spr_legs_original_walk_right.yy",},},
-    {"id":{"name":"spr_legs_original_walk_up","path":"sprites/spr_legs_original_walk_up/spr_legs_original_walk_up.yy",},},
-    {"id":{"name":"spr_legs_rpd_idle_down","path":"sprites/spr_legs_rpd_idle_down/spr_legs_rpd_idle_down.yy",},},
-    {"id":{"name":"spr_legs_rpd_idle_left","path":"sprites/spr_legs_rpd_idle_left/spr_legs_rpd_idle_left.yy",},},
-    {"id":{"name":"spr_legs_rpd_idle_right","path":"sprites/spr_legs_rpd_idle_right/spr_legs_rpd_idle_right.yy",},},
-    {"id":{"name":"spr_legs_rpd_idle_up","path":"sprites/spr_legs_rpd_idle_up/spr_legs_rpd_idle_up.yy",},},
-    {"id":{"name":"spr_legs_rpd_walk_down","path":"sprites/spr_legs_rpd_walk_down/spr_legs_rpd_walk_down.yy",},},
-    {"id":{"name":"spr_legs_rpd_walk_left","path":"sprites/spr_legs_rpd_walk_left/spr_legs_rpd_walk_left.yy",},},
-    {"id":{"name":"spr_legs_rpd_walk_right","path":"sprites/spr_legs_rpd_walk_right/spr_legs_rpd_walk_right.yy",},},
-    {"id":{"name":"spr_legs_rpd_walk_up","path":"sprites/spr_legs_rpd_walk_up/spr_legs_rpd_walk_up.yy",},},
-    {"id":{"name":"spr_leo_humano_down","path":"sprites/spr_leo_humano_down/spr_leo_humano_down.yy",},},
-    {"id":{"name":"spr_leo_humano_left","path":"sprites/spr_leo_humano_left/spr_leo_humano_left.yy",},},
-    {"id":{"name":"spr_leo_humano_right","path":"sprites/spr_leo_humano_right/spr_leo_humano_right.yy",},},
-    {"id":{"name":"spr_leo_humano_up","path":"sprites/spr_leo_humano_up/spr_leo_humano_up.yy",},},
-    {"id":{"name":"spr_llave_archivo","path":"sprites/spr_llave_archivo/spr_llave_archivo.yy",},},
-    {"id":{"name":"spr_logo_asi","path":"sprites/spr_logo_asi/spr_logo_asi.yy",},},
-    {"id":{"name":"spr_logo_lab","path":"sprites/spr_logo_lab/spr_logo_lab.yy",},},
-    {"id":{"name":"spr_luz","path":"sprites/spr_luz/spr_luz.yy",},},
-    {"id":{"name":"spr_mutante_down","path":"sprites/spr_mutante_down/spr_mutante_down.yy",},},
-    {"id":{"name":"spr_mutante_idle_down","path":"sprites/spr_mutante_idle_down/spr_mutante_idle_down.yy",},},
-    {"id":{"name":"spr_mutante_idle_left","path":"sprites/spr_mutante_idle_left/spr_mutante_idle_left.yy",},},
-    {"id":{"name":"spr_mutante_idle_right","path":"sprites/spr_mutante_idle_right/spr_mutante_idle_right.yy",},},
-    {"id":{"name":"spr_mutante_idle_up","path":"sprites/spr_mutante_idle_up/spr_mutante_idle_up.yy",},},
-    {"id":{"name":"spr_mutante_left","path":"sprites/spr_mutante_left/spr_mutante_left.yy",},},
-    {"id":{"name":"spr_mutante_right","path":"sprites/spr_mutante_right/spr_mutante_right.yy",},},
-    {"id":{"name":"spr_mutante_up","path":"sprites/spr_mutante_up/spr_mutante_up.yy",},},
-    {"id":{"name":"spr_pared","path":"sprites/spr_pared/spr_pared.yy",},},
-    {"id":{"name":"spr_pc_alan","path":"sprites/spr_pc_alan/spr_pc_alan.yy",},},
-    {"id":{"name":"spr_planta_alan","path":"sprites/spr_planta_alan/spr_planta_alan.yy",},},
-    {"id":{"name":"spr_puerta_alan","path":"sprites/spr_puerta_alan/spr_puerta_alan.yy",},},
-    {"id":{"name":"spr_puerta_v_mascara","path":"sprites/spr_puerta_v_mascara/spr_puerta_v_mascara.yy",},},
-    {"id":{"name":"spr_rpd_down","path":"sprites/spr_rpd_down/spr_rpd_down.yy",},},
-    {"id":{"name":"spr_rpd_idle_down","path":"sprites/spr_rpd_idle_down/spr_rpd_idle_down.yy",},},
-    {"id":{"name":"spr_rpd_idle_left","path":"sprites/spr_rpd_idle_left/spr_rpd_idle_left.yy",},},
-    {"id":{"name":"spr_rpd_idle_right","path":"sprites/spr_rpd_idle_right/spr_rpd_idle_right.yy",},},
-    {"id":{"name":"spr_rpd_idle_up","path":"sprites/spr_rpd_idle_up/spr_rpd_idle_up.yy",},},
-    {"id":{"name":"spr_rpd_left","path":"sprites/spr_rpd_left/spr_rpd_left.yy",},},
-    {"id":{"name":"spr_rpd_right","path":"sprites/spr_rpd_right/spr_rpd_right.yy",},},
-    {"id":{"name":"spr_rpd_up","path":"sprites/spr_rpd_up/spr_rpd_up.yy",},},
-    {"id":{"name":"spr_silla_alan","path":"sprites/spr_silla_alan/spr_silla_alan.yy",},},
-    {"id":{"name":"spr_sofia_down","path":"sprites/spr_sofia_down/spr_sofia_down.yy",},},
-    {"id":{"name":"spr_sofia_left","path":"sprites/spr_sofia_left/spr_sofia_left.yy",},},
-    {"id":{"name":"spr_sofia_right","path":"sprites/spr_sofia_right/spr_sofia_right.yy",},},
-    {"id":{"name":"spr_sofia_up","path":"sprites/spr_sofia_up/spr_sofia_up.yy",},},
-    {"id":{"name":"spr_suelo","path":"sprites/spr_suelo/spr_suelo.yy",},},
-    {"id":{"name":"spr_tile_pared_oficina","path":"sprites/spr_tile_pared_oficina/spr_tile_pared_oficina.yy",},},
-    {"id":{"name":"spr_tile_suelo_agrietado","path":"sprites/spr_tile_suelo_agrietado/spr_tile_suelo_agrietado.yy",},},
-    {"id":{"name":"spr_tile_suelo_limpio","path":"sprites/spr_tile_suelo_limpio/spr_tile_suelo_limpio.yy",},},
-    {"id":{"name":"spr_tiles_pared","path":"sprites/spr_tiles_pared/spr_tiles_pared.yy",},},
-    {"id":{"name":"spr_tiles_suelo_oficina","path":"sprites/spr_tiles_suelo_oficina/spr_tiles_suelo_oficina.yy",},},
-    {"id":{"name":"spr_tlc_accesorio","path":"sprites/spr_tlc_accesorio/spr_tlc_accesorio.yy",},},
-    {"id":{"name":"spr_tlc_auto","path":"sprites/spr_tlc_auto/spr_tlc_auto.yy",},},
-    {"id":{"name":"spr_tlc_caja_fuerte","path":"sprites/spr_tlc_caja_fuerte/spr_tlc_caja_fuerte.yy",},},
-    {"id":{"name":"spr_tlc_cara","path":"sprites/spr_tlc_cara/spr_tlc_cara.yy",},},
-    {"id":{"name":"spr_tlc_deco","path":"sprites/spr_tlc_deco/spr_tlc_deco.yy",},},
-    {"id":{"name":"spr_tlc_documento","path":"sprites/spr_tlc_documento/spr_tlc_documento.yy",},},
-    {"id":{"name":"spr_tlc_fogonazo","path":"sprites/spr_tlc_fogonazo/spr_tlc_fogonazo.yy",},},
-    {"id":{"name":"spr_tlc_mueble","path":"sprites/spr_tlc_mueble/spr_tlc_mueble.yy",},},
-    {"id":{"name":"spr_tlc_muro","path":"sprites/spr_tlc_muro/spr_tlc_muro.yy",},},
-    {"id":{"name":"spr_tlc_objeto","path":"sprites/spr_tlc_objeto/spr_tlc_objeto.yy",},},
-    {"id":{"name":"spr_tlc_pared","path":"sprites/spr_tlc_pared/spr_tlc_pared.yy",},},
-    {"id":{"name":"spr_tlc_puerta_electronica","path":"sprites/spr_tlc_puerta_electronica/spr_tlc_puerta_electronica.yy",},},
-    {"id":{"name":"spr_tlc_puerta_llave","path":"sprites/spr_tlc_puerta_llave/spr_tlc_puerta_llave.yy",},},
-    {"id":{"name":"spr_tlc_puerta_normal","path":"sprites/spr_tlc_puerta_normal/spr_tlc_puerta_normal.yy",},},
-    {"id":{"name":"spr_tlc_puerta_v_electronica","path":"sprites/spr_tlc_puerta_v_electronica/spr_tlc_puerta_v_electronica.yy",},},
-    {"id":{"name":"spr_tlc_puerta_v_llave","path":"sprites/spr_tlc_puerta_v_llave/spr_tlc_puerta_v_llave.yy",},},
-    {"id":{"name":"spr_tlc_puerta_v_normal","path":"sprites/spr_tlc_puerta_v_normal/spr_tlc_puerta_v_normal.yy",},},
-    {"id":{"name":"spr_tlc_ref","path":"sprites/spr_tlc_ref/spr_tlc_ref.yy",},},
-    {"id":{"name":"spr_tlc_suelo","path":"sprites/spr_tlc_suelo/spr_tlc_suelo.yy",},},
-    {"id":{"name":"spr_tlc_veg","path":"sprites/spr_tlc_veg/spr_tlc_veg.yy",},},
-    {"id":{"name":"Sprite26","path":"sprites/Sprite26/Sprite26.yy",},},
-    {"id":{"name":"tls_pared_oficina","path":"tilesets/tls_pared_oficina/tls_pared_oficina.yy",},},
-    {"id":{"name":"tls_pared","path":"tilesets/tls_pared/tls_pared.yy",},},
-    {"id":{"name":"tls_suelo_1_oficina","path":"tilesets/tls_suelo_1_oficina/tls_suelo_1_oficina.yy",},},
-    {"id":{"name":"tls_suelo","path":"tilesets/tls_suelo/tls_suelo.yy",},},
+  "name": "TheLastCompiler2D",
+  "resources": [
+    {
+      "id": {
+        "name": "obj_alan",
+        "path": "objects/obj_alan/obj_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_archivador_alan",
+        "path": "objects/obj_archivador_alan/obj_archivador_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_cajas_alan",
+        "path": "objects/obj_cajas_alan/obj_cajas_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_cajon_llave",
+        "path": "objects/obj_cajon_llave/obj_cajon_llave.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_director",
+        "path": "objects/obj_director/obj_director.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_escritorio_alan",
+        "path": "objects/obj_escritorio_alan/obj_escritorio_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_estanteria_alan",
+        "path": "objects/obj_estanteria_alan/obj_estanteria_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_gestor_partida",
+        "path": "objects/obj_gestor_partida/obj_gestor_partida.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_infectado",
+        "path": "objects/obj_infectado/obj_infectado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_leo_jefe",
+        "path": "objects/obj_leo_jefe/obj_leo_jefe.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_oficina_ambiente",
+        "path": "objects/obj_oficina_ambiente/obj_oficina_ambiente.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_pared",
+        "path": "objects/obj_pared/obj_pared.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_pc_alan",
+        "path": "objects/obj_pc_alan/obj_pc_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_planta_alan",
+        "path": "objects/obj_planta_alan/obj_planta_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_popup_objeto",
+        "path": "objects/obj_popup_objeto/obj_popup_objeto.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_puerta_alan",
+        "path": "objects/obj_puerta_alan/obj_puerta_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_puerta_electronica",
+        "path": "objects/obj_puerta_electronica/obj_puerta_electronica.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_puerta_llave",
+        "path": "objects/obj_puerta_llave/obj_puerta_llave.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_revision_alan",
+        "path": "objects/obj_revision_alan/obj_revision_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_sector_ambiente",
+        "path": "objects/obj_sector_ambiente/obj_sector_ambiente.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_silla_alan",
+        "path": "objects/obj_silla_alan/obj_silla_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tlc_bloque",
+        "path": "objects/obj_tlc_bloque/obj_tlc_bloque.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tlc_elemento",
+        "path": "objects/obj_tlc_elemento/obj_tlc_elemento.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tlc_luz",
+        "path": "objects/obj_tlc_luz/obj_tlc_luz.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_tlc_obstaculo",
+        "path": "objects/obj_tlc_obstaculo/obj_tlc_obstaculo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_direccion",
+        "path": "rooms/rm_direccion/rm_direccion.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_final",
+        "path": "rooms/rm_final/rm_final.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_inicio",
+        "path": "rooms/rm_inicio/rm_inicio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lobby",
+        "path": "rooms/rm_lobby/rm_lobby.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_piso1_segura",
+        "path": "rooms/rm_piso1_segura/rm_piso1_segura.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_piso1",
+        "path": "rooms/rm_piso1/rm_piso1.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_piso2_segura",
+        "path": "rooms/rm_piso2_segura/rm_piso2_segura.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_piso2",
+        "path": "rooms/rm_piso2/rm_piso2.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_piso3_segura",
+        "path": "rooms/rm_piso3_segura/rm_piso3_segura.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_piso3",
+        "path": "rooms/rm_piso3/rm_piso3.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_prologo",
+        "path": "rooms/rm_prologo/rm_prologo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sotano_segura",
+        "path": "rooms/rm_sotano_segura/rm_sotano_segura.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sotano",
+        "path": "rooms/rm_sotano/rm_sotano.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_generar_hackeo",
+        "path": "scripts/scr_generar_hackeo/scr_generar_hackeo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_armas_datos",
+        "path": "scripts/scr_tlc_armas_datos/scr_tlc_armas_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_audio",
+        "path": "scripts/scr_tlc_audio/scr_tlc_audio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_banco",
+        "path": "scripts/scr_tlc_banco/scr_tlc_banco.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_casa",
+        "path": "scripts/scr_tlc_casa/scr_tlc_casa.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_cine",
+        "path": "scripts/scr_tlc_cine/scr_tlc_cine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_diario",
+        "path": "scripts/scr_tlc_diario/scr_tlc_diario.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_documento",
+        "path": "scripts/scr_tlc_documento/scr_tlc_documento.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_documentos_datos",
+        "path": "scripts/scr_tlc_documentos_datos/scr_tlc_documentos_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_estado",
+        "path": "scripts/scr_tlc_estado/scr_tlc_estado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_fase2",
+        "path": "scripts/scr_tlc_fase2/scr_tlc_fase2.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_guardado",
+        "path": "scripts/scr_tlc_guardado/scr_tlc_guardado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_hud",
+        "path": "scripts/scr_tlc_hud/scr_tlc_hud.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_interaccion",
+        "path": "scripts/scr_tlc_interaccion/scr_tlc_interaccion.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_lluvia",
+        "path": "scripts/scr_tlc_lluvia/scr_tlc_lluvia.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_lobby",
+        "path": "scripts/scr_tlc_lobby/scr_tlc_lobby.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_mapa_datos",
+        "path": "scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_mapa",
+        "path": "scripts/scr_tlc_mapa/scr_tlc_mapa.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_miedo",
+        "path": "scripts/scr_tlc_miedo/scr_tlc_miedo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_muebles_datos",
+        "path": "scripts/scr_tlc_muebles_datos/scr_tlc_muebles_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_mundo",
+        "path": "scripts/scr_tlc_mundo/scr_tlc_mundo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_objetos_datos",
+        "path": "scripts/scr_tlc_objetos_datos/scr_tlc_objetos_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_perfil",
+        "path": "scripts/scr_tlc_perfil/scr_tlc_perfil.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_prologo",
+        "path": "scripts/scr_tlc_prologo/scr_tlc_prologo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_raton",
+        "path": "scripts/scr_tlc_raton/scr_tlc_raton.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_ref_datos",
+        "path": "scripts/scr_tlc_ref_datos/scr_tlc_ref_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_supervivencia",
+        "path": "scripts/scr_tlc_supervivencia/scr_tlc_supervivencia.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_texturas_datos",
+        "path": "scripts/scr_tlc_texturas_datos/scr_tlc_texturas_datos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_titulo",
+        "path": "scripts/scr_tlc_titulo/scr_tlc_titulo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tlc_visual",
+        "path": "scripts/scr_tlc_visual/scr_tlc_visual.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_alarma",
+        "path": "sounds/snd_tlc_alarma/snd_tlc_alarma.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_ambiente",
+        "path": "sounds/snd_tlc_ambiente/snd_tlc_ambiente.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_arrastre",
+        "path": "sounds/snd_tlc_arrastre/snd_tlc_arrastre.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_chirrido",
+        "path": "sounds/snd_tlc_chirrido/snd_tlc_chirrido.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_cristal",
+        "path": "sounds/snd_tlc_cristal/snd_tlc_cristal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_cuchillo",
+        "path": "sounds/snd_tlc_cuchillo/snd_tlc_cuchillo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_error",
+        "path": "sounds/snd_tlc_error/snd_tlc_error.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_escopeta",
+        "path": "sounds/snd_tlc_escopeta/snd_tlc_escopeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_gemido",
+        "path": "sounds/snd_tlc_gemido/snd_tlc_gemido.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_golpes",
+        "path": "sounds/snd_tlc_golpes/snd_tlc_golpes.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_guardado",
+        "path": "sounds/snd_tlc_guardado/snd_tlc_guardado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_hack_ok",
+        "path": "sounds/snd_tlc_hack_ok/snd_tlc_hack_ok.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_herida",
+        "path": "sounds/snd_tlc_herida/snd_tlc_herida.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_jefe",
+        "path": "sounds/snd_tlc_jefe/snd_tlc_jefe.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_latido",
+        "path": "sounds/snd_tlc_latido/snd_tlc_latido.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_lluvia",
+        "path": "sounds/snd_tlc_lluvia/snd_tlc_lluvia.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_magnum",
+        "path": "sounds/snd_tlc_magnum/snd_tlc_magnum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_pagina",
+        "path": "sounds/snd_tlc_pagina/snd_tlc_pagina.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_papel",
+        "path": "sounds/snd_tlc_papel/snd_tlc_papel.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_paso",
+        "path": "sounds/snd_tlc_paso/snd_tlc_paso.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_pistola",
+        "path": "sounds/snd_tlc_pistola/snd_tlc_pistola.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_pitido",
+        "path": "sounds/snd_tlc_pitido/snd_tlc_pitido.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_puerta",
+        "path": "sounds/snd_tlc_puerta/snd_tlc_puerta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_recarga",
+        "path": "sounds/snd_tlc_recarga/snd_tlc_recarga.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_recoger",
+        "path": "sounds/snd_tlc_recoger/snd_tlc_recoger.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_respiracion",
+        "path": "sounds/snd_tlc_respiracion/snd_tlc_respiracion.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_secreto",
+        "path": "sounds/snd_tlc_secreto/snd_tlc_secreto.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_susurro",
+        "path": "sounds/snd_tlc_susurro/snd_tlc_susurro.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_trueno_cerca",
+        "path": "sounds/snd_tlc_trueno_cerca/snd_tlc_trueno_cerca.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_trueno_largo",
+        "path": "sounds/snd_tlc_trueno_largo/snd_tlc_trueno_largo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_trueno_lejos",
+        "path": "sounds/snd_tlc_trueno_lejos/snd_tlc_trueno_lejos.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_zumbido_servidores",
+        "path": "sounds/snd_tlc_zumbido_servidores/snd_tlc_zumbido_servidores.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_zumbido",
+        "path": "sounds/snd_tlc_zumbido/snd_tlc_zumbido.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_hitbox",
+        "path": "sprites/spr_alan_hitbox/spr_alan_hitbox.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_idle_down",
+        "path": "sprites/spr_alan_idle_down/spr_alan_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_idle_left",
+        "path": "sprites/spr_alan_idle_left/spr_alan_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_idle_right",
+        "path": "sprites/spr_alan_idle_right/spr_alan_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_idle_up",
+        "path": "sprites/spr_alan_idle_up/spr_alan_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_walk_down",
+        "path": "sprites/spr_alan_walk_down/spr_alan_walk_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_walk_left",
+        "path": "sprites/spr_alan_walk_left/spr_alan_walk_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_walk_right",
+        "path": "sprites/spr_alan_walk_right/spr_alan_walk_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan_walk_up",
+        "path": "sprites/spr_alan_walk_up/spr_alan_walk_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan",
+        "path": "sprites/spr_alan/spr_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_ak",
+        "path": "sprites/spr_alan2_elegante_ak/spr_alan2_elegante_ak.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_armado",
+        "path": "sprites/spr_alan2_elegante_armado/spr_alan2_elegante_armado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_cuchillo",
+        "path": "sprites/spr_alan2_elegante_cuchillo/spr_alan2_elegante_cuchillo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_escopeta",
+        "path": "sprites/spr_alan2_elegante_escopeta/spr_alan2_elegante_escopeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_idle",
+        "path": "sprites/spr_alan2_elegante_idle/spr_alan2_elegante_idle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_magnum",
+        "path": "sprites/spr_alan2_elegante_magnum/spr_alan2_elegante_magnum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_mp5",
+        "path": "sprites/spr_alan2_elegante_mp5/spr_alan2_elegante_mp5.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_pistola",
+        "path": "sprites/spr_alan2_elegante_pistola/spr_alan2_elegante_pistola.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_elegante_walk",
+        "path": "sprites/spr_alan2_elegante_walk/spr_alan2_elegante_walk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_ak",
+        "path": "sprites/spr_alan2_original_ak/spr_alan2_original_ak.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_armado",
+        "path": "sprites/spr_alan2_original_armado/spr_alan2_original_armado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_cuchillo",
+        "path": "sprites/spr_alan2_original_cuchillo/spr_alan2_original_cuchillo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_escopeta",
+        "path": "sprites/spr_alan2_original_escopeta/spr_alan2_original_escopeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_idle",
+        "path": "sprites/spr_alan2_original_idle/spr_alan2_original_idle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_magnum",
+        "path": "sprites/spr_alan2_original_magnum/spr_alan2_original_magnum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_mp5",
+        "path": "sprites/spr_alan2_original_mp5/spr_alan2_original_mp5.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_pistola",
+        "path": "sprites/spr_alan2_original_pistola/spr_alan2_original_pistola.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_original_walk",
+        "path": "sprites/spr_alan2_original_walk/spr_alan2_original_walk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_ak",
+        "path": "sprites/spr_alan2_rpd_ak/spr_alan2_rpd_ak.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_armado",
+        "path": "sprites/spr_alan2_rpd_armado/spr_alan2_rpd_armado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_cuchillo",
+        "path": "sprites/spr_alan2_rpd_cuchillo/spr_alan2_rpd_cuchillo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_escopeta",
+        "path": "sprites/spr_alan2_rpd_escopeta/spr_alan2_rpd_escopeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_idle",
+        "path": "sprites/spr_alan2_rpd_idle/spr_alan2_rpd_idle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_magnum",
+        "path": "sprites/spr_alan2_rpd_magnum/spr_alan2_rpd_magnum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_mp5",
+        "path": "sprites/spr_alan2_rpd_mp5/spr_alan2_rpd_mp5.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_pistola",
+        "path": "sprites/spr_alan2_rpd_pistola/spr_alan2_rpd_pistola.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_alan2_rpd_walk",
+        "path": "sprites/spr_alan2_rpd_walk/spr_alan2_rpd_walk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_archivador_alan",
+        "path": "sprites/spr_archivador_alan/spr_archivador_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_cajas_alan",
+        "path": "sprites/spr_cajas_alan/spr_cajas_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_elegante_down",
+        "path": "sprites/spr_core_elegante_down/spr_core_elegante_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_elegante_left",
+        "path": "sprites/spr_core_elegante_left/spr_core_elegante_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_elegante_right",
+        "path": "sprites/spr_core_elegante_right/spr_core_elegante_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_elegante_up",
+        "path": "sprites/spr_core_elegante_up/spr_core_elegante_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_original_down",
+        "path": "sprites/spr_core_original_down/spr_core_original_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_original_left",
+        "path": "sprites/spr_core_original_left/spr_core_original_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_original_right",
+        "path": "sprites/spr_core_original_right/spr_core_original_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_original_up",
+        "path": "sprites/spr_core_original_up/spr_core_original_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_rpd_down",
+        "path": "sprites/spr_core_rpd_down/spr_core_rpd_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_rpd_left",
+        "path": "sprites/spr_core_rpd_left/spr_core_rpd_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_rpd_right",
+        "path": "sprites/spr_core_rpd_right/spr_core_rpd_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_core_rpd_up",
+        "path": "sprites/spr_core_rpd_up/spr_core_rpd_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_down",
+        "path": "sprites/spr_director_down/spr_director_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_idle_down",
+        "path": "sprites/spr_director_idle_down/spr_director_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_idle_left",
+        "path": "sprites/spr_director_idle_left/spr_director_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_idle_right",
+        "path": "sprites/spr_director_idle_right/spr_director_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_idle_up",
+        "path": "sprites/spr_director_idle_up/spr_director_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_left",
+        "path": "sprites/spr_director_left/spr_director_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_right",
+        "path": "sprites/spr_director_right/spr_director_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_director_up",
+        "path": "sprites/spr_director_up/spr_director_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_down",
+        "path": "sprites/spr_elegante_down/spr_elegante_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_idle_down",
+        "path": "sprites/spr_elegante_idle_down/spr_elegante_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_idle_left",
+        "path": "sprites/spr_elegante_idle_left/spr_elegante_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_idle_right",
+        "path": "sprites/spr_elegante_idle_right/spr_elegante_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_idle_up",
+        "path": "sprites/spr_elegante_idle_up/spr_elegante_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_left",
+        "path": "sprites/spr_elegante_left/spr_elegante_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_right",
+        "path": "sprites/spr_elegante_right/spr_elegante_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_elegante_up",
+        "path": "sprites/spr_elegante_up/spr_elegante_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_escritorio_alan",
+        "path": "sprites/spr_escritorio_alan/spr_escritorio_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_estanteria_alan",
+        "path": "sprites/spr_estanteria_alan/spr_estanteria_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_agua",
+        "path": "sprites/spr_f2_agua/spr_f2_agua.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_ak",
+        "path": "sprites/spr_f2_ak/spr_f2_ak.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_banco_vest",
+        "path": "sprites/spr_f2_banco_vest/spr_f2_banco_vest.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_cadaver",
+        "path": "sprites/spr_f2_cadaver/spr_f2_cadaver.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_cajas",
+        "path": "sprites/spr_f2_cajas/spr_f2_cajas.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_camilla",
+        "path": "sprites/spr_f2_camilla/spr_f2_camilla.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_capsula",
+        "path": "sprites/spr_f2_capsula/spr_f2_capsula.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_cctv",
+        "path": "sprites/spr_f2_cctv/spr_f2_cctv.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_cocina",
+        "path": "sprites/spr_f2_cocina/spr_f2_cocina.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_comedor",
+        "path": "sprites/spr_f2_comedor/spr_f2_comedor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_cuchillo",
+        "path": "sprites/spr_f2_cuchillo/spr_f2_cuchillo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_escopeta",
+        "path": "sprites/spr_f2_escopeta/spr_f2_escopeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_estante",
+        "path": "sprites/spr_f2_estante/spr_f2_estante.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_llave",
+        "path": "sprites/spr_f2_llave/spr_f2_llave.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_magnum",
+        "path": "sprites/spr_f2_magnum/spr_f2_magnum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_mp5",
+        "path": "sprites/spr_f2_mp5/spr_f2_mp5.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_mueble_archivo",
+        "path": "sprites/spr_f2_mueble_archivo/spr_f2_mueble_archivo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_mueble_banco",
+        "path": "sprites/spr_f2_mueble_banco/spr_f2_mueble_banco.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_mueble_mesa",
+        "path": "sprites/spr_f2_mueble_mesa/spr_f2_mueble_mesa.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_mueble_servidor",
+        "path": "sprites/spr_f2_mueble_servidor/spr_f2_mueble_servidor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_pistola",
+        "path": "sprites/spr_f2_pistola/spr_f2_pistola.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_planta",
+        "path": "sprites/spr_f2_planta/spr_f2_planta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_rejilla",
+        "path": "sprites/spr_f2_rejilla/spr_f2_rejilla.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_reunion",
+        "path": "sprites/spr_f2_reunion/spr_f2_reunion.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_sangre_charco",
+        "path": "sprites/spr_f2_sangre_charco/spr_f2_sangre_charco.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_sangre_gotas",
+        "path": "sprites/spr_f2_sangre_gotas/spr_f2_sangre_gotas.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_sangre_mano",
+        "path": "sprites/spr_f2_sangre_mano/spr_f2_sangre_mano.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_sangre_rastro",
+        "path": "sprites/spr_f2_sangre_rastro/spr_f2_sangre_rastro.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_sofa",
+        "path": "sprites/spr_f2_sofa/spr_f2_sofa.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_taller",
+        "path": "sprites/spr_f2_taller/spr_f2_taller.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_taquillas",
+        "path": "sprites/spr_f2_taquillas/spr_f2_taquillas.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_f2_tarjeta",
+        "path": "sprites/spr_f2_tarjeta/spr_f2_tarjeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_down",
+        "path": "sprites/spr_infectado_down/spr_infectado_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_idle_down",
+        "path": "sprites/spr_infectado_idle_down/spr_infectado_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_idle_left",
+        "path": "sprites/spr_infectado_idle_left/spr_infectado_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_idle_right",
+        "path": "sprites/spr_infectado_idle_right/spr_infectado_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_idle_up",
+        "path": "sprites/spr_infectado_idle_up/spr_infectado_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_left",
+        "path": "sprites/spr_infectado_left/spr_infectado_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_right",
+        "path": "sprites/spr_infectado_right/spr_infectado_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_infectado_up",
+        "path": "sprites/spr_infectado_up/spr_infectado_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_idle_down",
+        "path": "sprites/spr_legs_elegante_idle_down/spr_legs_elegante_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_idle_left",
+        "path": "sprites/spr_legs_elegante_idle_left/spr_legs_elegante_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_idle_right",
+        "path": "sprites/spr_legs_elegante_idle_right/spr_legs_elegante_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_idle_up",
+        "path": "sprites/spr_legs_elegante_idle_up/spr_legs_elegante_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_walk_down",
+        "path": "sprites/spr_legs_elegante_walk_down/spr_legs_elegante_walk_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_walk_left",
+        "path": "sprites/spr_legs_elegante_walk_left/spr_legs_elegante_walk_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_walk_right",
+        "path": "sprites/spr_legs_elegante_walk_right/spr_legs_elegante_walk_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_elegante_walk_up",
+        "path": "sprites/spr_legs_elegante_walk_up/spr_legs_elegante_walk_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_idle_down",
+        "path": "sprites/spr_legs_original_idle_down/spr_legs_original_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_idle_left",
+        "path": "sprites/spr_legs_original_idle_left/spr_legs_original_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_idle_right",
+        "path": "sprites/spr_legs_original_idle_right/spr_legs_original_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_idle_up",
+        "path": "sprites/spr_legs_original_idle_up/spr_legs_original_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_walk_down",
+        "path": "sprites/spr_legs_original_walk_down/spr_legs_original_walk_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_walk_left",
+        "path": "sprites/spr_legs_original_walk_left/spr_legs_original_walk_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_walk_right",
+        "path": "sprites/spr_legs_original_walk_right/spr_legs_original_walk_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_original_walk_up",
+        "path": "sprites/spr_legs_original_walk_up/spr_legs_original_walk_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_idle_down",
+        "path": "sprites/spr_legs_rpd_idle_down/spr_legs_rpd_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_idle_left",
+        "path": "sprites/spr_legs_rpd_idle_left/spr_legs_rpd_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_idle_right",
+        "path": "sprites/spr_legs_rpd_idle_right/spr_legs_rpd_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_idle_up",
+        "path": "sprites/spr_legs_rpd_idle_up/spr_legs_rpd_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_walk_down",
+        "path": "sprites/spr_legs_rpd_walk_down/spr_legs_rpd_walk_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_walk_left",
+        "path": "sprites/spr_legs_rpd_walk_left/spr_legs_rpd_walk_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_walk_right",
+        "path": "sprites/spr_legs_rpd_walk_right/spr_legs_rpd_walk_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_legs_rpd_walk_up",
+        "path": "sprites/spr_legs_rpd_walk_up/spr_legs_rpd_walk_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_leo_humano_down",
+        "path": "sprites/spr_leo_humano_down/spr_leo_humano_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_leo_humano_left",
+        "path": "sprites/spr_leo_humano_left/spr_leo_humano_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_leo_humano_right",
+        "path": "sprites/spr_leo_humano_right/spr_leo_humano_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_leo_humano_up",
+        "path": "sprites/spr_leo_humano_up/spr_leo_humano_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_llave_archivo",
+        "path": "sprites/spr_llave_archivo/spr_llave_archivo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_logo_asi",
+        "path": "sprites/spr_logo_asi/spr_logo_asi.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_logo_lab",
+        "path": "sprites/spr_logo_lab/spr_logo_lab.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_luz",
+        "path": "sprites/spr_luz/spr_luz.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_down",
+        "path": "sprites/spr_mutante_down/spr_mutante_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_idle_down",
+        "path": "sprites/spr_mutante_idle_down/spr_mutante_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_idle_left",
+        "path": "sprites/spr_mutante_idle_left/spr_mutante_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_idle_right",
+        "path": "sprites/spr_mutante_idle_right/spr_mutante_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_idle_up",
+        "path": "sprites/spr_mutante_idle_up/spr_mutante_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_left",
+        "path": "sprites/spr_mutante_left/spr_mutante_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_right",
+        "path": "sprites/spr_mutante_right/spr_mutante_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_mutante_up",
+        "path": "sprites/spr_mutante_up/spr_mutante_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_pared",
+        "path": "sprites/spr_pared/spr_pared.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_pc_alan",
+        "path": "sprites/spr_pc_alan/spr_pc_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_planta_alan",
+        "path": "sprites/spr_planta_alan/spr_planta_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_puerta_alan",
+        "path": "sprites/spr_puerta_alan/spr_puerta_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_puerta_v_mascara",
+        "path": "sprites/spr_puerta_v_mascara/spr_puerta_v_mascara.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_down",
+        "path": "sprites/spr_rpd_down/spr_rpd_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_idle_down",
+        "path": "sprites/spr_rpd_idle_down/spr_rpd_idle_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_idle_left",
+        "path": "sprites/spr_rpd_idle_left/spr_rpd_idle_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_idle_right",
+        "path": "sprites/spr_rpd_idle_right/spr_rpd_idle_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_idle_up",
+        "path": "sprites/spr_rpd_idle_up/spr_rpd_idle_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_left",
+        "path": "sprites/spr_rpd_left/spr_rpd_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_right",
+        "path": "sprites/spr_rpd_right/spr_rpd_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rpd_up",
+        "path": "sprites/spr_rpd_up/spr_rpd_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_silla_alan",
+        "path": "sprites/spr_silla_alan/spr_silla_alan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sofia_down",
+        "path": "sprites/spr_sofia_down/spr_sofia_down.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sofia_left",
+        "path": "sprites/spr_sofia_left/spr_sofia_left.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sofia_right",
+        "path": "sprites/spr_sofia_right/spr_sofia_right.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sofia_up",
+        "path": "sprites/spr_sofia_up/spr_sofia_up.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_suelo",
+        "path": "sprites/spr_suelo/spr_suelo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tile_pared_oficina",
+        "path": "sprites/spr_tile_pared_oficina/spr_tile_pared_oficina.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tile_suelo_agrietado",
+        "path": "sprites/spr_tile_suelo_agrietado/spr_tile_suelo_agrietado.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tile_suelo_limpio",
+        "path": "sprites/spr_tile_suelo_limpio/spr_tile_suelo_limpio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tiles_pared",
+        "path": "sprites/spr_tiles_pared/spr_tiles_pared.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tiles_suelo_oficina",
+        "path": "sprites/spr_tiles_suelo_oficina/spr_tiles_suelo_oficina.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_accesorio",
+        "path": "sprites/spr_tlc_accesorio/spr_tlc_accesorio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_auto",
+        "path": "sprites/spr_tlc_auto/spr_tlc_auto.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_caja_fuerte",
+        "path": "sprites/spr_tlc_caja_fuerte/spr_tlc_caja_fuerte.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_cara",
+        "path": "sprites/spr_tlc_cara/spr_tlc_cara.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_deco",
+        "path": "sprites/spr_tlc_deco/spr_tlc_deco.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_documento",
+        "path": "sprites/spr_tlc_documento/spr_tlc_documento.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_fogonazo",
+        "path": "sprites/spr_tlc_fogonazo/spr_tlc_fogonazo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_mueble",
+        "path": "sprites/spr_tlc_mueble/spr_tlc_mueble.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_muro",
+        "path": "sprites/spr_tlc_muro/spr_tlc_muro.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_objeto",
+        "path": "sprites/spr_tlc_objeto/spr_tlc_objeto.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_pared",
+        "path": "sprites/spr_tlc_pared/spr_tlc_pared.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_electronica",
+        "path": "sprites/spr_tlc_puerta_electronica/spr_tlc_puerta_electronica.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_llave",
+        "path": "sprites/spr_tlc_puerta_llave/spr_tlc_puerta_llave.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_normal",
+        "path": "sprites/spr_tlc_puerta_normal/spr_tlc_puerta_normal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_v_electronica",
+        "path": "sprites/spr_tlc_puerta_v_electronica/spr_tlc_puerta_v_electronica.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_v_llave",
+        "path": "sprites/spr_tlc_puerta_v_llave/spr_tlc_puerta_v_llave.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_puerta_v_normal",
+        "path": "sprites/spr_tlc_puerta_v_normal/spr_tlc_puerta_v_normal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_ref",
+        "path": "sprites/spr_tlc_ref/spr_tlc_ref.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_suelo",
+        "path": "sprites/spr_tlc_suelo/spr_tlc_suelo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_tlc_veg",
+        "path": "sprites/spr_tlc_veg/spr_tlc_veg.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "Sprite26",
+        "path": "sprites/Sprite26/Sprite26.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tls_pared_oficina",
+        "path": "tilesets/tls_pared_oficina/tls_pared_oficina.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tls_pared",
+        "path": "tilesets/tls_pared/tls_pared.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tls_suelo_1_oficina",
+        "path": "tilesets/tls_suelo_1_oficina/tls_suelo_1_oficina.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tls_suelo",
+        "path": "tilesets/tls_suelo/tls_suelo.yy"
+      }
+    }
   ],
-  "resourceType":"GMProject",
-  "resourceVersion":"2.0",
-  "RoomOrderNodes":[
-    {"roomId":{"name":"rm_inicio","path":"rooms/rm_inicio/rm_inicio.yy",},},
-    {"roomId":{"name":"rm_prologo","path":"rooms/rm_prologo/rm_prologo.yy",},},
-    {"roomId":{"name":"rm_final","path":"rooms/rm_final/rm_final.yy",},},
-    {"roomId":{"name":"rm_direccion","path":"rooms/rm_direccion/rm_direccion.yy",},},
-    {"roomId":{"name":"rm_p5","path":"rooms/rm_p5/rm_p5.yy",},},
-    {"roomId":{"name":"rm_p5_s1","path":"rooms/rm_p5_s1/rm_p5_s1.yy",},},
-    {"roomId":{"name":"rm_p4","path":"rooms/rm_p4/rm_p4.yy",},},
-    {"roomId":{"name":"rm_p4_s2","path":"rooms/rm_p4_s2/rm_p4_s2.yy",},},
-    {"roomId":{"name":"rm_p3","path":"rooms/rm_p3/rm_p3.yy",},},
-    {"roomId":{"name":"rm_p2","path":"rooms/rm_p2/rm_p2.yy",},},
-    {"roomId":{"name":"rm_p2_s3","path":"rooms/rm_p2_s3/rm_p2_s3.yy",},},
-    {"roomId":{"name":"rm_p1","path":"rooms/rm_p1/rm_p1.yy",},},
-    {"roomId":{"name":"rm_sotano","path":"rooms/rm_sotano/rm_sotano.yy",},},
-    {"roomId":{"name":"rm_sotano_s4","path":"rooms/rm_sotano_s4/rm_sotano_s4.yy",},},
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_inicio",
+        "path": "rooms/rm_inicio/rm_inicio.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_prologo",
+        "path": "rooms/rm_prologo/rm_prologo.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_final",
+        "path": "rooms/rm_final/rm_final.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_direccion",
+        "path": "rooms/rm_direccion/rm_direccion.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_piso3",
+        "path": "rooms/rm_piso3/rm_piso3.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_piso3_segura",
+        "path": "rooms/rm_piso3_segura/rm_piso3_segura.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_piso2",
+        "path": "rooms/rm_piso2/rm_piso2.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_piso2_segura",
+        "path": "rooms/rm_piso2_segura/rm_piso2_segura.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_piso1",
+        "path": "rooms/rm_piso1/rm_piso1.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_piso1_segura",
+        "path": "rooms/rm_piso1_segura/rm_piso1_segura.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lobby",
+        "path": "rooms/rm_lobby/rm_lobby.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sotano",
+        "path": "rooms/rm_sotano/rm_sotano.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sotano_segura",
+        "path": "rooms/rm_sotano_segura/rm_sotano_segura.yy"
+      }
+    }
   ],
-  "templateType":"game",
-  "TextureGroups":[
-    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
-  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
 }

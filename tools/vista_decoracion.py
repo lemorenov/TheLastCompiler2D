@@ -1,6 +1,6 @@
 """Vista aproximada de una sala con su decoracion (Pillow). NO es una captura de GameMaker: sin oscuridad ni luces.
 
-Uso: python tools/vista_decoracion.py rm_p5 [x0 y0 ancho alto en baldosas]
+Uso: python tools/vista_decoracion.py rm_piso3 [x0 y0 ancho alto en baldosas]
 Escribe docs/VISTA_<room>.png. Sirve para revisar densidad y colocacion de la decoracion.
 """
 import sys
@@ -15,7 +15,7 @@ COLORES = {'pasillo': (44, 52, 56), 'moqueta_azul': (34, 45, 62), 'moqueta_gris'
            'madera': (70, 52, 38), 'baldosa': (74, 80, 80), 'vinilo': (58, 66, 62), 'tecnico': (40, 48, 54), 'hormigon': (56, 56, 52),
            'seguridad': (36, 62, 56), 'exterior': (34, 38, 40), 'marmol': (72, 72, 76), 'rejilla': (38, 44, 48), 'clinico': (78, 86, 88),
            'asfalto': (40, 42, 44)}
-room = sys.argv[1] if len(sys.argv) > 1 else 'rm_p5'
+room = sys.argv[1] if len(sys.argv) > 1 else 'rm_piso3'
 piso = next(p for p in gen.PISOS if p['room'] == room)
 g = gen.construir(piso)
 datos = gen.datos_room(piso, g)

@@ -1,26 +1,26 @@
 {
   "$GMRoom": "v1",
-  "%Name": "rm_p3",
+  "%Name": "rm_lobby",
   "creationCodeFile": "",
   "inheritCode": false,
   "inheritCreationOrder": false,
   "inheritLayers": false,
   "instanceCreationOrder": [
     {
-      "name": "inst_rm_p3_000",
-      "path": "rooms/rm_p3/rm_p3.yy"
+      "name": "inst_rm_lobby_000",
+      "path": "rooms/rm_lobby/rm_lobby.yy"
     },
     {
-      "name": "inst_rm_p3_001",
-      "path": "rooms/rm_p3/rm_p3.yy"
+      "name": "inst_rm_lobby_001",
+      "path": "rooms/rm_lobby/rm_lobby.yy"
     },
     {
-      "name": "inst_rm_p3_002",
-      "path": "rooms/rm_p3/rm_p3.yy"
+      "name": "inst_rm_lobby_002",
+      "path": "rooms/rm_lobby/rm_lobby.yy"
     },
     {
-      "name": "inst_rm_p3_003",
-      "path": "rooms/rm_p3/rm_p3.yy"
+      "name": "inst_rm_lobby_003",
+      "path": "rooms/rm_lobby/rm_lobby.yy"
     }
   ],
   "isDnd": false,
@@ -41,7 +41,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p3_000",
+          "%Name": "inst_rm_lobby_000",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -52,7 +52,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p3_000",
+          "name": "inst_rm_lobby_000",
           "objectId": {
             "name": "obj_gestor_partida",
             "path": "objects/obj_gestor_partida/obj_gestor_partida.yy"
@@ -68,7 +68,7 @@
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p3_001",
+          "%Name": "inst_rm_lobby_001",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -79,7 +79,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p3_001",
+          "name": "inst_rm_lobby_001",
           "objectId": {
             "name": "obj_alan",
             "path": "objects/obj_alan/obj_alan.yy"
@@ -91,11 +91,11 @@
           "scaleX": 1.0,
           "scaleY": 1.0,
           "x": 56,
-          "y": 360
+          "y": 328
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p3_002",
+          "%Name": "inst_rm_lobby_002",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -106,7 +106,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p3_002",
+          "name": "inst_rm_lobby_002",
           "objectId": {
             "name": "obj_tlc_luz",
             "path": "objects/obj_tlc_luz/obj_tlc_luz.yy"
@@ -145,7 +145,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p3_003",
+          "%Name": "inst_rm_lobby_003",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -156,7 +156,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p3_003",
+          "name": "inst_rm_lobby_003",
           "objectId": {
             "name": "obj_sector_ambiente",
             "path": "objects/obj_sector_ambiente/obj_sector_ambiente.yy"
@@ -213,7 +213,7 @@
       "y": 0
     }
   ],
-  "name": "rm_p3",
+  "name": "rm_lobby",
   "parent": {
     "name": "TheLastCompiler2D",
     "path": "TheLastCompiler2D.yyp"

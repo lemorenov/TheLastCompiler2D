@@ -58,7 +58,7 @@ def silla(x, y):
 
 
 P5 = {
-    'room': 'rm_p5', 'w': W, 'h': H, 'piso': 'P5', 'nombre': 'P5 / DIRECCION Y DESARROLLO',
+    'room': 'rm_piso3', 'w': W, 'h': H, 'piso': 'P3', 'nombre': 'PISO 3 / DIRECCION Y DESARROLLO',
     'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
     'abiertas': ['PLZ', 'PLS'],   # la plaza de los ascensores y su salida son paso, no habitacion
     'tinte': (186, 202, 222),   # v1.1 (fase 4): paleta del piso: gris frio de oficina
@@ -89,8 +89,8 @@ P5 = {
     ],
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere, atajo)
     'elementos': [
-        ('p5_s1_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_p5_s1', 168, 136, ''),
-        ('p5_escalera_servicio', 'salida', *P(3, 26), 'Bajar al Piso 2 por las escaleras de emergencia', '', 1, 'rm_p4', 56, 376, ''),
+        ('p5_s1_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_piso3_segura', 168, 136, ''),
+        ('p5_escalera_servicio', 'salida', *P(3, 26), 'Bajar al Piso 2 por las escaleras de emergencia', '', 1, 'rm_piso2', 56, 376, ''),
         ('p5_despacho_director', 'salida', *P(57, 20), 'Pasar al despacho privado del director', '', 1, 'rm_direccion', 72, 296, ''),
         ('p5_ascensor', 'ascensor', *P(32, 24), 'Llamar al ascensor'),
         # Notas que sirven (historia, ruta o aprendizaje)
@@ -158,8 +158,8 @@ P5['pared_fija'] = (
 )
 
 S1 = {
-    'room': 'rm_p5_s1', 'w': 20, 'h': 11, 'piso': 'P5', 'nombre': 'SALA SEGURA / CUARTO DE SEGURIDAD',
-    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p5', 'marca_padre': P(51, 31),
+    'room': 'rm_piso3_segura', 'w': 20, 'h': 11, 'piso': 'P3', 'nombre': 'SALA SEGURA / CUARTO DE SEGURIDAD',
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_piso3', 'marca_padre': P(51, 31),
     'inicio': (168, 136),
     'zonas': [('518', 'Cuarto de seguridad', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],
@@ -168,7 +168,7 @@ S1 = {
         M(12, 7, 4, 2, 'sofa'),
     ],
     'elementos': [
-        ('p5s1_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad de P5', '', 1, 'rm_p5', *P(51, 32), ''),
+        ('p5s1_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad de P5', '', 1, 'rm_piso3', *P(51, 32), ''),
         ('sec_guardar', 'guardar', 72, 120, 'Guardar partida (portatil)'),
         ('p5s1_baul', 'baul', 232, 56, 'Abrir el baul de suministros'),
         ('sec_mapa', 'pickup', 184, 72, 'Recoger plano de P5', 'mapa', 1),

@@ -3,7 +3,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let avisos=[],sonidos=[],destruidos=0;
 const c={global:{llaves:{},enemigos:{},visitados:{},perfil:{ak:false},menu:'juego',muerto:false,panel:'',super:{mapa:false}},
- noone:-4,string:String,ord:s=>s.charCodeAt(0),room:1,room_get_name:()=>'rm_p1',obj_tlc_obstaculo:{secreto:'secreto_p1_profesores'},
+ noone:-4,string:String,ord:s=>s.charCodeAt(0),room:1,room_get_name:()=>'rm_lobby',obj_tlc_obstaculo:{secreto:'secreto_p1_profesores'},
  variable_struct_exists:(s,k)=>Object.hasOwn(s,k),variable_struct_get:(s,k)=>s[k],variable_struct_set:(s,k,v)=>s[k]=v,
  variable_instance_exists:(o,k)=>o!==undefined&&Object.hasOwn(o,k),min:Math.min,max:Math.max,
  tlc_aviso:t=>avisos.push(t),tlc_sonido:s=>sonidos.push(s),tlc_momo_total:()=>0,tlc_armadura_activa:()=>false};
@@ -16,9 +16,9 @@ c.instance_destroy=()=>destruidos++;
 vm.runInContext('var id=obj_tlc_obstaculo;',c);
 c.tlc_aviso=t=>avisos.push(t);c.tlc_sonido=s=>sonidos.push(s);
 const tests=[];function test(n,f){f();tests.push(n);}
-const PROFES={villegas:['rm_p1','algoritmos'],bermon:['rm_p5','ingsoft'],duque:['rm_p3','sic'],morozco:['rm_p3','estructuras'],
- uribe:['rm_p4','so'],tabares:['rm_p4','bd'],zapata:['rm_p5','poo'],cardona:['rm_p1','proyectos'],valencia:['rm_p3','auditoria'],
- aristizabal:['rm_p4','redes'],sepulveda:['rm_p1','arquitectura'],montes:['rm_p5','web'],aorozco:['rm_p5','fundamentos'],palacios:['rm_p4','tendencias']};
+const PROFES={villegas:['rm_lobby','algoritmos'],bermon:['rm_piso3','ingsoft'],duque:['rm_piso1','sic'],morozco:['rm_piso1','estructuras'],
+ uribe:['rm_piso2','so'],tabares:['rm_piso2','bd'],zapata:['rm_piso3','poo'],cardona:['rm_lobby','proyectos'],valencia:['rm_piso1','auditoria'],
+ aristizabal:['rm_piso2','redes'],sepulveda:['rm_lobby','arquitectura'],montes:['rm_piso3','web'],aorozco:['rm_piso3','fundamentos'],palacios:['rm_piso2','tendencias']};
 const zonaDe=(d,x,y)=>d.zonas.find(z=>x>=z[0]&&x<z[0]+z[2]&&y>=z[1]&&y<z[1]+z[3]);
 
 test('Cada profesor tiene su nota en una oficina de su piso marcada en el plano',()=>{
@@ -31,7 +31,7 @@ test('Cada profesor tiene su nota en una oficina de su piso marcada en el plano'
 });
 test('Las puertas electronicas de las oficinas piden la materia de su profesor',()=>{
  const temas=[...c.tlc_banco_temas()];let n=0;
- for(const sala of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1'])for(const p of c.tlc_mapa_datos(sala).puertas){
+ for(const sala of ['rm_piso3','rm_piso2','rm_piso1','rm_lobby'])for(const p of c.tlc_mapa_datos(sala).puertas){
   if(p[2]!=='electronica'||p[3]==='')continue;
   assert(p[3].startsWith('tema_')&&temas.includes(p[3].slice(5)),p[3]);n++;
   const prof=Object.entries(PROFES).find(([,v])=>v[1]===p[3].slice(5));assert.equal(prof[1][0],sala,'la materia '+p[3]+' esta en el piso del profesor');
@@ -58,7 +58,7 @@ test('Con 13 notas solo se cuenta; la 14a abre la sala de profesores una sola ve
  c.tlc_nota_registrar('prof_'+p[0]);c.tlc_profesores_revisar();assert.deepEqual(sonidos,['secreto'],'releer no repite el sonido');
 });
 test('La sala de profesores de P1 es secreta y guarda el Compendio',()=>{
- const d=c.tlc_mapa_datos('rm_p1'),z=d.zonas.find(z=>z[4]==='SPR');
+ const d=c.tlc_mapa_datos('rm_lobby'),z=d.zonas.find(z=>z[4]==='SPR');
  assert.equal(z[7],'secreto_p1_profesores');assert(d.secretos.some(s=>s[4]==='secreto_p1_profesores'));
  const libro=d.elementos.find(e=>e[5]==='libro_hackeos');assert.equal(zonaDe(d,libro[2],libro[3])[4],'SPR');
  const pared=d.elementos.find(e=>e[0]==='secreto_p1_profesores');assert.equal(pared[1],'pared_secreta');assert.equal(pared[10],'notas_profesores');

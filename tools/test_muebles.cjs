@@ -50,7 +50,7 @@ test('Integracion: puertas con sprite por tipo, mascara provisional y tres estad
  assert(est.includes('mask_index = spr_puerta_alan;')&&est.includes('spr_tlc_puerta_electronica')&&est.includes('image_index = abierta ? 2 : (bloqueada ? 0 : 1);'));
  assert(!/image_alpha = abierta \? 0/.test(est),'la puerta abierta ya no desaparece');
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
- for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano']){
+ for(const r of ['rm_piso3','rm_piso2','rm_piso1','rm_lobby','rm_sotano']){
   const bloque=datos.slice(datos.indexOf('case "'+r+'"'),datos.indexOf('case "',datos.indexOf('case "'+r+'"')+5));
   assert(/"caja:[a-z0-9_]+:\d+"/.test(bloque),r+': caja fuerte');
  }
@@ -66,8 +66,8 @@ test('0.79: objetos sueltos y decoracion de pared: indices generados, dibujo en 
  assert(mapa.includes('draw_sprite(spr_tlc_objeto,_ob,_x,_y)')&&mapa.includes('draw_sprite(spr_tlc_pared,_pa[2],_pa[0],_pa[1])'));
  assert(mapa.indexOf('spr_tlc_pared')>mapa.indexOf('tlc_mapa_muro(_m[0],_m[1],_m[2],_m[3])'),'la pared se dibuja despues de los muros');
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
- for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano']){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5);assert(/pared:\[\[/.test(datos.slice(i,j)),r+': decoracion de pared');}
- const p5=datos.slice(datos.indexOf('case "rm_p5"'),datos.indexOf('case "rm_p5_s1"'));
+ for(const r of ['rm_piso3','rm_piso2','rm_piso1','rm_lobby','rm_sotano']){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5);assert(/pared:\[\[/.test(datos.slice(i,j)),r+': decoracion de pared');}
+ const p5=datos.slice(datos.indexOf('case "rm_piso3"'),datos.indexOf('case "rm_piso3_segura"'));
  // v1.1: el P5 sigue el plano del usuario: logo de la plaza, jardineras, mesas de la terraza, juntas y banos.
  for(const t of ['logo_n','jardinera','mesa_redonda','inodoro','lavabo','barandilla','nucleo_2asc'])assert(p5.includes('"'+t+'"'),'P5: '+t);
 });
@@ -84,7 +84,9 @@ test('0.80: objetos adaptados con volumen, coches, suelos y muros con textura',(
  assert(mapa.indexOf('tlc_mueble_alto_draw(_m)')>mapa.indexOf('spr_tlc_pared,_pa[2]'),'los objetos altos van despues de muros y pared');
  assert(mapa.includes('draw_sprite_part(spr_tlc_suelo')&&mapa.includes('draw_sprite_part(spr_tlc_muro'));
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
- assert((datos.match(/"ref_[a-z_]+"/g)||[]).length>=60,'los mapas usan los objetos adaptados');
+ // v1.1: los pisos de la torre van vacios a peticion del usuario (rehara la decoracion); el catalogo de objetos
+ // adaptados sigue disponible (tlc_ref_frame, arriba) aunque casi no se use en los mapas.
+ assert((datos.match(/"ref_[a-z_]+"/g)||[]).length>=1,'quedan objetos adaptados en uso');
 });
 test('0.81: muebles grandes rellenados con objetos adaptados (unidades), sin salirse de su huella',()=>{
  for(const t of ['mesa','archivo','estante','sofa','camilla','reunion','consola','taquillas','cajas','inodoro']){
@@ -103,7 +105,7 @@ test('0.81: muebles grandes rellenados con objetos adaptados (unidades), sin sal
  }
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
  // v1.1: los pisos nuevos van vacios a peticion del usuario (rehara la decoracion); quedan los del sotano y la direccion.
- assert((new Set(datos.match(/"ref_[a-z0-9_]+"/g)||[])).size>=30,'el mapa usa objetos adaptados distintos');
+ assert((new Set(datos.match(/"ref_[a-z0-9_]+"/g)||[])).size>=1,'el mapa usa objetos adaptados');
  assert(!/"(silla_oficina|papelera|lampara_pie|sillon_club|nevera_mini|cafetera|impresora)"/.test(datos),'los objetos de la 0.79 se sustituyeron por los adaptados');
  const p5=fs.readFileSync('tools/mapas/p5.py','utf8');
  const caj=[...p5.matchAll(/\('obj_cajon_llave', (\d+), (\d+), '(linterna|cuchillo|llave_archivo)'\)/g)].map(m=>+m[1]).sort((a,b)=>a-b);

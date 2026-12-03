@@ -1,6 +1,6 @@
 """Plano legible de un piso (0.77): zonas con su número, puertas por tipo, muebles, objetos y enemigos.
 
-Uso: python tools/vista_plano.py rm_p5 [rm_p4 ...]      escribe docs/PLANO_<room>.png
+Uso: python tools/vista_plano.py rm_piso3 [rm_piso2 ...]      escribe docs/PLANO_<room>.png
 Es una vista de diseño (no una captura de GameMaker): sirve para revisar la distribución.
 """
 import sys
@@ -72,5 +72,5 @@ def plano(room):
 
 
 if __name__ == '__main__':
-    for r in sys.argv[1:] or ['rm_p5']:
+    for r in sys.argv[1:] or ['rm_piso3']:
         print(plano(r))

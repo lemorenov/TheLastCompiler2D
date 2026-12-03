@@ -1,5 +1,5 @@
-"""Lobby — planta baja (v1.1). Va en la room rm_p1: es la planta a la que bajan las escaleras de emergencia del Piso 1
-(rm_p3) con el pase de recepción.
+"""Lobby — planta baja (v1.1). Va en la room rm_lobby: es la planta a la que bajan las escaleras de emergencia del Piso 1
+(rm_piso1) con el pase de recepción.
 
 Plano aprobado por el usuario: tools/mapas_v5/lobby_plano.py (docs/planos_v5/PLANO_LOBBY_PLANO.png). Mismo edificio que
 los pisos de arriba (contorno, núcleo de dos ascensores, escaleras de emergencia y pasillos de fachada en su sitio); por
@@ -19,7 +19,7 @@ def P(tx, ty):
 
 
 P1 = {
-    'room': 'rm_p1', 'w': PL.W, 'h': PL.H, 'piso': 'P1', 'nombre': 'LOBBY / PLANTA BAJA',
+    'room': 'rm_lobby', 'w': PL.W, 'h': PL.H, 'piso': 'PB', 'nombre': 'LOBBY / PLANTA BAJA',
     'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
     'tinte': (222, 214, 198),   # mármol del vestíbulo
     'oscuridad': 0.86, 'segura': False, 'padre': '',
@@ -36,7 +36,7 @@ P1 = {
     'muebles': list(PL.MUEBLES),
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere, atajo)
     'elementos': [
-        ('p1_subir_p2', 'salida', *P(3, 18), 'Subir al Piso 1 por las escaleras de emergencia', '', 1, 'rm_p3', 56, 360, ''),
+        ('p1_subir_p2', 'salida', *P(3, 18), 'Subir al Piso 1 por las escaleras de emergencia', '', 1, 'rm_piso1', 56, 360, ''),
         ('p1_ascensor', 'ascensor', *P(31, 24), 'Llamar al ascensor'),
         ('p1_monumento', 'monumento', *P(32, 38), 'Examinar El Primer Compilador'),
         ('p1_mantenimiento', 'salida', *P(32, 32), 'Bajar por el acceso de mantenimiento', '', 1, 'rm_sotano', 520, 664,

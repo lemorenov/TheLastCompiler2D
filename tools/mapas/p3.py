@@ -1,5 +1,5 @@
-"""Piso 1 — Desarrollo de software (v1.1). Va en la room rm_p3 mientras la torre se convierte a 3 pisos: es la planta a la
-que bajan las escaleras de emergencia del Piso 2 (rm_p4). Su sala segura usa la room rm_p2_s3.
+"""Piso 1 — Desarrollo de software (v1.1). Va en la room rm_piso1 mientras la torre se convierte a 3 pisos: es la planta a la
+que bajan las escaleras de emergencia del Piso 2 (rm_piso2). Su sala segura usa la room rm_piso1_segura.
 
 Plano aprobado por el usuario: tools/mapas_v5/p1_plano.py (docs/planos_v5/PLANO_P1_PLANO.png). Mismo edificio que los
 pisos 3 y 2 (contorno, núcleo de dos ascensores, escaleras de emergencia, pasillo sur y cuarto de seguridad en su sitio);
@@ -21,7 +21,7 @@ def P(tx, ty):
 
 
 P3 = {
-    'room': 'rm_p3', 'w': PL.W, 'h': PL.H, 'piso': 'P3', 'nombre': 'PISO 1 / DESARROLLO DE SOFTWARE',
+    'room': 'rm_piso1', 'w': PL.W, 'h': PL.H, 'piso': 'P1', 'nombre': 'PISO 1 / DESARROLLO DE SOFTWARE',
     'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
     'tinte': (236, 222, 196),   # luz cálida de oficina, apagada
     'oscuridad': 0.9, 'segura': False, 'padre': '',
@@ -36,10 +36,10 @@ P3 = {
     'muebles': list(PL.MUEBLES),
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere, atajo)
     'elementos': [
-        ('p3_subir_p4', 'salida', *P(3, 18), 'Subir al Piso 2 por las escaleras de emergencia', '', 1, 'rm_p4', 56, 376, ''),
+        ('p3_subir_p4', 'salida', *P(3, 18), 'Subir al Piso 2 por las escaleras de emergencia', '', 1, 'rm_piso2', 56, 376, ''),
         ('p3_bajar_p1', 'salida', *P(3, 26), 'Bajar al lobby por las escaleras de emergencia (control de pase)', '', 1,
-         'rm_p1', 56, 328, 'pase_recepcion'),
-        ('p3_s3_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_p2_s3', 168, 136, ''),
+         'rm_lobby', 56, 328, 'pase_recepcion'),
+        ('p3_s3_entrada', 'salida', *P(51, 31), 'Entrar a la sala segura', '', 1, 'rm_piso1_segura', 168, 136, ''),
         ('p3_ascensor', 'ascensor', *P(31, 24), 'Llamar al ascensor'),
         # La cadena del piso
         ('p3_ticket', 'nota', *P(22, 34), 'Leer el ultimo ticket de soporte'),
@@ -98,8 +98,8 @@ P3['pared_fija'] = (
 )
 
 S3 = {
-    'room': 'rm_p2_s3', 'w': 20, 'h': 11, 'piso': 'P3', 'nombre': 'SALA SEGURA / CUARTO DE SEGURIDAD DEL PISO 1',
-    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_p3', 'marca_padre': P(51, 31),
+    'room': 'rm_piso1_segura', 'w': 20, 'h': 11, 'piso': 'P1', 'nombre': 'SALA SEGURA / CUARTO DE SEGURIDAD DEL PISO 1',
+    'oscuridad': 0.3, 'segura': True, 'padre': 'rm_piso1', 'marca_padre': P(51, 31),
     'inicio': (168, 136),
     'zonas': [('418', 'Cuarto de seguridad', (1, 1, 18, 9), 'seguridad', '')],
     'bloques': [], 'vanos': [], 'puertas': [], 'muros_secretos': [],
@@ -107,7 +107,7 @@ S3 = {
         M(2, 1, 10, 1, 'cctv'), M(3, 3, 6, 2, 'consola'), M(14, 1, 4, 2, 'servidor'), M(15, 6, 3, 3, 'sofa'),
     ],
     'elementos': [
-        ('p2s3_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad del Piso 1', '', 1, 'rm_p3', *P(51, 32), ''),
+        ('p2s3_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad del Piso 1', '', 1, 'rm_piso1', *P(51, 32), ''),
         ('p2s3_guardar', 'guardar', 72, 120, 'Guardar partida (portatil)'),
         ('p2s3_baul', 'baul', 200, 56, 'Abrir el baul de suministros'),
         ('p2s3_vendas', 'pickup', 120, 136, 'Recoger vendas x2', 'cura', 2),

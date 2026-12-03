@@ -13,7 +13,7 @@ const c={global:{llaves:{},panel:'',nota_titulo:'',nota_texto:''},
  draw_set_alpha:()=>{},draw_set_color:()=>{},draw_set_halign:()=>{},draw_set_valign:()=>{},draw_line:()=>{},draw_rectangle:()=>{},
  draw_text:(x,y,t)=>dib.push({t:'txt',x,y,s:t}),draw_text_transformed:(x,y,t,sx)=>dib.push({t:'txt',x,y,s:t,esc:sx}),
  draw_sprite:(s,f,x,y)=>dib.push({t:'spr',s,f,x,y}),
- tlc_f2_secrets:()=>[0,1,2,3,4,5].map(i=>['rm_p5',0,0,'EXPEDIENTE '+i,'Texto del expediente '+i]),tlc_monumento_faltan:()=>''};
+ tlc_f2_secrets:()=>[0,1,2,3,4,5].map(i=>['rm_piso3',0,0,'EXPEDIENTE '+i,'Texto del expediente '+i]),tlc_monumento_faltan:()=>''};
 c.tlc_llave=k=>c.global.llaves[k]===true;
 vm.createContext(c);const raton=require("./raton_mock.cjs")(c);
 const leer=n=>fs.readFileSync('work/scripts/'+n+'/'+n+'.gml','utf8');
@@ -74,7 +74,7 @@ test('Dibujo: soporte, sangre y renglones dentro del area, en la pagina pedida',
 });
 test('El diario de Tomas: cuatro entradas en P4, P3 y P2, en orden de descenso, y la ultima degradada',()=>{
  const d=leer('scr_tlc_mapa_datos');
- for(const [k,r] of [['diario_tecnico_1','rm_p4'],['diario_tecnico_2','rm_p3'],['diario_tecnico_3','rm_p3'],['diario_tecnico_4','rm_p3']]){
+ for(const [k,r] of [['diario_tecnico_1','rm_piso2'],['diario_tecnico_2','rm_piso1'],['diario_tecnico_3','rm_piso1'],['diario_tecnico_4','rm_piso1']]){
   const i=d.indexOf('case "'+r+'"'),j=d.indexOf('case "',i+5);assert(d.slice(i,j).includes('"'+k+'","nota"'),k+' en '+r);assert(NOTAS.includes(k),k+' en ARCHIVOS');}
  c.tlc_nota_texto('diario_tecnico_4');assert.equal(c.global.nota_texto,c.global.nota_texto.toLowerCase(),'la ultima entrada ya no usa mayusculas');
  c.tlc_nota_texto('diario_tecnico_3');assert(c.global.nota_texto.includes('simulacro'));c.tlc_nota_texto('diario_tecnico_4');assert(c.global.nota_texto.includes('leo'));

@@ -48,13 +48,13 @@ test('El ascensor exige hablar con Leo; las notas opcionales no cuentan',()=>{al
  l.x=460;l.y=170;ready();step(69);assert(l.nota.includes('Registro'));assert(!l.hablo);});
 test('11:00 simulacro y 11:24 Leo trae cafe y tose (enlaza con el diario de Tomas); 15:00 el brote; termina en la oficina',()=>{alLobby();terminarLobby();const p=P(),vistas=[];
  for(let i=0;i<80&&P();i++){vistas.push(P().lineas[P().indice]);leer();}
- assert.equal(c.global.prologo,undefined);assert.equal(target,c.rm_p5);assert(c.global.cambio_room);
+ assert.equal(c.global.prologo,undefined);assert.equal(target,c.rm_piso3);assert(c.global.cambio_room);
  const t=vistas.map(l=>l.texto).join(' ');assert(t.includes('simulacro')&&t.includes('tose')&&t.includes('ventilacion')&&t.includes('protocolo de contencion'.replace('p','P')));
  assert(vistas.some(l=>l.hora==='11:24')&&vistas.some(l=>l.hora==='15:00'));});
 test('La eleccion del desayuno se recuerda en la partida para el epilogo',()=>{c.global.llaves={};alCasa();talk();hasta(()=>!P().casa.dialogo,40,0);const p=P();assert(p.marcas.desayuno);
  c.tlc_prologo_fin();assert(c.global.llaves.prologo_desayuno);});
 test('Omitir pide confirmacion y se puede cancelar; la pausa congela',()=>{c.room=3;target=null;c.tlc_prologo_iniciar();ready();step(27);assert(P().pausa);step(13);assert.equal(P().letras,0);step(27);
- step(9);assert(P().saltar);step(27);assert(!P().saltar);assert.equal(target,null);step(9);step(13);assert.equal(target,c.rm_p5);});
+ step(9);assert(P().saltar);step(27);assert(!P().saltar);assert.equal(target,null);step(9);step(13);assert.equal(target,c.rm_piso3);});
 test('Pausa al titulo limpia el prologo; una partida nueva vuelve a empezar',()=>{c.tlc_prologo_iniciar();ready();step(27);step(77);assert.equal(target,2);assert.equal(c.global.prologo,undefined);
  c.tlc_prologo_iniciar();assert(!P().casa.hablo);assert(!P().casa.llaves);assert.equal(P().indice,0);});
 test('Todas las lineas en ASCII, con voz, hora y lugar; los saltos apuntan a etiquetas existentes',()=>{for(const datos of [c.tlc_prologo_datos(),c.tlc_epilogo_datos()]){const p={lineas:datos,marcas:{}};

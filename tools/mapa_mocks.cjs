@@ -4,9 +4,9 @@
 module.exports = function (c) {
  if (!c.tlc_raton_lista) c.raton = require('./raton_mock.cjs')(c);   // v1.1: el raton en la interfaz
   const def = (k, v) => { if (!(k in c)) c[k] = v; };
-  def('rm_p5', 900); def('rm_p5_s1', 901); def('rm_sotano', 902);
-  def('tlc_mapa_salas', () => ['rm_p5', 'rm_p5_s1']);
-  def('tlc_mapa_es_nombre', n => n === 'rm_p5' || n === 'rm_p5_s1');
+  def('rm_piso3', 900); def('rm_piso3_segura', 901); def('rm_sotano', 902);
+  def('tlc_mapa_salas', () => ['rm_piso3', 'rm_piso3_segura']);
+  def('tlc_mapa_es_nombre', n => n === 'rm_piso3' || n === 'rm_piso3_segura');
   def('tlc_mapa_activo', () => false);
   def('tlc_mapa_segura', () => false);
   def('tlc_mapa_draw', () => false);

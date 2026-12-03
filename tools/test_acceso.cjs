@@ -8,7 +8,7 @@ c.tlc_snapshot_enemies=()=>snapshots++;
 // v1.1: las rooms antiguas se quitaron; solo se viaja a salas del mapa v2 (y al despacho, con sus llaves).
 for(const r of ['rm_datos','rm_escaleras','rm_laboratorio','rm_recepcion','rm_parqueadero']){c.tlc_cambiar_room(r,64,272);assert.equal(target,null,r);}
 assert.equal(snapshots,0);assert.equal(c.global.destino,undefined);
-c.tlc_cambiar_room('rm_p5_s1',168,136);assert.equal(target,901);assert.equal(snapshots,1);assert.equal(c.global.destino.x,168);assert(c.global.cambio_room);
+c.tlc_cambiar_room('rm_piso3_segura',168,136);assert.equal(target,901);assert.equal(snapshots,1);assert.equal(c.global.destino.x,168);assert(c.global.cambio_room);
 let blocked=[];c.room=8;c.obj_pared=100;c.obj_puerta_alan=101;c.instance_number=()=>0;c.room_height=352;
 c.mp_grid_clear_all=()=>{};c.mp_grid_add_rectangle=(...args)=>blocked.push(args);
 c.tlc_enemy_grid({nav:11});assert.deepEqual(blocked,[],'sin el refugio antiguo de 192 px');

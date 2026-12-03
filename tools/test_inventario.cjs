@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let keys=new Set(),usados=[],ordenados=0,avisos=[],notas=['n1','n2','n3'];
 const c={global:{llaves:{},enemigos:{},visitados:{},perfil:{ak:false},menu:'juego',muerto:false,panel:'',pausa:false,ui_owner:-4,
   popup_objeto_activo:false,oculto:false,inv_cursor:0,inv_tab:0,inv_archivo:0,super:{mapa:false,linterna_plus:false,inv:new Array(12).fill(undefined)}},
- noone:-4,vk_escape:27,vk_right:39,vk_left:37,vk_up:38,vk_down:40,vk_enter:13,vk_tab:9,string:String,ord:s=>s.charCodeAt(0),room:1,room_get_name:()=>'rm_p5',
+ noone:-4,vk_escape:27,vk_right:39,vk_left:37,vk_up:38,vk_down:40,vk_enter:13,vk_tab:9,string:String,ord:s=>s.charCodeAt(0),room:1,room_get_name:()=>'rm_piso3',
  variable_struct_exists:(s,k)=>Object.hasOwn(s,k),variable_struct_get:(s,k)=>s[k],variable_struct_set:(s,k,v)=>s[k]=v,
  keyboard_check_pressed:k=>keys.has(k),min:Math.min,max:Math.max,clamp:(v,a,b)=>Math.min(b,Math.max(a,v)),
  tlc_aviso:t=>avisos.push(t),tlc_momo_total:()=>0,tlc_armadura_activa:()=>false,tlc_ranuras_input:()=>false,

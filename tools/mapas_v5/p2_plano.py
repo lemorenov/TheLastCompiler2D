@@ -1,4 +1,4 @@
-"""Piso 2 — Infraestructura y archivo. Plano (v3 de la propuesta, para aprobar antes de rehacer rm_p4).
+"""Piso 2 — Infraestructura y archivo. Plano (v3 de la propuesta, para aprobar antes de rehacer rm_piso2).
 
 Mismo edificio que el Piso 3 (plano del usuario): el contorno, el núcleo de los dos ascensores, las escaleras de
 emergencia, el pasillo central, el pasillo sur y el cuarto de seguridad siguen en su sitio. La distribución es propia:

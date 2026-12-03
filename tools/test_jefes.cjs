@@ -24,7 +24,7 @@ const T=16,dir=c.tlc_mapa_datos('rm_direccion');
 const libre=(d,x,y)=>!d.muros.some(m=>x>=m[0]&&x<m[0]+m[2]&&y>=m[1]&&y<m[1]+m[3])&&!d.muebles.some(m=>m[5]&&x>=m[0]&&x<m[0]+m[2]&&y>=m[1]&&y<m[1]+m[3]);
 
 test('El despacho del director es una sala del mapa v2 colgada de P5',()=>{
- assert.equal(dir.w,640);assert.equal(dir.h,384);assert.equal(dir.padre,'rm_p5');assert(c.tlc_mapa_salas().includes('rm_direccion'));
+ assert.equal(dir.w,640);assert.equal(dir.h,384);assert.equal(dir.padre,'rm_piso3');assert(c.tlc_mapa_salas().includes('rm_direccion'));
  const tipos=dir.muebles.map(m=>m[4]);for(const t of ['ventanal','escritorio','retrato','maqueta','cctv','columna','alfombra'])assert(tipos.includes(t),t);
  assert.equal(dir.muebles.filter(m=>m[4]==='columna').length,4,'cuatro columnas de cobertura');
 });
@@ -34,9 +34,9 @@ test('Compatibilidad: el director nace en (480, 96) y la figura Momo 10 sigue en
  assert(!mundo.includes('"dir_volver","salida",48,304'),'los objetos antiguos ya no se crean por codigo');
 });
 test('Ida y vuelta entre P5 y el despacho llegan a suelo libre',()=>{
- const p5=c.tlc_mapa_datos('rm_p5'),ida=p5.elementos.find(e=>e[0]==='p5_despacho_director');
+ const p5=c.tlc_mapa_datos('rm_piso3'),ida=p5.elementos.find(e=>e[0]==='p5_despacho_director');
  assert.equal(ida[7],'rm_direccion');assert(libre(dir,ida[8],ida[9]));
- const vuelta=dir.elementos.find(e=>e[0]==='dir_volver');assert.equal(vuelta[7],'rm_p5');assert(libre(p5,vuelta[8],vuelta[9]));
+ const vuelta=dir.elementos.find(e=>e[0]==='dir_volver');assert.equal(vuelta[7],'rm_piso3');assert(libre(p5,vuelta[8],vuelta[9]));
  for(const k of ['dir_encuentro','dir_nota','dir_pistola','dir_balas','dir_cura','dir_balas_ak'])assert(dir.elementos.some(e=>e[0]===k),k);
 });
 test('Fuentes de luz: tipos conocidos en el despacho y en la arena de Leo',()=>{

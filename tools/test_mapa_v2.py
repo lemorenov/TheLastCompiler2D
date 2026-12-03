@@ -285,12 +285,6 @@ for p in gen.PISOS:
     _tipos = [l[3] for l in _d['luces']]
     if p['segura']:
         check('calida' in _tipos, f"{p['room']}: la sala segura no tiene lámpara cálida")
-    if p['room'] == 'rm_p2':
-        _pil = [l for l in _d['luces'] if l[3] == 'piloto']
-        check(len(_pil) >= 8, 'rm_p2: faltan pilotos rojos de emergencia en los pasillos')
-        for _l in _pil:
-            _tx, _ty = (_l[0] - 8) // gen.T, (_l[1] - 8) // gen.T
-            check(zona_de(p, _tx, _ty)[0] in PASILLOS, f'rm_p2: piloto fuera de un pasillo en ({_tx}, {_ty})')
 check((gen.WORK / 'sprites/spr_luz/spr_luz.yy').exists(), 'falta spr_luz (tools/generar_ambiente.py)')
 # v1.1 (fase 4): sangre solo donde cuenta algo (escenas a mano), P5 sin energia y salas atrancadas vacias.
 from mapas import decoracion as _deco  # noqa: E402

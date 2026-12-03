@@ -59,8 +59,8 @@ function tlc_lobby_step(_p) {
             if(!_c.hablo){_c.dialogo=true;_p.indice=tlc_prologo_rango(_p,"lobby")[0];_p.letras=0;_p.espera=8;_p.opcion=0;}
             else _c.nota="Leo: Tus llaves estan en buenas manos. Nos vemos al almuerzo... y no olvides mi cafe.";
             break;
-        case "aviso":_c.nota="AVISO: los ascensores se desactivan durante una emergencia. Usa la escalera de servicio. Seguridad esta en P5.";break;
-        case "recepcion":_c.nota="Registro de entrada: Alan Miller, Sistemas, piso 5. El turno comienza a las 08:00. Hay varias llamadas sin responder.";break;
+        case "aviso":_c.nota="AVISO: los ascensores se desactivan durante una emergencia. Usa la escalera de servicio. Seguridad esta en el Piso 3.";break;
+        case "recepcion":_c.nota="Registro de entrada: Alan Miller, Sistemas, piso 3. El turno comienza a las 08:00. Hay varias llamadas sin responder.";break;
         case "ascensor":
             if(!_c.hablo)_c.nota="Leo esta junto a la mesa del centro. Acercate a saludar antes de subir.";
             else {_c.hecho=true;_c.activa=false;tlc_prologo_ir(_p,_c.siguiente>=0?_c.siguiente:tlc_prologo_rango(_p,"lobby")[1]+1);_p.espera=12;}
@@ -85,16 +85,16 @@ function tlc_lobby_draw(_p) {
     tlc_visual_rect(188,83,25,20,174,192,172);tlc_visual_rotulo(190,87,"AVISO",make_color_rgb(36,63,69));
     tlc_visual_rect(540,232,44,64,94,118,124);tlc_visual_rect(545,236,16,54,123,145,149);
     tlc_visual_rect(563,236,16,54,123,145,149);tlc_visual_rect(584,252,4,10,160,190,160);
-    tlc_visual_rotulo(543,221,"PISO 5",c_silver);
+    tlc_visual_rotulo(543,221,"PISO 3",c_silver);
     if(_c.y<180)tlc_casa_alan(_c);tlc_lobby_leo(328,180);if(_c.y>=180)tlc_casa_alan(_c);
     draw_set_color(c_white);draw_text(20,12,(_c.hablo?"07:43":"07:40")+" / LOBBY DE LA EMPRESA");
-    draw_set_color(make_color_rgb(164,211,185));draw_text(20,34,_c.hablo?"Dirigete al ascensor y pulsa E para subir a P5.":"Busca a Leo y pulsa E para saludar.");
+    draw_set_color(make_color_rgb(164,211,185));draw_text(20,34,_c.hablo?"Dirigete al ascensor y pulsa E para subir al Piso 3.":"Busca a Leo y pulsa E para saludar.");
     tlc_visual_rect(0,310,640,50,12,24,27);draw_set_color(c_white);
     var _accion="WASD: moverse | E: interactuar | ESC: pausa | TAB: omitir";
     if(_c.objetivo=="leo")_accion="E - Hablar con Leo";
     if(_c.objetivo=="aviso")_accion="E - Leer aviso de evacuacion";
     if(_c.objetivo=="recepcion")_accion="E - Revisar el registro de entrada";
-    if(_c.objetivo=="ascensor")_accion="E - Subir a la oficina / Piso 5";
+    if(_c.objetivo=="ascensor")_accion="E - Subir a la oficina / Piso 3";
     draw_text(20,320,_accion);
     if(_c.dialogo || _c.nota!="") {
         tlc_visual_rect(12,222,616,120,12,24,27);draw_set_color(make_color_rgb(164,211,185));

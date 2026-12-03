@@ -1,26 +1,26 @@
 {
   "$GMRoom": "v1",
-  "%Name": "rm_p5",
+  "%Name": "rm_piso3_segura",
   "creationCodeFile": "",
   "inheritCode": false,
   "inheritCreationOrder": false,
   "inheritLayers": false,
   "instanceCreationOrder": [
     {
-      "name": "inst_rm_p5_000",
-      "path": "rooms/rm_p5/rm_p5.yy"
+      "name": "inst_rm_piso3_segura_000",
+      "path": "rooms/rm_piso3_segura/rm_piso3_segura.yy"
     },
     {
-      "name": "inst_rm_p5_001",
-      "path": "rooms/rm_p5/rm_p5.yy"
+      "name": "inst_rm_piso3_segura_001",
+      "path": "rooms/rm_piso3_segura/rm_piso3_segura.yy"
     },
     {
-      "name": "inst_rm_p5_002",
-      "path": "rooms/rm_p5/rm_p5.yy"
+      "name": "inst_rm_piso3_segura_002",
+      "path": "rooms/rm_piso3_segura/rm_piso3_segura.yy"
     },
     {
-      "name": "inst_rm_p5_003",
-      "path": "rooms/rm_p5/rm_p5.yy"
+      "name": "inst_rm_piso3_segura_003",
+      "path": "rooms/rm_piso3_segura/rm_piso3_segura.yy"
     }
   ],
   "isDnd": false,
@@ -41,7 +41,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p5_000",
+          "%Name": "inst_rm_piso3_segura_000",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -52,7 +52,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p5_000",
+          "name": "inst_rm_piso3_segura_000",
           "objectId": {
             "name": "obj_gestor_partida",
             "path": "objects/obj_gestor_partida/obj_gestor_partida.yy"
@@ -68,7 +68,7 @@
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p5_001",
+          "%Name": "inst_rm_piso3_segura_001",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -79,7 +79,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p5_001",
+          "name": "inst_rm_piso3_segura_001",
           "objectId": {
             "name": "obj_alan",
             "path": "objects/obj_alan/obj_alan.yy"
@@ -90,12 +90,12 @@
           "rotation": 0.0,
           "scaleX": 1.0,
           "scaleY": 1.0,
-          "x": 232,
-          "y": 152
+          "x": 168,
+          "y": 136
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p5_002",
+          "%Name": "inst_rm_piso3_segura_002",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -106,7 +106,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p5_002",
+          "name": "inst_rm_piso3_segura_002",
           "objectId": {
             "name": "obj_tlc_luz",
             "path": "objects/obj_tlc_luz/obj_tlc_luz.yy"
@@ -145,7 +145,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p5_003",
+          "%Name": "inst_rm_piso3_segura_003",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -156,7 +156,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p5_003",
+          "name": "inst_rm_piso3_segura_003",
           "objectId": {
             "name": "obj_sector_ambiente",
             "path": "objects/obj_sector_ambiente/obj_sector_ambiente.yy"
@@ -213,7 +213,7 @@
       "y": 0
     }
   ],
-  "name": "rm_p5",
+  "name": "rm_piso3_segura",
   "parent": {
     "name": "TheLastCompiler2D",
     "path": "TheLastCompiler2D.yyp"
@@ -229,10 +229,10 @@
   "resourceType": "GMRoom",
   "resourceVersion": "2.0",
   "roomSettings": {
-    "Height": 784,
+    "Height": 176,
     "inheritRoomSettings": false,
     "persistent": false,
-    "Width": 976
+    "Width": 320
   },
   "sequenceId": null,
   "views": [

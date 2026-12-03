@@ -12,7 +12,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 WORK = RAIZ / 'work'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mapas import p5, direccion, p4, p3, p2, p1, sotano, decoracion, amueblar, interior, paredes  # noqa: E402
+from mapas import p5, direccion, p4, p3, p1, sotano, decoracion, amueblar, interior, paredes  # noqa: E402
 from mapas import escasez  # noqa: E402  (v1.1: municion y curacion escasas)
 from mapas.noche import NOCHE  # noqa: E402
 from mapas import vegetacion  # noqa: E402  (0.86)
@@ -21,7 +21,7 @@ from generar_decoracion import INDICE as DECO_INDICE, CAPA as DECO_CAPA  # noqa:
 import pantalla  # noqa: E402
 
 # Orden de la campaña (de arriba abajo): el validador acumula las llaves en este orden.
-PISOS = p5.PISOS + direccion.PISOS + p4.PISOS + p3.PISOS + p2.PISOS + p1.PISOS + sotano.PISOS
+PISOS = p5.PISOS + direccion.PISOS + p4.PISOS + p3.PISOS + p1.PISOS + sotano.PISOS
 T = 16  # px por baldosa
 # Fuentes de luz fijas (ver tlc_luz_fuente): iluminan la oscuridad y tiñen la escena con su color.
 # v1.1 (fase 4): tinte por defecto (verde azulado de la 0.86); cada piso puede tener el suyo.

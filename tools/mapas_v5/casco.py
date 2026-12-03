@@ -1,6 +1,6 @@
 """Mapa v5 (propuesta, 23 nov 2026): la torre con 3 pisos, lobby y parqueadero, todos sobre el casco del plano del
 piso 5 que aportó el usuario («Piso 5 / Dirección Ejecutiva»). AÚN NO ENTRA EN EL JUEGO: primero se aprueban los planos
-(tools/vista_plano_v5.py -> docs/planos_v5/).
+(propuesta inicial, ya sustituida por los planos de cada nivel: tools/vista_plano_piso.py).
 
 Casco común (60 x 46 baldosas de 16 px, unas 2,5 x 3,4 pantallas), igual en todos los niveles como en un edificio real:
 

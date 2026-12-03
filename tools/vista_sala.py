@@ -2,7 +2,7 @@
 
 Reproduce el mismo algoritmo que tlc_mueble_modular (scr_tlc_mapa) para revisar el aspecto sin GameMaker.
 No hay oscuridad ni luces: es una vista de trabajo.
-Uso: python tools/vista_sala.py rm_p5 x0 y0 ancho alto [escala]   (en baldosas) -> docs/SALA_<room>.png
+Uso: python tools/vista_sala.py rm_piso3 x0 y0 ancho alto [escala]   (en baldosas) -> docs/SALA_<room>.png
 """
 import re
 import sys

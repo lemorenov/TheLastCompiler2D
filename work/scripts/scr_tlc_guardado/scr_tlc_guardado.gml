@@ -148,8 +148,52 @@ function tlc_save_item_valido(_item) {
     return _item=="cura" || _item=="botiquin" || _item=="balas" || _item=="bateria" || _item=="cartuchos"
         || _item=="balas_mp5" || _item=="balas_magnum" || _item=="balas_ak" || _item=="disco" || _item=="kit_puenteo";
 }
+/// v1.1 (consolidacion): nombre nuevo de una room de la torre antigua de 5 pisos (tools/consolidar_torre.py).
+function tlc_save_room_nueva(_n) {
+    switch(_n) {
+        case "rm_p5":return "rm_piso3";case "rm_p5_s1":return "rm_piso3_segura";
+        case "rm_p4":return "rm_piso2";case "rm_p4_s2":return "rm_piso2_segura";
+        case "rm_p3":return "rm_piso1";case "rm_p2_s3":return "rm_piso1_segura";
+        case "rm_p1":return "rm_lobby";case "rm_sotano_s4":return "rm_sotano_segura";
+    }
+    return _n;
+}
+/// Claves "room:..." (puertas, contenedores, zonas) con el nombre nuevo de la room.
+function tlc_save_claves_migrar(_s) {
+    if(!is_struct(_s))return;
+    var _k=variable_struct_get_names(_s);
+    for(var _i=0;_i<array_length(_k);_i++) {
+        var _p=string_pos(":",_k[_i]);if(_p<=0)continue;
+        var _r=string_copy(_k[_i],1,_p-1),_n=tlc_save_room_nueva(_r);
+        if(_n==_r)continue;
+        variable_struct_set(_s,_n+string_delete(_k[_i],1,_p-1),variable_struct_get(_s,_k[_i]));
+        variable_struct_remove(_s,_k[_i]);
+    }
+}
+/// Las partidas guardadas antes de renombrar las rooms se cargan con los nombres nuevos.
+function tlc_save_migrar(_d) {
+    if(variable_struct_exists(_d,"room") && is_string(_d.room))_d.room=tlc_save_room_nueva(_d.room);
+    if(variable_struct_exists(_d,"visitados") && is_struct(_d.visitados)) {
+        var _k=variable_struct_get_names(_d.visitados);
+        for(var _i=0;_i<array_length(_k);_i++) {
+            var _n=tlc_save_room_nueva(_k[_i]);if(_n==_k[_i])continue;
+            variable_struct_set(_d.visitados,_n,variable_struct_get(_d.visitados,_k[_i]));variable_struct_remove(_d.visitados,_k[_i]);
+        }
+    }
+    if(variable_struct_exists(_d,"enemigos") && is_struct(_d.enemigos)) {
+        var _k=variable_struct_get_names(_d.enemigos);
+        for(var _i=0;_i<array_length(_k);_i++) {
+            var _v=variable_struct_get(_d.enemigos,_k[_i]);
+            if(is_struct(_v) && variable_struct_exists(_v,"room") && is_string(_v.room))_v.room=tlc_save_room_nueva(_v.room);
+        }
+    }
+    if(variable_struct_exists(_d,"puertas"))tlc_save_claves_migrar(_d.puertas);
+    if(variable_struct_exists(_d,"contenedores"))tlc_save_claves_migrar(_d.contenedores);
+    if(variable_struct_exists(_d,"zonas"))tlc_save_claves_migrar(_d.zonas);
+}
 function tlc_save_normalizar(_d) {
     if(!is_struct(_d))return;
+    tlc_save_migrar(_d);   // v1.1: nombres de rooms de la torre antigua
     if(variable_struct_exists(_d,"baul") && is_array(_d.baul))
         for(var _i=0;_i<array_length(_d.baul);_i++)if(is_ptr(_d.baul[_i]))_d.baul[_i]=undefined;
     if(!variable_struct_exists(_d,"super") || !is_struct(_d.super))return;

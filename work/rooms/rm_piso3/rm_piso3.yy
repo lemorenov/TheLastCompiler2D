@@ -1,26 +1,26 @@
 {
   "$GMRoom": "v1",
-  "%Name": "rm_p1",
+  "%Name": "rm_piso3",
   "creationCodeFile": "",
   "inheritCode": false,
   "inheritCreationOrder": false,
   "inheritLayers": false,
   "instanceCreationOrder": [
     {
-      "name": "inst_rm_p1_000",
-      "path": "rooms/rm_p1/rm_p1.yy"
+      "name": "inst_rm_piso3_000",
+      "path": "rooms/rm_piso3/rm_piso3.yy"
     },
     {
-      "name": "inst_rm_p1_001",
-      "path": "rooms/rm_p1/rm_p1.yy"
+      "name": "inst_rm_piso3_001",
+      "path": "rooms/rm_piso3/rm_piso3.yy"
     },
     {
-      "name": "inst_rm_p1_002",
-      "path": "rooms/rm_p1/rm_p1.yy"
+      "name": "inst_rm_piso3_002",
+      "path": "rooms/rm_piso3/rm_piso3.yy"
     },
     {
-      "name": "inst_rm_p1_003",
-      "path": "rooms/rm_p1/rm_p1.yy"
+      "name": "inst_rm_piso3_003",
+      "path": "rooms/rm_piso3/rm_piso3.yy"
     }
   ],
   "isDnd": false,
@@ -41,7 +41,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p1_000",
+          "%Name": "inst_rm_piso3_000",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -52,7 +52,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p1_000",
+          "name": "inst_rm_piso3_000",
           "objectId": {
             "name": "obj_gestor_partida",
             "path": "objects/obj_gestor_partida/obj_gestor_partida.yy"
@@ -68,7 +68,7 @@
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p1_001",
+          "%Name": "inst_rm_piso3_001",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -79,7 +79,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p1_001",
+          "name": "inst_rm_piso3_001",
           "objectId": {
             "name": "obj_alan",
             "path": "objects/obj_alan/obj_alan.yy"
@@ -90,12 +90,12 @@
           "rotation": 0.0,
           "scaleX": 1.0,
           "scaleY": 1.0,
-          "x": 56,
-          "y": 328
+          "x": 232,
+          "y": 152
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p1_002",
+          "%Name": "inst_rm_piso3_002",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -106,7 +106,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p1_002",
+          "name": "inst_rm_piso3_002",
           "objectId": {
             "name": "obj_tlc_luz",
             "path": "objects/obj_tlc_luz/obj_tlc_luz.yy"
@@ -145,7 +145,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_p1_003",
+          "%Name": "inst_rm_piso3_003",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -156,7 +156,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_p1_003",
+          "name": "inst_rm_piso3_003",
           "objectId": {
             "name": "obj_sector_ambiente",
             "path": "objects/obj_sector_ambiente/obj_sector_ambiente.yy"
@@ -213,7 +213,7 @@
       "y": 0
     }
   ],
-  "name": "rm_p1",
+  "name": "rm_piso3",
   "parent": {
     "name": "TheLastCompiler2D",
     "path": "TheLastCompiler2D.yyp"

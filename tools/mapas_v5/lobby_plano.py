@@ -1,4 +1,4 @@
-"""Lobby (planta baja). PROPUESTA de plano (aún no entra en el juego; sustituirá al vestíbulo antiguo de rm_p1).
+"""Lobby (planta baja). PROPUESTA de plano (aún no entra en el juego; sustituirá al vestíbulo antiguo de rm_lobby).
 
 Mismo edificio que los pisos 3, 2 y 1 (plano del usuario): contorno, núcleo de dos ascensores, escaleras de emergencia y
 pasillos de fachada en su sitio. La distribución es la de una planta baja:

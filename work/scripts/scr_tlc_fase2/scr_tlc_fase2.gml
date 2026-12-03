@@ -1,7 +1,7 @@
 // v1.1: las 21 rooms antiguas y sus enlaces (tlc_f2_rooms, tlc_f2_edges...) se quitaron. Queda lo que vive en el mapa v2:
 // la llave de vigilancia (P5) y los seis expedientes secretos.
-function tlc_f2_keys() {return [["rm_p5", "llave_vigilancia", 264, 520, "Llave de vigilancia"]];}   // v1.1 (fase 4): en el archivo 523, como dicen los planos
-function tlc_f2_secrets() {return [["rm_p5", 184, 184, "BATTLE CITY", "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."], ["rm_p4", 360, 760, "HELLO WORLD", "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."], ["rm_p3", 344, 200, "EL ULTIMO COMPILADOR", "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."], ["rm_p5", 280, 312, "LEO Y EL CAFE", "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."], ["rm_p3", 712, 648, "PROYECTO R.P.D.", "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."], ["rm_p1", 760, 712, "SIETE MINUTOS", "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."]];}
+function tlc_f2_keys() {return [["rm_piso3", "llave_vigilancia", 264, 520, "Llave de vigilancia"]];}   // v1.1 (fase 4): en el archivo 523, como dicen los planos
+function tlc_f2_secrets() {return [["rm_piso3", 184, 184, "BATTLE CITY", "Dos tanques, un aguila y una promesa: proteger lo que importa.\n\nUna foto del primer juego de Alan. Detras dice: expediente 1/6."], ["rm_piso2", 360, 760, "HELLO WORLD", "El primer programa de la empresa solo saludaba. El ultimo aprendio a responder.\n\nEntre repuestos: expediente 2/6."], ["rm_piso1", 344, 200, "EL ULTIMO COMPILADOR", "Compilar no significa que todo este bien. Las pruebas comenzaron despues del despliegue.\n\nRecorte archivado: expediente 3/6."], ["rm_piso3", 280, 312, "LEO Y EL CAFE", "Leo dejo un ranking de cafes y una nota: si sobrevivimos a esta entrega, invito yo.\n\nBajo la taza: expediente 4/6."], ["rm_piso1", 712, 648, "PROYECTO R.P.D.", "Un prototipo de uniforme inspirado en los juegos favoritos de Alan. Seis expedientes abren el vestuario digital.\n\nInforme clasificado: expediente 5/6."], ["rm_lobby", 760, 712, "SIETE MINUTOS", "El director escribio: siete minutos deberian bastar. Nadie supo para que.\n\nUltima grabacion: expediente 6/6."]];}
 
 function tlc_f2_key_name(_key) {
  var _k=tlc_f2_keys();for(var _i=0;_i<array_length(_k);_i++)if(_k[_i][1]==_key)return _k[_i][4];
@@ -29,7 +29,7 @@ function tlc_f2_key_hint(_key) {
  case "linterna":return "F: encender o apagar. Apunta con el raton. La luz revela lo oculto... y algunos infectados la siguen.";
  case "cuchillo":return "Clic izquierdo: ataque cuerpo a cuerpo. Hace poco ruido; no sirve contra grupos.";
  case "linterna_plus":return "Linterna tactica: el haz llega mas lejos y revela mejor lo oculto.";
- case "tarjeta_p3":return "Activa el lector de la escalera de servicio 524 de P4 para bajar a P3.";
+ case "tarjeta_p3":return "Abre el lector de las escaleras de emergencia del Piso 2 para bajar al Piso 1.";
  case "libro_hackeos":return "Catorce profesores, una solucion para cada cerradura. Al hackear, la respuesta aparece en la terminal.";
  case "llaves_auto":return "Se las prestaste a Leo esta manana. Abren tu carro, en la plaza 17 del sotano.";
  case "credencial_leo":return "La credencial de Leo en LabGit. En la foto del primer dia, los dos sonrien.";

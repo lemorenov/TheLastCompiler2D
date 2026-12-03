@@ -56,29 +56,29 @@ function tlc_prologo_datos() {
         {escena:"lobby",hora:"07:44",lugar:"LOBBY / PLANTA BAJA",voz:"Alan",texto:"Toma las llaves. Nivel menos uno, plaza diecisiete. Si le haces un rayon, me pagas el cafe entero."},
         {escena:"lobby",hora:"07:44",lugar:"LOBBY / PLANTA BAJA",voz:"Leo",texto:"Lo cuido como si fuera mio. Te lo devuelvo antes de que salgas. Gracias, socio."},
         // 08:05 — la manana
-        {escena:"trabajo",hora:"08:05",lugar:"OFICINA DE ALAN / PISO 5",voz:"Sistema",texto:"Reportes, consultas y fallos de acceso: el sistema de puertas de LabGit pide un reinicio cada media hora. Alan trabaja con los auriculares puestos."},
-        {escena:"simulacro",hora:"11:00",lugar:"PISO 5 / SIMULACRO",voz:"Megafonia",texto:"Atencion: simulacro de evacuacion. El personal de I+D debe dirigirse a la planta dos. El resto, permanezca en sus puestos."},
-        {escena:"simulacro",hora:"11:01",lugar:"OFICINA DE ALAN / PISO 5",voz:"Alan",texto:"Un simulacro en mitad de una crisis sanitaria. Brillante."},
-        {escena:"visita",hora:"11:24",lugar:"OFICINA DE ALAN / PISO 5",voz:"Leo",texto:"Toma. Cafe de la maquina de P2: el simulacro me pillo alla abajo y no nos dejaron subir hasta ahora."},
-        {escena:"visita",hora:"11:24",lugar:"OFICINA DE ALAN / PISO 5",voz:"Alan",texto:"Un cafe entero? Tu estas enfermo."},
-        {escena:"visita",hora:"11:25",lugar:"OFICINA DE ALAN / PISO 5",voz:"Sistema",texto:"Leo sonrie, pero tose. Una tos seca y larga. Se apoya en el marco de la puerta."},
-        {escena:"visita",hora:"11:25",lugar:"OFICINA DE ALAN / PISO 5",voz:"Leo",texto:"Abrieron no se que ventilacion durante el simulacro. Olia a hospital... Me duele la cabeza desde entonces."},
-        {escena:"visita",hora:"11:26",lugar:"OFICINA DE ALAN / PISO 5",voz:"Alan",texto:"Ve a la enfermeria. En serio, Leo."},
-        {escena:"visita",hora:"11:26",lugar:"OFICINA DE ALAN / PISO 5",voz:"Leo",texto:"Despues de llevarle las medicinas a mi mama. Prometido."},
+        {escena:"trabajo",hora:"08:05",lugar:"OFICINA DE ALAN / PISO 3",voz:"Sistema",texto:"Reportes, consultas y fallos de acceso: el sistema de puertas de LabGit pide un reinicio cada media hora. Alan trabaja con los auriculares puestos."},
+        {escena:"simulacro",hora:"11:00",lugar:"PISO 3 / SIMULACRO",voz:"Megafonia",texto:"Atencion: simulacro de evacuacion. El personal de I+D debe dirigirse a la planta dos. El resto, permanezca en sus puestos."},
+        {escena:"simulacro",hora:"11:01",lugar:"OFICINA DE ALAN / PISO 3",voz:"Alan",texto:"Un simulacro en mitad de una crisis sanitaria. Brillante."},
+        {escena:"visita",hora:"11:24",lugar:"OFICINA DE ALAN / PISO 3",voz:"Leo",texto:"Toma. Cafe de la cafeteria del Piso 1: el simulacro me pillo alla abajo y no nos dejaron subir hasta ahora."},
+        {escena:"visita",hora:"11:24",lugar:"OFICINA DE ALAN / PISO 3",voz:"Alan",texto:"Un cafe entero? Tu estas enfermo."},
+        {escena:"visita",hora:"11:25",lugar:"OFICINA DE ALAN / PISO 3",voz:"Sistema",texto:"Leo sonrie, pero tose. Una tos seca y larga. Se apoya en el marco de la puerta."},
+        {escena:"visita",hora:"11:25",lugar:"OFICINA DE ALAN / PISO 3",voz:"Leo",texto:"Abrieron no se que ventilacion durante el simulacro. Olia a hospital... Me duele la cabeza desde entonces."},
+        {escena:"visita",hora:"11:26",lugar:"OFICINA DE ALAN / PISO 3",voz:"Alan",texto:"Ve a la enfermeria. En serio, Leo."},
+        {escena:"visita",hora:"11:26",lugar:"OFICINA DE ALAN / PISO 3",voz:"Leo",texto:"Despues de llevarle las medicinas a mi mama. Prometido."},
         // 13:10 — mensajes
         {escena:"movil",hora:"13:10",lugar:"MENSAJES",voz:"Sofia / mensaje",texto:"Mi hermana me escribio: los pacientes de anoche ya no reconocian a nadie. Ten cuidado, por favor."},
-        {escena:"movil",hora:"13:14",lugar:"MENSAJES",voz:"Leo / mensaje",texto:"No voy a almorzar. Me recuesto un rato en la enfermeria de P2. No le digas a nadie que me robe tu siesta."},
+        {escena:"movil",hora:"13:14",lugar:"MENSAJES",voz:"Leo / mensaje",texto:"No voy a almorzar. Me recuesto un rato en la sala de descanso del Piso 1. No le digas a nadie que me robe tu siesta."},
         {escena:"movil",hora:"13:15",lugar:"MENSAJES",voz:"Alan",texto:"(escribiendo) Avisame si necesitas algo. En la tarde te llevo a casa."},
         {escena:"movil",hora:"13:15",lugar:"MENSAJES",voz:"Sistema",texto:"El mensaje queda en 'enviado'. Nunca cambia a 'leido'."},
         // 15:00 — el brote
-        {escena:"trabajo",hora:"15:00",lugar:"OFICINA DE ALAN / PISO 5",voz:"Leo / llamada",texto:"Alan... No bajes. Hay gente encerrada en los banos de P2 y seguridad no responde. No me siento bien. Tengo tus llaves... voy por el carro.",corte:true},
-        {escena:"trabajo",hora:"15:01",lugar:"OFICINA DE ALAN / PISO 5",voz:"Alan",texto:"Leo, no conduzcas asi. Quedate donde estas. Voy a buscarte."},
-        {escena:"trabajo",hora:"15:01",lugar:"OFICINA DE ALAN / PISO 5",voz:"Leo / llamada",texto:"No... no te acerques. Te lo..."},
-        {escena:"brote",hora:"15:02",lugar:"OFICINA DE ALAN / PISO 5",voz:"Sistema",texto:"La llamada se corta. En el pasillo, algo golpea una puerta. Una vez. Otra. Despues, un grito."},
+        {escena:"trabajo",hora:"15:00",lugar:"OFICINA DE ALAN / PISO 3",voz:"Leo / llamada",texto:"Alan... No bajes. Hay gente encerrada en los banos del Piso 3 y seguridad no responde. No me siento bien. Tengo tus llaves... voy por el carro.",corte:true},
+        {escena:"trabajo",hora:"15:01",lugar:"OFICINA DE ALAN / PISO 3",voz:"Alan",texto:"Leo, no conduzcas asi. Quedate donde estas. Voy a buscarte."},
+        {escena:"trabajo",hora:"15:01",lugar:"OFICINA DE ALAN / PISO 3",voz:"Leo / llamada",texto:"No... no te acerques. Te lo..."},
+        {escena:"brote",hora:"15:02",lugar:"OFICINA DE ALAN / PISO 3",voz:"Sistema",texto:"La llamada se corta. En el pasillo, algo golpea una puerta. Una vez. Otra. Despues, un grito."},
         {escena:"brote",hora:"15:04",lugar:"PROTOCOLO DE CONTENCION",voz:"Megafonia",texto:"Atencion. Protocolo de contencion activado. Se restringe la circulacion entre plantas. Permanezcan en sus puestos."},
-        {escena:"brote",hora:"15:05",lugar:"OFICINA DE ALAN / PISO 5",voz:"Sistema",texto:"El cierre electronico de la oficina se activa con un chasquido. La luz del pasillo se vuelve roja."},
+        {escena:"brote",hora:"15:05",lugar:"OFICINA DE ALAN / PISO 3",voz:"Sistema",texto:"El cierre electronico de la oficina se activa con un chasquido. La luz del pasillo se vuelve roja."},
         {escena:"brote",hora:"15:08",lugar:"MENSAJE DE SOFIA",voz:"Sofia / mensaje",texto:"Estoy en casa. No logro llamarte. Dime que estas bien, por favor."},
-        {escena:"brote",hora:"15:09",lugar:"OFICINA DE ALAN / PISO 5",voz:"Alan",texto:"Voy a volver contigo. Primero tengo que abrir esta puerta... y encontrar a Leo."}
+        {escena:"brote",hora:"15:09",lugar:"OFICINA DE ALAN / PISO 3",voz:"Alan",texto:"Voy a volver contigo. Primero tengo que abrir esta puerta... y encontrar a Leo."}
     ];
 }
 function tlc_epilogo_datos() {
@@ -218,7 +218,7 @@ function tlc_prologo_fin() {
         variable_struct_set(global.llaves,"prologo_desayuno",true);
     global.prologo=undefined;
     global.entrada_usada=true;global.input_locked=true;global.cambio_room=true;
-    room_goto(rm_p5);
+    room_goto(rm_piso3);
 }
 function tlc_prologo_step() {
     global.input_locked=true;global.entrada_usada=true;

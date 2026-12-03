@@ -93,8 +93,8 @@ test('Integracion: Step, Room Start, luces, linterna, ojos, vineta, ambiente y s
  const yyp=fs.readFileSync('work/TheLastCompiler2D.yyp','utf8');assert(yyp.includes('scripts/scr_tlc_miedo/scr_tlc_miedo.yy'));
  for(const s of ['golpes','arrastre','gemido','cristal','susurro','latido','respiracion','zumbido','chirrido'])assert(yyp.includes('sounds/snd_tlc_'+s+'/snd_tlc_'+s+'.yy'),s);
  const datos=leer('scr_tlc_mapa_datos');let n=0;
- for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1']){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5),t=datos.slice(i,j);
+ for(const r of ['rm_piso3','rm_piso2','rm_piso1','rm_lobby']){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5),t=datos.slice(i,j);
   const m=t.match(/enemigos_tarde:\[(.*?)\]\]/);assert(m,r);n+=(m[1].match(/"tarde_/g)||[]).length;}
- assert.equal(n,9,'nueve infectados de la noche entre P5 y P1');
+ assert.equal(n,7,'siete infectados de la noche en la torre (v1.1: sin el P2 antiguo)');
 });
 console.log(JSON.stringify({passed:tests.length,type:'Miedo constante 0.84 sobre GML real; primitivas simuladas; no GameMaker',tests},null,1));

@@ -11,7 +11,7 @@ const zonas = [
 const c = {
   global: { menu: 'juego', muerto: false, pausa: false, mapa_actual: { zonas, segura: false, piso: 'P3' },
     perfil: { audio: { silencio: false, general: 1, efectos: 1, ambiente: 1 } } },
-  room: 5, rm_inicio: 1, rm_prologo: 2, rm_final: 3, rm_p3: 5, room_width: 1024, room_height: 640,
+  room: 5, rm_inicio: 1, rm_prologo: 2, rm_final: 3, rm_piso1: 5, room_width: 1024, room_height: 640,
   snd_tlc_lluvia: 'lluvia', obj_alan: 9, c_black: 0, c_white: 1, exp: Math.exp, ln: Math.log, floor: Math.floor, ceil: Math.ceil,
   variable_global_exists: k => Object.hasOwn(c.global, k), variable_struct_exists: (s, k) => Object.hasOwn(s, k),
   is_undefined: v => v === undefined, instance_exists: o => !!o, array_length: a => a.length,
@@ -120,7 +120,7 @@ test('Piso 2: el zumbido de los servidores es 1 dentro de la sala y se apaga con
   c.global.mapa_actual = antes;
 });
 test('Piso 1: las luces con sensor se encienden al caminar cerca, no con sigilo, y se apagan solas', () => {
-  Object.assign(c, { room_get_name: () => 'rm_p3', array_create: (n, v) => new Array(n).fill(v), point_distance: (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1) });
+  Object.assign(c, { room_get_name: () => 'rm_piso1', array_create: (n, v) => new Array(n).fill(v), point_distance: (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1) });
   const antes = c.global.mapa_actual; c.global.pausa = false;
   c.global.mapa_actual = { zonas: [], segura: false, piso: 'P3', luces: [[100, 100, 80, 'sensor'], [0, 0, 50, 'piloto']] };
   delete c.global.sensores; alan.x = 100; alan.y = 100;

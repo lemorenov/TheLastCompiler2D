@@ -6,51 +6,47 @@ function tlc_etapa() {
     if(tlc_llave("pase_recepcion"))return 4;
     if(tlc_llave("llave_estudio"))return 3;   // v1.1: el fusible ya es parte del Piso 2
     if(tlc_llave("tarjeta_p3"))return 2;
-    if(variable_struct_exists(global.visitados,"rm_p4") && global.visitados.rm_p4)return 1;
+    if(variable_struct_exists(global.visitados,"rm_piso2") && global.visitados.rm_piso2)return 1;
     return 0;
 }
 function tlc_objetivo() {
     var _etapa=tlc_etapa();
     var _titulos=["Encuentra la escalera de servicio","Recupera la tarjeta de mantenimiento","Busca la llave de la zona de estudio","Busca el pase de recepcion","Activa el Primer Compilador","Encuentra a Leo","Regresa al carro","De vuelta con Sofia"];
-    var _destinos=["rm_p4","rm_p4","rm_p3","rm_p3","rm_p1","rm_sotano","rm_sotano","rm_final"];
-    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","En el Piso 2, el taller da la llave del almacen, el almacen la del archivo y el archivo el fusible. Con el fusible, el cuadro electrico da energia a la reja de la jaula de racks: alli estan la tarjeta y el modulo DATOS.","En el Piso 1, el ultimo ticket de la mesa de ayuda dice donde esta la llave de la zona de estudio: en la sala de QA y pruebas (hackeo), junto a las escaleras.","El pase esta en el cubiculo 5 de la zona de estudio (norte del Piso 1). El modulo LOGICA, en el open space del oeste. Con el pase, baja al lobby por las escaleras de emergencia.","Encaja los tres modulos (RED del Piso 3, DATOS del Piso 2, LOGICA del Piso 1) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita (junto a la rampa de ingreso) y busca a Leo en el carril norte.","Recoge las llaves que Leo dejo caer. Tu carro esta en la plaza 17, en la fila norte del parqueadero.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
+    var _destinos=["rm_piso2","rm_piso2","rm_piso1","rm_piso1","rm_lobby","rm_sotano","rm_sotano","rm_final"];
+    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","En el Piso 2, el taller da la llave del almacen, el almacen la del archivo y el archivo el fusible. Con el fusible, el cuadro electrico da energia a la reja de la jaula de racks: alli estan la tarjeta y el modulo DATOS.","En el Piso 1, el ultimo ticket de la mesa de ayuda dice donde esta la llave de la zona de estudio: en la sala de QA y pruebas (hackeo), junto a las escaleras.","El pase esta en el cubiculo 5 de la zona de estudio (norte del Piso 1). El modulo LOGICA, en el open space del oeste. Con el pase, baja al lobby por las escaleras de emergencia.","Encaja los tres modulos (RED del Piso 3, DATOS del Piso 2, LOGICA del Piso 1) en el monumento del atrio del lobby. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita (junto a la rampa de ingreso) y busca a Leo en el carril norte.","Recoge las llaves que Leo dejo caer. Tu carro esta en la plaza 17, en la fila norte del parqueadero.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
     return {etapa:_etapa,titulo:_titulos[_etapa],destino:_destinos[_etapa],pista:_pistas[_etapa]};
 }
 function tlc_ruta_objetivo(_destino) {
     var _actual=room_get_name(room);
     if(_actual==_destino)return "Estas en el sector del objetivo.";
     switch(_actual) {
-        case "rm_p5":
+        case "rm_piso3":
             if(!global.super.linterna || !global.super.cuchillo)return "Revisa los tres cajones de tu oficina 501 (E). Cada uno pide un diagnostico distinto.";
             return "Guardado y baul: cuarto de seguridad (oficina D, al este de la plaza). Escaleras de emergencia: ala oeste.";
-        case "rm_p5_s1":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
-        case "rm_p4":
+        case "rm_piso3_segura":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
+        case "rm_piso2":
             if(!tlc_llave("llave_numeral"))return "Taller de mantenimiento (oeste, junto a las escaleras): la llave # abre el almacen.";
             if(!tlc_llave("llave_hemeroteca"))return "Almacen (este, junto a la cafeteria del nucleo): ahi esta la llave del archivo general.";
             if(!tlc_llave("fusible_p2"))return "Archivo general (norte): el fusible de repuesto esta al fondo, entre las estanterias.";
             if(!tlc_llave("energia_servidores"))return "Cuadro electrico (pasillo de mantenimiento, ala oeste): pon el fusible para dar energia a la jaula de racks.";
             if(!tlc_llave("tarjeta_p3"))return "Jaula de racks (sala tecnica, bajo los ascensores): el modulo DATOS y la tarjeta de mantenimiento.";
             return "Con la tarjeta, baja por las escaleras de emergencia del ala oeste.";
-        case "rm_p2":
-            if(!tlc_llave("modulo_logica"))return "Laboratorio 201 (noroeste, puerta electronica): modulo LOGICA. Sala segura: consultorio 211 (pasillo norte).";
-            if(!tlc_llave("pase_recepcion"))return "Enfermeria 210: llave de cuarentena. La cuarentena 215 se abre desde la sala de espera (oeste).";
-            return "Baja a P1 por la escalera de servicio 524 (sur) con el pase.";
-        case "rm_p2_s3":return "Las escaleras de emergencia del Piso 1 estan en el ala oeste: cruza la cafeteria y el pasillo central.";
-        case "rm_p1":
+        case "rm_piso1_segura":return "Las escaleras de emergencia del Piso 1 estan en el ala oeste: cruza la cafeteria y el pasillo central.";
+        case "rm_lobby":
             if(tlc_llave("monumento_activado"))return "El acceso de mantenimiento esta abierto en la base del monumento. Bajalo para llegar al sotano.";
             if(tlc_monumento_faltan()!="")return "Faltan modulos: "+tlc_monumento_faltan()+". Las camaras de Vigilancia (este del atrio) los muestran.";
             return "Examina El Primer Compilador, en el centro del atrio.";
         case "rm_sotano":
             if(tlc_leo_derrotado())return "Tu carro esta en la plaza 17, en la fila norte del parqueadero.";
             return "Sal de la sala tecnica al parqueadero. La garita (sala segura) esta junto a la rampa de ingreso; Leo, en el carril norte.";
-        case "rm_sotano_s4":return "Sal al parqueadero. Leo te espera en el carril norte, junto a tu carro (plaza 17).";
-        case "rm_p4_s2":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
-        case "rm_p3":
+        case "rm_sotano_segura":return "Sal al parqueadero. Leo te espera en el carril norte, junto a tu carro (plaza 17).";
+        case "rm_piso2_segura":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
+        case "rm_piso1":
             if(!tlc_llave("llave_estudio"))return "Mesa de ayuda (centro): el ultimo ticket. La llave de la zona de estudio esta en la sala de QA (oeste, hackeo).";
             if(!tlc_llave("pase_recepcion"))return "Zona de estudio (norte de los ascensores): el pase esta en el cubiculo 5.";
             if(!tlc_llave("modulo_logica"))return "Open space (oeste): el modulo LOGICA. Despues, baja al lobby por las escaleras de emergencia.";
             return "Con el pase, baja al lobby por las escaleras de emergencia del ala oeste.";
-        case "rm_direccion":return "El despacho es opcional. La puerta doble del recibidor vuelve a la antesala de direccion de P5.";
+        case "rm_direccion":return "El despacho es opcional. La puerta doble del recibidor vuelve a la antesala de direccion del Piso 3.";
     }
     return "Consulta el plano con M durante la exploracion.";
 }
@@ -104,10 +100,10 @@ function tlc_diario_draw() {
             draw_text_ext(32,131,_o.pista,17,566);
             draw_set_color(c_yellow);draw_text(32,183,"DESDE TU UBICACION");draw_set_color(c_white);
             draw_text_ext(32,207,tlc_ruta_objetivo(_o.destino),17,566);
-            draw_set_color(c_gray);draw_text(32,261,"Guardar es manual: salas seguras: cuarto de seguridad (P5), 418 (P4), 211 (P2) y garita S4 (sotano).");
+            draw_set_color(c_gray);draw_text(32,261,"Guardar es manual: salas seguras: el cuarto de seguridad de cada piso y la garita del parqueadero.");
             draw_text(32,281,"El diario pausa la accion; abrir un hackeo no la pausa.");break;
         case 1:
-            var _hitos=["Llegar a la escalera de servicio","Conseguir tarjeta P3","Recuperar fusible P2","Conseguir pase P1","Activar el Primer Compilador","Resolver encuentro con Leo","Alcanzar el carro"];
+            var _hitos=["Llegar a las escaleras de emergencia","Conseguir la tarjeta (Piso 2)","Conseguir la llave de estudio (Piso 1)","Conseguir el pase (Piso 1)","Activar el Primer Compilador","Resolver encuentro con Leo","Alcanzar el carro"];
             for(var _i=0;_i<7;_i++) {
                 draw_set_color(_i<_o.etapa?c_lime:(_i==_o.etapa?c_white:c_gray));
                 draw_text(32,102+_i*21,_i<_o.etapa?"[OK] "+_hitos[_i]:(_i==_o.etapa?"> "+_hitos[_i]:"--- Paso pendiente por descubrir ---"));
@@ -185,13 +181,13 @@ function tlc_resumen_final() {
 
 function tlc_nota_texto(_clave) {
         global.nota_clave=_clave;   // 0.83: soporte del documento (tlc_doc_meta)
-        if(_clave=="leo_credencial"){global.nota_titulo="CREDENCIAL DE LEO";global.nota_texto="LabGit / Desarrollo de software. Leo - piso 5, despacho 502.\n\nPegada detras, una foto del primer dia: Leo y Alan delante del Primer Compilador, con dos cafes. Escrito a mano: 'Socio, el de manana lo pagas tu.'";return;}
+        if(_clave=="leo_credencial"){global.nota_titulo="CREDENCIAL DE LEO";global.nota_texto="LabGit / Desarrollo de software. Leo - piso 3, despacho 502.\n\nPegada detras, una foto del primer dia: Leo y Alan delante del Primer Compilador, con dos cafes. Escrito a mano: 'Socio, el de manana lo pagas tu.'";return;}
         if(_clave=="p4_cinta_0001"){global.nota_titulo="CINTA 0001 / PRIMER COMPILADOR";global.nota_texto="La primera copia de seguridad de LabGit, de cuando el Primer Compilador era una sola maquina en un garaje.\n\nEtiqueta a mano: Si alguna vez todo falla, empezad de nuevo desde aqui. El primer programa no saludaba al mundo: aprendia de el.";return;}
         if(_clave=="p3_caja_b"){global.nota_titulo="LIBRO DE CAJA B";global.nota_texto="Pagos mensuales fuera de contabilidad: PROYECTO R.P.D., I+D, P2. Cada uno, firmado con las mismas iniciales: G.A.O.\n\nUltima anotacion, de hace una semana: Ampliacion de muestras. No informar al comite.";return;}
         if(_clave=="p2_paciente_cero"){global.nota_titulo="RADIOGRAFIA / PACIENTE 0";global.nota_texto="Investigador de I+D, turno nocturno. Ingreso hace tres dias por fiebre y confusion.\n\nEn la placa, el torax muestra un tejido que no deberia estar ahi, enroscado alrededor de la columna. Nota del radiologo: avisar a direccion, NO a sanidad.";return;}
         if(_clave=="dir_contrato"){global.nota_titulo="CONTRATO / PROYECTO COMPILA";global.nota_texto="Entre LabGit y un cliente sin nombre. Objeto: adaptar los modelos del Primer Compilador al tejido vivo.\n\nClausula 14: en caso de contencion fallida, direccion sellara el edificio desde dentro. Firmado: German Augusto Osorio.";return;}
         // 0.64: notas de los catorce profesores invitados a la jornada (cada una guarda un fragmento de la clave).
-        if(_clave=="prof_villegas"){global.nota_titulo="PROF. EDUARDO JOSE VILLEGAS / ALGORITMOS";global.nota_texto="Me encerre en el auditorio despues de la charla de la manana; nadie alcanzo a hacer preguntas. Si lees esto, piensa como un algoritmo: divide el problema, resuelve las partes y no repitas trabajo. Las cerraduras de LabGit premian a quien piensa antes de teclear.\n\nLos catorce profesores invitados a la jornada dejamos un compendio con la solucion de cada cerradura en la sala de profesores, detras de la sala de visitas de P1. Cada uno guardo un fragmento de la clave.\n\nFragmento 1/14 de la clave: C";return;}
+        if(_clave=="prof_villegas"){global.nota_titulo="PROF. EDUARDO JOSE VILLEGAS / ALGORITMOS";global.nota_texto="Me encerre en el auditorio despues de la charla de la manana; nadie alcanzo a hacer preguntas. Si lees esto, piensa como un algoritmo: divide el problema, resuelve las partes y no repitas trabajo. Las cerraduras de LabGit premian a quien piensa antes de teclear.\n\nLos catorce profesores invitados a la jornada dejamos un compendio con la solucion de cada cerradura en la sala de profesores, detras de la sala de exposiciones del lobby. Cada uno guardo un fragmento de la clave.\n\nFragmento 1/14 de la clave: C";return;}
         if(_clave=="prof_bermon"){global.nota_titulo="PROF. LEONARDO BERMON / ING. DE SOFTWARE";global.nota_texto="La reunion de requisitos termino en gritos y luego en silencio. Nadie documento el brote; nadie documenta nada nunca. Un tal Leo, de la 502, decia en el cafe que su mejor amigo era el unico que escribia pruebas.\n\nLas cerraduras de este piso preguntan por procesos, patrones y pruebas. Lee el enunciado completo, como un requisito: lo que no esta escrito no existe.\n\nFragmento 2/14 de la clave: O";return;}
         if(_clave=="prof_duque"){global.nota_titulo="PROF. NESTOR DARIO DUQUE / MINERIA DE DATOS";global.nota_texto="Los registros de acceso cuentan la historia mejor que nadie. Agrupe los incidentes por sala y todos los caminos llevan a I+D, tres dias antes de la evacuacion. Los datos no mienten; solo hay que limpiarlos primero.\n\nSi una cerradura te pide una metrica, escribe la formula en un papel antes de responder. Precision no es lo mismo que exhaustividad.\n\nFragmento 3/14 de la clave: M";return;}
         if(_clave=="prof_morozco"){global.nota_titulo="PROF. MAURICIO OROZCO / ESTRUCTURAS DE DATOS";global.nota_texto="Organizamos a los sobrevivientes como una cola: el primero que llego fue el primero en salir por la escalera de servicio. Funciono hasta que alguien se colo.\n\nSi una cerradura te pide recorrer un arbol o evaluar una pila, dibuja la estructura. La memoria engana cuando hay miedo. Yo me quedo a cerrar la puerta.\n\nFragmento 4/14 de la clave: P";return;}
@@ -200,15 +196,15 @@ function tlc_nota_texto(_clave) {
         if(_clave=="prof_zapata"){global.nota_titulo="PROF. CARLOS ANDRES ZAPATA / VIDEOJUEGOS";global.nota_texto="La recreativa todavia funciona. Me quede mirando el GAME OVER mas tiempo del que admitiria en clase. Esto se parece demasiado a un survival horror: recursos escasos, puertas con acertijos, salas seguras y monstruos que oyen tus pasos.\n\nSi sales, ya sabes como se disena la tension: cada sonido es una mecanica. Camina despacio.\n\nFragmento 7/14 de la clave: A";return;}
         if(_clave=="prof_cardona"){global.nota_titulo="PROF. LUZ STELLA CARDONA / GESTION DE PROYECTOS";global.nota_texto="Riesgo registrado hace un mes: 'contencion del laboratorio de I+D'. Probabilidad baja, impacto alto, respuesta: aceptar. Nadie lo escalo.\n\nHice un cronograma de evacuacion con su ruta critica: la escalera de servicio es la unica actividad sin holgura. No te desvies de ella sin una buena razon.\n\nFragmento 8/14 de la clave: _";return;}
         if(_clave=="prof_valencia"){global.nota_titulo="PROF. FRANCISCO JAVIER VALENCIA / AUDITORIA";global.nota_texto="Los registros muestran que alguien con credenciales de administrador desactivo los controles del biobanco a las 6:12 a. m. Segregacion de funciones: inexistente. El dinero salia de la tesoreria, de una camara acorazada tras el panel de su pared sur.\n\nLas cerraduras de este piso evaluan controles. Desconfia de la respuesta comoda.\n\nFragmento 9/14 de la clave: Y";return;}
-        if(_clave=="prof_aristizabal"){global.nota_titulo="PROF. LUZ ANGELA ARISTIZABAL / REDES";global.nota_texto="Desde el NOC vi caer los enlaces uno por uno: primero P2, luego el atrio, luego todo. El router del sotano todavia responde al ping, asi que el parqueadero tiene energia.\n\nSi una cerradura te pide una mascara o una subred, cuenta los bits con calma: son 32, ni uno mas.\n\nFragmento 10/14 de la clave: _";return;}
+        if(_clave=="prof_aristizabal"){global.nota_titulo="PROF. LUZ ANGELA ARISTIZABAL / REDES";global.nota_texto="Desde el NOC vi caer los enlaces uno por uno: primero el Piso 1, luego el lobby, luego todo. El router del sotano todavia responde al ping, asi que el parqueadero tiene energia.\n\nSi una cerradura te pide una mascara o una subred, cuenta los bits con calma: son 32, ni uno mas.\n\nFragmento 10/14 de la clave: _";return;}
         if(_clave=="prof_sepulveda"){global.nota_titulo="PROF. JHEIMER JULIAN SEPULVEDA / ARQ. EMPRESARIAL";global.nota_texto="En esta mesa presente la arquitectura objetivo de LabGit: negocio, datos, aplicaciones y tecnologia, todo alineado. Nadie modelo la capa humana.\n\nEl estado actual es este: puertas selladas y pasillos vacios. El estado objetivo es la salida. La brecha la cierras tu, piso por piso.\n\nFragmento 11/14 de la clave: V";return;}
         if(_clave=="prof_montes"){global.nota_titulo="PROF. JOSE ALBEIRO MONTES / TECNOLOGIAS WEB";global.nota_texto="La intranet de LabGit carga a ratos: HTML sin estilos y un formulario de 'reporte de incidente' que nadie envio. Lo envie yo. Respuesta del servidor: 503.\n\nSi una cerradura te pregunta por la web, recuerda que el navegador siempre pide y el servidor siempre responde... cuando puede.\n\nFragmento 12/14 de la clave: I";return;}
         if(_clave=="prof_aorozco"){global.nota_titulo="PROF. ANYELA LORENA OROZCO / FUNDAMENTOS";global.nota_texto="Vine a dictar un taller de logica para los nuevos de LabGit. En la pizarra quedo el primer ejercicio: si hay energia Y codigo, la puerta abre.\n\nSi algo te bloquea, vuelve a lo basico: lee el problema, identifica las variables y prueba paso a paso. Todo programa complejo empieza con un ciclo bien escrito.\n\nFragmento 13/14 de la clave: V";return;}
         if(_clave=="prof_palacios"){global.nota_titulo="PROF. CESAR AUGUSTO PALACIOS / NUBE";global.nota_texto="Las copias de seguridad estaban en la nube. El problema es que la nube estaba en este centro de datos. Replique lo que pude a otra region antes del apagon: los datos de LabGit sobreviviran aunque el edificio no.\n\nSi una cerradura te habla de disponibilidad, recuerda: en serie se multiplica, y nada es cien por ciento.\n\nFragmento 14/14 de la clave: E";return;}
         // 0.83: diario de Tomas, tecnico de I+D (cuatro entradas de P4 a P2; la letra se degrada con la infeccion).
-        if(_clave=="diario_tecnico_1"){global.nota_titulo="DIARIO DE TOMAS / 1";global.nota_texto="Primer dia en el proyecto R.P.D. El director nos reunio en P2 y nos hizo firmar un anexo de doce paginas. Nadie lo leyo.\n\nEl trabajo parece sencillo: alimentar las muestras con los modelos del Primer Compilador y anotar como responden. Responden. Demasiado.\n\nCuando acerque la mano al vidrio, el tejido se movio hacia ella. Martinez se rio. Yo no.\n\nMe cambio aqui, en los vestuarios de P4: los de I+D siguen en obras. Aqui nadie revisa nada.";return;}
+        if(_clave=="diario_tecnico_1"){global.nota_titulo="DIARIO DE TOMAS / 1";global.nota_texto="Primer dia en el proyecto R.P.D. El director nos reunio en el laboratorio de I+D del Piso 1 y nos hizo firmar un anexo de doce paginas. Nadie lo leyo.\n\nEl trabajo parece sencillo: alimentar las muestras con los modelos del Primer Compilador y anotar como responden. Responden. Demasiado.\n\nCuando acerque la mano al vidrio, el tejido se movio hacia ella. Martinez se rio. Yo no.\n\nMe cambio aqui, en el taller del Piso 2: los de I+D siguen en obras. Aqui nadie revisa nada.";return;}
         if(_clave=="diario_tecnico_2"){global.nota_titulo="DIARIO DE TOMAS / 2";global.nota_texto="La muestra 17 rompio su contenedor esta noche. Martinez se corto con el vidrio. Dice que no es nada; el director le dio la tarde libre y nos pidio no anotarlo en el registro.\n\nLo anoto aqui. Fotocopio esta pagina por si alguien pregunta algun dia.\n\nMartinez tenia fiebre al irse. A mi me pica la muneca desde ayer. Sera el guante.";return;}
-        if(_clave=="diario_tecnico_3"){global.nota_titulo="DIARIO DE TOMAS / 3";global.nota_texto="Martinez no volvio. Su telefono sigue sonando dentro de su taquilla.\n\nEl director anuncio un 'simulacro de evacuacion' para manana a las 11. Durante el simulacro debemos abrir la ventilacion de P2 'para comprobar los filtros'.\n\nLos filtros no estan instalados. Se lo dije. Me miro un rato largo y contesto: siete minutos y ya.\n\nMe pica todo el brazo. Tengo hambre todo el tiempo. Hoy me comi el almuerzo de dos personas.";return;}
+        if(_clave=="diario_tecnico_3"){global.nota_titulo="DIARIO DE TOMAS / 3";global.nota_texto="Martinez no volvio. Su telefono sigue sonando dentro de su taquilla.\n\nEl director anuncio un 'simulacro de evacuacion' para manana a las 11. Durante el simulacro debemos abrir la ventilacion del Piso 1 'para comprobar los filtros'.\n\nLos filtros no estan instalados. Se lo dije. Me miro un rato largo y contesto: siete minutos y ya.\n\nMe pica todo el brazo. Tengo hambre todo el tiempo. Hoy me comi el almuerzo de dos personas.";return;}
         if(_clave=="diario_tecnico_4"){global.nota_titulo="DIARIO DE TOMAS / 4";global.nota_texto="abri la ventilacion. a las 11. como dijo el.\n\nun chico de la 5 pasaba por el pasillo con dos cafes. leo, decia su credencial. le sonrei. el tosio.\n\npica\npica mucho\nme rasque el brazo hasta el hueso y no salio sangre\n\nhambre\n\nel chico de los cafes olia bien\n\nperdon";return;}
         if(string_pos("f2_secreto_",_clave)==1) {
             var _s=tlc_f2_secrets();for(var _i=0;_i<6;_i++)if(_clave=="f2_secreto_"+string(_i)){global.nota_titulo=_s[_i][3];global.nota_texto=_s[_i][4];return;}
@@ -237,10 +233,6 @@ function tlc_nota_texto(_clave) {
         if(_clave=="p3_ticket") {
             global.nota_titulo="TICKET #4127 / MESA DE AYUDA";
             global.nota_texto="Prioridad: CRITICA. Estado: sin asignar.\n\nAsunto: la zona de estudio se cerro sola con gente dentro.\n\nDescripcion: el cierre de emergencia bloqueo la puerta de la zona de estudio. La llave de repuesto la tiene QA (sala de QA y pruebas, ala oeste, junto a las escaleras); su puerta pide el codigo de siempre.\n\nNota: alguien dejo un pase de recepcion en el cubiculo 5. Sin pase, el control de las escaleras no deja bajar al lobby.";
-        }
-        if(_clave=="p2_nota") {
-            global.nota_titulo="PROTOCOLO DE CIERRE / P2";
-            global.nota_texto="Antes de detener el servicio, bloquea nuevas conexiones y guarda las transacciones pendientes. El lector del laboratorio solicita este orden.\n\nEl pase fue llevado a cuarentena. Su llave esta en la enfermeria 210; la unidad de cuarentena 215 se abre desde la galeria del atrio. La escalera de servicio baja a P1.";
         }
         if(_clave=="p1_sofia") {
             global.nota_titulo="SOFIA / 15:42";
@@ -308,7 +300,7 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="p4_noc") {
             global.nota_titulo="CAMARAS / NOC";
-            global.nota_texto="Doce pantallas. Once muestran pasillos vacios. La ultima enfoca el atrio de P1: el monumento al Primer Compilador tiene tres ranuras, iluminadas en rojo.\n\nEtiqueta en la consola: 'Modulos de nucleo RED / DATOS / LOGICA. Sin los tres, el acceso de mantenimiento del atrio no abre.'";
+            global.nota_texto="Doce pantallas. Once muestran pasillos vacios. La ultima enfoca el atrio del lobby: el monumento al Primer Compilador tiene tres ranuras, iluminadas en rojo.\n\nEtiqueta en la consola: 'Modulos de nucleo RED / DATOS / LOGICA. Sin los tres, el acceso de mantenimiento del atrio no abre.'";
         }
         if(_clave=="p4_lucernario") {
             global.nota_titulo="LUCERNARIO";
@@ -348,7 +340,7 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="p5_leo") {
             global.nota_titulo="DESPACHO DE LEO";
-            global.nota_texto="Ranking de cafes de la semana: 1. La maquina de P1 (no). 2. El de Alan (peor). 3. El mio.\nApuesta: si el despliegue del viernes sale sin errores, Alan paga una semana entera.\n\nDebajo, con prisa: 'Me duele la cabeza desde el simulacro de las 11. Si me pongo raro, no me dejes conducir.'";
+            global.nota_texto="Ranking de cafes de la semana: 1. La maquina del lobby (no). 2. El de Alan (peor). 3. El mio.\nApuesta: si el despliegue del viernes sale sin errores, Alan paga una semana entera.\n\nDebajo, con prisa: 'Me duele la cabeza desde el simulacro de las 11. Si me pongo raro, no me dejes conducir.'";
         }
         if(_clave=="p5_pizarra") {
             global.nota_titulo="PIZARRA DEL OPEN PLAN";
@@ -368,7 +360,7 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="p5_planos") {
             global.nota_titulo="PLANOS DE LA TORRE / LABGIT";
-            global.nota_texto="Planta de direccion: nucleo con dos ascensores en el centro, frente a la plaza del logo. Escaleras de emergencia en el ala oeste y terraza al sur. Las plantas de abajo repiten el casco.\n\nA lapiz: 'llave de vigilancia P1 -> en este archivo'.";
+            global.nota_texto="Planta de direccion: nucleo con dos ascensores en el centro, frente a la plaza del logo. Escaleras de emergencia en el ala oeste y terraza al sur. Las plantas de abajo repiten el casco.\n\nA lapiz: 'llave de Vigilancia (lobby) -> en este archivo'.";
         }
         if(_clave=="p5_ux") {
             global.nota_titulo="POST-ITS DEL MANIQUI";
@@ -376,7 +368,7 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="p5_jefe") {
             global.nota_titulo="NOTA DEL JEFE DE DESARROLLO";
-            global.nota_texto="Servidor de sistemas de P4: usuario admin, clave 'compilar'. Cambiadla despues del despliegue.\n\n(No la cambiamos.)";
+            global.nota_texto="Servidor de sistemas del Piso 2: usuario admin, clave 'compilar'. Cambiadla despues del despliegue.\n\n(No la cambiamos.)";
         }
         if(_clave=="p5_video") {
             global.nota_titulo="VIDEOLLAMADA / 15:00";
@@ -431,5 +423,5 @@ function tlc_profesores_revisar() {
     variable_struct_set(global.llaves,"secreto_p1_profesores",true);
     with(obj_tlc_obstaculo) if(variable_instance_exists(id,"secreto") && secreto=="secreto_p1_profesores") instance_destroy();
     tlc_sonido("secreto");
-    tlc_aviso("ALAN_OS compilo la clave COMPILA_Y_VIVE. Un mecanismo se abre en la sala de visitas de P1.");
+    tlc_aviso("ALAN_OS compilo la clave COMPILA_Y_VIVE. Un mecanismo se abre en la sala de exposiciones del lobby.");
 }

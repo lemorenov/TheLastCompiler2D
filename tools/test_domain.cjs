@@ -2,7 +2,7 @@
 // simuladas. NO es una compilacion GML ni una prueba de GameMaker.
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let files=new Map(),handles=new Map(),hid=1,failRename=false;
-const c={global:{},variable_global_exists:k=>Object.hasOwn(c.global,k),noone:-4,rm_p5_s1:10,rm_inicio:11,rm_p4:12,rm_p5:13,rm_p4_s2:14,obj_alan:1,
+const c={global:{},variable_global_exists:k=>Object.hasOwn(c.global,k),noone:-4,rm_piso3_segura:10,rm_inicio:11,rm_piso2:12,rm_piso3:13,rm_piso2_segura:14,obj_alan:1,
  array_create:(n,v)=>Array(n).fill(v),is_undefined:v=>v===undefined,is_ptr:v=>typeof v==='symbol',is_struct:v=>v!==null&&typeof v==='object'&&!Array.isArray(v),is_array:Array.isArray,
  is_nan:Number.isNaN,is_infinity:v=>v===Infinity||v===-Infinity,is_real:v=>typeof v==='number',is_bool:v=>typeof v==='boolean',is_string:v=>typeof v==='string',array_length:v=>v.length,
  variable_struct_exists:(v,k)=>Object.hasOwn(v,k),variable_struct_get:(v,k)=>v[k],variable_struct_set:(v,k,x)=>v[k]=x,variable_struct_get_names:Object.keys,
@@ -19,8 +19,8 @@ const c={global:{},variable_global_exists:k=>Object.hasOwn(c.global,k),noone:-4,
  tlc_snapshot_enemies:()=>{},tlc_init:()=>{}
 };
 c.tlc_sonido=()=>{};
-// v1.1: sin rooms antiguas; las salas seguras del mapa v2 son el refugio (rm_p5_s1=10, rm_p4_s2=14).
-Object.assign(c,{tlc_mapa_get:n=>(n==='rm_p5_s1'||n==='rm_p4_s2')?{piso:n==='rm_p5_s1'?'P5':'P4',segura:true}:undefined,tlc_mapa_segura:()=>c.room===10||c.room===14,tlc_sala_guardado_valida:n=>n==='rm_p5_s1'||n==='rm_p4_s2',tlc_mapa_es_nombre:n=>['rm_p5','rm_p5_s1','rm_p4','rm_p4_s2','rm_sotano'].includes(n)});
+// v1.1: sin rooms antiguas; las salas seguras del mapa v2 son el refugio (rm_piso3_segura=10, rm_piso2_segura=14).
+Object.assign(c,{tlc_mapa_get:n=>(n==='rm_piso3_segura'||n==='rm_piso2_segura')?{piso:n==='rm_piso3_segura'?'P5':'P4',segura:true}:undefined,tlc_mapa_segura:()=>c.room===10||c.room===14,tlc_sala_guardado_valida:n=>n==='rm_piso3_segura'||n==='rm_piso2_segura',tlc_mapa_es_nombre:n=>['rm_piso3','rm_piso3_segura','rm_piso2','rm_piso2_segura','rm_sotano'].includes(n)});
 vm.createContext(c);require('./mapa_mocks.cjs')(c);require('./f2_harness.cjs')(c);
 for(const file of ['scr_tlc_supervivencia','scr_tlc_guardado','scr_tlc_perfil','scr_tlc_audio'])vm.runInContext(fs.readFileSync('work/scripts/'+file+'/'+file+'.gml','utf8').replace(/\bmod\b/g,'%'),c,{filename:file+'.gml'});
 let tests=[];function test(name,fn){fn();tests.push(name);}
@@ -34,7 +34,7 @@ test('Bateria: no consumir sin equipo o con carga llena',()=>{reset();c.tlc_inv_
 test('Salud: invulnerabilidad evita dano repetido y refugio evita dano',()=>{reset();c.room=13;c.tlc_herir(14);assert.equal(c.global.super.vida,86);c.tlc_herir(14);assert.equal(c.global.super.vida,86);c.global.invulnerable=0;c.room=10;c.tlc_herir(14);assert.equal(c.global.super.vida,86);});
 test('Muerte: detiene recarga y cierra interfaz',()=>{reset();c.room=13;c.global.super.vida=1;c.global.recarga=40;const ui={terminal_abierta:true};c.global.ui_owner=ui;c.tlc_herir(14);assert(c.global.muerto);assert.equal(c.global.recarga,0);assert.equal(ui.terminal_abierta,false);assert.equal(c.global.ui_owner,-4);c.room=10;});
 let data;
-test('Guardar y leer conserva inventario, equipo y enemigo derrotado',()=>{reset();c.global.super.linterna=true;c.global.super.pistola=true;c.global.super.arma='pistola';c.global.super.cargador=6;c.global.super.vida=47;c.tlc_inv_add('balas',30);c.global.recogidos.sec_pistola=true;c.global.enemigos.sec_infectado_01={vida:0,x:416,y:240,room:'rm_p5_s1'};assert(c.tlc_guardar(1));data=c.tlc_read_save(c.tlc_slot_file(1));assert.equal(data.super.vida,47);assert.equal(data.super.cargador,6);assert.equal(data.enemigos.sec_infectado_01.vida,0);assert(c.tlc_save_valid(data));assert.equal(handles.size,0);});
+test('Guardar y leer conserva inventario, equipo y enemigo derrotado',()=>{reset();c.global.super.linterna=true;c.global.super.pistola=true;c.global.super.arma='pistola';c.global.super.cargador=6;c.global.super.vida=47;c.tlc_inv_add('balas',30);c.global.recogidos.sec_pistola=true;c.global.enemigos.sec_infectado_01={vida:0,x:416,y:240,room:'rm_piso3_segura'};assert(c.tlc_guardar(1));data=c.tlc_read_save(c.tlc_slot_file(1));assert.equal(data.super.vida,47);assert.equal(data.super.cargador,6);assert.equal(data.enemigos.sec_infectado_01.vida,0);assert(c.tlc_save_valid(data));assert.equal(handles.size,0);});
 test('Cargar restaura snapshot sin residuos de sesion',()=>{c.global.super.vida=2;c.global.recogidos.extra=true;assert(c.tlc_cargar(1));assert.equal(c.global.super.vida,47);assert.equal(c.tlc_inv_count('balas'),30);assert.equal(c.global.recogidos.extra,undefined);assert.equal(c.loadedRoom,10);});
 test('Cuarentena de esquema: version, HP, ranuras, cantidades y enums invalidos',()=>{const cases=[d=>d.version=99,d=>d.super.vida=-1,d=>d.super.inv=[],d=>d.super.inv[0].n=999,d=>d.super.arma='laser',d=>d.super.dificultad=1.5,d=>d.room='rm_no_existe',d=>d.x=600,d=>d.enemigos.sec_infectado_01.vida='muerto',d=>d.bolsa=[2,2]];for(const mutate of cases){const d=JSON.parse(JSON.stringify(data));mutate(d);assert.equal(c.tlc_save_valid(d),false);}});
 test('Guardado corrupto no muta la sesion actual',()=>{files.set(c.tlc_slot_file(2),'{');const before=c.global.super;assert.equal(c.tlc_cargar(2),false);assert.strictEqual(c.global.super,before);assert.equal(handles.size,0);});
@@ -43,22 +43,22 @@ test('Backup recuperable si archivo principal se corrompe',()=>{c.global.super.v
 test('Nueva sesion limpia equipo, pickups, enemigos y mochila',()=>{reset();assert.equal(c.global.super.vida,100);assert.equal(c.tlc_inv_count('balas'),0);assert.equal(Object.keys(c.global.recogidos).length,0);assert.equal(Object.keys(c.global.enemigos).length,0);assert.equal(c.global.super.pistola,false);});
 test('P4: tarjeta, enemigo derrotado y puerta hackeada sobreviven guardar/cargar',()=>{
  reset();c.global.llaves.tarjeta_p3=true;c.global.recogidos.p4_tarjeta=true;
- c.global.enemigos.p4_tecnico_01={vida:0,x:224,y:96,room:'rm_p4'};
- c.global.estado_puertas['rm_p4:obj_puerta_electronica:312:150']={abierta:true,desbloqueada:true,reto:{pregunta:'Prueba',opciones:['A','B','C'],correcta:1,errores:['','B no','C no']}};
+ c.global.enemigos.p4_tecnico_01={vida:0,x:224,y:96,room:'rm_piso2'};
+ c.global.estado_puertas['rm_piso2:obj_puerta_electronica:312:150']={abierta:true,desbloqueada:true,reto:{pregunta:'Prueba',opciones:['A','B','C'],correcta:1,errores:['','B no','C no']}};
  assert(c.tlc_guardar(2));reset();assert(c.tlc_cargar(2));
  assert(c.global.llaves.tarjeta_p3);assert(c.global.recogidos.p4_tarjeta);assert.equal(c.global.enemigos.p4_tecnico_01.vida,0);
- assert(c.global.estado_puertas['rm_p4:obj_puerta_electronica:312:150'].desbloqueada);
+ assert(c.global.estado_puertas['rm_piso2:obj_puerta_electronica:312:150'].desbloqueada);
 });
 test('P3: fusible y enemigos conservados en guardado',()=>{
  reset();c.global.llaves.fusible_p2=true;c.global.recogidos.p3_fusible=true;
- c.global.enemigos.p3_operador_01={vida:0,x:256,y:128,room:'rm_p4'};
+ c.global.enemigos.p3_operador_01={vida:0,x:256,y:128,room:'rm_piso2'};
  assert(c.tlc_guardar(3));reset();assert(c.tlc_cargar(3));
  assert(c.global.llaves.fusible_p2);assert(c.global.recogidos.p3_fusible);assert.equal(c.global.enemigos.p3_operador_01.vida,0);
 });
 test('P1 checkpoint: guardar/cargar restaura la sala correcta y la llave final',()=>{
  reset();c.room=14;c.global.llaves.llave_parqueadero=true;c.global.llaves.pase_recepcion=true;
- c.global.enemigos.p1_guardia_01={vida:0,x:256,y:80,room:'rm_p4_s2'};
- assert(c.tlc_guardar(3));const save=c.tlc_read_save(c.tlc_slot_file(3));assert.equal(save.room,'rm_p4_s2');
+ c.global.enemigos.p1_guardia_01={vida:0,x:256,y:80,room:'rm_piso2_segura'};
+ assert(c.tlc_guardar(3));const save=c.tlc_read_save(c.tlc_slot_file(3));assert.equal(save.room,'rm_piso2_segura');
  reset();c.room=10;assert(c.tlc_cargar(3));assert.equal(c.loadedRoom,14);assert(c.global.llaves.llave_parqueadero);
  assert.equal(c.global.enemigos.p1_guardia_01.vida,0);
 });
@@ -71,7 +71,7 @@ test('P1 refugio: inmune dentro del limite, guardado exterior rechazado',()=>{
 test('Leo health up to 400 accepted only for boss in parking; defeated boss persists',()=>{
  reset();c.room=14;c.global.enemigos.leo_boss={vida:360,x:480,y:96,room:'rm_sotano'};
  assert(c.tlc_guardar(3));let save=c.tlc_read_save(c.tlc_slot_file(3));assert.equal(save.enemigos.leo_boss.vida,360);
- save.enemigos.leo_boss.room='rm_p4_s2';assert(!c.tlc_save_valid(save));
+ save.enemigos.leo_boss.room='rm_piso2_segura';assert(!c.tlc_save_valid(save));
  save.enemigos.leo_boss.room='rm_sotano';save.enemigos.normal={vida:101,x:200,y:200,room:'rm_sotano'};assert(!c.tlc_save_valid(save));
  c.global.enemigos.leo_boss.vida=0;assert(c.tlc_guardar(3));reset();assert(c.tlc_cargar(3));assert.equal(c.global.enemigos.leo_boss.vida,0);c.room=10;
 });

@@ -53,12 +53,12 @@ REGLAS['moqueta_gris'] = REGLAS['moqueta_azul']
 REGLAS['moqueta_roja'] = REGLAS['moqueta_azul']
 
 # Zonas donde no debe haber sangre: el arranque tranquilo de la oficina de Alan.
-SIN_SANGRE = {('rm_p5', 'OFA')}   # v1.1: la oficina de Alan (plano fiel)
+SIN_SANGRE = {('rm_piso3', 'OFA')}   # v1.1: la oficina de Alan (plano fiel)
 
 # Escenas colocadas a mano: (nombre, x, y en baldosas, angulo). Se ajustan a la baldosa libre mas cercana.
 ESCENAS = {
     # 0.78: escenas recolocadas para el mapa v3 y ampliadas (cada sala cuenta algo).
-    'rm_p5': [
+    'rm_piso3': [
         # v1.1 (plano fiel): alguien fue arrastrado por el pasillo central hasta los banos.
         ('sangre_arrastre', 16, 24, 180), ('sangre_arrastre', 11, 24, 175), ('huellas_sangre', 7, 32, 90),
         ('huella_mano', 12, 37, 0),
@@ -69,7 +69,7 @@ ESCENAS = {
         # Terraza: charcos de lluvia y una copa rota.
         ('charco_agua', 26, 45, 0), ('charco_agua', 41, 44, 0), ('cristales', 32, 41, 0),
     ],
-    'rm_p4': [
+    'rm_piso2': [
         # v1.1 (Piso 2): el tecnico de guardia no llego al cuarto de seguridad; rastro desde la sala tecnica.
         ('sangre_arrastre', 33, 24, 0), ('sangre_arrastre', 40, 24, 0), ('huella_mano', 46, 25, 0),
         ('cadaver_cubierto', 52, 36, 30), ('sangre_charco', 53, 37, 0), ('casquillos', 48, 36, 0),
@@ -78,7 +78,7 @@ ESCENAS = {
         # Taller: aceite en el suelo.
         ('mancha_aceite', 15, 32, 0),
     ],
-    'rm_p3': [
+    'rm_piso1': [
         # v1.1 (Piso 1): el open space se vacio de golpe; papeles y sillas por el suelo.
         ('papeles', 7, 8, 0), ('silla_volcada', 13, 10, 60), ('papeles_sangre', 29, 9, 0),
         # Pasillo central y sur: alguien cayo junto a la escalera mecanica... y otro no llego al auditorio.
@@ -87,24 +87,7 @@ ESCENAS = {
         # Sala de descanso, mesa de ayuda y cafeteria.
         ('maletin', 41, 33, 0), ('papeles', 25, 33, 0), ('cristales', 52, 23, 0),
     ],
-    'rm_p2': [
-        # Cuarentena: bolsas de cadaver alineadas y trajes de proteccion.
-        ('bolsa_cadaver', 6, 46, 0), ('bolsa_cadaver', 6, 50, 0), ('bolsa_cadaver', 6, 54, 0),
-        ('traje_hazmat', 20, 44, 30), ('traje_hazmat', 24, 52, 200), ('biorriesgo', 27, 41, 0),
-        # Enfermeria: camillas manchadas.
-        ('camilla_sangre', 96, 26, 0), ('camilla_sangre', 102, 33, 90), ('vendas_sangre', 99, 30, 0),
-        # Descontaminacion: charcos de las duchas.
-        ('charco_agua', 37, 45, 0), ('charco_agua', 40, 51, 60),
-        # Sala de espera: el triaje se desbordo.
-        ('sangre_arrastre', 10, 26, 0), ('vendas_sangre', 24, 30, 0), ('cadaver_cubierto', 30, 35, 100), ('sangre_charco', 31, 36, 0),
-        ('jeringas', 18, 34, 0),
-        # Virologia: la contencion fallo aqui.
-        ('biorriesgo', 66, 27, 0), ('cristales', 75, 26, 0), ('sangre_charco', 78, 34, 0), ('traje_hazmat', 86, 28, 300),
-        ('jeringas', 70, 28, 0),
-        # Sala de rayos sellada: el fantasma no estaba solo.
-        ('sangre_charco', 84, 55, 0),
-    ],
-    'rm_p1': [
+    'rm_lobby': [
         # v1.1 (lobby): la barricada de la manana ante la fachada, ya rota; cristales y casquillos en el atrio.
         ('barricada', 27, 45, 0), ('barricada', 37, 45, 180), ('cristales', 30, 46, 0), ('cristales', 35, 46, 0),
         ('casquillos', 21, 33, 0), ('casquillos', 23, 35, 0), ('cadaver_cubierto', 40, 40, 15), ('sangre_charco', 41, 41, 0),

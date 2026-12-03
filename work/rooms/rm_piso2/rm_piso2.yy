@@ -1,26 +1,26 @@
 {
   "$GMRoom": "v1",
-  "%Name": "rm_sotano_s4",
+  "%Name": "rm_piso2",
   "creationCodeFile": "",
   "inheritCode": false,
   "inheritCreationOrder": false,
   "inheritLayers": false,
   "instanceCreationOrder": [
     {
-      "name": "inst_rm_sotano_s4_000",
-      "path": "rooms/rm_sotano_s4/rm_sotano_s4.yy"
+      "name": "inst_rm_piso2_000",
+      "path": "rooms/rm_piso2/rm_piso2.yy"
     },
     {
-      "name": "inst_rm_sotano_s4_001",
-      "path": "rooms/rm_sotano_s4/rm_sotano_s4.yy"
+      "name": "inst_rm_piso2_001",
+      "path": "rooms/rm_piso2/rm_piso2.yy"
     },
     {
-      "name": "inst_rm_sotano_s4_002",
-      "path": "rooms/rm_sotano_s4/rm_sotano_s4.yy"
+      "name": "inst_rm_piso2_002",
+      "path": "rooms/rm_piso2/rm_piso2.yy"
     },
     {
-      "name": "inst_rm_sotano_s4_003",
-      "path": "rooms/rm_sotano_s4/rm_sotano_s4.yy"
+      "name": "inst_rm_piso2_003",
+      "path": "rooms/rm_piso2/rm_piso2.yy"
     }
   ],
   "isDnd": false,
@@ -41,7 +41,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_sotano_s4_000",
+          "%Name": "inst_rm_piso2_000",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -52,7 +52,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_sotano_s4_000",
+          "name": "inst_rm_piso2_000",
           "objectId": {
             "name": "obj_gestor_partida",
             "path": "objects/obj_gestor_partida/obj_gestor_partida.yy"
@@ -68,7 +68,7 @@
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_sotano_s4_001",
+          "%Name": "inst_rm_piso2_001",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -79,7 +79,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_sotano_s4_001",
+          "name": "inst_rm_piso2_001",
           "objectId": {
             "name": "obj_alan",
             "path": "objects/obj_alan/obj_alan.yy"
@@ -90,12 +90,12 @@
           "rotation": 0.0,
           "scaleX": 1.0,
           "scaleY": 1.0,
-          "x": 168,
-          "y": 136
+          "x": 56,
+          "y": 392
         },
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_sotano_s4_002",
+          "%Name": "inst_rm_piso2_002",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -106,7 +106,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_sotano_s4_002",
+          "name": "inst_rm_piso2_002",
           "objectId": {
             "name": "obj_tlc_luz",
             "path": "objects/obj_tlc_luz/obj_tlc_luz.yy"
@@ -145,7 +145,7 @@
       "instances": [
         {
           "$GMRInstance": "v4",
-          "%Name": "inst_rm_sotano_s4_003",
+          "%Name": "inst_rm_piso2_003",
           "colour": 4294967295,
           "frozen": false,
           "hasCreationCode": false,
@@ -156,7 +156,7 @@
           "inheritedItemId": null,
           "inheritItemSettings": false,
           "isDnd": false,
-          "name": "inst_rm_sotano_s4_003",
+          "name": "inst_rm_piso2_003",
           "objectId": {
             "name": "obj_sector_ambiente",
             "path": "objects/obj_sector_ambiente/obj_sector_ambiente.yy"
@@ -213,7 +213,7 @@
       "y": 0
     }
   ],
-  "name": "rm_sotano_s4",
+  "name": "rm_piso2",
   "parent": {
     "name": "TheLastCompiler2D",
     "path": "TheLastCompiler2D.yyp"
@@ -229,10 +229,10 @@
   "resourceType": "GMRoom",
   "resourceVersion": "2.0",
   "roomSettings": {
-    "Height": 176,
+    "Height": 784,
     "inheritRoomSettings": false,
     "persistent": false,
-    "Width": 320
+    "Width": 976
   },
   "sequenceId": null,
   "views": [

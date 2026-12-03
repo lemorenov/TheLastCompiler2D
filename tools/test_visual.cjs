@@ -1,7 +1,7 @@
 // Execute GML drawing functions with captured primitives. Not GameMaker rendering.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
 let ops=[],color='#ffffff';// v1.1: las rooms antiguas se quitaron; todas las salas jugables son del mapa v2.
-const rooms=['rm_p5','rm_p5_s1','rm_p4','rm_p4_s2','rm_p3','rm_p2','rm_p2_s3','rm_p1','rm_sotano','rm_sotano_s4','rm_direccion'];
+const rooms=['rm_piso3','rm_piso3_segura','rm_piso2','rm_piso2_segura','rm_piso1','rm_piso1_segura','rm_lobby','rm_sotano','rm_sotano_segura','rm_direccion'];
 const c={room:rooms[0],array_length:a=>a.length,floor:Math.floor,string:String,
  lengthdir_x:(r,a)=>r*Math.cos(a*Math.PI/180),lengthdir_y:(r,a)=>-r*Math.sin(a*Math.PI/180),
  c_white:'#ffffff',c_silver:'#c0c0c0',draw_set_alpha:()=>{},draw_set_halign:()=>{},draw_set_valign:()=>{},fa_left:0,fa_top:0,
