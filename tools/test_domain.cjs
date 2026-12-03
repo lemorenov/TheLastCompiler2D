@@ -199,14 +199,14 @@ test('Death populates slot cards and clears previous selection',()=>{
 
 test('Read notes survive save/load, backup recovery and reset for new campaign',()=>{
  vm.runInContext(fs.readFileSync('work/scripts/scr_tlc_diario/scr_tlc_diario.gml','utf8'),c);
- reset();c.room=10;files.clear();c.tlc_nota_registrar('pas_nota');c.tlc_nota_registrar('p3_guia');
+ reset();c.room=10;files.clear();c.tlc_nota_registrar('pas_nota');c.tlc_nota_registrar('p4_sysadmin');
  assert(c.global.aviso.includes('archivada'));assert.equal(c.tlc_notas_leidas().length,2);
  c.tlc_nota_registrar('pas_nota');assert(c.global.aviso.includes('ya archivado'));
  assert(c.tlc_guardar(1));assert(c.tlc_guardar(1));
  reset();assert.equal(c.tlc_notas_leidas().length,0);
  assert(c.tlc_cargar(1));assert.equal(c.tlc_notas_leidas().length,2);
  files.set(c.tlc_slot_file(1),'broken');reset();assert(c.tlc_cargar(1));
- assert(c.tlc_nota_leida('p3_guia'));assert(!c.tlc_nota_leida('dir_nota'));
+ assert(c.tlc_nota_leida('p4_sysadmin'));assert(!c.tlc_nota_leida('dir_nota'));
  reset();assert.equal(c.tlc_notas_leidas().length,0);
 });
 

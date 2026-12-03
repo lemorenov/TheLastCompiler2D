@@ -71,7 +71,7 @@ switch(tipo) {
     case "ascensor":
         // 0.77: los ascensores del nucleo superior no tienen energia (cuarentena del edificio).
         tlc_sonido("error");
-        tlc_aviso(tlc_llave("monumento_activado")?"La energia auxiliar no llega a los ascensores. Solo funciona el montacargas.":"El boton no se enciende. Sin energia, los ascensores no responden: usa las escaleras.");
+        tlc_aviso(tlc_llave("monumento_activado")?"La energia auxiliar no llega a los ascensores. Sigue por el acceso de mantenimiento.":"El boton no se enciende. Sin energia, los ascensores no responden: usa las escaleras.");
         break;
     case "nota":
         tlc_nota_texto(clave);

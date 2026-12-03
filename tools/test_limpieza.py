@@ -35,10 +35,10 @@ pruebas.append(f'{len(secretos)} salas secretas con muro, pista y contenido')
 
 # Documentos: cada nota del mapa tiene texto propio y aparece en el archivo (ARCHIVOS / J).
 ids = re.search(r'var _ids=\[([^\]]*)\]', diario).group(1)
-for k in ['p4_cinta_0001', 'p3_caja_b', 'p2_paciente_cero', 'dir_contrato', 'leo_credencial']:
+for k in ['p4_cinta_0001', 'p3_ticket', 'sot_escalera', 'dir_contrato', 'leo_credencial']:
     check(f'_clave=="{k}"' in diario, f'{k}: sin texto')
     check(f'"{k}"' in ids, f'{k}: no aparece en ARCHIVOS')
-check("tras el panel del fondo" in diario and "camara acorazada" in diario and "caja fuerte del archivo privado" in diario,
+check("junto al armario del fondo" in diario and "garaje privado del sotano" in diario and "caja fuerte del archivo privado" in diario,
       'faltan las pistas de los secretos nuevos en sus notas')
 pruebas.append('documentos de los secretos nuevos, con pista en otra nota')
 

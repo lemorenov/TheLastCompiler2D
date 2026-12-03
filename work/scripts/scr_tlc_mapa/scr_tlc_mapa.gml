@@ -574,10 +574,6 @@ function tlc_mapa_mueble(_m) {
         case "charco":
             draw_set_alpha(0.35);tlc_visual_rect(_x,_y,_w,_h,60,90,110);draw_set_alpha(0.2);
             tlc_visual_rect(_x+8,_y+6,_w-24,3,180,200,210);draw_set_alpha(1);return;
-        case "montacargas":
-            tlc_visual_rect(_x,_y,_w,_h,60,64,62);tlc_visual_rect(_x+4,_y+4,_w-8,_h-8,30,32,34);
-            for(var _i=8;_i<_w-4;_i+=8)tlc_visual_rect(_x+_i,_y+4,2,_h-8,110,112,100);
-            tlc_visual_rect(_x+4,_y+_h-10,_w-8,3,190,160,60);return;
         case "crac":
             tlc_visual_rect(_x,_y,_w,_h,150,156,154);
             for(var _i=0;_i<floor(_h/24);_i++){draw_set_color(make_color_rgb(60,66,70));draw_circle(_x+_w/2,_y+12+_i*24,min(_w,24)/2-3,false);}

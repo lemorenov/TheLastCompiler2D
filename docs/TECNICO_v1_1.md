@@ -127,7 +127,7 @@ simuladas). Son pruebas estáticas y de dominio: **no sustituyen jugar en GameMa
 | 25 nov | Piso 2 (infraestructura, zumbido) y Piso 1 (oficina de software, sensores), con varias rondas de planos hasta la jaula de racks |
 | 30 nov | Lobby (atrio, fachada de vidrio, infectados lentos); la llave { } vuelve a ser alcanzable |
 | 2 dic | Parqueadero según la referencia del usuario; consolidación (rooms renombradas, `rm_p2` fuera, migración de partidas, textos); barricadas |
-| 3 dic | Ambiente propio de cada nivel; documentación de la v1.1 |
+| 3 dic | Ambiente propio de cada nivel; documentación de la v1.1; limpieza de notas y restos de la torre antigua |
 
 El detalle de cada paso está en los mensajes de commit (`git log v1.0..v1.1`).
 
@@ -135,6 +135,6 @@ El detalle de cada paso está en los mensajes de commit (`git log v1.0..v1.1`).
 
 - La prueba completa de principio a fin en GameMaker está pendiente (`docs/PRUEBA_COMPLETA_v1_1.md`).
 - Los pisos están vacíos de decoración a propósito; el catálogo de objetos adaptados sigue disponible.
-- Quedan en `scr_tlc_diario` y `scr_tlc_documentos_datos` textos de notas de la torre antigua que ya no aparecen en
-  ningún nivel; no se ven, pero conviene limpiarlos.
+- Las imágenes de la torre antigua (`docs/PLANO_rm_p*.png`, `SALA_*`, `VISTA_*`) se conservan porque las citan los
+  registros de cambios de `docs/historial/`.
 - Los módulos de `tools/mapas` conservan la numeración antigua (`p5.py` es el Piso 3).

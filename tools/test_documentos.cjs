@@ -38,7 +38,7 @@ test('Cada nota archivable tiene soporte conocido y texto ASCII; las conocidas n
   assert(/^[\x20-\x7e\n]+$/.test(c.global.nota_titulo+c.global.nota_texto+m[1]+m[2]),k+': solo ASCII (fuente por defecto)');}
  assert.equal(c.tlc_doc_meta('prof_villegas')[0],'cuaderno');assert.equal(c.tlc_doc_meta('f2_secreto_3')[0],'expediente');
  assert.equal(c.tlc_doc_meta('repaso:0')[0],'cuaderno');assert.equal(c.tlc_doc_meta('p1_sofia')[0],'movil');
- assert.equal(c.tlc_doc_meta('p4_helpdesk')[0],'pantalla');assert.equal(c.tlc_doc_meta('p5_pizarra')[0],'pizarra');
+ assert.equal(c.tlc_doc_meta('p3_ticket')[0],'pantalla');assert.equal(c.tlc_doc_meta('p5_pizarra')[0],'pizarra');
 });
 test('El ajuste de lineas respeta el ancho, los saltos de linea, las sangrias y no pierde palabras',()=>{
  const t='mientras (puerta cerrada) hacer\n    intentar diagnostico\n\nuna frase bastante larga que no cabe en un renglon estrecho de ningun modo posible';
@@ -55,9 +55,9 @@ test('Fecha arriba y firma abajo; paginacion: todas las notas caben en pocas pag
  c.tlc_nota_texto('p5_director');const a=c.tlc_doc_paginas('p5_director',c.global.nota_texto);assert(c.tlc_doc_paginas('p5_director',c.global.nota_texto)===a,'cacheada');
 });
 test('Paginas con D/derecha/ENTER y A/izquierda; ENTER en la ultima y ESC cierran; desde el diario se vuelve al diario',()=>{
- c.global.nota_titulo='LARGA';c.global.nota_texto=Array(60).fill('linea de texto bastante larga para llenar').join('\n');c.global.nota_clave='p3_guia';
+ c.global.nota_titulo='LARGA';c.global.nota_texto=Array(60).fill('linea de texto bastante larga para llenar').join('\n');c.global.nota_clave='p4_cintas';
  c.global.panel='nota';sonidos=[];c.tlc_doc_abrir();assert.equal(c.global.nota_pagina,0);assert.equal(sonidos.at(-1),'papel');
- const tot=c.tlc_doc_paginas('p3_guia',c.global.nota_texto).total;assert(tot>=3);
+ const tot=c.tlc_doc_paginas('p4_cintas',c.global.nota_texto).total;assert(tot>=3);
  pulsar(68);assert.equal(c.global.nota_pagina,1);assert.equal(sonidos.at(-1),'pagina');pulsar(37);assert.equal(c.global.nota_pagina,0);pulsar(37);assert.equal(c.global.nota_pagina,0);
  for(let i=0;i<10;i++)pulsar(39);assert.equal(c.global.nota_pagina,tot-1,'no pasa de la ultima');assert.equal(c.global.panel,'nota');
  pulsar(13);assert.equal(c.global.panel,'','ENTER en la ultima pagina cierra');

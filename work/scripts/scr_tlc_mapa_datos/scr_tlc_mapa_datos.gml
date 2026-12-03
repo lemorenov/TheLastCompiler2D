@@ -1,5 +1,5 @@
 // GENERADO por tools/generar_mapas.py a partir de tools/mapas/*.py. No editar a mano.
-// Unidades en px. Ver DISENO_MAPA_v2.md.
+// Unidades en px. Ver docs/TECNICO_v1_1.md.
 function tlc_mapa_salas() {
     return ["rm_piso3","rm_piso3_segura","rm_direccion","rm_piso2","rm_piso2_segura","rm_piso1","rm_piso1_segura","rm_lobby","rm_sotano","rm_sotano_segura"];
 }

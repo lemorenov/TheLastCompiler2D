@@ -292,7 +292,7 @@ def datos_room(piso, g):
 
 def escribir_gml(todos):
     lineas = ['// GENERADO por tools/generar_mapas.py a partir de tools/mapas/*.py. No editar a mano.',
-              '// Unidades en px. Ver DISENO_MAPA_v2.md.',
+              '// Unidades en px. Ver docs/TECNICO_v1_1.md.',
               'function tlc_mapa_salas() {', '    return ' + gml([p['room'] for p in PISOS]) + ';', '}',
               '/// Todas las salas secretas del mapa (el contador del juego se calcula con esta lista).',
               'function tlc_mapa_secretos_lista() {', '    return ' + gml([z[4] for p in PISOS for z in p['zonas'] if z[4]]) + ';', '}',

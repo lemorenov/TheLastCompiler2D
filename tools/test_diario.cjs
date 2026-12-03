@@ -73,9 +73,9 @@ test('Final summary (0.69): explored rooms of the v2 map, secrets, Momo, profess
 // v1.1: las figuras Momo viven en el mapa v2 (una por id, momo_01 a momo_20): lo comprueba test_mapa_v2.py.
 
 test('Notes archive includes only read flags and restores shared note text',()=>{
- c.global.llaves={leida_pas_nota:true,leida_p3_guia:true,leida_dir_nota:false};
- assert.equal(c.tlc_notas_leidas().length,2);c.tlc_nota_texto('p3_guia');
- assert(c.global.nota_texto.includes('SELECT'));assert(c.global.nota_titulo.includes('SQL'));
+ c.global.llaves={leida_pas_nota:true,leida_p4_sysadmin:true,leida_dir_nota:false};
+ assert.equal(c.tlc_notas_leidas().length,2);c.tlc_nota_texto('prof_tabares');
+ assert(c.global.nota_texto.includes('SELECT'));assert(c.global.nota_titulo.includes('BASES DE DATOS'));
  c.global.llaves={};assert.equal(c.tlc_notas_leidas().length,0);
 });
 

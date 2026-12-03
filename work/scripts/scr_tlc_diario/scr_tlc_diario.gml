@@ -183,8 +183,6 @@ function tlc_nota_texto(_clave) {
         global.nota_clave=_clave;   // 0.83: soporte del documento (tlc_doc_meta)
         if(_clave=="leo_credencial"){global.nota_titulo="CREDENCIAL DE LEO";global.nota_texto="LabGit / Desarrollo de software. Leo - piso 3, despacho 502.\n\nPegada detras, una foto del primer dia: Leo y Alan delante del Primer Compilador, con dos cafes. Escrito a mano: 'Socio, el de manana lo pagas tu.'";return;}
         if(_clave=="p4_cinta_0001"){global.nota_titulo="CINTA 0001 / PRIMER COMPILADOR";global.nota_texto="La primera copia de seguridad de LabGit, de cuando el Primer Compilador era una sola maquina en un garaje.\n\nEtiqueta a mano: Si alguna vez todo falla, empezad de nuevo desde aqui. El primer programa no saludaba al mundo: aprendia de el.";return;}
-        if(_clave=="p3_caja_b"){global.nota_titulo="LIBRO DE CAJA B";global.nota_texto="Pagos mensuales fuera de contabilidad: PROYECTO R.P.D., I+D, P2. Cada uno, firmado con las mismas iniciales: G.A.O.\n\nUltima anotacion, de hace una semana: Ampliacion de muestras. No informar al comite.";return;}
-        if(_clave=="p2_paciente_cero"){global.nota_titulo="RADIOGRAFIA / PACIENTE 0";global.nota_texto="Investigador de I+D, turno nocturno. Ingreso hace tres dias por fiebre y confusion.\n\nEn la placa, el torax muestra un tejido que no deberia estar ahi, enroscado alrededor de la columna. Nota del radiologo: avisar a direccion, NO a sanidad.";return;}
         if(_clave=="dir_contrato"){global.nota_titulo="CONTRATO / PROYECTO COMPILA";global.nota_texto="Entre LabGit y un cliente sin nombre. Objeto: adaptar los modelos del Primer Compilador al tejido vivo.\n\nClausula 14: en caso de contencion fallida, direccion sellara el edificio desde dentro. Firmado: German Augusto Osorio.";return;}
         // 0.64: notas de los catorce profesores invitados a la jornada (cada una guarda un fragmento de la clave).
         if(_clave=="prof_villegas"){global.nota_titulo="PROF. EDUARDO JOSE VILLEGAS / ALGORITMOS";global.nota_texto="Me encerre en el auditorio despues de la charla de la manana; nadie alcanzo a hacer preguntas. Si lees esto, piensa como un algoritmo: divide el problema, resuelve las partes y no repitas trabajo. Las cerraduras de LabGit premian a quien piensa antes de teclear.\n\nLos catorce profesores invitados a la jornada dejamos un compendio con la solucion de cada cerradura en la sala de profesores, detras de la sala de exposiciones del lobby. Cada uno guardo un fragmento de la clave.\n\nFragmento 1/14 de la clave: C";return;}
@@ -195,7 +193,7 @@ function tlc_nota_texto(_clave) {
         if(_clave=="prof_tabares"){global.nota_titulo="PROF. VALENTINA TABARES / BASES DE DATOS";global.nota_texto="Consulte la base de empleados antes de que cayera la red. SELECT nombre FROM empleados WHERE estado = 'evacuado' devolvio muy pocas filas.\n\nLas cerraduras de administracion aceptan consultas completas: escribe las palabras clave y los nombres de tablas y columnas tal como te los dan. Y recuerda que un UPDATE sin WHERE cambia la tabla entera.\n\nFragmento 6/14 de la clave: L";return;}
         if(_clave=="prof_zapata"){global.nota_titulo="PROF. CARLOS ANDRES ZAPATA / VIDEOJUEGOS";global.nota_texto="La recreativa todavia funciona. Me quede mirando el GAME OVER mas tiempo del que admitiria en clase. Esto se parece demasiado a un survival horror: recursos escasos, puertas con acertijos, salas seguras y monstruos que oyen tus pasos.\n\nSi sales, ya sabes como se disena la tension: cada sonido es una mecanica. Camina despacio.\n\nFragmento 7/14 de la clave: A";return;}
         if(_clave=="prof_cardona"){global.nota_titulo="PROF. LUZ STELLA CARDONA / GESTION DE PROYECTOS";global.nota_texto="Riesgo registrado hace un mes: 'contencion del laboratorio de I+D'. Probabilidad baja, impacto alto, respuesta: aceptar. Nadie lo escalo.\n\nHice un cronograma de evacuacion con su ruta critica: las escaleras de emergencia son la unica actividad sin holgura. No te desvies de ella sin una buena razon.\n\nFragmento 8/14 de la clave: _";return;}
-        if(_clave=="prof_valencia"){global.nota_titulo="PROF. FRANCISCO JAVIER VALENCIA / AUDITORIA";global.nota_texto="Los registros muestran que alguien con credenciales de administrador desactivo los controles del biobanco a las 6:12 a. m. Segregacion de funciones: inexistente. El dinero salia de la tesoreria, de una camara acorazada tras el panel de su pared sur.\n\nLas cerraduras de este piso evaluan controles. Desconfia de la respuesta comoda.\n\nFragmento 9/14 de la clave: Y";return;}
+        if(_clave=="prof_valencia"){global.nota_titulo="PROF. FRANCISCO JAVIER VALENCIA / AUDITORIA";global.nota_texto="Los registros muestran que alguien con credenciales de administrador desactivo los controles del biobanco a las 6:12 a. m. Segregacion de funciones: inexistente. El dinero salia en efectivo, en el coche del director, desde su garaje privado del sotano.\n\nLas cerraduras de este piso evaluan controles. Desconfia de la respuesta comoda.\n\nFragmento 9/14 de la clave: Y";return;}
         if(_clave=="prof_aristizabal"){global.nota_titulo="PROF. LUZ ANGELA ARISTIZABAL / REDES";global.nota_texto="Desde el NOC vi caer los enlaces uno por uno: primero el Piso 1, luego el lobby, luego todo. El router del sotano todavia responde al ping, asi que el parqueadero tiene energia.\n\nSi una cerradura te pide una mascara o una subred, cuenta los bits con calma: son 32, ni uno mas.\n\nFragmento 10/14 de la clave: _";return;}
         if(_clave=="prof_sepulveda"){global.nota_titulo="PROF. JHEIMER JULIAN SEPULVEDA / ARQ. EMPRESARIAL";global.nota_texto="En esta mesa presente la arquitectura objetivo de LabGit: negocio, datos, aplicaciones y tecnologia, todo alineado. Nadie modelo la capa humana.\n\nEl estado actual es este: puertas selladas y pasillos vacios. El estado objetivo es la salida. La brecha la cierras tu, piso por piso.\n\nFragmento 11/14 de la clave: V";return;}
         if(_clave=="prof_montes"){global.nota_titulo="PROF. JOSE ALBEIRO MONTES / TECNOLOGIAS WEB";global.nota_texto="La intranet de LabGit carga a ratos: HTML sin estilos y un formulario de 'reporte de incidente' que nadie envio. Lo envie yo. Respuesta del servidor: 503.\n\nSi una cerradura te pregunta por la web, recuerda que el navegador siempre pide y el servidor siempre responde... cuando puede.\n\nFragmento 12/14 de la clave: I";return;}
@@ -211,25 +209,7 @@ function tlc_nota_texto(_clave) {
         }
 
         global.nota_titulo="NOTA DE LEO";
-        global.nota_texto="La escalera sur esta llena de humo. Usa la escalera de servicio al fondo de este pasillo para bajar a infraestructura, en P4. Busca la tarjeta de mantenimiento tras el acceso electronico. No uses el ascensor.";
-        if(_clave=="esc_nota") {
-            global.nota_titulo="MANTENIMIENTO / RUTA DE SERVICIO";
-            global.nota_texto="P5: oficinas y cuarto de seguridad. P4: infraestructura. El personal tecnico custodia la tarjeta de acceso a plantas inferiores. El acceso al cuarto de extraccion esta protegido por diagnostico electronico. Regresa al cuarto de seguridad 518 de P5 para guardar el progreso.";
-        }
-        if(_clave=="p4_informe") {
-            global.nota_titulo="INFORME DE CONTENCION";
-            global.nota_texto="Los ascensores fueron deshabilitados desde direccion. Leo fue visto bajando hacia las plantas inferiores. La tarjeta de mantenimiento esta junto a los equipos del ala este.\n\n";
-            global.nota_texto+=variable_struct_exists(global.llaves,"tarjeta_p3")?"Tarjeta recuperada. Regresa a la escalera de servicio y usa el lector de acceso P3. Puedes guardar primero en el cuarto de seguridad de P5.":"Recupera la tarjeta del extremo norte del ala este.";
-        }
-        if(_clave=="p3_guia") {
-            global.nota_titulo="AYUDA SQL / ADMINISTRADOR";
-            global.nota_texto="Para consultar una columna: SELECT columna FROM tabla. El lector del archivo acepta una consulta corta sin punto y coma. Necesitas consultar la columna nombre de la tabla empleados.\n\nEl teclado del celular acepta mayusculas o minusculas. ENTER valida; ESC cierra.";
-        }
-        if(_clave=="p3_informe") {
-            global.nota_titulo="REGISTRO DE INCIDENTES / P3";
-            global.nota_texto="15:18. Los accesos inferiores perdieron alimentacion. El fusible fue trasladado a hemeroteca. Su llave esta en el almacen de P4.\n\n15:24. Leo cruzo este piso buscando la salida. No respondio cuando lo llamamos.\n\n";
-            global.nota_texto+=variable_struct_exists(global.llaves,"fusible_p2")?"Fusible recuperado. Baja a P2 por la escalera de servicio 524.":"La hemeroteca 306 esta en el pasillo norte; su llave, en el almacen 404 de P4 (abre con la llave # del taller).";
-        }
+        global.nota_texto="Las escaleras de emergencia del ala oeste siguen abiertas: son lo unico que funciona. Baja a infraestructura, en el Piso 2. La tarjeta de mantenimiento esta en la jaula de racks, y la jaula no se abre sin energia. No uses el ascensor.";
         if(_clave=="p3_ticket") {
             global.nota_titulo="TICKET #4127 / MESA DE AYUDA";
             global.nota_texto="Prioridad: CRITICA. Estado: sin asignar.\n\nAsunto: la zona de estudio se cerro sola con gente dentro.\n\nDescripcion: el cierre de emergencia bloqueo la puerta de la zona de estudio. La llave de repuesto la tiene QA (sala de QA y pruebas, ala oeste, junto a las escaleras); su puerta pide el codigo de siempre.\n\nNota: alguien dejo un pase de recepcion en el cubiculo 5. Sin pase, el control de las escaleras no deja bajar al lobby.";
@@ -262,18 +242,6 @@ function tlc_nota_texto(_clave) {
             global.nota_titulo="NOTA EN EL PARABRISAS";
             global.nota_texto="'Siete minutos. Ese era el plan: sellar, esperar, salir por aqui.'\n\nEl director nunca llego a su auto. Las llaves siguen puestas, pero el motor no arranca.";
         }
-        if(_clave=="p2_usabilidad") {
-            global.nota_titulo="INFORME DE SESION / USABILIDAD";
-            global.nota_texto="Sujeto 14: tras la actualizacion, responde a los estimulos con agresividad. El observador pide abrir el espejo y entrar.\n\nNota al margen: 'La sala de observacion esta detras del espejo. No la abras desde este lado.'";
-        }
-        if(_clave=="p2_observacion") {
-            global.nota_titulo="GRABACIONES DE OBSERVACION";
-            global.nota_texto="15:01 El sujeto deja de responder.\n15:04 Se levanta. Golpea el espejo.\n15:07 'Siete minutos', dice el director por radio. 'Sellad la planta.'\n\nLa ultima toma muestra a Leo en la sala de espera de la galeria, sujetandose la cabeza.";
-        }
-        if(_clave=="p2_biobanco") {
-            global.nota_titulo="ALARMA DEL CONGELADOR";
-            global.nota_texto="Temperatura: -12 C (deberia ser -80). Muestras R.P.D.-01 a R.P.D.-40: COMPROMETIDAS.\n\nAlguien escribio con el dedo en la escarcha: NO ES UN VIRUS.";
-        }
         if(_clave=="p1_puertas") {
             global.nota_titulo="PUERTAS PRINCIPALES";
             global.nota_texto="Las puertas de vidrio estan selladas con persianas de seguridad. Al otro lado, la calle esta llena de luces de emergencia.\n\nLa unica salida es el sotano.";
@@ -285,10 +253,6 @@ function tlc_nota_texto(_clave) {
         if(_clave=="p1_cctv") {
             global.nota_titulo="CAMARAS DEL EDIFICIO";
             global.nota_texto="Los monitores muestran cada planta. Las ranuras del monumento se ven en primer plano.";
-        }
-        if(_clave=="p1_guarderia") {
-            global.nota_titulo="DIBUJOS DE LA GUARDERIA";
-            global.nota_texto="Una casa, un sol y una figura con bata blanca. Debajo, con letra de nino: 'el doctor dijo que papa solo tenia fiebre'.";
         }
         if(_clave=="p1_vigilante") {
             global.nota_titulo="CUADERNO DEL VIGILANTE NOCTURNO";
@@ -302,41 +266,13 @@ function tlc_nota_texto(_clave) {
             global.nota_titulo="CAMARAS / NOC";
             global.nota_texto="Doce pantallas. Once muestran pasillos vacios. La ultima enfoca el atrio del lobby: el monumento al Primer Compilador tiene tres ranuras, iluminadas en rojo.\n\nEtiqueta en la consola: 'Modulos de nucleo RED / DATOS / LOGICA. Sin los tres, el acceso de mantenimiento del atrio no abre.'";
         }
-        if(_clave=="p4_lucernario") {
-            global.nota_titulo="LUCERNARIO";
-            global.nota_texto="Bajo el vidrio, tres pisos mas abajo, el vestibulo esta a oscuras. Solo el monumento brilla. Algo se mueve entre las sillas volcadas.";
-        }
-        if(_clave=="p4_helpdesk") {
-            global.nota_titulo="TICKETS PENDIENTES";
-            global.nota_texto="#4471 'Mi companero no responde y tiene fiebre' - Prioridad: baja.\n#4472 'Alguien golpea la puerta del cuarto de servidores' - Prioridad: baja.\n#4473 'AYUDA' - Sin asignar.";
-        }
         if(_clave=="p4_sysadmin") {
             global.nota_titulo="PC DEL ADMINISTRADOR";
             global.nota_texto="Usuario: admin. Clave: compilar. Acceso concedido.\n\nNota abierta en pantalla: 'El rack 7 de los servidores antiguos no es un rack. Si alguien pregunta, no existe. - Direccion'";
         }
         if(_clave=="p4_cintas") {
             global.nota_titulo="REGISTRO DE COPIAS";
-            global.nota_texto="Ultima copia completa: hace 6 dias. Copia incremental de hoy: FALLIDA (15:02).\n\nNota: 'Guardad los discos de respaldo. Si cae el sistema, es lo unico que queda.'\n\nA lapiz, en el margen: 'La cinta 0001 sigue en la boveda, tras el panel del fondo a la derecha.'";
-        }
-        if(_clave=="p4_montacargas") {
-            global.nota_titulo="MONTACARGAS";
-            global.nota_texto="Sin energia. Un cartel: 'Solo personal autorizado. Conecta P4 con el sotano.'";
-        }
-        if(_clave=="p3_rrhh") {
-            global.nota_titulo="FICHAS DE PERSONAL";
-            global.nota_texto="ALAN MILLER - Ingeniero de sistemas, P5. Contacto de emergencia: Sofia Miller.\n\nLEO - Desarrollador senior, P5. Observaciones de hoy: 'Reporto fiebre y confusion a las 11:20, tras el simulacro. Enviado a la enfermeria de P2.'";
-        }
-        if(_clave=="p3_balcon") {
-            global.nota_titulo="EL PRIMER COMPILADOR";
-            global.nota_texto="A traves del suelo de vidrio del mirador se ve el monumento, en el centro del vestibulo de P1: la primera maquina de LabGit, con tres ranuras de luz roja en la base. Una placa dice: 'Todo empezo con un Hello World'.";
-        }
-        if(_clave=="p3_entrevista") {
-            global.nota_titulo="GRABADORA / ENTREVISTA";
-            global.nota_texto="'...y si el protocolo falla?'\n'Entonces se sella el edificio. Siete minutos. Despues, nadie entra ni sale.'\n'Y los empleados?'\n'Los empleados firmaron el anexo.'";
-        }
-        if(_clave=="p3_microfilm") {
-            global.nota_titulo="MICROFILM";
-            global.nota_texto="Plano antiguo del archivo: la boveda tiene una puerta oculta tras la ultima estanteria del deposito 307, en su extremo este.\n\nTachado a mano: 'clausurada por orden de direccion'.";
+            global.nota_texto="Ultima copia completa: hace 6 dias. Copia incremental de hoy: FALLIDA (15:02).\n\nNota: 'Guardad los discos de respaldo. Si cae el sistema, es lo unico que queda.'\n\nA lapiz, en el margen: 'La cinta 0001 sigue en el cuarto de cintas, junto al armario del fondo.'";
         }
         if(_clave=="p5_leo") {
             global.nota_titulo="DESPACHO DE LEO";
@@ -345,10 +281,6 @@ function tlc_nota_texto(_clave) {
         if(_clave=="p5_pizarra") {
             global.nota_titulo="PIZARRA DEL OPEN PLAN";
             global.nota_texto="Diagrama de flujo de la cerradura:\nleer tarjeta -> si tarjeta valida Y hay energia -> abrir; si no -> registrar intento.\n\nAlguien subrayo: AND (&&) exige que AMBAS condiciones sean verdaderas.";
-        }
-        if(_clave=="p5_recreativa") {
-            global.nota_titulo="RECREATIVA";
-            global.nota_texto="Una Battle City con la pantalla encendida. Record: ALAN 41200 / LEO 41150.\nNota pegada: 'Revancha el lunes. Sin trampas. - L.'";
         }
         if(_clave=="p5_agenda") {
             global.nota_titulo="AGENDA DE LA SECRETARIA";
@@ -362,21 +294,9 @@ function tlc_nota_texto(_clave) {
             global.nota_titulo="PLANOS DE LA TORRE / LABGIT";
             global.nota_texto="Planta de direccion: nucleo con dos ascensores en el centro, frente a la plaza del logo. Escaleras de emergencia en el ala oeste y terraza al sur. Las plantas de abajo repiten el casco.\n\nA lapiz: 'llave de Vigilancia (lobby) -> en este archivo'.";
         }
-        if(_clave=="p5_ux") {
-            global.nota_titulo="POST-ITS DEL MANIQUI";
-            global.nota_texto="'El usuario no lee, escanea.'\n'Si el boton es rojo, nadie lo pulsa.'\n'Probar con usuarios reales ANTES de desplegar.'\n\nEste ultimo esta tachado tres veces.";
-        }
         if(_clave=="p5_jefe") {
             global.nota_titulo="NOTA DEL JEFE DE DESARROLLO";
             global.nota_texto="Servidor de sistemas del Piso 2: usuario admin, clave 'compilar'. Cambiadla despues del despliegue.\n\n(No la cambiamos.)";
-        }
-        if(_clave=="p5_video") {
-            global.nota_titulo="VIDEOLLAMADA / 15:00";
-            global.nota_texto="La imagen quedo congelada en la cara de Leo: palido, con los ojos enrojecidos. El subtitulo automatico se corto a medias:\n\n'Alan, no bajes al comedor, hay gente...'";
-        }
-        if(_clave=="p5_kanban") {
-            global.nota_titulo="TABLERO KANBAN";
-            global.nota_texto="POR HACER: pruebas de carga.\nEN CURSO: despliegue 'Proyecto R.P.D.' (prioridad: direccion).\nHECHO: 'Desactivar alertas del laboratorio P2'.\n\nAlguien anadio con rotulador rojo: ???";
         }
         if(_clave=="p5_aula") {
             global.nota_titulo="PIZARRA DEL AULA";
@@ -388,7 +308,7 @@ function tlc_nota_texto(_clave) {
 }
 
 function tlc_notas_leidas() {
-    var _ids=["leo_credencial","p4_cinta_0001","p3_caja_b","p2_paciente_cero","dir_contrato","prof_villegas","prof_bermon","prof_duque","prof_morozco","prof_uribe","prof_tabares","prof_zapata","prof_cardona","prof_valencia","prof_aristizabal","prof_sepulveda","prof_montes","prof_aorozco","prof_palacios","sot_tec","sot_rampa","sot_garaje","p2_usabilidad","p2_observacion","p2_biobanco","p1_puertas","p1_exposicion","p1_cctv","p1_guarderia","p1_vigilante","p4_noc","p4_lucernario","p4_helpdesk","p4_sysadmin","p4_cintas","p4_montacargas","p3_rrhh","p3_balcon","p3_entrevista","p3_microfilm","p5_leo","p5_pizarra","p5_recreativa","p5_agenda","p5_director","p5_planos","p5_ux","p5_jefe","p5_video","p5_kanban","p5_aula","pas_nota","esc_nota","p4_informe","p3_guia","p3_informe","p2_nota","p1_sofia","p1_informe","dir_nota","f2_secreto_0","f2_secreto_1","f2_secreto_2","f2_secreto_3","f2_secreto_4","f2_secreto_5","diario_tecnico_1","diario_tecnico_2","diario_tecnico_3","diario_tecnico_4"],_lista=[];
+    var _ids=["leo_credencial","p4_cinta_0001","p3_ticket","dir_contrato","prof_villegas","prof_bermon","prof_duque","prof_morozco","prof_uribe","prof_tabares","prof_zapata","prof_cardona","prof_valencia","prof_aristizabal","prof_sepulveda","prof_montes","prof_aorozco","prof_palacios","sot_tec","sot_rampa","sot_escalera","sot_garaje","p1_puertas","p1_exposicion","p1_cctv","p1_vigilante","p4_noc","p4_sysadmin","p4_cintas","p5_leo","p5_pizarra","p5_agenda","p5_director","p5_planos","p5_jefe","p5_aula","pas_nota","p1_sofia","p1_informe","dir_nota","f2_secreto_0","f2_secreto_1","f2_secreto_2","f2_secreto_3","f2_secreto_4","f2_secreto_5","diario_tecnico_1","diario_tecnico_2","diario_tecnico_3","diario_tecnico_4"],_lista=[];
     for(var _i=0;_i<array_length(_ids);_i++) {
         var _key="leida_"+_ids[_i];
         if(variable_struct_exists(global.llaves,_key) && variable_struct_get(global.llaves,_key)==true)_lista[array_length(_lista)]=_ids[_i];

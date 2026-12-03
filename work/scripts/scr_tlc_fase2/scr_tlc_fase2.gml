@@ -6,7 +6,7 @@ function tlc_f2_secrets() {return [["rm_piso3", 184, 184, "BATTLE CITY", "Dos ta
 function tlc_f2_key_name(_key) {
  var _k=tlc_f2_keys();for(var _i=0;_i<array_length(_k);_i++)if(_k[_i][1]==_key)return _k[_i][4];
  switch(_key){case "fusible_p2":return "Fusible de emergencia";case "pase_recepcion":return "Pase de recepcion";case "tarjeta_p3":return "Tarjeta de mantenimiento";
- case "llave_archivo":return "Llave del archivo";case "llave_punto_coma":return "Llave ;";case "llave_bloque":return "Llave { }";case "llave_numeral":return "Llave #";case "llave_estudio":return "Llave de la zona de estudio";
+ case "llave_archivo":return "Llave del archivo";case "llave_punto_coma":return "Llave ;";case "llave_bloque":return "Llave { }";case "llave_numeral":return "Llave #";case "llave_hemeroteca":return "Llave del archivo general";case "llave_estudio":return "Llave de la zona de estudio";
  case "modulo_red":return "Modulo de nucleo RED";case "modulo_datos":return "Modulo de nucleo DATOS";case "modulo_logica":return "Modulo de nucleo LOGICA";
  case "monumento_activado":return "el Primer Compilador (faltan modulos)";
  case "energia_servidores":return "energia (pon el fusible en el cuadro electrico)";
@@ -18,7 +18,6 @@ function tlc_f2_key_hint(_key) {
  switch(_key) {
  case "llave_hemeroteca":return "Abre el archivo general del Piso 2, al norte. Alli esta el fusible.";
  case "llave_estudio":return "Abre la zona de estudio del Piso 1, al norte de los ascensores. En el cubiculo 5 esta el pase.";
- case "llave_cuarentena":return "Abre la unidad de cuarentena 215 de P2, bajo la galeria del atrio. Alli esta el pase.";
  case "llave_vigilancia":return "Abre Vigilancia, al este del atrio del lobby.";
  case "fusible_p2":return "Ponlo en el cuadro electrico del Piso 2 (ala oeste): da energia a la reja de la jaula de racks.";
  case "pase_recepcion":return "Permite bajar al lobby por las escaleras de emergencia del Piso 1.";
