@@ -30,7 +30,7 @@ BARRICADAS = {
         (54, 36, 2, 2, 'corta el pasillo sur al este'),
     ],
     'rm_sotano': [
-        (5, 23, 12, 1, 'barrera de hormigon al oeste del nucleo: solo se pasa por el hueco junto a la isla'),
+        (5, 21, 12, 1, 'barrera de hormigon al oeste del nucleo: solo se pasa por el hueco junto a la isla'),
         (47, 23, 12, 1, 'barrera de hormigon al este del nucleo: solo se pasa junto a la jardinera'),
     ],
 }

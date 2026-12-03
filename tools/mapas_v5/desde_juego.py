@@ -35,7 +35,7 @@ def cargar(room):
         W=p['w'], H=p['h'], NOMBRE=titulo, REGLA='Barricadas: estrechan el paso y obligan a dar rodeos.',
         ZONAS=list(p['zonas']), BLOQUES=list(p['bloques']), VANOS=list(p['vanos']), PUERTAS=list(p['puertas']),
         PUERTAS_V=list(p.get('puertas_v', [])), MUROS_SECRETOS=list(p.get('muros_secretos', [])),
-        MUEBLES=[m for m in p['muebles'] if m[4] != 'barricada'], LUCES=list(p.get('luces', [])), CLAVE=clave,
+        MUEBLES=[m for m in p['muebles'] if not m[4].startswith('barricada')], LUCES=list(p.get('luces', [])), CLAVE=clave,
         ENEMIGOS=[(en[1] // T, en[2] // T) for en in p['enemigos']], INICIO=(p['inicio'][0] // T, p['inicio'][1] // T),
         PLAZAS=list(p.get('plazas', [])), CERRADAS=cerradas,
         BARRICADAS=list(barricadas.BARRICADAS.get(room, [])),

@@ -17,11 +17,11 @@
 #####...........mmm.........mmm...............mmm.....mmmmm# 
 #...#..................BBBBBBBBBBBBBBBBBBB............mmmmm# 
 #...#........mmmmmmmmmmBBBBBBBBBBBBBBBBBBBmmmmmmmmmm.......# 
-#...#........mmmmmmmmmmBBBBBBBBBBBBBBBBBBBmmmmmmmmmm.......# 
+#...#.......HmmmmmmmmmmBBBBBBBBBBBBBBBBBBBmmmmmmmmmm.......# 
 #...#.....Z..mmmmmmmmmmBBBBBBBBBBBBBBBBBBBmmmmmmmmmm....Z..# 
-#...#.......H..........BBBBBBBBBBBBBBBBBBB.................# 
+#...#mmmmmmmmmmmm......BBBBBBBBBBBBBBBBBBB.................# 
 #...K.n................BBBBBBBBBBBBBBBBBBB.................# 
-#...K..............mmm...............mmm...................# 
+#...K..............mmm...............mmm.......mmmmmmmmmmmm# 
 #...#mmmmm.........mmm.........@.....mmm...................# 
 #...#mmmmm.........mmm...............mmm...................# 
 #...#mmmmm.........mmm...............mmm...................# 

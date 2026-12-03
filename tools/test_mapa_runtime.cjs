@@ -194,6 +194,12 @@ test('v1.1 (consolidacion): las partidas con nombres de room de la torre antigua
  assert(d.puertas['rm_piso3:obj_puerta_electronica:1:2']&&d.contenedores['rm_lobby:obj_cajon_llave:3:4']&&d.zonas['rm_piso2:NOC']);
  assert(c.tlc_sala_guardado_valida(d.room),'la sala segura migrada es valida');
 });
+test('v1.1: barricadas solidas en los cinco niveles (madera en los pisos; hormigon en el parqueadero) y su dibujo',()=>{
+ for(const [r,tipo,n] of [['rm_piso3','barricada',4],['rm_piso2','barricada',3],['rm_piso1','barricada',4],['rm_lobby','barricada',4],['rm_sotano','barricada_hormigon',2]]){
+  const b=c.tlc_mapa_get(r).muebles.filter(m=>m[4]===tipo);assert.equal(b.length,n,r);assert(b.every(m=>m[5]===true),r+': solidas');
+ }
+ const mapa=fs.readFileSync('work/scripts/scr_tlc_mapa/scr_tlc_mapa.gml','utf8');assert(mapa.includes('case "barricada":')&&mapa.includes('case "barricada_hormigon":'));
+});
 test('0.62: en el escenario no hay nombres de sala; solo el simbolo de las puertas con llave',()=>{
  for(const r of c.tlc_mapa_salas()){const d=c.tlc_mapa_get(r);
   for(const t of d.rotulos)assert([';','{ }','#','o-'].includes(t[2]),r+': '+t[2]);

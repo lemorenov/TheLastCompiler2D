@@ -582,6 +582,35 @@ function tlc_mapa_mueble(_m) {
             tlc_visual_rect(_x,_y,_w,_h,150,156,154);
             for(var _i=0;_i<floor(_h/24);_i++){draw_set_color(make_color_rgb(60,66,70));draw_circle(_x+_w/2,_y+12+_i*24,min(_w,24)/2-3,false);}
             return;
+        case "barricada":
+            // v1.1: barricada (tools/mapas/barricadas.py): mesas volcadas, tablones cruzados clavados y cinta de
+            // precaucion. Va por tramos de 32 px para que las largas no se estiren.
+            draw_set_alpha(0.35);tlc_visual_rect(_x+2,_y+_h-5,_w,6,0,0,0);draw_set_alpha(1);
+            tlc_visual_rect(_x,_y+1,_w,_h-2,62,44,30);
+            for(var _i=0;_i<_w;_i+=10)tlc_visual_rect(_x+_i+1,_y+3,8,_h-7,92+((_i*7) mod 3)*8,66,42);
+            draw_set_color(make_color_rgb(140,100,60));
+            for(var _sx=0;_sx<_w;_sx+=32)for(var _sy=0;_sy<_h;_sy+=32) {
+                var _ex=min(_w,_sx+32),_ey=min(_h,_sy+32);
+                draw_line_width(_x+_sx+1,_y+_sy+2,_x+_ex-2,_y+_ey-3,3);draw_line_width(_x+_sx+1,_y+_ey-3,_x+_ex-2,_y+_sy+2,3);
+                tlc_visual_rect(_x+(_sx+_ex)/2-1,_y+(_sy+_ey)/2-1,2,2,200,190,170);
+            }
+            if(_w>=_h) {
+                tlc_visual_rect(_x,_y+4,_w,3,220,186,40);
+                for(var _i=0;_i<_w;_i+=8)tlc_visual_rect(_x+_i,_y+4,3,3,20,20,20);
+            } else {
+                tlc_visual_rect(_x+4,_y,3,_h,220,186,40);
+                for(var _i=0;_i<_h;_i+=8)tlc_visual_rect(_x+4,_y+_i,3,3,20,20,20);
+            }
+            return;
+        case "barricada_hormigon":
+            // v1.1 (parqueadero): barreras de hormigon tipo new jersey, con franjas amarillas y negras.
+            draw_set_alpha(0.35);tlc_visual_rect(_x+2,_y+_h-4,_w,5,0,0,0);draw_set_alpha(1);
+            for(var _i=0;_i<_w;_i+=32) {
+                var _bw=min(30,_w-_i);
+                tlc_visual_rect(_x+_i,_y,_bw,_h,128,128,124);tlc_visual_rect(_x+_i+2,_y+2,_bw-4,_h-6,156,156,150);
+                for(var _k=4;_k<_bw-4;_k+=8)tlc_visual_rect(_x+_i+_k,_y+_h/2-2,4,4,210,170,30);
+            }
+            return;
         case "malla":
             // v1.1 (Piso 2): malla de la jaula de racks: se ve a traves (poste, travesanos y rombos).
             draw_set_alpha(0.75);draw_set_color(make_color_rgb(130,140,150));

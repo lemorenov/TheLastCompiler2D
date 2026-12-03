@@ -12,6 +12,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 WORK = RAIZ / 'work'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mapas import barricadas  # noqa: E402
 from mapas import p5, direccion, p4, p3, p1, sotano, decoracion, amueblar, interior, paredes  # noqa: E402
 from mapas import escasez  # noqa: E402  (v1.1: municion y curacion escasas)
 from mapas.noche import NOCHE  # noqa: E402
@@ -97,6 +98,14 @@ def _amueblar_todos():
             piso['muebles'] = piso['muebles'] + interior.interior(piso, construir(piso), extra)
             piso['muebles'] = [_adaptado(m) for m in piso['muebles']]
             piso['_amueblado'] = True
+    # v1.1: barricadas (tools/mapas/barricadas.py): muebles sólidos; en el parqueadero, barreras de hormigón.
+    for piso in PISOS:
+        if piso.get('_barricadas'):
+            continue
+        tipo = 'barricada_hormigon' if piso['room'] == 'rm_sotano' else 'barricada'
+        piso['muebles'] = list(piso['muebles']) + [(x, y, w, h, tipo, True)
+                                                   for (x, y, w, h, *_m) in barricadas.BARRICADAS.get(piso['room'], [])]
+        piso['_barricadas'] = True
 
 
 # 0.80: objetos sueltos que pasan a su versión adaptada de las láminas del usuario (misma huella y solidez).

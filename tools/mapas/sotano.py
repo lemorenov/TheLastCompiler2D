@@ -53,7 +53,7 @@ SOTANO = {
         ('sot_cartuchos', 'pickup', *P(50, 29), 'Recoger cartuchos x4', 'cartuchos', 4),
         ('sot_bombas', 'escondite', *P(20, 42), 'Ocultarse tras las bombas'),
         ('sot_autos', 'escondite', *P(11, 8), 'Ocultarse entre los autos'),
-        ('sot_isla', 'escondite', *P(12, 21), 'Ocultarse tras la jardinera'),
+        ('sot_isla', 'escondite', *P(12, 19), 'Ocultarse tras la jardinera'),
         ('momo_09', 'pickup', *P(41, 42), 'Recoger figura Momo', 'momo', 1),
     ],
     'objetos': [
