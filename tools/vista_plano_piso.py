@@ -25,7 +25,9 @@ MUEBLE = {'servidor': (40, 52, 70), 'estante': (70, 50, 34), 'consola': (40, 60,
           'taller': (80, 70, 60), 'camilla': (200, 206, 210), 'capsula': (70, 120, 110), 'mesa': (150, 156, 160),
           'archivo': (120, 130, 140), 'cabina': (90, 140, 170), 'banco': (90, 96, 110),
           'escritorio': (132, 104, 78), 'mostrador': (150, 120, 92), 'sofa': (120, 60, 64), 'pantalla': (40, 70, 110),
-          'monumento': (60, 62, 60), 'jardinera': (60, 110, 60)}
+          'monumento': (60, 62, 60), 'jardinera': (60, 110, 60),
+          'auto': (70, 80, 96), 'auto_alan': (150, 40, 40), 'plaza17': (90, 80, 40), 'rampa': (80, 80, 84),
+          'barrera': (220, 180, 40), 'crac': (150, 156, 154), 'escalera': (120, 120, 120), 'columna': (110, 110, 112)}
 
 
 def fuente(n, negrita=False):
@@ -121,6 +123,20 @@ def dibujar(F, g):
                 d.rectangle((k * E, j * E, k * E + E - 1, j * E + E - 1), fill=c, outline=tuple(max(0, v - 14) for v in c))
     for (x, y, w, h) in getattr(F, 'VANOS', []):
         d.rectangle((x * E, y * E, (x + w) * E - 1, (y + h) * E - 1), fill=SUELO['pasillo'])
+    # Plazas de aparcamiento pintadas y numeradas (parqueadero)
+    for (x, y, w, h, sentido, n0, paso) in getattr(F, 'PLAZAS', []):
+        if sentido == 'v':
+            for k in range(w // 3):
+                px = (x + 3 * k) * E
+                d.line((px, y * E, px, (y + h) * E - 1), fill=(210, 210, 210))
+                d.text((px + 12, y * E + 2), str(n0 + paso * k), fill=(210, 210, 210), font=fuente(10))
+            d.line(((x + 3 * (w // 3)) * E, y * E, (x + 3 * (w // 3)) * E, (y + h) * E - 1), fill=(210, 210, 210))
+        else:
+            for k in range(h // 3):
+                py = (y + 3 * k) * E
+                d.line((x * E, py, (x + w) * E - 1, py), fill=(210, 210, 210))
+                d.text((x * E + 4, py + 14), str(n0 + paso * k), fill=(210, 210, 210), font=fuente(10))
+            d.line((x * E, (y + 3 * (h // 3)) * E, (x + w) * E - 1, (y + 3 * (h // 3)) * E), fill=(210, 210, 210))
     for y in range(F.H):
         for x in range(F.W):
             if g[y][x] == '#':
