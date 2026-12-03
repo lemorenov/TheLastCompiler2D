@@ -59,7 +59,7 @@ function tlc_lobby_step(_p) {
             if(!_c.hablo){_c.dialogo=true;_p.indice=tlc_prologo_rango(_p,"lobby")[0];_p.letras=0;_p.espera=8;_p.opcion=0;}
             else _c.nota="Leo: Tus llaves estan en buenas manos. Nos vemos al almuerzo... y no olvides mi cafe.";
             break;
-        case "aviso":_c.nota="AVISO: los ascensores se desactivan durante una emergencia. Usa la escalera de servicio. Seguridad esta en el Piso 3.";break;
+        case "aviso":_c.nota="AVISO: los ascensores se desactivan durante una emergencia. Usa las escaleras de emergencia. Seguridad esta en el Piso 3.";break;
         case "recepcion":_c.nota="Registro de entrada: Alan Miller, Sistemas, piso 3. El turno comienza a las 08:00. Hay varias llamadas sin responder.";break;
         case "ascensor":
             if(!_c.hablo)_c.nota="Leo esta junto a la mesa del centro. Acercate a saludar antes de subir.";

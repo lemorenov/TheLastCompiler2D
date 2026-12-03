@@ -6,6 +6,8 @@ Survival horror en vista cenital, con retos educativos de programación (hackeos
 
 **Estado:** versión 1.0, **congelada**. Es la entrega 0.85, probada por su autor en GameMaker el 7 de noviembre de 2026. La versión 2 se desarrolla en un proyecto aparte; esta carpeta no se modifica.
 
+**Rama `v1.1` (en desarrollo, diciembre de 2026):** la etiqueta `v1.0` y la rama `main` siguen congeladas. En la rama `v1.1` el juego pasa a una **torre de 3 pisos, lobby y parqueadero**, con más tensión (amenaza, escasez, vista de sala, barricadas), tormenta con lluvia real y un ambiente propio por nivel. Diseño: `docs/DISENO_v1_1.md`. Técnico: `docs/TECNICO_v1_1.md`. Prueba completa pendiente: `docs/PRUEBA_COMPLETA_v1_1.md`. En la v1.1 Alan baja **tres pisos** y el brote empieza en el laboratorio de I+D del Piso 1.
+
 ## La historia
 5 de noviembre, 06:58.
 1. **La mañana:** Alan se despide de Sofía y conduce a LabGit entre noticias de una fiebre extraña. En el lobby le presta su carro a su mejor amigo, Leo.
