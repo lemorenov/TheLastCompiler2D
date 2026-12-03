@@ -80,6 +80,7 @@ def comprobar(F, g):
             if g[yy][x - 1] != '.' or g[yy][x + 1] != '.':
                 errores.append(f'puerta vertical de {z} en ({x},{y}) sin suelo a ambos lados')
     solido = {(xx, yy) for (x, y, w, h, _t, s) in F.MUEBLES if s for yy in range(y, y + h) for xx in range(x, x + w)}
+    solido |= {(xx, yy) for (x, y, w, h, *_m) in getattr(F, 'BARRICADAS', []) for yy in range(y, y + h) for xx in range(x, x + w)}
     ini = getattr(F, 'INICIO', (3, 24))
     vistos, cola = {ini}, deque([ini])
     while cola:
@@ -165,6 +166,10 @@ def dibujar(F, g):
                 d.rectangle((k, y * E + 5, k + 1, y * E + 6), fill=(80, 170, 255))
     for (x, y, w, h, _l) in getattr(F, 'REJAS', []):
         d.rectangle((x * E, y * E + 5, (x + w) * E - 1, y * E + E - 6), fill=PUERTA['llave'])
+    for (x, y, w, h, *_m) in getattr(F, 'BARRICADAS', []):   # barricadas: tablones cruzados
+        d.rectangle((x * E + 1, y * E + 1, (x + w) * E - 2, (y + h) * E - 2), fill=(150, 96, 50), outline=(60, 34, 16), width=2)
+        d.line((x * E + 2, y * E + 2, (x + w) * E - 3, (y + h) * E - 3), fill=(80, 46, 20), width=2)
+        d.line((x * E + 2, (y + h) * E - 3, (x + w) * E - 3, y * E + 2), fill=(80, 46, 20), width=2)
     for (x, y, r, tipo) in F.LUCES:
         col = {'piloto': (230, 40, 30), 'pantalla': (90, 170, 255), 'led': (90, 170, 255), 'sensor': (255, 236, 170), 'relampago': (150, 170, 255)}.get(tipo, (255, 200, 120))
         d.ellipse((x * E + 4, y * E + 4, x * E + 12, y * E + 12), fill=col)
@@ -232,7 +237,11 @@ def dibujar(F, g):
 
 if __name__ == '__main__':
     nombre = sys.argv[1] if len(sys.argv) > 1 else 'p2_plano'
-    F = importlib.import_module('mapas_v5.' + nombre)
+    if nombre.startswith('rm_'):   # una room del juego (con sus barricadas)
+        from mapas_v5 import desde_juego
+        F = desde_juego.cargar(nombre)
+    else:
+        F = importlib.import_module('mapas_v5.' + nombre)
     g = rejilla(F)
     errores = comprobar(F, g)
     destino = HERE.parent / 'docs' / 'planos_v5' / f'PLANO_{nombre.upper()}.png'
