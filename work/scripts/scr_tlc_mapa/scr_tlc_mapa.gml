@@ -197,6 +197,7 @@ function tlc_mapa_draw() {
     // 0.67: decoracion generada (spr_tlc_deco); el decorado aleatorio antiguo queda para salas sin datos.
     if(variable_struct_exists(_d,"deco"))tlc_mapa_deco(_d,0,_vx,_vy,_vw,_vh);
     else tlc_mapa_decorado(_d,_vx,_vy,_vw,_vh);
+    if(variable_struct_exists(_d,"plazas"))tlc_mapa_plazas(_d.plazas,_vx,_vy,_vw,_vh);   // v1.1: plazas del parqueadero
     for(var _i=0;_i<array_length(_d.muebles);_i++) {
         var _m=_d.muebles[_i];
         if(tlc_mueble_alto(_m))continue;   // 0.80: los objetos con volumen van despues de los muros
@@ -403,6 +404,28 @@ function tlc_mueble_modular(_x,_y,_w,_h,_t,_b) {
         if((_hs mod 5)<2)draw_sprite(spr_tlc_accesorio,_acc[_hs mod _n],_x+_i*16+8,_y+_j*16+7);
     }
     draw_set_color(c_white);
+}
+/// v1.1 (parqueadero): plazas pintadas en el suelo, de 3 baldosas, con su numero. _p = [x, y, w, h, sentido, n0, paso]:
+/// sentido "v", plazas en fila de oeste a este; "h", en columna de norte a sur.
+function tlc_mapa_plazas(_ps,_vx,_vy,_vw,_vh) {
+    draw_set_color(make_color_rgb(196,196,184));
+    for(var _i=0;_i<array_length(_ps);_i++) {
+        var _p=_ps[_i];
+        if(!tlc_mapa_ve(_p[0],_p[1],_p[2],_p[3],_vx,_vy,_vw,_vh))continue;
+        var _v=_p[4]=="v",_n=floor((_v?_p[2]:_p[3])/48);
+        draw_set_alpha(0.45);
+        for(var _k=0;_k<=_n;_k++) {
+            if(_v)draw_rectangle(_p[0]+_k*48,_p[1]+2,_p[0]+_k*48+1,_p[1]+_p[3]-3,false);
+            else draw_rectangle(_p[0]+2,_p[1]+_k*48,_p[0]+_p[2]-3,_p[1]+_k*48+1,false);
+        }
+        draw_set_alpha(0.6);
+        for(var _k=0;_k<_n;_k++) {
+            var _num=string(_p[5]+_p[6]*_k);
+            if(_v)draw_text_transformed(_p[0]+_k*48+16,_p[1]+4,_num,0.5,0.5,0);
+            else draw_text_transformed(_p[0]+4,_p[1]+_k*48+18,_num,0.5,0.5,0);
+        }
+    }
+    draw_set_alpha(1);draw_set_color(c_white);
 }
 function tlc_mapa_mueble(_m) {
     var _x=_m[0],_y=_m[1],_w=_m[2],_h=_m[3],_t=_m[4];
@@ -826,7 +849,7 @@ function tlc_mapa_resplandor(_cx,_cy,_sx,_sy) {
 }
 /// Durante el combate con Leo se apagan los fluorescentes del parqueadero B: solo quedan fuego, faros y baliza.
 function tlc_jefe_apagon(_zona) {
-    return _zona=="PKB" && room==rm_sotano && !is_undefined(tlc_jefe_activo());
+    return _zona=="PKN" && room==rm_sotano && !is_undefined(tlc_jefe_activo());   // v1.1: Leo espera en el carril norte
 }
 function tlc_mapa_es_numero(_s) {
     return string_length(_s)>0 && string_length(string_digits(_s))==string_length(_s);

@@ -88,7 +88,8 @@ test('0.82: aviso al acercarse, cinematica completa la primera vez y corta en lo
 test('Leo suelta las llaves y su credencial donde cae',()=>{
  creados=[];c.tlc_leo_recompensa_spawn(600,780);
  assert.deepEqual(creados.map(a=>a[5]),['llaves_auto','credencial_leo']);assert(creados.every(a=>Math.abs(a[2]-600)<=10&&a[3]===780));
- const m=leer('scr_tlc_mundo');assert(m.includes('tlc_leo_recompensa_spawn(_ok?_l.x:1800,_ok?_l.y:840);'),'si no las recogiste, siguen alli al volver');
+ const m=leer('scr_tlc_mundo');assert(m.includes('tlc_leo_recompensa_spawn(_ok?_l.x:_leo[0],_ok?_l.y:_leo[1]);'),'si no las recogiste, siguen alli al volver');
+ assert(m.includes('global.mapa_actual.leo'),'v1.1: Leo espera donde dice el mapa');
 });
 test('La credencial es la recompensa: documento y cuarto extra permanente',()=>{
  c.global.llaves={};guardados=0;c.tlc_leo_credencial();

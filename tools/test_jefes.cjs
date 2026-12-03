@@ -60,9 +60,9 @@ test('Relampagos mas seguidos durante el combate con el director',()=>{
 });
 test('Leo: barra y apagon de los fluorescentes del parqueadero B solo durante su combate',()=>{
  c.room=c.rm_sotano;c.global.llaves={};c.instancias={2:{vida:240,vida_maxima:240}};
- assert(!c.tlc_jefe_apagon('PKB'));
+ assert(!c.tlc_jefe_apagon('PKN'));
  c.global.llaves.combate_leo=true;assert.equal(c.tlc_jefe_activo().nombre,'LEO');
- assert(c.tlc_jefe_apagon('PKB'));assert(!c.tlc_jefe_apagon('PKA'));
+ assert(c.tlc_jefe_apagon('PKN'));assert(!c.tlc_jefe_apagon('PKS'));   // v1.1: Leo, en el carril norte
  c.global.muerto=true;assert.equal(c.tlc_jefe_activo(),undefined);c.global.muerto=false;
 });
 test('Intermitentes del auto de Alan: encendido y apagado alternos',()=>{

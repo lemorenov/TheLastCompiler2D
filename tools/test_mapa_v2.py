@@ -143,7 +143,8 @@ def validar(piso):
 
     # Cada zona no secreta se alcanza, salvo las que dependen de llaves de pisos futuros.
     # v1.1 (fase 4): las salas atrancadas ('atrancada') no se abren nunca: como las de llaves futuras.
-    futuras = {p[0] for p in piso['puertas'] if p[3] == 'llave' and p[4] in LLAVES_FUTURAS | {'atrancada'}}
+    futuras = {p[0] for p in list(piso['puertas']) + list(piso.get('puertas_v', []))
+               if p[3] == 'llave' and p[4] in LLAVES_FUTURAS | {'atrancada'}}
     for zid, nombre, (x, y, w, h), _s, sec in piso['zonas']:
         celdas = {(xx, yy) for yy in range(y, y + h) for xx in range(x, x + w)}
         if sec:

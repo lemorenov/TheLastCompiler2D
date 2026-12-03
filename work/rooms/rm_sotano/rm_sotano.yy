@@ -90,8 +90,8 @@
           "rotation": 0.0,
           "scaleX": 1.0,
           "scaleY": 1.0,
-          "x": 568,
-          "y": 440
+          "x": 520,
+          "y": 664
         },
         {
           "$GMRInstance": "v4",
@@ -229,10 +229,10 @@
   "resourceType": "GMRoom",
   "resourceVersion": "2.0",
   "roomSettings": {
-    "Height": 928,
+    "Height": 784,
     "inheritRoomSettings": false,
     "persistent": false,
-    "Width": 2048
+    "Width": 976
   },
   "sequenceId": null,
   "views": [

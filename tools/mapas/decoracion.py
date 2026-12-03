@@ -113,9 +113,10 @@ ESCENAS = {
         ('sangre_charco', 30, 12, 0), ('papeles_sangre', 27, 7, 0), ('sangre_arrastre', 12, 24, 0),
     ],
     'rm_sotano': [
-        ('cono', 60, 17, 0), ('cono', 66, 17, 0), ('mancha_aceite', 30, 5, 0), ('marcas_neumatico', 80, 11, 0),
-        ('cadaver_cubierto', 100, 44, 200), ('sangre_charco', 101, 45, 0), ('casquillos', 104, 46, 0),
-        ('maletin', 63, 12, 0), ('huellas_sangre', 64, 16, 90),
+        # v1.1 (parqueadero): conos y marcas de neumatico en el carril; alguien no llego a su carro.
+        ('cono', 7, 36, 0), ('cono', 56, 36, 0), ('marcas_neumatico', 30, 29, 0), ('mancha_aceite', 24, 33, 0),
+        ('cadaver_cubierto', 48, 29, 200), ('sangre_charco', 49, 30, 0), ('casquillos', 47, 30, 0),
+        ('maletin', 15, 10, 0), ('huellas_sangre', 40, 10, 90),
     ],
     'rm_direccion': [
         ('huella_mano', 3, 16, 0), ('sangre_arrastre', 12, 18, 0), ('papeles_sangre', 26, 8, 0), ('papeles', 22, 8, 0),

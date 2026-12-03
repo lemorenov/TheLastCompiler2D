@@ -48,7 +48,7 @@ VANOS = [(5, 36, 4, 1), (53, 36, 6, 1)]   # las rampas se abren al carril
 INICIO = (32, 41)          # se llega por la escalerilla del monumento
 CERRADAS = ['ESC']         # la escalera soldada no se abre desde aquí
 MUROS_SECRETOS = [((39, 39, 1, 3), 'secreto_sot_garaje')]
-PUERTAS = [('BOM', 15, 36, 'normal', ''), ('TEC', 31, 36, 'normal', '')]
+PUERTAS = [('BOM', 19, 36, 'normal', ''), ('TEC', 31, 36, 'normal', '')]
 PUERTAS_V = [('ESC', 4, 22, 'llave', 'atrancada')]   # soldada
 # Plazas pintadas en el suelo: (x, y, ancho, alto, sentido, primer número, paso). Sentido 'v': plazas de 3 de ancho
 # en fila de oeste a este; 'h': plazas de 3 de alto en columna de norte a sur.
@@ -68,7 +68,7 @@ MUEBLES = [
     auto(19, 23), auto(37, 23), auto(13, 31), auto(43, 31), auto(5, 24, True), auto(54, 15, True),
     M(19, 4, 5, 5, 'plaza17', False), M(20, 4, 3, 5, 'auto_alan'),
     # Leo: rastro por el carril norte, bidones ardiendo y la baliza
-    M(26, 9, 18, 1, 'rastro', False), M(12, 10, 1, 1, 'bidon_fuego'), M(44, 11, 1, 1, 'bidon_fuego'),
+    M(26, 9, 18, 1, 'rastro', False), M(12, 10, 1, 1, 'bidon_fuego'), M(44, 11, 1, 1, 'bidon_fuego'), M(52, 10, 1, 1, 'bidon_fuego'),
     M(34, 8, 1, 1, 'baliza', False),
     # Rampas cerradas (barreras) y sus caídas a la calle
     M(5, 38, 4, 8, 'rampa', False), M(5, 41, 4, 1, 'barrera'), M(53, 38, 6, 8, 'rampa', False), M(53, 41, 6, 1, 'barrera'),
@@ -77,7 +77,8 @@ MUEBLES = [
     M(31, 38, 3, 1, 'escalera', False), M(41, 38, 5, 3, 'auto'),
 ]
 LUCES = [(21, 9, 110, 'faro'), (20, 8, 40, 'intermitente'), (23, 8, 40, 'intermitente'),
-         (12, 10, 80, 'fuego'), (44, 11, 80, 'fuego'), (34, 9, 150, 'baliza')]
+         (12, 10, 80, 'fuego'), (44, 11, 80, 'fuego'), (52, 10, 70, 'fuego'), (34, 9, 150, 'baliza'),
+         (33, 10, 420, 'emergencia')]   # rojo del combate con Leo (solo durante el encuentro)
 LEYENDA_EXTRA = [((255, 200, 120), 'fuego, faros e intermitentes'), ((200, 90, 220), 'muro secreto'),
                  ((240, 200, 60), 'escalera soldada (no se abre)'), ((210, 210, 210), 'plazas numeradas')]
 CLAVE = [

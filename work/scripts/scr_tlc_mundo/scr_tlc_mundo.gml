@@ -16,12 +16,14 @@ function tlc_world_spawn() {
     }
     // Sótano del mapa v2: el encuentro con Leo se reinicia al entrar.
     if(room==rm_sotano) {
-        variable_struct_set(global.llaves,"combate_leo",false);tlc_spawn_leo(584,776);
+        // v1.1: Leo espera donde dice el mapa (parqueadero: carril norte, junto a la plaza 17).
+        var _leo=(tlc_mapa_activo() && variable_struct_exists(global.mapa_actual,"leo"))?global.mapa_actual.leo:[584,776];
+        variable_struct_set(global.llaves,"combate_leo",false);tlc_spawn_leo(_leo[0],_leo[1]);
         // Si Leo ya cayo y no recogiste sus cosas, siguen donde cayo.
         if(tlc_leo_derrotado()) {
             var _l=variable_struct_exists(global.enemigos,"leo_boss")?variable_struct_get(global.enemigos,"leo_boss"):undefined;
             var _ok=!is_undefined(_l) && variable_struct_exists(_l,"x") && is_real(_l.x) && variable_struct_exists(_l,"room") && _l.room=="rm_sotano";
-            tlc_leo_recompensa_spawn(_ok?_l.x:1800,_ok?_l.y:840);
+            tlc_leo_recompensa_spawn(_ok?_l.x:_leo[0],_ok?_l.y:_leo[1]);
         }
     }
     if (room!=rm_inicio) variable_struct_set(global.visitados,room_get_name(room),true);

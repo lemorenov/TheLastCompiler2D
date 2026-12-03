@@ -13,7 +13,7 @@ function tlc_objetivo() {
     var _etapa=tlc_etapa();
     var _titulos=["Encuentra la escalera de servicio","Recupera la tarjeta de mantenimiento","Busca la llave de la zona de estudio","Busca el pase de recepcion","Activa el Primer Compilador","Encuentra a Leo","Regresa al carro","De vuelta con Sofia"];
     var _destinos=["rm_p4","rm_p4","rm_p3","rm_p3","rm_p1","rm_sotano","rm_sotano","rm_final"];
-    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","En el Piso 2, el taller da la llave del almacen, el almacen la del archivo y el archivo el fusible. Con el fusible, el cuadro electrico da energia a la reja de la jaula de racks: alli estan la tarjeta y el modulo DATOS.","En el Piso 1, el ultimo ticket de la mesa de ayuda dice donde esta la llave de la zona de estudio: en la sala de QA y pruebas (hackeo), junto a las escaleras.","El pase esta en el cubiculo 5 de la zona de estudio (norte del Piso 1). El modulo LOGICA, en el open space del oeste. Con el pase, baja al lobby por las escaleras de emergencia.","Encaja los tres modulos (RED del Piso 3, DATOS del Piso 2, LOGICA del Piso 1) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita S4 (parqueadero B) y llama a Leo con E.","Recoge las llaves que Leo dejo caer. El carro esta en la plaza 17, al este del parqueadero B.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
+    var _pistas=["Revisa los cajones de tu oficina: linterna, cuchillo y llave del archivo. Guarda en el cuarto de seguridad (oficina D) y baja por las escaleras de emergencia del ala oeste.","En el Piso 2, el taller da la llave del almacen, el almacen la del archivo y el archivo el fusible. Con el fusible, el cuadro electrico da energia a la reja de la jaula de racks: alli estan la tarjeta y el modulo DATOS.","En el Piso 1, el ultimo ticket de la mesa de ayuda dice donde esta la llave de la zona de estudio: en la sala de QA y pruebas (hackeo), junto a las escaleras.","El pase esta en el cubiculo 5 de la zona de estudio (norte del Piso 1). El modulo LOGICA, en el open space del oeste. Con el pase, baja al lobby por las escaleras de emergencia.","Encaja los tres modulos (RED del Piso 3, DATOS del Piso 2, LOGICA del Piso 1) en el monumento del vestibulo de P1. Vigilancia 109 muestra los que faltan.","Baja por el acceso de mantenimiento del monumento. Guarda en la garita (junto a la rampa de ingreso) y busca a Leo en el carril norte.","Recoge las llaves que Leo dejo caer. Tu carro esta en la plaza 17, en la fila norte del parqueadero.","La ruta principal ha terminado. Puedes volver a jugar desde el titulo."];
     return {etapa:_etapa,titulo:_titulos[_etapa],destino:_destinos[_etapa],pista:_pistas[_etapa]};
 }
 function tlc_ruta_objetivo(_destino) {
@@ -41,9 +41,9 @@ function tlc_ruta_objetivo(_destino) {
             if(tlc_monumento_faltan()!="")return "Faltan modulos: "+tlc_monumento_faltan()+". Las camaras de Vigilancia (este del atrio) los muestran.";
             return "Examina El Primer Compilador, en el centro del atrio.";
         case "rm_sotano":
-            if(tlc_leo_derrotado())return "Tu carro esta en la plaza 17, al este del parqueadero B.";
-            return "Cruza el vestibulo de ascensores al parqueadero B. Garita S4 para guardar; Leo esta al oeste.";
-        case "rm_sotano_s4":return "Sal al parqueadero B. Leo te espera al oeste; tu carro, en la plaza 17 al este.";
+            if(tlc_leo_derrotado())return "Tu carro esta en la plaza 17, en la fila norte del parqueadero.";
+            return "Sal de la sala tecnica al parqueadero. La garita (sala segura) esta junto a la rampa de ingreso; Leo, en el carril norte.";
+        case "rm_sotano_s4":return "Sal al parqueadero. Leo te espera en el carril norte, junto a tu carro (plaza 17).";
         case "rm_p4_s2":return "Las escaleras de emergencia estan en el ala oeste: cruza el pasillo central.";
         case "rm_p3":
             if(!tlc_llave("llave_estudio"))return "Mesa de ayuda (centro): el ultimo ticket. La llave de la zona de estudio esta en la sala de QA (oeste, hackeo).";
@@ -256,11 +256,15 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="sot_tec") {
             global.nota_titulo="PANEL DE LA SALA TECNICA";
-            global.nota_texto="PRIMER COMPILADOR: EN LINEA. Energia auxiliar restaurada: montacargas P4-S1 operativo.\n\nPegado al panel: 'Si estas leyendo esto, ya no queda nadie arriba. Sal por el parqueadero.'";
+            global.nota_texto="PRIMER COMPILADOR: EN LINEA. Energia auxiliar restaurada en la sala tecnica. Ascensores: SIN SERVICIO.\n\nPegado al panel: 'Si estas leyendo esto, ya no queda nadie arriba. Sal por el parqueadero.'";
+        }
+        if(_clave=="sot_escalera") {
+            global.nota_titulo="ESCALERA DE EMERGENCIA";
+            global.nota_texto="La puerta esta soldada desde este lado. Alguien escribio con pintura: 'NO SUBAN. ARRIBA YA NO QUEDA NADIE.'\n\nLa unica salida es el parqueadero.";
         }
         if(_clave=="sot_rampa") {
             global.nota_titulo="RAMPA VEHICULAR";
-            global.nota_texto="La barrera de la cuarentena esta soldada. Al otro lado se oyen sirenas y helicopteros. Por aqui no sale nadie: solo queda tu carro y la salida de emergencia del parqueadero B.";
+            global.nota_texto="La barrera de la cuarentena esta soldada. Al otro lado se oyen sirenas y helicopteros. Por aqui no sale nadie: solo queda tu carro... y que alguien abra la barrera desde dentro.";
         }
         if(_clave=="sot_garaje") {
             global.nota_titulo="NOTA EN EL PARABRISAS";

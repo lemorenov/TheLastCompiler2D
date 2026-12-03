@@ -15,7 +15,7 @@ test('Sprites nuevos registrados: 10 caras de muro (16 px) y 16 piezas de vegeta
 test('Cada planta tiene caras de muro y vegetacion con fotogramas validos',()=>{
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano','rm_direccion']){
   const t=sala(r),c=lista(t,'caras'),v=lista(t,'veg');
-  assert(c.length>(r==='rm_direccion'?30:100),r+': caras');assert(v.length>0,r+': grietas u hojas en el suelo');
+  assert(c.length>(r==='rm_direccion'?30:(r==='rm_sotano'?60:100)),r+': caras');   // v1.1: el parqueadero es planta abiertaassert(v.length>0,r+': grietas u hojas en el suelo');
   assert(c.every(f=>f[2]>=0&&f[2]<10&&f[0]%16===0&&f[1]%16===0),r);assert(v.every(f=>f[2]>=0&&f[2]<16),r);}
 });
 test('v1.1: el tejido R.P.D. (matas) solo en el P2 antiguo, donde nacio; nada en la torre nueva ni en salas seguras',()=>{

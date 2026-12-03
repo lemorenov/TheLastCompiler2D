@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10863,
+      "comprobaciones": 10864,
       "errores": [],
       "recursos": 300
     },
@@ -262,7 +262,7 @@
     "ok": true,
     "result": {
       "tipo": "Validacion estatica de mapas v2 (BFS por baldosas); no GameMaker",
-      "passed": 24,
+      "passed": 25,
       "pruebas": [
         "rm_p5: PRE queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p5: DES queda cerrada hasta conseguir su llave en un piso posterior",
@@ -276,14 +276,15 @@
         "rm_p2: 22 zonas, 30 elementos, 7 enemigos",
         "rm_p1: AUD queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_p1: 24 zonas, 33 elementos, 13 enemigos",
-        "rm_sotano: 12 zonas, 19 elementos, 4 enemigos",
+        "rm_sotano: ESC queda cerrada hasta conseguir su llave en un piso posterior",
+        "rm_sotano: 10 zonas, 20 elementos, 6 enemigos",
         "rm_sotano_s4: 1 zonas, 6 elementos, 0 enemigos",
         "rm_p5: 3 objetos de fase 2 reubicados y alcanzables",
         "rm_p4: 1 objetos de fase 2 reubicados y alcanzables",
         "rm_p3: 2 objetos de fase 2 reubicados y alcanzables",
         "rm_p1: 1 objetos de fase 2 reubicados y alcanzables",
         "3 salidas con requisito, todos obtenibles en la campa\u00f1a",
-        "8 puertas con llave en pisos en uso, todas con su llave conseguible",
+        "9 puertas con llave en pisos en uso, todas con su llave conseguible",
         "20 figuras Momo en el mapa v2 (momo_01 a momo_20)",
         "11 rooms generadas con capas en orden (el fondo, detr\u00e1s del suelo)",
         "fase 4: sangre solo en escenas, paleta por piso, P5 sin energia y salas atrancadas vacias",
@@ -313,7 +314,7 @@
         "rm_p2_s3: 1 decorados (0 de escena), 2 luces",
         "rm_p2: 311 decorados (22 de escena), 15 luces",
         "rm_p1: 13 decorados (13 de escena), 7 luces",
-        "rm_sotano: 201 decorados (9 de escena), 9 luces",
+        "rm_sotano: 9 decorados (9 de escena), 8 luces",
         "rm_sotano_s4: 1 decorados (0 de escena), 2 luces"
       ],
       "errores": []

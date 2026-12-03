@@ -115,12 +115,9 @@ test('M2: P4 con sala segura propia; P3 sin sala segura (tramo de tension)',()=>
 });
 test('0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el sotano (evacuacion, ascensores, escalera de servicio)',()=>{
  const pick=(r,id,col)=>{const z=(c.tlc_mapa_get(r)[col]).find(z=>z[4]===id);assert(z,r+' sin '+id);return JSON.stringify(z.slice(0,4));};
- for(const [id,col] of [['ASC','zonas'],['EVAC','bloques'],['ASCB','bloques']]) {
-  // v1.1: el P5 ya sigue el plano del usuario (su nucleo se comprueba abajo); los demas, hasta convertirse, entre si.
-  const ref=pick('rm_p2',id,col);assert.equal(pick('rm_sotano',id,col),ref,'rm_sotano '+id);
- }
- // v1.1: los pisos 3, 2, 1 y el lobby (rm_p5, rm_p4, rm_p3, rm_p1) comparten el nucleo de dos ascensores del plano del usuario.
- for(const r of ['rm_p4','rm_p3','rm_p1'])assert.equal(JSON.stringify(c.tlc_mapa_get(r).bloques.find(z=>z[4]==='ASCB')),JSON.stringify(c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB')),r+' ASCB');
+ // v1.1: toda la torre (pisos, lobby y parqueadero) sigue ya el plano del usuario; el nucleo se comprueba abajo.
+ // v1.1: los pisos 3, 2, 1, el lobby y el parqueadero comparten el nucleo de dos ascensores del plano del usuario.
+ for(const r of ['rm_p4','rm_p3','rm_p1','rm_sotano'])assert.equal(JSON.stringify(c.tlc_mapa_get(r).bloques.find(z=>z[4]==='ASCB')),JSON.stringify(c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB')),r+' ASCB');
  const asc=c.tlc_mapa_get('rm_p5').bloques.find(z=>z[4]==='ASCB'),w=c.tlc_mapa_get('rm_p5').w;assert.equal(asc[6],'nucleo_2asc');
  assert(asc[1]<24*16,'ascensores en la mitad superior');assert(Math.abs(asc[0]+asc[2]/2-w/2)<4*16,'ascensores centrados');
  for(const r of ['rm_p5','rm_p4','rm_p3','rm_p2','rm_p1','rm_sotano'])assert(c.tlc_mapa_get(r).elementos.some(e=>e[1]==='ascensor'),r+': boton de llamada');
@@ -178,9 +175,12 @@ test('M4: el monumento abre el sotano y devuelve la energia al montacargas de P4
  const sal=(r,k)=>c.tlc_mapa_get(r).elementos.find(e=>e[0]===k);
  // v1.1: el Piso 2 nuevo no tiene montacargas; al sotano solo se baja por el monumento.
  assert(!sal('rm_p4','p4_montacargas'));assert(!sal('rm_sotano','sot_montacargas'));assert.equal(sal('rm_sotano','sot_subir_p1')[7],'rm_p1');
- const d=c.tlc_mapa_get('rm_sotano'),pkb=d.zonas.find(z=>z[4]==='PKB');const dentro=e=>e[2]>=pkb[0]&&e[2]<pkb[0]+pkb[2]&&e[3]>=pkb[1]&&e[3]<pkb[1]+pkb[3];
+ // v1.1 (parqueadero segun la referencia del usuario): Leo y el carro, en la parte norte (PKN), junto a la plaza 17.
+ const d=c.tlc_mapa_get('rm_sotano'),pkb=d.zonas.find(z=>z[4]==='PKN');const dentro=e=>e[2]>=pkb[0]&&e[2]<pkb[0]+pkb[2]&&e[3]>=pkb[1]&&e[3]<pkb[1]+pkb[3];
  assert(dentro(sal('rm_sotano','park_leo')));assert(dentro(sal('rm_sotano','park_auto')));assert.equal(sal('rm_sotano','park_auto')[1],'auto');
- const mu=fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8');assert(mu.includes('if(room==rm_sotano)')&&mu.includes('tlc_spawn_leo(584,776)'));
+ const mu=fs.readFileSync('work/scripts/scr_tlc_mundo/scr_tlc_mundo.gml','utf8');assert(mu.includes('if(room==rm_sotano)')&&mu.includes('tlc_spawn_leo(_leo[0],_leo[1])'));
+ const leo=d.leo;assert(dentro([0,0,leo[0],leo[1]]),'Leo espera en el carril norte');
+ assert(d.plazas.length>=6&&d.plazas.some(p=>p[4]==='v'&&p[5]===22),'plazas numeradas como en la referencia');
 });
 test('0.62: en el escenario no hay nombres de sala; solo el simbolo de las puertas con llave',()=>{
  for(const r of c.tlc_mapa_salas()){const d=c.tlc_mapa_get(r);

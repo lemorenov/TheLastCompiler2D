@@ -39,7 +39,7 @@ P1 = {
         ('p1_subir_p2', 'salida', *P(3, 18), 'Subir al Piso 1 por las escaleras de emergencia', '', 1, 'rm_p3', 56, 360, ''),
         ('p1_ascensor', 'ascensor', *P(31, 24), 'Llamar al ascensor'),
         ('p1_monumento', 'monumento', *P(32, 38), 'Examinar El Primer Compilador'),
-        ('p1_mantenimiento', 'salida', *P(32, 32), 'Bajar por el acceso de mantenimiento', '', 1, 'rm_sotano', 568, 440,
+        ('p1_mantenimiento', 'salida', *P(32, 32), 'Bajar por el acceso de mantenimiento', '', 1, 'rm_sotano', 520, 664,
          'monumento_activado'),
         ('p1_puertas', 'nota', *P(32, 46), 'Examinar las puertas principales'),
         ('p1_sofia', 'nota', *P(12, 33), 'Leer mensaje de Sofia'),
