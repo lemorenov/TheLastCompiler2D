@@ -67,10 +67,10 @@ test('Final summary (0.69; v1.1: pares etiqueta-valor con tiempo, guardados y ha
  c.tlc_mapa_secretos_total=()=>2;c.tlc_mapa_secretos_max=()=>4;c.tlc_momo_total=()=>7;c.global.enemigos={};c.global.llaves={};
  const before=JSON.stringify(c.global),rows=c.tlc_resumen_final();
  assert.equal(rows.length,7);assert(rows[0][1].includes('Profesional')&&rows[0][1].includes('Semestre 6'));
- assert.equal(rows[1][1],'1:12:34');assert.equal(rows[2][1],'6');
+ assert.equal(rows[1][1],'1:12:34');assert.equal(rows[2][0],'Guardados');assert.equal(rows[2][1],'6 veces');
  assert.equal(rows[3][1],'4 resueltos: 2 sin ayuda, 1 con pistas, 1 con kit','la puerta sin abrir no cuenta; el cajon si');
- assert(rows[4][1].includes('salas 1 / 2'),'pasillos, salas seguras y secretas no cuentan como salas');
- assert(rows[4][1].includes('secretas 2 / 4')&&rows[4][1].includes('expedientes 2 / 6'));assert(rows[5][1].includes('Momo 7 / 20')&&rows[5][1].includes('profesores 0 / 14'));
+ assert(rows[4][1].includes('salas 1/2'),'pasillos, salas seguras y secretas no cuentan como salas');
+ assert(rows[4][1].includes('secretas 2/4')&&rows[4][1].includes('expedientes 2/6'));assert(rows[5][1].includes('Momo 7/20')&&rows[5][1].includes('profesores 0/14'));
  assert(rows[6][1].includes('sin enfrentar')&&rows[6][1].includes('no recogido'));
  assert.equal(JSON.stringify(c.global),before);
  // Rango: hackeos round(40*(2+0.5)/4)=25; 1:12 -> 15; 6 guardados -> 8; coleccion round(20*(0.5+2/6+0.35+0)/4)=6 -> 54 -> C.
@@ -81,7 +81,7 @@ test('Final summary (0.69; v1.1: pares etiqueta-valor con tiempo, guardados y ha
  c.global.estado_puertas={};c.global.super.tiempo=60*9000;c.global.super.guardados=20;c.tlc_momo_total=()=>0;c.tlc_mapa_secretos_total=()=>0;c.global.recogidos={};
  assert.equal(c.tlc_rango().letra,'D');
  c.global.enemigos.director_boss={vida:0};c.global.llaves.credencial_leo=true;
- assert.equal(c.tlc_resumen_final()[6][1],'derrotado   |   recuerdo de Leo: recogido');
+ assert.equal(c.tlc_resumen_final()[6][1],'derrotado | recuerdo de Leo: recogido');
 });
 
 // v1.1: las figuras Momo viven en el mapa v2 (una por id, momo_01 a momo_20): lo comprueba test_mapa_v2.py.

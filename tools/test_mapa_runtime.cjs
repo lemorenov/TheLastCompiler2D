@@ -195,6 +195,9 @@ test('v1.1 (consolidacion): las partidas con nombres de room de la torre antigua
  assert.equal(d.enemigos.a.room,'rm_piso1');assert.equal(d.enemigos.leo_boss.room,'rm_sotano');
  assert(d.puertas['rm_piso3:obj_puerta_electronica:1:2']&&d.contenedores['rm_lobby:obj_cajon_llave:3:4']&&d.zonas['rm_piso2:NOC']);
  assert(c.tlc_sala_guardado_valida(d.room),'la sala segura migrada es valida');
+ // Los infectados del P2 antiguo (rm_p2, quitado) se olvidan: si no, la partida entera se rechazaba (caso real: ranura 1).
+ const e={room:viejo('2_s3'),enemigos:{a:{room:viejo(2),x:1,y:1,vida:0},b:{room:viejo(5),x:1,y:1,vida:0},director_boss:{room:'rm_direccion',x:1,y:1,vida:0}}};
+ c.tlc_save_migrar(e);assert(!e.enemigos.a,'el del P2 antiguo, fuera');assert.equal(e.enemigos.b.room,'rm_piso3');assert(e.enemigos.director_boss);
 });
 test('v1.1: barricadas solidas en los cinco niveles (madera en los pisos; hormigon en el parqueadero) y su dibujo',()=>{
  for(const [r,tipo,n] of [['rm_piso3','barricada',4],['rm_piso2','barricada',3],['rm_piso1','barricada',4],['rm_lobby','barricada',4],['rm_sotano','barricada_hormigon',2]]){

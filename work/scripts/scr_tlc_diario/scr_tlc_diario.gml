@@ -219,11 +219,11 @@ function tlc_resumen_final() {
     return [
         ["Dificultad",_dificultades[global.super.dificultad]+"   |   Semestre "+string(tlc_hack_semestre())],
         ["Tiempo de juego",tlc_tiempo_texto(global.super.tiempo)],
-        ["Partidas guardadas",string(global.super.guardados)],
+        ["Guardados",string(global.super.guardados)+" veces"],
         ["Hackeos",string(_h[0])+" resueltos: "+string(_h[1])+" sin ayuda, "+string(_h[2])+" con pistas, "+string(_h[3])+" con kit"],
-        ["Exploracion","salas "+string(_z[0])+" / "+string(_z[1])+"   |   secretas "+string(tlc_mapa_secretos_total())+" / "+string(tlc_mapa_secretos_max())+"   |   expedientes "+string(tlc_expedientes_total())+" / 6"],
-        ["Coleccion","Momo "+string(tlc_momo_total())+" / 20   |   profesores "+string(tlc_profesores_leidos())+" / 14"],
-        ["Director",(tlc_director_derrotado()?"derrotado":"sin enfrentar")+"   |   recuerdo de Leo: "+(tlc_llave("credencial_leo")?"recogido":"no recogido")]
+        ["Exploracion","salas "+string(_z[0])+"/"+string(_z[1])+" | secretas "+string(tlc_mapa_secretos_total())+"/"+string(tlc_mapa_secretos_max())+" | expedientes "+string(tlc_expedientes_total())+"/6"],
+        ["Coleccion","Momo "+string(tlc_momo_total())+"/20 | profesores "+string(tlc_profesores_leidos())+"/14"],
+        ["Director",(tlc_director_derrotado()?"derrotado":"sin enfrentar")+" | recuerdo de Leo: "+(tlc_llave("credencial_leo")?"recogido":"no recogido")]
     ];
 }
 

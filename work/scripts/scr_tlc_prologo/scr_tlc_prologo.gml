@@ -456,11 +456,11 @@ function tlc_prologo_draw() {
         var _r=_p.rango,_resumen=tlc_resumen_final();
         draw_set_halign(fa_left);draw_set_color(c_gray);draw_text_transformed(40,80,"RESUMEN DE ESTA PARTIDA",0.85,0.85,0);
         for(var _i=0;_i<array_length(_resumen);_i++) {
-            draw_set_color(make_color_rgb(133,205,182));draw_text_transformed(40,100+_i*21,_resumen[_i][0],0.8,0.8,0);
-            draw_set_color(c_white);draw_text_transformed(150,100+_i*21,_resumen[_i][1],0.8,0.8,0);
+            draw_set_color(make_color_rgb(133,205,182));draw_text_transformed(40,100+_i*21,_resumen[_i][0],0.75,0.75,0);
+            draw_set_color(c_white);draw_text_transformed(162,100+_i*21,_resumen[_i][1],0.7,0.7,0);   // v1.1: sin pisar etiquetas ni el circulo
         }
         draw_set_color(c_gray);
-        draw_text_transformed(40,260,"Puntos: hackeos "+string(_r.hack)+"/40  tiempo "+string(_r.tiempo)+"/25  guardados "+string(_r.guardados)+"/15  coleccion "+string(_r.coleccion)+"/20  =  "+string(_r.total)+" / 100",0.72,0.72,0);
+        draw_text_transformed(40,262,"Puntos: hackeos "+string(_r.hack)+"/40 tiempo "+string(_r.tiempo)+"/25 guardados "+string(_r.guardados)+"/15 coleccion "+string(_r.coleccion)+"/20 = "+string(_r.total)+"/100",0.68,0.68,0);
         draw_set_halign(fa_center);
         draw_text_transformed(548,84,"RANGO",0.85,0.85,0);
         draw_set_color(make_color_rgb(150,30,26));draw_circle(548,168,62,true);draw_circle(548,168,61,true);draw_circle(548,168,60,true);

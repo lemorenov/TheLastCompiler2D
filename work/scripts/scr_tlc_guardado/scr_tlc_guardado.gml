@@ -184,7 +184,12 @@ function tlc_save_migrar(_d) {
         var _k=variable_struct_get_names(_d.enemigos);
         for(var _i=0;_i<array_length(_k);_i++) {
             var _v=variable_struct_get(_d.enemigos,_k[_i]);
-            if(is_struct(_v) && variable_struct_exists(_v,"room") && is_string(_v.room))_v.room=tlc_save_room_nueva(_v.room);
+            if(is_struct(_v) && variable_struct_exists(_v,"room") && is_string(_v.room)) {
+                _v.room=tlc_save_room_nueva(_v.room);
+                // Los infectados de un piso que ya no existe (el P2 antiguo, rm_p2) se olvidan: si no, la partida
+                // entera se rechazaria al cargar.
+                if(_v.room!="rm_direccion" && !tlc_mapa_es_nombre(_v.room))variable_struct_remove(_d.enemigos,_k[_i]);
+            }
         }
     }
     if(variable_struct_exists(_d,"puertas"))tlc_save_claves_migrar(_d.puertas);

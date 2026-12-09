@@ -80,6 +80,6 @@ switch(tipo) {
         tlc_doc_abrir();   // 0.83: documento estilo RE, desde la primera pagina
         // Camaras del NOC (P4): la primera vez, Alan ve a Leo transformarse en el sotano.
         if(clave=="p4_noc" && !tlc_cine_vista("camaras")){tlc_cine_iniciar("camaras","nota");break;}
-        if(clave=="p1_cctv" && !tlc_cine_vista("camaras_lobby")){tlc_cine_iniciar("camaras_lobby","nota");break;}   // v1.1: Leo en la camara 17
+        if(clave=="p1_cctv" && !tlc_cine_vista("camaras_lobby") && !tlc_leo_derrotado()){tlc_cine_iniciar("camaras_lobby","nota");break;}   // v1.1: Leo en la camara 17 (no si ya cayo)
         global.panel="nota";global.input_locked=true;break;
 }
