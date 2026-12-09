@@ -32,6 +32,7 @@ function tlc_nueva_partida() {
     global.estado_puertas = {};
     global.estado_contenedores = {};
     global.llaves = {};
+    global.cines_sesion = {};   // v1.1: cinematicas vistas en esta partida (sobrevive a cargar)
     global.hack_bolsa = {};
     global.hack_ultimo = -1;
     global.hack_registro = [];

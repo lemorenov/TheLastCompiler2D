@@ -68,7 +68,7 @@ test('0.82: aviso al acercarse, cinematica completa la primera vez y corta en lo
  Object.assign(c,{obj_alan:'A',obj_leo_jefe:'L',obj_director:'D',noone:-4,
   instance_find:o=>o==='A'?alan:(o==='L'?leo:null),instance_exists:i=>!!i,point_distance:(a,b,x,y)=>Math.hypot(x-a,y-b),
   tlc_linea_libre:()=>libre,variable_instance_exists:(o,k)=>k in o,tlc_simulacion:()=>c.global.panel==='',tlc_director_derrotado:()=>false});
- Object.assign(c.global,{oculto:false,muerto:false,cambio_room:false,ui_owner:-4,panel:''});c.global.llaves={};avisos=[];
+ Object.assign(c.global,{oculto:false,muerto:false,cambio_room:false,ui_owner:-4,panel:''});c.global.llaves={};c.global.cines_sesion={};avisos=[];
  const r=c.tlc_jefe_radio('encuentro');
  alan.x=584+r*2;alan.y=776;assert(!c.tlc_jefe_disparador_step(elem));assert.equal(avisos.length,0,'lejos: nada');
  alan.x=584+r*1.4;assert(!c.tlc_jefe_disparador_step(elem));assert.equal(avisos.length,1,'cerca: un aviso para prepararse');
@@ -79,8 +79,14 @@ test('0.82: aviso al acercarse, cinematica completa la primera vez y corta en lo
  assert(!c.tlc_jefe_disparador_step(elem),'durante el combate no se repite');
  c.global.llaves.combate_leo=false;assert(c.tlc_jefe_disparador_step(elem));assert.equal(c.global.cine.id,'leo_reintento','reintento: escena corta');
  assert(c.global.cine.lineas.length<=3&&c.global.cine.base>0,'el jefe ya aparece transformado');pulsar(9);
+ // v1.1: morir y cargar restaura las llaves del guardado (sin cine_leo), pero el reintento sigue siendo corto.
+ c.global.llaves={};c.global.panel='';assert(c.tlc_jefe_disparador_step(elem));assert.equal(c.global.cine.id,'leo_reintento','tras cargar: escena corta');pulsar(9);
+ assert(c.tlc_llave('combate_leo'),'el combate empieza');
+ assert(leer('scr_tlc_estado').includes('global.cines_sesion = {};'),'partida nueva: escenas completas otra vez');
+ assert(!leer('scr_tlc_guardado').includes('cines_sesion'),'cargar no borra las escenas vistas en la sesion');
+ assert(leer('scr_tlc_diario').includes('El monumento ya esta activo'),'CCTV: no pide modulos con el monumento activo');
  c.global.llaves={leo_derrotado:true};assert(!c.tlc_jefe_disparador_step(elem),'derrotado: nada');
- const dir={tipo:'director',x:392,y:200};c.global.llaves={};c.global.panel='';alan.x=392;alan.y=230;
+ const dir={tipo:'director',x:392,y:200};c.global.llaves={};c.global.cines_sesion={};c.global.panel='';alan.x=392;alan.y=230;
  assert(c.tlc_jefe_disparador_step(dir));assert.equal(c.global.cine.id,'director');pulsar(9);
  assert(c.tlc_llave('combate_director'));assert(avisos.at(-1).includes('violeta'));
  for(const id of ['leo_reintento','director_reintento'])for(const l of c.tlc_cine_datos(id).lineas)assert(/^[ -~]+$/.test(l.texto),id);

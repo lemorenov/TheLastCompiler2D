@@ -317,7 +317,8 @@ function tlc_nota_texto(_clave) {
         }
         if(_clave=="p1_cctv") {
             var _f=tlc_monumento_faltan();
-            global.nota_texto+=_f==""?"\n\nLas tres ranuras estan listas: tienes todos los modulos.":"\n\nModulos que faltan: "+_f+".";
+            if(tlc_llave("monumento_activado"))global.nota_texto+="\n\nEl monumento ya esta activo: el acceso de mantenimiento de su base esta abierto.";
+            else global.nota_texto+=_f==""?"\n\nLas tres ranuras estan listas: tienes todos los modulos.":"\n\nModulos que faltan: "+_f+".";
         }
         if(_clave=="p4_noc") {
             global.nota_titulo="CAMARAS / NOC";

@@ -71,11 +71,18 @@ function tlc_cine_iniciar(_id,_despues="") {
     tlc_sonido(string_pos("camaras",_id)==1?"error":"jefe");
     return true;
 }
-function tlc_cine_vista(_id) {return tlc_llave("cine_"+_id);}
+// v1.1: la cinematica cuenta como vista si consta en la partida o si ya se vio en esta sesion
+// (cargar tras morir restaura global.llaves y borraria la marca; el reintento debe ser corto).
+function tlc_cine_vista(_id) {
+    if(tlc_llave("cine_"+_id))return true;
+    return variable_global_exists("cines_sesion") && variable_struct_exists(global.cines_sesion,_id);
+}
 function tlc_cine_fin() {
     var _c=global.cine;
     global.cine=undefined;
     variable_struct_set(global.llaves,"cine_"+_c.id,true);
+    if(!variable_global_exists("cines_sesion"))global.cines_sesion={};
+    variable_struct_set(global.cines_sesion,_c.id,true);
     global.panel=_c.despues;global.input_locked=true;global.entrada_usada=true;
     // 0.82: "combate_leo" / "combate_director": al terminar la escena el combate empieza solo.
     if(string_pos("combate_",_c.despues)==1) {
