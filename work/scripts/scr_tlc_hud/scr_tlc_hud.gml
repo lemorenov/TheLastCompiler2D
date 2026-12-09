@@ -112,7 +112,7 @@ function tlc_hud() {
                 draw_text(48,80,"PORTATIL - Guardar partida");
                 tlc_ranuras_draw(40,105,560);
                 draw_text(48,270,global.pending_slot>0?"ENTER o clic otra vez: escribir ranura "+string(global.pending_slot)+" (reemplaza su contenido)":"1 / 2 / 3 o clic: seleccionar ranura");
-                draw_text(48,296,"ESC o clic derecho: cancelar | R: actualizar | Se conserva copia anterior");
+                draw_text(48,296,"ESC o clic derecho: cancelar | R: actualizar | Queda copia");
                 if(global.super.dificultad>=2){draw_set_color(c_yellow);draw_text(48,314,"Dificultad alta: cada guardado consume 1 disco de respaldo (tienes "+string(tlc_inv_count("disco"))+").");draw_set_color(c_white);}
                 break;
             case "baul":tlc_baul_draw();break;

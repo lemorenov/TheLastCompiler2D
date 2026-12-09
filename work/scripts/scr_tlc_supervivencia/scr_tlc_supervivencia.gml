@@ -170,7 +170,20 @@ function tlc_item_nombre(_item) {
         case "libro_hackeos": return "Compendio de los profesores";
         case "llaves_auto": return "Llaves de tu carro";
         case "credencial_leo": return "Credencial de Leo";
+        // v1.1: llaves y modulos de la campana (mismos nombres que tlc_f2_key_name)
+        case "llave_archivo": return "Llave del archivo";
+        case "llave_punto_coma": return "Llave ;";
+        case "llave_bloque": return "Llave { }";
+        case "llave_numeral": return "Llave #";
+        case "llave_hemeroteca": return "Llave del archivo general";
+        case "llave_estudio": return "Llave de la zona de estudio";
+        case "modulo_red": return "Modulo de nucleo RED";
+        case "modulo_datos": return "Modulo de nucleo DATOS";
+        case "modulo_logica": return "Modulo de nucleo LOGICA";
     }
+    // v1.1: llaves sueltas de tlc_f2_keys con su nombre (antes salia "Obtenido: llave_vigilancia"). Sin llamar a
+    // tlc_f2_key_name, que a su vez cae aqui: seria una recursion infinita.
+    var _k=tlc_f2_keys();for(var _i=0;_i<array_length(_k);_i++)if(_k[_i][1]==_item)return _k[_i][4];
     return _item;
 }
 function tlc_item_limite(_item) {

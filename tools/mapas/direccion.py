@@ -53,7 +53,7 @@ DIRECCION = {
     ],
     # (clave, tipo, x_px, y_px, etiqueta, item, cantidad, destino, dx, dy, requiere)
     'elementos': [
-        ('dir_volver', 'salida', 40, 264, 'Volver al despacho del director (P5)', '', 1, 'rm_piso3', 904, 328, ''),
+        ('dir_volver', 'salida', 40, 264, 'Volver al despacho del director (Piso 3)', '', 1, 'rm_piso3', 904, 328, ''),
         ('dir_encuentro', 'director', 392, 200, 'Inspeccionar el despacho del director'),
         ('dir_nota', 'nota', 120, 248, 'Leer memorando de direccion'),   # 0.82: en el recibidor, fuera del radio del jefe
         ('dir_pistola', 'pickup', 56, 120, 'Recoger pistola de escolta', 'pistola', 1),

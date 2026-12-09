@@ -27,7 +27,7 @@ if (global.pausa) {
     for(var _i=0;_i<array_length(_op);_i++)tlc_boton_dibujar(200,148+_i*28,440,172+_i*28,_op[_i],tlc_raton_en(200,148+_i*28,440,172+_i*28));
     draw_set_halign(fa_center);draw_set_valign(fa_middle);
     draw_set_color(c_gray);
-    draw_text(_gw / 2, 300, "Guarda en las salas seguras: 518 (P5), 418 (P4), 211 (P2) y garita S4.");
+    draw_text(_gw / 2, 300, "Guarda en la sala segura de cada piso o en la garita del parqueadero.");
 } else if (global.menu == "logo_asi" || global.menu == "logo_lab") {
     var _spr = global.menu == "logo_asi" ? spr_logo_asi : spr_logo_lab;
     var _scale = min((_gw - 80) / sprite_get_width(_spr), (_gh - 70) / sprite_get_height(_spr));

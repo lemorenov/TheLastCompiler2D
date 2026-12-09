@@ -52,7 +52,7 @@ for rel in ['scr_tlc_hud/scr_tlc_hud.gml', 'scr_tlc_mapa/scr_tlc_mapa.gml']:
     check(not re.search(r'[Ss]ecretos[^\n]*/ ?12', t) and not re.search(r'SECRETOS[^\n]*/12', t), f'{rel}: total de secretos fijo en 12')
 check('Sectores visitados' not in diario and 'recepcion P1.' not in diario, 'el diario aun habla del mapa antiguo')
 pausa = (gen.WORK / 'objects/obj_gestor_partida/Draw_64.gml').read_text(encoding='utf-8')
-check('recepcion P1' not in pausa and '418 (P4)' in pausa, 'la pausa aun indica guardar en recepcion P1')
+check('recepcion P1' not in pausa and 'sala segura de cada piso' in pausa, 'la pausa aun indica guardar en recepcion P1')
 check('Seleccionalo en Otros' not in (scripts / 'scr_tlc_fase2/scr_tlc_fase2.gml').read_text(encoding='utf-8'), 'texto del menu antiguo (Otros)')
 pruebas.append('contadores calculados y textos actualizados')
 

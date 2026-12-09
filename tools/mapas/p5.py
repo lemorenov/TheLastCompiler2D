@@ -168,10 +168,10 @@ S1 = {
         M(12, 7, 4, 2, 'sofa'),
     ],
     'elementos': [
-        ('p5s1_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad de P5', '', 1, 'rm_piso3', *P(51, 32), ''),
+        ('p5s1_salida', 'salida', 168, 152, 'Volver al cuarto de seguridad del Piso 3', '', 1, 'rm_piso3', *P(51, 32), ''),
         ('sec_guardar', 'guardar', 72, 120, 'Guardar partida (portatil)'),
         ('p5s1_baul', 'baul', 232, 56, 'Abrir el baul de suministros'),
-        ('sec_mapa', 'pickup', 184, 72, 'Recoger plano de P5', 'mapa', 1),
+        ('sec_mapa', 'pickup', 184, 72, 'Recoger plano del Piso 3', 'mapa', 1),
         ('sec_vendas', 'pickup', 216, 104, 'Recoger vendas x3', 'cura', 3),
         ('p5s1_disco', 'pickup', 280, 136, 'Recoger disco de respaldo', 'disco', 1),
         ('sec_sofa', 'sofa', 184, 136, 'Descansar / revisar objetivo'),

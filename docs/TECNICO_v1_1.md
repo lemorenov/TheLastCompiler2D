@@ -133,6 +133,7 @@ simuladas). Son pruebas estáticas y de dominio: **no sustituyen jugar en GameMa
 | 3 dic | Ambiente propio de cada nivel; documentación de la v1.1; limpieza de notas y restos de la torre antigua |
 | 9 dic | Leo antes del final: mensaje, pañuelo, grito, cámara del lobby y gruñido. Rango del final. Hackeos con presión |
 | 9 dic | Prueba en GameMaker de las novedades (sensores, grito de Leo, hackeo con presión en QA, cámara del lobby, carro y rango). Corregido: partidas antiguas rechazadas por infectados del P2 quitado, cámara de Leo después de vencerlo y maquetación de la pantalla de rango |
+| 9 dic | Prueba completa (Piso 3 entero, mitad del Piso 2, guardar y cargar tras cerrar el juego). Corregidos: nombre de la llave de vigilancia al recogerla, textos que aún nombraban la torre antigua (módulos «atrio de P1», salida de la sala segura y plano «P5», despacho «(P5)», monumento y pausa) y texto recortado en el panel de guardado |
 
 El detalle de cada paso está en los mensajes de commit (`git log v1.0..v1.1`).
 

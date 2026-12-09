@@ -739,7 +739,7 @@ function tlc_mapa_decorado(_d,_vx,_vy,_vw,_vh) {
 // ---------------------------------------------------------------------------
 /// Módulos que faltan para activar el Primer Compilador (texto vacío si están los tres).
 function tlc_monumento_faltan() {
-    var _n=["modulo_red","modulo_datos","modulo_logica"],_t=["RED (P3)","DATOS (P2)","LOGICA (P1)"],_s="";
+    var _n=["modulo_red","modulo_datos","modulo_logica"],_t=["RED (Piso 3)","DATOS (Piso 2)","LOGICA (Piso 1)"],_s="";
     for(var _i=0;_i<3;_i++)if(!tlc_llave(_n[_i]))_s+=(_s==""?"":", ")+_t[_i];
     return _s;
 }

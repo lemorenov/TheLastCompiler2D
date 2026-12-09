@@ -21,7 +21,7 @@ function tlc_f2_key_hint(_key) {
  case "llave_vigilancia":return "Abre Vigilancia, al este del atrio del lobby.";
  case "fusible_p2":return "Ponlo en el cuadro electrico del Piso 2 (ala oeste): da energia a la reja de la jaula de racks.";
  case "pase_recepcion":return "Permite bajar al lobby por las escaleras de emergencia del Piso 1.";
- case "modulo_red":case "modulo_datos":case "modulo_logica":return "Encaja en una de las tres ranuras del Primer Compilador, en el atrio de P1. Hacen falta los tres.";
+ case "modulo_red":case "modulo_datos":case "modulo_logica":return "Encaja en una de las tres ranuras del Primer Compilador, en el atrio del lobby. Hacen falta los tres.";
  case "llave_numeral":return "Abre las puertas marcadas con #: el almacen del Piso 2.";
  case "llave_punto_coma":return "Abre las puertas marcadas con ;: el auditorio del lobby.";
  case "llave_bloque":return "Abre las puertas marcadas con { }: la presidencia y el despacho del director, en el Piso 3.";

@@ -135,8 +135,8 @@ test('v1.1: escaleras de emergencia encadenadas Piso 3 -> Piso 2 (libre) -> Piso
  const est=fs.readFileSync('work/scripts/scr_tlc_estado/scr_tlc_estado.gml','utf8');assert(est.includes('tlc_hack_elegir_tema(_tema,room_get_name(room))'),'0.64/0.73: las puertas de cada piso piden materias de ese piso, filtradas por semestre');
 });
 test('M3: el monumento informa de los modulos que faltan y se activa con los tres',()=>{
- reset(c.rm_piso3);c.global.llaves={};assert.equal(c.tlc_monumento_faltan(),'RED (P3), DATOS (P2), LOGICA (P1)');
- c.global.llaves={modulo_red:true,modulo_logica:true};assert.equal(c.tlc_monumento_faltan(),'DATOS (P2)');
+ reset(c.rm_piso3);c.global.llaves={};assert.equal(c.tlc_monumento_faltan(),'RED (Piso 3), DATOS (Piso 2), LOGICA (Piso 1)');
+ c.global.llaves={modulo_red:true,modulo_logica:true};assert.equal(c.tlc_monumento_faltan(),'DATOS (Piso 2)');
  c.global.llaves.modulo_datos=true;assert.equal(c.tlc_monumento_faltan(),'');
  const el=fs.readFileSync('work/objects/obj_tlc_elemento/Step_0.gml','utf8');assert(el.includes('case "monumento":')&&el.includes('"monumento_activado",true'));
 });
