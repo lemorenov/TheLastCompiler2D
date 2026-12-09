@@ -119,4 +119,22 @@ test('Script registrado y extras sobre 4',()=>{
  assert(fs.readFileSync('work/TheLastCompiler2D.yyp','utf8').includes('scripts/scr_tlc_cine/scr_tlc_cine.yy'));
  const t=leer('scr_tlc_titulo');assert(t.includes('" / 4");')&&t.includes('"Recuerdo de Leo"'));
 });
+test('v1.1: Leo antes del final: mensaje al salir de la oficina, grito por el hueco del ascensor y la camara del lobby',()=>{
+ cargar('scr_tlc_cine',['tlc_leo_presagios_step','tlc_cine_datos']);
+ const alan={x:100,y:100},zonas=[[0,0,200,200,'OFA'],[200,0,400,400,'PNB']];
+ Object.assign(c,{rm_piso3:31,rm_piso1:33,obj_alan:1,instance_find:()=>alan,instance_exists:o=>!!o,tlc_mapa_activo:()=>true,
+  point_distance:(a,b,x,y)=>Math.hypot(x-a,y-b),tlc_nota_registrar:k=>{c.global.llaves['leida_'+k]=true;},
+  tlc_sonido_vol:(s,v)=>sonidos.push(s),tlc_mapa_zona_en:(d,x,y)=>zonas.find(z=>x>=z[0]&&x<z[0]+z[2]&&y>=z[1]&&y<z[1]+z[3])});
+ c.global.panel='';c.global.muerto=false;c.global.super={linterna:true};c.global.llaves={};
+ c.global.mapa_actual={elementos:[['p3_ascensor','ascensor',504,392]]};
+ c.room=31;avisos=[];sonidos=[];c.tlc_leo_presagios_step();assert.equal(avisos.length,0,'dentro de la oficina, nada');
+ alan.x=300;c.tlc_leo_presagios_step();assert(avisos[0].includes('Mensaje de Leo'));assert(c.global.llaves.leo_mensaje&&c.global.llaves.leida_leo_mensaje);
+ c.tlc_leo_presagios_step();assert.equal(avisos.length,1,'una sola vez');
+ c.room=33;alan.x=100;alan.y=100;c.tlc_leo_presagios_step();assert(!c.global.llaves.leo_grito,'lejos del ascensor, nada');
+ alan.x=500;alan.y=400;c.tlc_leo_presagios_step();assert(c.global.llaves.leo_grito&&sonidos.includes('leo_grito'));
+ const d=c.tlc_cine_datos('camaras_lobby');assert.equal(d.escena,'cctv_vigilancia');assert(d.lineas.some(l=>l.texto.includes('mira a la camara')));
+ assert(!JSON.stringify(c.tlc_cine_datos('camaras')).includes('parqueadero B'),'el NOC ya no habla del parqueadero B antiguo');
+ const el=fs.readFileSync('work/objects/obj_tlc_elemento/Step_0.gml','utf8');assert(el.includes('"camaras_lobby"')&&el.includes('"leo_grunido"'));
+ c.room=5;
+});
 console.log(JSON.stringify({passed:tests.length,type:'Cinematicas 0.68 sobre GML real; primitivas simuladas; no GameMaker',tests},null,1));

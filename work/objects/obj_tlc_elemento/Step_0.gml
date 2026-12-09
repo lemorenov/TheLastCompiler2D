@@ -52,7 +52,8 @@ switch(tipo) {
         if(tlc_llave("monumento_activado")){tlc_aviso("El acceso de mantenimiento de la base esta abierto.");break;}
         if(tlc_monumento_faltan()=="") {
             variable_struct_set(global.llaves,"monumento_activado",true);tlc_sonido("hack_ok");
-            tlc_aviso("Los tres modulos encajan. El Primer Compilador arranca y se abre el acceso de mantenimiento de su base.");
+            tlc_sonido_vol("leo_grunido",0.9);   // v1.1: Leo, desde abajo
+            tlc_aviso("Los tres modulos encajan. El Primer Compilador arranca y se abre el acceso de mantenimiento de su base. Desde abajo sube un grunido.");
         } else tlc_aviso("El Primer Compilador tiene tres ranuras. Faltan: "+tlc_monumento_faltan()+".");
         break;
     case "cuadro":
@@ -79,5 +80,6 @@ switch(tipo) {
         tlc_doc_abrir();   // 0.83: documento estilo RE, desde la primera pagina
         // Camaras del NOC (P4): la primera vez, Alan ve a Leo transformarse en el sotano.
         if(clave=="p4_noc" && !tlc_cine_vista("camaras")){tlc_cine_iniciar("camaras","nota");break;}
+        if(clave=="p1_cctv" && !tlc_cine_vista("camaras_lobby")){tlc_cine_iniciar("camaras_lobby","nota");break;}   // v1.1: Leo en la camara 17
         global.panel="nota";global.input_locked=true;break;
 }

@@ -54,6 +54,8 @@ P3 = {
         ('p3_cartuchos_scrum', 'pickup', *P(53, 44), 'Recoger cartuchos x4', 'cartuchos', 4),
         ('p3_kit_demos', 'pickup', *P(11, 21), 'Recoger kit de puenteo', 'kit_puenteo', 1),
         ('p3_disco_demos', 'pickup', *P(13, 21), 'Recoger disco de respaldo', 'disco', 1),
+        # v1.1: Leo antes del final: su panuelo en la escalera de emergencia
+        ('p3_panuelo', 'nota', *P(2, 20), 'Examinar un panuelo en el suelo'),
         # Diario de Tomas (2-4/4)
         ('diario_tecnico_2', 'nota', *P(17, 20), 'Leer una pagina olvidada en la sala de demos'),
         ('diario_tecnico_3', 'nota', *P(43, 33), 'Leer el diario del tecnico'),

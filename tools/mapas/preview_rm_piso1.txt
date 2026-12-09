@@ -18,7 +18,7 @@
  #...#...#.,,,,,,,.#...BBBBBBBBBBBBBBBBBBB...#..............#
  #.>.#...D.........#...BBBBBBBBBBBBBBBBBBB...#......Z.......#
  #...#...D..mmmmm..#...BBBBBBBBBBBBBBBBBBB...#............*.#
- #...#...#.......n.#...BBBBBBBBBBBBBBBBBBB...#..mmm..mmm....#
+ #n..#...#.......n.#...BBBBBBBBBBBBBBBBBBB...#..mmm..mmm....#
  #...#...#.*.*.....#...BBBBBBBBBBBBBBBBBBB...#..mmm..mmm....#
  #.A.#...###########...BBBBBBBBBBBBBBBBBBB...#..............#
  #...D...........................mm..........D..mmm.........#

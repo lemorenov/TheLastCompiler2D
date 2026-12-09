@@ -5,6 +5,7 @@ if(global.aviso_tiempo>0)global.aviso_tiempo--;
 if(!tlc_simulacion())exit;
 tlc_combate_fx_step();
 tlc_mapa_registrar_zona();
+tlc_leo_presagios_step();   // v1.1: Leo antes del final
 tlc_hud_step();
 if(global.invulnerable>0)global.invulnerable--;
 if(global.ataque_cd>0)global.ataque_cd--;

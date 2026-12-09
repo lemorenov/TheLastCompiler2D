@@ -77,6 +77,7 @@ Cada nivel es un diccionario con, entre otras, estas claves (coordenadas en bald
 | Jaula y reja | mueble `malla`, puerta `llave` con `energia_servidores`, elemento `cuadro` | La reja abre con el fusible en el cuadro |
 | Ambiente | `generar_sonidos_extra.py`, `tlc_goteo_step` | Clic de sensores, reja, eco de pasos y goteo |
 | Migración | `scr_tlc_guardado` (`tlc_save_migrar`) | Las partidas con nombres de rooms antiguos cargan con los nuevos |
+| Leo antes del final | `scr_tlc_cine` (`tlc_leo_presagios_step`, cinemática `camaras_lobby`), `obj_tlc_elemento` | Mensaje, pañuelo, grito, cámara del lobby y gruñido; una vez por partida |
 
 ## 4. Generadores
 
@@ -104,7 +105,7 @@ simuladas). Son pruebas estáticas y de dominio: **no sustituyen jugar en GameMa
 | `test_lluvia.cjs` | Tormenta, vista de sala, zumbido, sensores, fachada y goteo |
 | `test_diario.cjs` | Etapas, objetivos y pistas de cada room |
 | `test_hacks.cjs`, `test_profesores.cjs` | Banco de hackeos, materias por piso y por profesor |
-| `test_audio*.py`, `test_audio.cjs` | 37 sonidos: formato, duración, cabeceras y reproducción |
+| `test_audio*.py`, `test_audio.cjs` | 39 sonidos: formato, duración, cabeceras y reproducción |
 | `test_sentidos.cjs`, `test_amenaza.cjs` | Detección (vista, oído, luz, sensores), velocidades y agarre |
 
 ## 6. Cómo trabajar con el proyecto
@@ -128,6 +129,7 @@ simuladas). Son pruebas estáticas y de dominio: **no sustituyen jugar en GameMa
 | 30 nov | Lobby (atrio, fachada de vidrio, infectados lentos); la llave { } vuelve a ser alcanzable |
 | 2 dic | Parqueadero según la referencia del usuario; consolidación (rooms renombradas, `rm_p2` fuera, migración de partidas, textos); barricadas |
 | 3 dic | Ambiente propio de cada nivel; documentación de la v1.1; limpieza de notas y restos de la torre antigua |
+| 9 dic | Leo antes del final: mensaje, pañuelo, grito, cámara del lobby y gruñido |
 
 El detalle de cada paso está en los mensajes de commit (`git log v1.0..v1.1`).
 

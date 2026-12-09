@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10863,
+      "comprobaciones": 10881,
       "errores": [],
-      "recursos": 303
+      "recursos": 305
     },
     "error": ""
   },
@@ -36,7 +36,7 @@
       "passed": 3,
       "type": "Metadata regression, not GameMaker import",
       "tests": [
-        "Missing tags rejected in all 37 sounds",
+        "Missing tags rejected in all 39 sounds",
         "Generator produces valid type-first resources",
         "WAV data unchanged by regeneration"
       ]
@@ -50,8 +50,8 @@
     ],
     "ok": true,
     "result": {
-      "type": "37 sound resources, format/duration/headroom/fades/references; not listening or engine",
-      "passed": 37,
+      "type": "39 sound resources, format/duration/headroom/fades/references; not listening or engine",
+      "passed": 39,
       "assets": [
         {
           "asset": "snd_tlc_alarma",
@@ -148,6 +148,18 @@
           "seconds": 0.5,
           "peak": 0.65,
           "rms": 0.1474
+        },
+        {
+          "asset": "snd_tlc_leo_grito",
+          "seconds": 2.2,
+          "peak": 0.65,
+          "rms": 0.1241
+        },
+        {
+          "asset": "snd_tlc_leo_grunido",
+          "seconds": 2.6,
+          "peak": 0.65,
+          "rms": 0.1489
         },
         {
           "asset": "snd_tlc_lluvia",
@@ -295,7 +307,7 @@
         "rm_direccion: 4 zonas, 12 elementos, 0 enemigos",
         "rm_piso2: 26 zonas, 32 elementos, 9 enemigos",
         "rm_piso2_segura: 1 zonas, 5 elementos, 0 enemigos",
-        "rm_piso1: 29 zonas, 30 elementos, 9 enemigos",
+        "rm_piso1: 29 zonas, 31 elementos, 9 enemigos",
         "rm_piso1_segura: 1 zonas, 5 elementos, 0 enemigos",
         "rm_lobby: AUD queda cerrada hasta conseguir su llave en un piso posterior",
         "rm_lobby: 24 zonas, 33 elementos, 13 enemigos",
@@ -606,7 +618,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 11,
+      "passed": 12,
       "type": "Cinematicas 0.68 sobre GML real; primitivas simuladas; no GameMaker",
       "tests": [
         "Cinco cinematicas con texto ASCII, voces conocidas y escena propia",
@@ -619,7 +631,8 @@
         "Sin las llaves el carro no arranca; con ellas termina la campana",
         "Prologo: en el lobby Alan le presta las llaves a Leo (plaza 17)",
         "Epilogo (0.85): con la credencial, Alan se la ensena a Sofia; sin ella, Sofia le pide cerrar la puerta",
-        "Script registrado y extras sobre 4"
+        "Script registrado y extras sobre 4",
+        "v1.1: Leo antes del final: mensaje al salir de la oficina, grito por el hueco del ascensor y la camara del lobby"
       ]
     },
     "error": ""

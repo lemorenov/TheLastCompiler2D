@@ -48,6 +48,7 @@ META = {
     'leo_credencial': ('ficha', '', '', 1),
     'p4_cinta_0001': ('papel', 'Etiqueta de la cinta', '', 0),
     'p3_ticket': ('pantalla', 'Mesa de ayuda', 'Hoy, 14:58', 0),   # v1.1: el ticket de soporte del Piso 1
+    'leo_mensaje': ('movil', 'Leo', 'Hoy, 15:06', 0), 'p3_panuelo': ('examen', '', '', 2),   # v1.1: Leo antes del final
     'dir_contrato': ('expediente', 'German Augusto Osorio', '', 0),
     'sot_tec': ('pantalla', '', '', 0), 'sot_rampa': ('examen', '', '', 0), 'sot_garaje': ('postit', '', '', 0),
     'p1_puertas': ('examen', '', '', 0), 'p1_exposicion': ('placa', '', '', 0), 'p1_cctv': ('pantalla', '', '', 0),

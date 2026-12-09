@@ -26,6 +26,8 @@ function tlc_doc_meta(_clave) {
         case "leo_credencial": return ["ficha","","",1];
         case "p4_cinta_0001": return ["papel","Etiqueta de la cinta","",0];
         case "p3_ticket": return ["pantalla","Mesa de ayuda","Hoy, 14:58",0];
+        case "leo_mensaje": return ["movil","Leo","Hoy, 15:06",0];
+        case "p3_panuelo": return ["examen","","",2];
         case "dir_contrato": return ["expediente","German Augusto Osorio","",0];
         case "sot_tec": return ["pantalla","","",0];
         case "sot_rampa": return ["examen","","",0];

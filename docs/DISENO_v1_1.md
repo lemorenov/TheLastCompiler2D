@@ -153,6 +153,18 @@ regla y su paleta. Los planos se generan desde los datos del juego (`python tool
 - **Miedo constante:** sustos sin daño, latido, respiración, apagones y siluetas; uno de cada cuatro sustos trae un
   infectado de verdad.
 
+### Leo antes del final
+
+Cuando Alan llega al Piso 2, Leo ya está transformado en el parqueadero; antes sigue vivo. Por eso se le ve así:
+
+| Dónde | Qué pasa |
+|---|---|
+| Piso 3 | Al salir de la oficina, un mensaje suyo en el móvil: baja con las llaves y no se siente bien |
+| Piso 2 | Las cámaras del NOC: se transforma junto a la plaza 17 (15:52) |
+| Piso 1 | Su pañuelo ensangrentado en la escalera y un grito que sube por el hueco del ascensor |
+| Lobby | La cámara 17 de Vigilancia: rodea el carro y mira a la cámara; al activar el monumento, un gruñido desde abajo |
+| Parqueadero | El encuentro final |
+
 ## 7. Contenido educativo
 
 - **Hackeos:** 460 retos de las 23 materias de la malla de Administración de Sistemas Informáticos, en tres

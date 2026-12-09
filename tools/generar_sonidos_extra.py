@@ -309,6 +309,38 @@ def gota():
     return s + g.normal(0, 1, len(x)) * np.exp(-x / .01) * .1
 
 
+
+@sonido
+def leo_grito():
+    """v1.1 (Piso 1): el grito de Leo que sube por el hueco del ascensor. Una voz que se rompe: tono que sube y se
+    quiebra, aspera, con el eco metalico del hueco."""
+    g = np.random.default_rng(1501); x = t(2.2)
+    f0 = 220 + 260 * np.clip(x / .6, 0, 1) - 140 * np.clip((x - 1.0) / .8, 0, 1) + 18 * np.sin(2 * np.pi * 7 * x)
+    fase = 2 * np.pi * np.cumsum(f0) / RATE
+    voz = sum(np.sin(k * fase) / k for k in range(1, 9))                       # rica en armonicos, como una garganta
+    voz *= 1 + .5 * _paso_bajo(g.normal(0, 1, len(x)), .97) * 8                # aspereza
+    env = np.clip(x / .15, 0, 1) * np.exp(-np.clip(x - 1.2, 0, None) / .35)
+    seco = _paso_bajo(voz * env, .55)
+    s = seco.copy()
+    for ret, a in ((.09, .45), (.19, .3), (.31, .18)):                         # el hueco del ascensor
+        i = int(ret * RATE); s[i:] += _paso_bajo(seco[:len(x) - i], .8) * a
+    return s
+
+
+@sonido
+def leo_grunido():
+    """v1.1 (lobby): el gruñido que sube por el acceso de mantenimiento al activar el monumento. Grave, largo y
+    entrecortado, con la respiración rasposa."""
+    g = np.random.default_rng(1502); x = t(2.6)
+    f0 = 70 + 12 * np.sin(2 * np.pi * 1.3 * x) + 6 * g.normal(0, 1, len(x)).cumsum() / np.sqrt(len(x))
+    fase = 2 * np.pi * np.cumsum(f0) / RATE
+    tono = sum(np.sin(k * fase) / k for k in range(1, 7))
+    raspa = _paso_bajo(g.normal(0, 1, len(x)), .9) * 3
+    am = .6 + .4 * np.abs(np.sin(2 * np.pi * 2.2 * x))                         # entrecortado
+    env = np.clip(x / .3, 0, 1) * np.exp(-np.clip(x - 1.8, 0, None) / .4)
+    return _paso_bajo((tono + raspa) * am * env, .7)
+
+
 if __name__ == '__main__':
     for clave, f in SONIDOS.items():
         guardar(clave, f())

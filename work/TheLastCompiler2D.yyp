@@ -1909,6 +1909,18 @@
         "name": "snd_tlc_gota",
         "path": "sounds/snd_tlc_gota/snd_tlc_gota.yy"
       }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_leo_grito",
+        "path": "sounds/snd_tlc_leo_grito/snd_tlc_leo_grito.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_tlc_leo_grunido",
+        "path": "sounds/snd_tlc_leo_grunido/snd_tlc_leo_grunido.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

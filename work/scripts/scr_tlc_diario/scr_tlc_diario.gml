@@ -210,6 +210,15 @@ function tlc_nota_texto(_clave) {
 
         global.nota_titulo="NOTA DE LEO";
         global.nota_texto="Las escaleras de emergencia del ala oeste siguen abiertas: son lo unico que funciona. Baja a infraestructura, en el Piso 2. La tarjeta de mantenimiento esta en la jaula de racks, y la jaula no se abre sin energia. No uses el ascensor.";
+        // v1.1: Leo antes del final.
+        if(_clave=="leo_mensaje") {
+            global.nota_titulo="LEO / 15:06";
+            global.nota_texto="Baje por las escaleras. Tengo tus llaves, te espero en el carro. No me siento bien.\n\nEscribiendo...\n\n(No llega nada mas.)";
+        }
+        if(_clave=="p3_panuelo") {
+            global.nota_titulo="UN PANUELO EN LA ESCALERA";
+            global.nota_texto="Un panuelo de tela con una L bordada en la esquina. Es de Leo: lo saco esta manana para la tos.\n\nEsta empapado de sangre, todavia humeda. Hay gotas escalera abajo, cada vez mas separadas, como si quien las dejo bajara cada vez mas rapido.";
+        }
         if(_clave=="p3_ticket") {
             global.nota_titulo="TICKET #4127 / MESA DE AYUDA";
             global.nota_texto="Prioridad: CRITICA. Estado: sin asignar.\n\nAsunto: la zona de estudio se cerro sola con gente dentro.\n\nDescripcion: el cierre de emergencia bloqueo la puerta de la zona de estudio. La llave de repuesto la tiene QA (sala de QA y pruebas, ala oeste, junto a las escaleras); su puerta pide el codigo de siempre.\n\nNota: alguien dejo un pase de recepcion en el cubiculo 5. Sin pase, el control de las escaleras no deja bajar al lobby.";
@@ -308,7 +317,7 @@ function tlc_nota_texto(_clave) {
 }
 
 function tlc_notas_leidas() {
-    var _ids=["leo_credencial","p4_cinta_0001","p3_ticket","dir_contrato","prof_villegas","prof_bermon","prof_duque","prof_morozco","prof_uribe","prof_tabares","prof_zapata","prof_cardona","prof_valencia","prof_aristizabal","prof_sepulveda","prof_montes","prof_aorozco","prof_palacios","sot_tec","sot_rampa","sot_escalera","sot_garaje","p1_puertas","p1_exposicion","p1_cctv","p1_vigilante","p4_noc","p4_sysadmin","p4_cintas","p5_leo","p5_pizarra","p5_agenda","p5_director","p5_planos","p5_jefe","p5_aula","pas_nota","p1_sofia","p1_informe","dir_nota","f2_secreto_0","f2_secreto_1","f2_secreto_2","f2_secreto_3","f2_secreto_4","f2_secreto_5","diario_tecnico_1","diario_tecnico_2","diario_tecnico_3","diario_tecnico_4"],_lista=[];
+    var _ids=["leo_credencial","leo_mensaje","p4_cinta_0001","p3_ticket","p3_panuelo","dir_contrato","prof_villegas","prof_bermon","prof_duque","prof_morozco","prof_uribe","prof_tabares","prof_zapata","prof_cardona","prof_valencia","prof_aristizabal","prof_sepulveda","prof_montes","prof_aorozco","prof_palacios","sot_tec","sot_rampa","sot_escalera","sot_garaje","p1_puertas","p1_exposicion","p1_cctv","p1_vigilante","p4_noc","p4_sysadmin","p4_cintas","p5_leo","p5_pizarra","p5_agenda","p5_director","p5_planos","p5_jefe","p5_aula","pas_nota","p1_sofia","p1_informe","dir_nota","f2_secreto_0","f2_secreto_1","f2_secreto_2","f2_secreto_3","f2_secreto_4","f2_secreto_5","diario_tecnico_1","diario_tecnico_2","diario_tecnico_3","diario_tecnico_4"],_lista=[];
     for(var _i=0;_i<array_length(_ids);_i++) {
         var _key="leida_"+_ids[_i];
         if(variable_struct_exists(global.llaves,_key) && variable_struct_get(global.llaves,_key)==true)_lista[array_length(_lista)]=_ids[_i];
