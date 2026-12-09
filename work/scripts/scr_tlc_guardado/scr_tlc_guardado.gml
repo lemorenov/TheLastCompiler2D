@@ -197,6 +197,9 @@ function tlc_save_normalizar(_d) {
     if(variable_struct_exists(_d,"baul") && is_array(_d.baul))
         for(var _i=0;_i<array_length(_d.baul);_i++)if(is_ptr(_d.baul[_i]))_d.baul[_i]=undefined;
     if(!variable_struct_exists(_d,"super") || !is_struct(_d.super))return;
+    // v1.1: las partidas anteriores al rango empiezan con el tiempo y los guardados a cero.
+    if(!variable_struct_exists(_d.super,"tiempo") || !is_real(_d.super.tiempo))_d.super.tiempo=0;
+    if(!variable_struct_exists(_d.super,"guardados") || !is_real(_d.super.guardados))_d.super.guardados=0;
     if(!variable_struct_exists(_d.super,"inv") || !is_array(_d.super.inv))return;
     for(var _i=0;_i<array_length(_d.super.inv);_i++)if(is_ptr(_d.super.inv[_i]))_d.super.inv[_i]=undefined;
 }
@@ -228,12 +231,13 @@ function tlc_guardar(_slot) {
         tlc_inv_take("disco",1);
     }
     tlc_snapshot_enemies();
+    global.super.guardados++;   // v1.1: cuenta para el rango (se deshace si el guardado falla)
     var _data={version:4,marca:date_current_datetime(),fecha:string_copy(date_datetime_string(date_current_datetime()),1,64),room:room_get_name(room),x:_a.x,y:_a.y,super:global.super,
         puertas:global.estado_puertas,contenedores:global.estado_contenedores,llaves:global.llaves,
         recogidos:global.recogidos,enemigos:global.enemigos,visitados:global.visitados,
         bolsa:global.hack_bolsa,ultimo:global.hack_ultimo,baul:global.baul,zonas:global.zonas_vistas,
         registro:variable_global_exists("hack_registro")?global.hack_registro:[]};
-    if(!tlc_save_valid(_data)){if(_disco)tlc_inv_add("disco",1);tlc_aviso("Estado no valido; no se modifico la ranura.");return false;}
+    if(!tlc_save_valid(_data)){global.super.guardados--;if(_disco)tlc_inv_add("disco",1);tlc_aviso("Estado no valido; no se modifico la ranura.");return false;}
     var _file=tlc_slot_file(_slot),_tmp=_file+".tmp",_bak=_file+".bak",_h=-1;
     try {
         _h=file_text_open_write(_tmp);
@@ -254,7 +258,7 @@ function tlc_guardar(_slot) {
             throw "No se pudo instalar el guardado";
         }
         global.ultima_ranura=_slot;tlc_aviso("Partida guardada en ranura "+string(_slot));tlc_sonido("guardado");tlc_momo_revisar();return true;
-    }catch(_err){if(_h>=0)file_text_close(_h);if(_disco)tlc_inv_add("disco",1);tlc_aviso("No se pudo guardar; revisa el espacio y permisos.");return false;}
+    }catch(_err){if(_h>=0)file_text_close(_h);global.super.guardados--;if(_disco)tlc_inv_add("disco",1);tlc_aviso("No se pudo guardar; revisa el espacio y permisos.");return false;}
 }
 function tlc_cargar(_slot) {
     if(_slot<1||_slot>3)return false;

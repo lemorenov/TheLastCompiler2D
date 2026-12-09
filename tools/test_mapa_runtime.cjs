@@ -112,6 +112,8 @@ test('M2: P4 con sala segura propia; P3 sin sala segura (tramo de tension)',()=>
  for(const r of ['rm_piso2','rm_piso2_segura','rm_piso1'])assert(c.tlc_mapa_es_nombre(r),r);
  assert(c.tlc_sala_guardado_valida('rm_piso2_segura'));assert(!c.tlc_sala_guardado_valida('rm_piso1'));assert(!c.tlc_sala_guardado_valida('rm_piso2'));
  c.rm_piso2_segura=31;reset(31);alan={x:72,y:120};assert(c.tlc_guardar(1));assert.equal(c.tlc_read_save(c.tlc_slot_file(1)).room,'rm_piso2_segura');
+ const g0=c.global.super.guardados;assert(g0>=1,'guardar cuenta para el rango');assert.equal(c.tlc_read_save(c.tlc_slot_file(1)).super.guardados,g0,'el contador va en la partida');
+ assert(c.tlc_perfil_valido({version:1,armadura:false,mejor_rango:'B',mejor_puntos:67}));assert(!c.tlc_perfil_valido({version:1,armadura:false,mejor_rango:'BB'}));
 });
 test('0.77: nucleo alineado en vertical y ARRIBA AL CENTRO en los 5 pisos y el sotano (evacuacion, ascensores, escalera de servicio)',()=>{
  const pick=(r,id,col)=>{const z=(c.tlc_mapa_get(r)[col]).find(z=>z[4]===id);assert(z,r+' sin '+id);return JSON.stringify(z.slice(0,4));};

@@ -168,14 +168,62 @@ function tlc_expedientes_total() {
     for(var _j=0;_j<6;_j++)if(variable_struct_exists(global.recogidos,"f2_secreto_"+string(_j)) && variable_struct_get(global.recogidos,"f2_secreto_"+string(_j)))_n++;
     return _n;
 }
+/// v1.1: tiempo de juego (fotogramas) como H:MM:SS.
+function tlc_tiempo_texto(_f) {
+    var _s=floor(_f/max(1,game_get_speed(gamespeed_fps))),_h=floor(_s/3600),_m=floor(_s/60)%60,_r=_s%60;
+    return string(_h)+":"+(_m<10?"0":"")+string(_m)+":"+(_r<10?"0":"")+string(_r);
+}
+/// v1.1: los hackeos de la partida, contados desde el estado guardado de puertas y cajones: resueltos sin ayuda (menos
+/// de dos fallos, antes de que aparezcan las pistas), con pistas y con el kit de puenteo. [total, sin_ayuda, pistas, kit]
+function tlc_rango_hackeos() {
+    var _r=[0,0,0,0],_fuentes=[global.estado_puertas,global.estado_contenedores],_ok=["desbloqueada","desbloqueado"];
+    for(var _f=0;_f<2;_f++) {
+        var _s=_fuentes[_f];if(!is_struct(_s))continue;
+        var _k=variable_struct_get_names(_s);
+        for(var _i=0;_i<array_length(_k);_i++) {
+            var _e=variable_struct_get(_s,_k[_i]);
+            if(!is_struct(_e) || !variable_struct_exists(_e,_ok[_f]) || !variable_struct_get(_e,_ok[_f]))continue;
+            if(!variable_struct_exists(_e,"reto") || !is_struct(_e.reto))continue;
+            _r[0]++;
+            if(variable_struct_exists(_e.reto,"puenteada") && _e.reto.puenteada)_r[3]++;
+            else if(variable_struct_exists(_e.reto,"intentos") && _e.reto.intentos>=2)_r[2]++;
+            else _r[1]++;
+        }
+    }
+    return _r;
+}
+/// v1.1: rango del final (100 puntos): hackeos 40 (sin ayuda entero, con pistas la mitad, con kit nada), tiempo 25,
+/// guardados 15 y coleccion 20 (secretas, expedientes, Momo y profesores). A desde 80, B desde 60, C desde 40; si no, D.
+function tlc_rango() {
+    var _h=tlc_rango_hackeos(),_seg=global.super.tiempo/max(1,game_get_speed(gamespeed_fps)),_g=global.super.guardados;
+    var _ph=_h[0]>0?round(40*(_h[1]+0.5*_h[2])/_h[0]):0;
+    var _pt=_seg<3600?25:(_seg<5400?15:(_seg<7200?8:0));
+    var _pg=_g<=5?15:(_g<=10?8:0);
+    var _col=(tlc_mapa_secretos_total()/max(1,tlc_mapa_secretos_max())+tlc_expedientes_total()/6+tlc_momo_total()/20+tlc_profesores_leidos()/14)/4;
+    var _pc=round(20*_col),_tot=_ph+_pt+_pg+_pc;
+    var _letra=_tot>=80?"A":(_tot>=60?"B":(_tot>=40?"C":"D"));
+    var _titulos={A:"Ingeniero de sistemas",B:"Desarrollador senior",C:"Practicante",D:"Sobreviviente"};
+    return {hackeos:_h,hack:_ph,tiempo:_pt,guardados:_pg,coleccion:_pc,total:_tot,letra:_letra,titulo:variable_struct_get(_titulos,_letra)};
+}
+/// Guarda en el perfil el mejor rango (por puntos). Devuelve true si es un record.
+function tlc_rango_registrar(_r) {
+    tlc_perfil_init();
+    if(_r.total<=global.perfil.mejor_puntos)return false;
+    global.perfil.mejor_puntos=_r.total;global.perfil.mejor_rango=_r.letra;
+    if(!tlc_perfil_guardar())global.perfil_pendiente=true;
+    return true;
+}
+/// Filas del resumen del final: [etiqueta, valor].
 function tlc_resumen_final() {
-    var _dificultades=["Facil","Normal","Dificil","Profesional"],_z=tlc_zonas_exploradas();
+    var _dificultades=["Facil","Normal","Dificil","Profesional"],_z=tlc_zonas_exploradas(),_h=tlc_rango_hackeos();
     return [
-        "Dificultad: "+_dificultades[global.super.dificultad]+"   |   Semestre: "+string(tlc_hack_semestre())+"   |   Salud al salir: "+string(global.super.vida)+" / "+string(global.super.maxima),
-        "Salas exploradas: "+string(_z[0])+" / "+string(_z[1]),
-        "Salas secretas: "+string(tlc_mapa_secretos_total())+" / "+string(tlc_mapa_secretos_max())+"   |   Expedientes: "+string(tlc_expedientes_total())+" / 6",
-        "Figuras Momo: "+string(tlc_momo_total())+" / 20   |   Notas de profesores: "+string(tlc_profesores_leidos())+" / 14",
-        "Director: "+(tlc_director_derrotado()?"derrotado":"sin enfrentar")+"   |   Recuerdo de Leo: "+(tlc_llave("credencial_leo")?"recogido":"no recogido")
+        ["Dificultad",_dificultades[global.super.dificultad]+"   |   Semestre "+string(tlc_hack_semestre())],
+        ["Tiempo de juego",tlc_tiempo_texto(global.super.tiempo)],
+        ["Partidas guardadas",string(global.super.guardados)],
+        ["Hackeos",string(_h[0])+" resueltos: "+string(_h[1])+" sin ayuda, "+string(_h[2])+" con pistas, "+string(_h[3])+" con kit"],
+        ["Exploracion","salas "+string(_z[0])+" / "+string(_z[1])+"   |   secretas "+string(tlc_mapa_secretos_total())+" / "+string(tlc_mapa_secretos_max())+"   |   expedientes "+string(tlc_expedientes_total())+" / 6"],
+        ["Coleccion","Momo "+string(tlc_momo_total())+" / 20   |   profesores "+string(tlc_profesores_leidos())+" / 14"],
+        ["Director",(tlc_director_derrotado()?"derrotado":"sin enfrentar")+"   |   recuerdo de Leo: "+(tlc_llave("credencial_leo")?"recogido":"no recogido")]
     ];
 }
 

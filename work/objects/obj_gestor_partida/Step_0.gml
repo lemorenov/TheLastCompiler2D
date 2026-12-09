@@ -3,6 +3,7 @@ if(room!=rm_prologo && room!=rm_final)tlc_miedo_step();   // 0.84: miedo constan
 if(room==rm_prologo || room==rm_final)exit;
 if(global.aviso_tiempo>0)global.aviso_tiempo--;
 if(!tlc_simulacion())exit;
+if(variable_struct_exists(global.super,"tiempo"))global.super.tiempo++;   // v1.1: tiempo de juego para el rango
 tlc_combate_fx_step();
 tlc_mapa_registrar_zona();
 tlc_leo_presagios_step();   // v1.1: Leo antes del final

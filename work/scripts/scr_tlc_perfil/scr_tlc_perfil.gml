@@ -6,6 +6,8 @@ function tlc_perfil_valido(_p) {
     if(variable_struct_exists(_p,"leo") && !is_bool(_p.leo))return false;
     if(variable_struct_exists(_p,"alan_v2") && !is_bool(_p.alan_v2))return false;
     if(variable_struct_exists(_p,"pantalla_completa") && !is_bool(_p.pantalla_completa))return false;
+    if(variable_struct_exists(_p,"mejor_rango") && !(is_string(_p.mejor_rango) && string_length(_p.mejor_rango)<=1))return false;
+    if(variable_struct_exists(_p,"mejor_puntos") && !is_real(_p.mejor_puntos))return false;
     var _a=variable_struct_exists(_p,"ak"),_e=variable_struct_exists(_p,"elegante"),_t=variable_struct_exists(_p,"traje");
     if(_a!=_e || _a!=_t)return false;
     if(!_a)return true;
@@ -36,6 +38,7 @@ function tlc_perfil_init() {
     if(!variable_struct_exists(global.perfil,"leo"))global.perfil.leo=false;
     if(!variable_struct_exists(global.perfil,"alan_v2"))global.perfil.alan_v2=true;
     if(!variable_struct_exists(global.perfil,"pantalla_completa"))global.perfil.pantalla_completa=false;
+    if(!variable_struct_exists(global.perfil,"mejor_rango")){global.perfil.mejor_rango="";global.perfil.mejor_puntos=-1;}   // v1.1
     global.perfil_pendiente=false;
     if(global.perfil.pantalla_completa)window_set_fullscreen(true);   // v1.1: se recuerda entre partidas
 }

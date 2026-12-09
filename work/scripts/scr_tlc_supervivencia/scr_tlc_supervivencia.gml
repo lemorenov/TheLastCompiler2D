@@ -3,7 +3,8 @@ function tlc_super_reset() {
     global.super = {vida:100, maxima:100, inv:array_create(12, undefined),
         arma:"ninguna", ninguna:true, cargador:0, linterna:false, luz:false, mapa:false,
         cuchillo:false, pistola:false, escopeta:false, cartuchos_cargados:0, linterna_plus:false,
-        ak:false, cargador_ak:0, mp5:false, cargador_mp5:0, magnum:false, cargador_magnum:0, bateria:100, dificultad:1, semestre:9};
+        ak:false, cargador_ak:0, mp5:false, cargador_mp5:0, magnum:false, cargador_magnum:0, bateria:100, dificultad:1, semestre:9,
+        tiempo:0, guardados:0};   // v1.1: para el rango del final (fotogramas jugados y partidas guardadas)
     global.recogidos = {};
     global.enemigos = {};
     global.visitados = {};

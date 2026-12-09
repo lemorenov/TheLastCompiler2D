@@ -53,21 +53,35 @@ test('Notice banner stays above panels and resets drawing state',()=>{
  c.global.aviso_tiempo=0;c.tlc_aviso_draw();assert.equal(rects.length,3);
 });
 
-test('Final summary (0.69): explored rooms of the v2 map, secrets, Momo, professors, director and Leo, without side effects',()=>{
- c.array_length=a=>a.length;c.string_pos=(q,s)=>s.indexOf(q)+1;c.is_undefined=v=>v===undefined;c.global.super={vida:37,maxima:100,dificultad:3,semestre:6};c.tlc_hack_semestre=()=>c.global.super.semestre;
+test('Final summary (0.69; v1.1: pares etiqueta-valor con tiempo, guardados y hackeos), without side effects',()=>{
+ c.array_length=a=>a.length;c.string_pos=(q,s)=>s.indexOf(q)+1;c.is_undefined=v=>v===undefined;c.tlc_hack_semestre=()=>c.global.super.semestre;
+ Object.assign(c,{round:Math.round,floor:Math.floor,max:Math.max,game_get_speed:()=>60,gamespeed_fps:0,is_struct:v=>v!==null&&typeof v==='object'&&!Array.isArray(v),variable_struct_get_names:Object.keys});
+ c.global.super={vida:37,maxima:100,dificultad:3,semestre:6,tiempo:60*(3600+12*60+34),guardados:6};
+ c.global.estado_puertas={a:{desbloqueada:true,reto:{intentos:0}},b:{desbloqueada:true,reto:{intentos:3}},c:{desbloqueada:true,reto:{puenteada:true}},d:{desbloqueada:false,reto:{intentos:0}}};
+ c.global.estado_contenedores={e:{desbloqueado:true,reto:{intentos:1}}};
  // Dos salas: una normal (3 zonas: pasillo, oficina, secreta) y una sala segura que no cuenta.
  const salas={rm_piso3:{segura:false,zonas:[[0,0,1,1,'PN','',  'pasillo',''],[0,0,1,1,'501','','moqueta',''],[0,0,1,1,'S1P','','tecnico','secreto_x']]},
   rm_piso3_segura:{segura:true,zonas:[[0,0,1,1,'518','','seguridad','']]},rm_piso2:{segura:false,zonas:[[0,0,1,1,'401','','tecnico','']]}};
  c.tlc_mapa_salas=()=>Object.keys(salas);c.tlc_mapa_get=n=>salas[n];
  c.global.zonas_vistas={'rm_piso3:501':true,'rm_piso3:PN':true,'rm_piso3_segura:518':true};c.global.recogidos={f2_secreto_0:true,f2_secreto_3:true};
- c.tlc_mapa_secretos_total=()=>5;c.tlc_mapa_secretos_max=()=>12;c.tlc_momo_total=()=>7;c.global.enemigos={};c.global.llaves={};
+ c.tlc_mapa_secretos_total=()=>2;c.tlc_mapa_secretos_max=()=>4;c.tlc_momo_total=()=>7;c.global.enemigos={};c.global.llaves={};
  const before=JSON.stringify(c.global),rows=c.tlc_resumen_final();
- assert.equal(rows.length,5);assert(rows[0].includes('Profesional')&&rows[0].includes('Semestre: 6')&&rows[0].includes('37 / 100'));
- assert(rows[1].includes('1 / 2'),'pasillos, salas seguras y secretas no cuentan como salas');
- assert(rows[2].includes('5 / 12')&&rows[2].includes('2 / 6'));assert(rows[3].includes('7 / 20')&&rows[3].includes('0 / 14'));
- assert(rows[4].includes('sin enfrentar')&&rows[4].includes('no recogido'));
+ assert.equal(rows.length,7);assert(rows[0][1].includes('Profesional')&&rows[0][1].includes('Semestre 6'));
+ assert.equal(rows[1][1],'1:12:34');assert.equal(rows[2][1],'6');
+ assert.equal(rows[3][1],'4 resueltos: 2 sin ayuda, 1 con pistas, 1 con kit','la puerta sin abrir no cuenta; el cajon si');
+ assert(rows[4][1].includes('salas 1 / 2'),'pasillos, salas seguras y secretas no cuentan como salas');
+ assert(rows[4][1].includes('secretas 2 / 4')&&rows[4][1].includes('expedientes 2 / 6'));assert(rows[5][1].includes('Momo 7 / 20')&&rows[5][1].includes('profesores 0 / 14'));
+ assert(rows[6][1].includes('sin enfrentar')&&rows[6][1].includes('no recogido'));
  assert.equal(JSON.stringify(c.global),before);
- c.global.enemigos.director_boss={vida:0};c.global.llaves.credencial_leo=true;assert.equal(c.tlc_resumen_final()[4],'Director: derrotado   |   Recuerdo de Leo: recogido');
+ // Rango: hackeos round(40*(2+0.5)/4)=25; 1:12 -> 15; 6 guardados -> 8; coleccion round(20*(0.5+2/6+0.35+0)/4)=6 -> 54 -> C.
+ const r=c.tlc_rango();assert.deepEqual([r.hack,r.tiempo,r.guardados,r.coleccion,r.total,r.letra],[25,15,8,6,54,'C']);assert.equal(r.titulo,'Practicante');
+ c.global.super.tiempo=60*1800;c.global.super.guardados=3;c.global.estado_puertas={a:{desbloqueada:true,reto:{}}};c.global.estado_contenedores={};
+ c.tlc_momo_total=()=>20;c.tlc_mapa_secretos_total=()=>4;c.global.recogidos={f2_secreto_0:true,f2_secreto_1:true,f2_secreto_2:true,f2_secreto_3:true,f2_secreto_4:true,f2_secreto_5:true};
+ const a=c.tlc_rango();assert(a.total>=80&&a.letra==='A','rapido, pocos guardados y sin ayuda: A ('+a.total+')');
+ c.global.estado_puertas={};c.global.super.tiempo=60*9000;c.global.super.guardados=20;c.tlc_momo_total=()=>0;c.tlc_mapa_secretos_total=()=>0;c.global.recogidos={};
+ assert.equal(c.tlc_rango().letra,'D');
+ c.global.enemigos.director_boss={vida:0};c.global.llaves.credencial_leo=true;
+ assert.equal(c.tlc_resumen_final()[6][1],'derrotado   |   recuerdo de Leo: recogido');
 });
 
 // v1.1: las figuras Momo viven en el mapa v2 (una por id, momo_01 a momo_20): lo comprueba test_mapa_v2.py.

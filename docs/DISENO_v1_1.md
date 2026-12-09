@@ -184,6 +184,15 @@ Cuando Alan llega al Piso 2, Leo ya está transformado en el parqueadero; antes 
 | Notas de profesores | 14 | El Compendio (solución de las cerraduras) |
 | Director (opcional) | 1 | AK y traje elegante en Extras |
 
+### Rango del final
+
+Al terminar, la pantalla final muestra el resumen de la partida y un rango (vista previa: `docs/RANGO_VISTA_PREVIA.png`).
+De 100 puntos: hackeos 40 (sin ayuda entero, con pistas la mitad, con kit nada), tiempo 25 (menos de 1 h: 25; 1 h 30:
+15; 2 h: 8), guardados 15 (hasta 5: 15; hasta 10: 8) y colección 20 (secretas, expedientes, Momo y profesores).
+A desde 80 («Ingeniero de sistemas»), B desde 60 («Desarrollador senior»), C desde 40 («Practicante»); si no, D
+(«Sobreviviente»). El mejor queda en el perfil y se ve en Extras. Las muertes no cuentan: al morir se carga la última
+partida guardada.
+
 ## 9. Decisiones del usuario (noviembre-diciembre de 2026)
 
 - Reducir la torre a 3 pisos, lobby y parqueadero, todos sobre el plano de su Piso 3, **cada piso distinto** al anterior.

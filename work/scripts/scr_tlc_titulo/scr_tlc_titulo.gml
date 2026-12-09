@@ -306,6 +306,10 @@ function tlc_menu_extras_draw() {
         draw_set_color(make_color_rgb(150,144,130));draw_text_transformed(56,_y+23,_desc[_i],0.8,0.8,0);
     }
     draw_set_color(make_color_rgb(175,170,158));draw_text(40,252,"Traje actual: "+string_upper(global.perfil.traje));
+    // v1.1: el mejor rango conseguido al terminar la campana.
+    draw_set_halign(fa_right);
+    draw_text(600,252,"Mejor rango: "+(global.perfil.mejor_rango==""?"---":global.perfil.mejor_rango+" ("+string(global.perfil.mejor_puntos)+" / 100)"));
+    draw_set_halign(fa_left);
     draw_set_color(make_color_rgb(120,116,104));
     draw_text_transformed(40,274,(global.perfil.elegante || global.perfil.rpd)?"E o clic - Cambiar traje":"Explora LabGit para descubrirlos",0.85,0.85,0);
     draw_text_transformed(40,296,"(clic) "+"V - Animacion de Alan: "+(tlc_alan2_activo()?"NUEVA":"CLASICA"),0.85,0.85,0);

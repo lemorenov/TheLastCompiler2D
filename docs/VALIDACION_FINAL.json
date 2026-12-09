@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10881,
+      "comprobaciones": 10885,
       "errores": [],
       "recursos": 305
     },
@@ -666,7 +666,7 @@
         "Map distinguishes current room, goal, visited and false flags",
         "Map gives local hint on arrival and directions before arrival without mutations",
         "Notice banner stays above panels and resets drawing state",
-        "Final summary (0.69): explored rooms of the v2 map, secrets, Momo, professors, director and Leo, without side effects",
+        "Final summary (0.69; v1.1: pares etiqueta-valor con tiempo, guardados y hackeos), without side effects",
         "Notes archive includes only read flags and restores shared note text",
         "Exit confirmation blocks input, cancels to pause and exits only on Enter"
       ]

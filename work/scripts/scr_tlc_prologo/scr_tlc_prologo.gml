@@ -448,16 +448,29 @@ function tlc_prologo_draw() {
     if(_p.fin) {
         draw_set_alpha(1);draw_set_halign(fa_center);draw_set_valign(fa_top);
         draw_set_color(make_color_rgb(8,14,20));draw_rectangle(0,0,640,360,false);
-        draw_set_color(make_color_rgb(225,214,170));draw_text_transformed(320,26,"THE LAST COMPILER",1.4,1.4,0);
-        draw_set_color(make_color_rgb(150,30,26));draw_line(220,52,420,52);
-        draw_set_color(c_white);draw_text(320,64,"ALAN HA VUELTO A CASA");
-        draw_set_color(c_gray);draw_text(320,96,"RESUMEN DE ESTA PARTIDA");
-        var _resumen=tlc_resumen_final();
-        draw_set_halign(fa_left);draw_set_color(c_white);
-        for(var _i=0;_i<array_length(_resumen);_i++)draw_text(136,130+_i*25,_resumen[_i]);
-        draw_set_halign(fa_center);draw_set_color(c_gray);
-        draw_text(320,279,"Gracias por jugar");
-        draw_text(320,313,"ENTER o clic - Volver al titulo");
+        draw_set_color(make_color_rgb(225,214,170));draw_text_transformed(320,18,"THE LAST COMPILER",1.4,1.4,0);
+        draw_set_color(make_color_rgb(150,30,26));draw_line(220,44,420,44);
+        draw_set_color(c_white);draw_text(320,52,"ALAN HA VUELTO A CASA");
+        // v1.1: rango del final. Se calcula una vez y el mejor queda en el perfil (Extras).
+        if(!variable_struct_exists(_p,"rango")){_p.rango=tlc_rango();_p.record=tlc_rango_registrar(_p.rango);}
+        var _r=_p.rango,_resumen=tlc_resumen_final();
+        draw_set_halign(fa_left);draw_set_color(c_gray);draw_text_transformed(40,80,"RESUMEN DE ESTA PARTIDA",0.85,0.85,0);
+        for(var _i=0;_i<array_length(_resumen);_i++) {
+            draw_set_color(make_color_rgb(133,205,182));draw_text_transformed(40,100+_i*21,_resumen[_i][0],0.8,0.8,0);
+            draw_set_color(c_white);draw_text_transformed(150,100+_i*21,_resumen[_i][1],0.8,0.8,0);
+        }
+        draw_set_color(c_gray);
+        draw_text_transformed(40,260,"Puntos: hackeos "+string(_r.hack)+"/40  tiempo "+string(_r.tiempo)+"/25  guardados "+string(_r.guardados)+"/15  coleccion "+string(_r.coleccion)+"/20  =  "+string(_r.total)+" / 100",0.72,0.72,0);
+        draw_set_halign(fa_center);
+        draw_text_transformed(548,84,"RANGO",0.85,0.85,0);
+        draw_set_color(make_color_rgb(150,30,26));draw_circle(548,168,62,true);draw_circle(548,168,61,true);draw_circle(548,168,60,true);
+        draw_set_color(make_color_rgb(225,214,170));draw_text_transformed(548,136,_r.letra,4,4,0);
+        draw_set_color(c_white);draw_text_transformed(548,236,_r.titulo,0.8,0.8,0);
+        draw_set_color(make_color_rgb(133,205,182));
+        draw_text_transformed(548,252,_p.record?"Nuevo mejor rango":"Mejor rango: "+global.perfil.mejor_rango,0.75,0.75,0);
+        draw_set_color(c_gray);
+        draw_text_transformed(320,300,"Gracias por jugar",0.85,0.85,0);
+        draw_text_transformed(320,322,"ENTER o clic - Volver al titulo",0.85,0.85,0);
         draw_set_halign(fa_left);draw_set_color(c_white);return;
     }
     draw_set_alpha(1);draw_set_halign(fa_left);draw_set_valign(fa_top);
