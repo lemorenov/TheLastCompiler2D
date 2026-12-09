@@ -132,8 +132,8 @@ simuladas). Son pruebas estáticas y de dominio: **no sustituyen jugar en GameMa
 | 2 dic | Parqueadero según la referencia del usuario; consolidación (rooms renombradas, `rm_p2` fuera, migración de partidas, textos); barricadas |
 | 3 dic | Ambiente propio de cada nivel; documentación de la v1.1; limpieza de notas y restos de la torre antigua |
 | 9 dic | Leo antes del final: mensaje, pañuelo, grito, cámara del lobby y gruñido. Rango del final. Hackeos con presión |
-
 | 9 dic | Prueba en GameMaker de las novedades (sensores, grito de Leo, hackeo con presión en QA, cámara del lobby, carro y rango). Corregido: partidas antiguas rechazadas por infectados del P2 quitado, cámara de Leo después de vencerlo y maquetación de la pantalla de rango |
+
 El detalle de cada paso está en los mensajes de commit (`git log v1.0..v1.1`).
 
 ## 8. Limitaciones conocidas
