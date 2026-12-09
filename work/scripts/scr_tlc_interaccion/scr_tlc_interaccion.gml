@@ -132,9 +132,11 @@ function tlc_hack_step() {
     // E pertenece al texto mientras se responde en la terminal.
     if (tlc_take(id, vk_escape) || tlc_raton_atras() || tlc_hack_boton(_mc.cerrar) || (!(_modo=="terminal" && pantalla_hack==1) && tlc_take(id,ord("E")))) {
         keyboard_string="";
+        if(tlc_presion_en_curso(id)){tlc_presion_llega(id,112);tlc_aviso("Sales de la terminal... y los pasos siguen acercandose.");}   // v1.1
         tlc_ui_close(id);
         return;
     }
+    if(tlc_presion_step(id))return;   // v1.1: hackeo con presion (si llega el infectado, se cierra la terminal)
     if (pantalla_hack == 1) {
         if(_modo=="terminal") {
             keyboard_string=string_copy(keyboard_string,1,96);
@@ -169,6 +171,7 @@ function tlc_hack_step() {
     switch (pantalla_hack) {
         case 0:
             pantalla_hack=1;respuesta_hack=tlc_hack_fijar(reto_hack,"");keyboard_string="";opcion_hack=0;
+            tlc_presion_iniciar(id);   // v1.1
             break;
         case 1:
             var _vacia=_modo=="seleccion" ? opcion_hack==0 : string_length(string_trim(respuesta_hack))==0;
@@ -187,6 +190,7 @@ function tlc_hack_step() {
                     var _ayuda=tlc_hack_simplificar(reto_hack);
                     if(_ayuda!=""){mensaje_hack=_ayuda+(variable_struct_exists(reto_hack,"pista")?" Pista: "+reto_hack.pista:"");opcion_hack=0;respuesta_hack=tlc_hack_fijar(reto_hack,"");keyboard_string="";}
                 }
+                if(tlc_presion_en_curso(id)){presion_t=max(1,presion_t-5*game_get_speed(gamespeed_fps));mensaje_hack+=" El reloj pierde 5 s.";}   // v1.1
                 if(current_time-ultimo_fallo>20000)fallos=0;
                 fallos++;ultimo_fallo=current_time;tlc_sonido(fallos>=2?"alarma":"error");
                 tlc_ruido(x,y,fallos>=2?240:96,fallos>=2?360:60);
@@ -229,6 +233,19 @@ function tlc_hack_draw() {
     draw_set_color(make_color_rgb(7,15,17));draw_roundrect(_px,_py,_px+_w,_py+_h,false);
     draw_set_color(make_color_rgb(75,159,132));draw_roundrect(_px,_py,_px+_w,_py+_h,true);
     draw_set_color(c_lime);draw_text(_tx,_py+10,"ALAN_OS / ACCESO SEGURO");
+    // v1.1: hackeo con presion: borde rojo que late y, en la cabecera, la barra de lo que tarda en llegar.
+    if(tlc_presion_en_curso(id) && pantalla_hack==1) {
+        var _f=presion_t/max(1,presion_total),_late=0.35+0.35*abs(sin(current_time/(120+280*_f)));
+        draw_set_color(make_color_rgb(170,30,26));draw_set_alpha(_late);
+        for(var _k=0;_k<4;_k++)draw_rectangle(_k,_k,_gw-1-_k,_gh-1-_k,true);
+        draw_set_alpha(1);
+        var _bx=_tx+232,_bw=_px+_w-80-_bx;
+        draw_set_color(make_color_rgb(230,70,60));draw_text_transformed(_bx,_py+4,"ALGO SE ACERCA POR EL PASILLO",0.7,0.7,0);
+        draw_set_color(make_color_rgb(150,30,26));draw_rectangle(_bx,_py+18,_bx+_bw,_py+25,true);
+        tlc_visual_rect(_bx+1,_py+19,max(0,(_bw-2)*_f),6,200,40,34);
+        draw_set_color(make_color_rgb(230,70,60));
+        draw_text_transformed(_bx+_bw+6,_py+15,string(ceil(presion_t/max(1,game_get_speed(gamespeed_fps))))+" s",0.8,0.8,0);
+    }
     var _tema=variable_struct_exists(reto_hack,"tema")?reto_hack.tema:"Logica";
     if(variable_struct_exists(reto_hack,"nivel"))_tema+="  |  "+tlc_hack_nivel_nombre(reto_hack.nivel);
     if(variable_struct_exists(reto_hack,"materia"))_tema+="  |  Sem. "+string(tlc_banco_semestre(reto_hack.materia));
@@ -305,6 +322,7 @@ function tlc_hack_abrir() {
         tlc_puerta_sync();
     }
     tlc_sonido("hack_ok");
+    if(tlc_presion_en_curso(id)){tlc_presion_llega(id,128);tlc_aviso("La puerta se abre. Entra y cierrala: algo viene por el pasillo.");}   // v1.1
     pantalla_hack = 2;mensaje_hack="";keyboard_string="";
 }
 function tlc_puerta_step() {
@@ -363,4 +381,51 @@ function tlc_hack_error(_reto,_opcion,_respuesta) {
         }
     }
     return tlc_hack_explicacion(_reto);
+}
+/// v1.1: hackeo con presion. Algunas puertas (lista "presion" del mapa) se hackean mientras un infectado se acerca por
+/// el pasillo, a espaldas de Alan: el reloj arranca al iniciar el diagnostico y depende de la dificultad; cada error
+/// quita 5 s. Si se acaba, la terminal se cierra y el infectado aparece detras de Alan. Si acierta, la puerta se abre y
+/// el infectado aparece mas lejos, en el pasillo: hay tiempo de entrar y cerrar.
+function tlc_presion_segundos() {
+    var _s=[60,45,35,30];
+    return _s[clamp(global.super.dificultad,0,3)];
+}
+function tlc_presion_en_curso(_inst) {
+    return variable_instance_exists(_inst,"presion") && _inst.presion && variable_instance_exists(_inst,"presion_t") && _inst.presion_t>0;
+}
+function tlc_presion_iniciar(_inst) {
+    if(!variable_instance_exists(_inst,"presion") || !_inst.presion || _inst.object_index==obj_cajon_llave)return;
+    _inst.presion_total=tlc_presion_segundos()*game_get_speed(gamespeed_fps);
+    _inst.presion_t=_inst.presion_total;_inst.presion_paso=30;_inst.presion_gemido=false;
+    tlc_sonido_vol("paso",0.25);
+}
+/// Un paso del reloj. Devuelve true si el infectado ha llegado (la terminal ya se cerro).
+function tlc_presion_step(_inst) {
+    if(!tlc_presion_en_curso(_inst) || _inst.pantalla_hack!=1)return false;
+    _inst.presion_t--;
+    var _f=_inst.presion_t/max(1,_inst.presion_total),_fps=game_get_speed(gamespeed_fps);
+    _inst.presion_paso--;
+    if(_inst.presion_paso<=0){_inst.presion_paso=round(18+60*_f);tlc_sonido_vol("paso",0.25+0.6*(1-_f));}
+    if(!_inst.presion_gemido && _inst.presion_t<8*_fps){_inst.presion_gemido=true;tlc_sonido_vol("gemido",0.7);}
+    if(_inst.presion_t>0)return false;
+    keyboard_string="";
+    tlc_ui_close(_inst);
+    tlc_presion_llega(_inst,40);
+    tlc_aviso("Demasiado tarde: lo tienes encima.");
+    return true;
+}
+/// Aparece el infectado a _dist px detras de Alan (en la direccion que va de la puerta a Alan), persiguiendolo.
+function tlc_presion_llega(_inst,_dist) {
+    _inst.presion_t=-1;
+    var _a=instance_find(obj_alan,0);if(!instance_exists(_a))return undefined;
+    var _base=point_direction(_inst.x,_inst.y,_a.x,_a.y),_giros=[0,30,-30,60,-60];
+    for(var _d=_dist;_d>=24;_d-=16)for(var _k=0;_k<5;_k++) {
+        var _ang=_base+_giros[_k],_x=_a.x+lengthdir_x(_d,_ang),_y=_a.y+lengthdir_y(_d,_ang);
+        if(_x<24 || _y<24 || _x>room_width-24 || _y>room_height-24)continue;
+        if(collision_rectangle(_x-6,_y-6,_x+6,_y+2,obj_pared,false,true)!=noone || tlc_seguro(_x,_y))continue;
+        var _e=tlc_spawn_enemy("presion_"+room_get_name(room)+"_"+string(irandom(99999)),_x,_y,_a.x,_a.y);
+        if(!is_undefined(_e) && instance_exists(_e)){_e.estado="perseguir";_e.dest_x=_a.x;_e.dest_y=_a.y;_e.memoria=360;}
+        return _e;
+    }
+    return undefined;
 }

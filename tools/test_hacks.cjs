@@ -6,7 +6,7 @@ const c={global:{hack_bolsa:{},hack_ultimo:-1,super:{dificultad:1},llaves:{}},tl
  variable_global_exists:k=>Object.hasOwn(c.global,k),
  array_length:a=>a.length,array_push:(a,...v)=>a.push(...v),array_create:(n,v)=>Array(n).fill(v),array_resize:(a,n)=>a.length=n,
  irandom:n=>{seed=(seed*1664525+1013904223)>>>0;return seed%(n+1);},
- variable_struct_exists:(s,k)=>Object.hasOwn(s,k),variable_struct_get:(s,k)=>s[k],variable_struct_set:(s,k,v)=>s[k]=v,
+ variable_instance_exists:(o,k)=>typeof o==='object'&&o!==null&&k in o,variable_struct_exists:(s,k)=>Object.hasOwn(s,k),variable_struct_get:(s,k)=>s[k],variable_struct_set:(s,k,v)=>s[k]=v,
  variable_struct_get_names:Object.keys,is_struct:v=>v!==null&&typeof v==='object'&&!Array.isArray(v),
  is_string:v=>typeof v==='string',is_array:Array.isArray,is_real:v=>typeof v==='number',is_undefined:v=>v===undefined,
  floor:Math.floor,clamp:(v,a,b)=>Math.min(b,Math.max(a,v)),chr:n=>String.fromCharCode(n),
@@ -192,5 +192,26 @@ test('v1.1: clic derecho o el boton Cerrar cierran la terminal',()=>{
  raton.derecho=true;c.tlc_hack_step();raton.derecho=false;assert.equal(c.closed,true);
  setup(r);const mc=c.tlc_hack_marco();raton.mover(mc.cerrar[0]+5,mc.cerrar[1]+5);raton.clic=true;c.tlc_hack_step();raton.clic=false;assert.equal(c.closed,true);
  raton.mover(-1,-1);
+});
+test('v1.1: hackeo con presion: el reloj depende de la dificultad, los errores restan y, si se acaba, llega el infectado',()=>{
+ const sons=[],spawns=[];let cerrada=null;
+ Object.assign(c,{game_get_speed:()=>60,gamespeed_fps:0,clamp:(v,a,b)=>Math.min(b,Math.max(a,v)),round:Math.round,
+  tlc_sonido_vol:(s,v)=>sons.push(s),tlc_ui_close:o=>{cerrada=o;},room_width:2000,room_height:2000,obj_alan:1,
+  instance_find:()=>({x:300,y:300}),instance_exists:o=>!!o,point_direction:(x1,y1,x2,y2)=>Math.atan2(-(y2-y1),x2-x1)*180/Math.PI,
+  lengthdir_x:(d,a)=>d*Math.cos(a*Math.PI/180),lengthdir_y:(d,a)=>-d*Math.sin(a*Math.PI/180),collision_rectangle:()=>-4,obj_pared:3,room:33,
+  tlc_seguro:()=>false,room_get_name:()=>'rm_piso1',irandom:n=>7,tlc_spawn_enemy:(k,x,y)=>{const e={x,y};spawns.push(e);return e;},
+  tlc_aviso:()=>{}});
+ c.global.super.dificultad=1;
+ const p={presion:true,pantalla_hack:1,x:300,y:200,object_index:1};
+ c.tlc_presion_iniciar(p);assert.equal(p.presion_t,45*60,'Normal: 45 s');assert(c.tlc_presion_en_curso(p));
+ for(let i=0;i<60*10;i++)assert(!c.tlc_presion_step(p));assert(sons.filter(s=>s==='paso').length>=5,'pasos que se acercan');
+ p.presion_t=60*7;assert(!c.tlc_presion_step(p));assert(sons.includes('gemido'),'gemido al final');
+ p.presion_t=1;assert(c.tlc_presion_step(p),'se acaba el tiempo');assert.equal(cerrada,p);assert.equal(spawns.length,1);
+ assert(spawns[0].y>300,'aparece detras de Alan (la puerta queda delante)');assert.equal(spawns[0].estado,'perseguir');assert(!c.tlc_presion_en_curso(p));
+ c.global.super.dificultad=3;c.tlc_presion_iniciar(p);assert.equal(p.presion_t,30*60,'Profesional: 30 s');
+ const q={presion:false,pantalla_hack:1,x:0,y:0,object_index:1};c.tlc_presion_iniciar(q);assert(!c.tlc_presion_en_curso(q),'las demas puertas, sin presion');
+ c.global.super.dificultad=1;
+ const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
+ for(const [r,z] of [['rm_piso2','NOC'],['rm_piso1','QA'],['rm_lobby','CLI']]){const i=datos.indexOf('case "'+r+'"'),j=datos.indexOf('case "',i+5);assert(datos.slice(i,j).includes('presion:["'+z+'"]'),r);}
 });
 console.log(JSON.stringify({passed:tests.length,type:'Banco de hackeos 0.64 sobre GML real; primitivas simuladas; no GameMaker',tests},null,1));

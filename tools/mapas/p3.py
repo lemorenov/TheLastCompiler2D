@@ -24,6 +24,7 @@ P3 = {
     'room': 'rm_piso1', 'w': PL.W, 'h': PL.H, 'piso': 'P1', 'nombre': 'PISO 1 / DESARROLLO DE SOFTWARE',
     'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
     'tinte': (236, 222, 196),   # luz cálida de oficina, apagada
+    'presion': ['QA'],          # v1.1: hackeo con presion (la llave de la zona de estudio esta dentro)
     'oscuridad': 0.9, 'segura': False, 'padre': '',
     'inicio': P(3, 22),
     'zonas': list(PL.ZONAS),

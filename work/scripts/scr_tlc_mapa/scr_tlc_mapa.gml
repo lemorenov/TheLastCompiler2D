@@ -56,7 +56,8 @@ function tlc_mapa_spawn() {
         if(_p[2]=="electronica")_obj=obj_puerta_electronica;
         if(_p[2]=="llave")_obj=obj_puerta_llave;
         // v1.1: sexto campo = puerta en muro vertical (tools/generar_puertas_v.py).
-        instance_create_depth(_p[0],_p[1],-_p[1],_obj,{llave_req:_p[3],vertical:array_length(_p)>5 && _p[5]==1});
+        instance_create_depth(_p[0],_p[1],-_p[1],_obj,{llave_req:_p[3],vertical:array_length(_p)>5 && _p[5]==1,
+            presion:_p[2]=="electronica" && tlc_mapa_presion(_d,_p[4])});   // v1.1: hackeo con presion
     }
     for(var _i=0;_i<array_length(_d.objetos);_i++) {
         var _o=_d.objetos[_i],_idx=asset_get_index(_o[0]);
@@ -976,4 +977,10 @@ function tlc_baul_draw() {
     draw_set_color(c_gray);draw_text(40,276,"Izq/Der: mochila o baul | Arriba/Abajo o raton: elegir | ENTER o clic otra vez: mover");
     draw_text(40,294,"ESC o clic derecho: cerrar");
     draw_set_color(c_white);
+}
+/// v1.1: la puerta de esta zona se hackea con presion (lista "presion" del mapa).
+function tlc_mapa_presion(_d,_zona) {
+    if(!variable_struct_exists(_d,"presion"))return false;
+    for(var _i=0;_i<array_length(_d.presion);_i++)if(_d.presion[_i]==_zona)return true;
+    return false;
 }

@@ -23,6 +23,7 @@ P4 = {
     'room': 'rm_piso2', 'w': PL.W, 'h': PL.H, 'piso': 'P2', 'nombre': 'PISO 2 / INFRAESTRUCTURA Y ARCHIVO',
     'a_mano': True, 'contorno': True, 'sin_energia': True, 'parpadeo': [], 'sin_deco_auto': True,
     'tinte': (168, 196, 236),   # azul de servidores
+    'presion': ['NOC'],         # v1.1: hackeo con presion (la escopeta esta dentro)
     'oscuridad': 0.9, 'segura': False, 'padre': '',
     'inicio': P(3, 24),
     'zonas': list(PL.ZONAS),

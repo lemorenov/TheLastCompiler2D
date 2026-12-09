@@ -271,7 +271,9 @@ def datos_room(piso, g):
         'abiertas': list(piso.get('abiertas', [])), 'lentos': piso.get('lentos', 1), 'padre': piso['padre'],
         # v1.1 (parqueadero): plazas pintadas y numeradas [x, y, w, h, sentido, primer numero, paso] y donde espera Leo.
         'plazas': [[x * T, y * T, w * T, h * T, s, n0, paso] for (x, y, w, h, s, n0, paso) in piso.get('plazas', [])],
-        'leo': list(piso.get('leo', (0, 0))), 'mx': marca[0], 'my': marca[1],
+        'leo': list(piso.get('leo', (0, 0))),
+        # v1.1: puertas con presion (zonas): mientras se hackean, un infectado se acerca por el pasillo.
+        'presion': list(piso.get('presion', [])), 'mx': marca[0], 'my': marca[1],
         'zonas': zonas, 'bloques': bloques, 'muros': [list(m) for m in muros], 'secretos': secretos, 'muebles': muebles,
         'puertas': puertas, 'rotulos': rotulos, 'elementos': elementos,
         'objetos': [list(escasez.objeto(o)) for o in piso['objetos']], 'enemigos': [list(en) for en in piso['enemigos']],

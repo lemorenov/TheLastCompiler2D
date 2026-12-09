@@ -24,6 +24,7 @@ P1 = {
     'tinte': (222, 214, 198),   # mármol del vestíbulo
     'oscuridad': 0.86, 'segura': False, 'padre': '',
     'lentos': 0.7,              # los infectados del lobby, al 70 % de la velocidad normal
+    'presion': ['CLI'],         # v1.1: hackeo con presion (sala de clientes, prof. Cardona)
     'inicio': P(3, 20),
     'zonas': list(PL.ZONAS),
     'abiertas': list(PL.ABIERTAS),

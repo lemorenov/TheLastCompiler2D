@@ -79,6 +79,7 @@ Cada nivel es un diccionario con, entre otras, estas claves (coordenadas en bald
 | Migración | `scr_tlc_guardado` (`tlc_save_migrar`) | Las partidas con nombres de rooms antiguos cargan con los nuevos |
 | Leo antes del final | `scr_tlc_cine` (`tlc_leo_presagios_step`, cinemática `camaras_lobby`), `obj_tlc_elemento` | Mensaje, pañuelo, grito, cámara del lobby y gruñido; una vez por partida |
 | Rango del final | `scr_tlc_diario` (`tlc_rango`, `tlc_rango_hackeos`, `tlc_resumen_final`), `scr_tlc_prologo`, perfil | Tiempo y guardados en `global.super`; hackeos contados desde el estado de puertas y cajones; mejor rango en el perfil |
+| Hackeos con presión | clave `presion` del mapa, `tlc_mapa_presion`, `tlc_presion_*` (`scr_tlc_interaccion`) | Reloj por dificultad, pasos y gemido, barra en la terminal y llegada del infectado |
 
 ## 4. Generadores
 
@@ -130,7 +131,7 @@ simuladas). Son pruebas estáticas y de dominio: **no sustituyen jugar en GameMa
 | 30 nov | Lobby (atrio, fachada de vidrio, infectados lentos); la llave { } vuelve a ser alcanzable |
 | 2 dic | Parqueadero según la referencia del usuario; consolidación (rooms renombradas, `rm_p2` fuera, migración de partidas, textos); barricadas |
 | 3 dic | Ambiente propio de cada nivel; documentación de la v1.1; limpieza de notas y restos de la torre antigua |
-| 9 dic | Leo antes del final: mensaje, pañuelo, grito, cámara del lobby y gruñido. Rango del final |
+| 9 dic | Leo antes del final: mensaje, pañuelo, grito, cámara del lobby y gruñido. Rango del final. Hackeos con presión |
 
 El detalle de cada paso está en los mensajes de commit (`git log v1.0..v1.1`).
 

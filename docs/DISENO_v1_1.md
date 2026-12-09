@@ -173,6 +173,10 @@ Cuando Alan llega al Piso 2, Leo ya está transformado en el parqueadero; antes 
 - **Por piso:** cada puerta electrónica pide una materia de su piso; las oficinas de los 14 profesores piden la suya.
 - **Antibloqueo:** ayuda escalonada, pregunta simplificada al tercer fallo, repaso en ARCHIVOS y kit de puenteo.
 - **Compendio:** con las notas de los 14 profesores se abre la sala de profesores del lobby.
+- **Hackeos con presión** (vista previa: `docs/PRESION_VISTA_PREVIA.png`): en tres puertas (NOC del Piso 2, sala de QA
+  del Piso 1 y sala de clientes del lobby) un infectado se acerca por el pasillo mientras se resuelve el reto. El reloj
+  arranca al iniciar el diagnóstico: 60, 45, 35 o 30 s según la dificultad; cada error quita 5 s. Si se acaba, el
+  infectado aparece a la espalda de Alan; si acierta a tiempo, la puerta se abre y hay tiempo de entrar y cerrarla.
 
 ## 8. Coleccionables y premios
 

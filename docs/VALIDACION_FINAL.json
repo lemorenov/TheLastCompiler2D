@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10885,
+      "comprobaciones": 10891,
       "errores": [],
       "recursos": 305
     },
@@ -873,7 +873,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 20,
+      "passed": 21,
       "type": "Banco de hackeos 0.64 sobre GML real; primitivas simuladas; no GameMaker",
       "tests": [
         "23 materias de la malla, 4 niveles de 5 retos (460)",
@@ -895,7 +895,8 @@
         "Compendio: la respuesta en texto de cada modalidad",
         "Guardado: retos de 3 y 4 opciones, bolsa nueva y antigua; datos corruptos rechazados",
         "v1.1: un hackeo de seleccion se resuelve solo con el raton (iniciar, elegir, validar, continuar)",
-        "v1.1: clic derecho o el boton Cerrar cierran la terminal"
+        "v1.1: clic derecho o el boton Cerrar cierran la terminal",
+        "v1.1: hackeo con presion: el reloj depende de la dificultad, los errores restan y, si se acaba, llega el infectado"
       ]
     },
     "error": ""
