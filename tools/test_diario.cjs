@@ -44,13 +44,15 @@ test('Notice banner stays above panels and resets drawing state',()=>{
  let rects=[],texts=[],alpha,color;
  Object.assign(c,{c_white:1,c_yellow:2,fa_left:0,fa_top:0,make_color_rgb:()=>3,
  draw_set_alpha:v=>alpha=v,draw_set_color:v=>color=v,draw_set_halign:()=>{},draw_set_valign:()=>{},
- draw_rectangle:(...a)=>rects.push(a),draw_text_ext:(...a)=>texts.push(a)});
+ draw_rectangle:(...a)=>rects.push(a),draw_text_ext:(...a)=>texts.push(a),tlc_agarre_activo:()=>agarrado});
+ let agarrado=false;
  c.global.aviso='Bateria reemplazada. Carga: 100%.';c.global.aviso_tiempo=180;c.global.panel='inventario';c.global.muerto=false;
  c.tlc_aviso_draw();assert.equal(rects[0][1],0);assert.equal(rects[0][3],46);assert.equal(texts[0][1],6);
  assert.equal(alpha,1);assert.equal(color,1);
  c.global.panel='';c.tlc_aviso_draw();assert.equal(rects[1][1],262);
  c.global.muerto=true;c.tlc_aviso_draw();assert.equal(rects[2][1],0);
- c.global.aviso_tiempo=0;c.tlc_aviso_draw();assert.equal(rects.length,3);
+ c.global.muerto=false;agarrado=true;c.tlc_aviso_draw();assert.equal(rects[3][1],0,'agarrado: arriba, sin tapar el forcejeo');agarrado=false;
+ c.global.aviso_tiempo=0;c.tlc_aviso_draw();assert.equal(rects.length,4);
 });
 
 test('Final summary (0.69; v1.1: pares etiqueta-valor con tiempo, guardados y hackeos), without side effects',()=>{

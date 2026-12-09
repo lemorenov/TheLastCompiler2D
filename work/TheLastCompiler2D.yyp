@@ -1921,6 +1921,12 @@
         "name": "snd_tlc_leo_grunido",
         "path": "sounds/snd_tlc_leo_grunido/snd_tlc_leo_grunido.yy"
       }
+    },
+    {
+      "id": {
+        "name": "spr_puerta_h_mascara",
+        "path": "sprites/spr_puerta_h_mascara/spr_puerta_h_mascara.yy"
+      }
     }
   ],
   "resourceType": "GMProject",

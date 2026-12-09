@@ -47,7 +47,11 @@ test('Botin: "cajon:item:n" y "caja:item:n"; el contenido de los tutoriales no e
 });
 test('Integracion: puertas con sprite por tipo, mascara provisional y tres estados; contenedores en todos los pisos',()=>{
  const est=fs.readFileSync('work/scripts/scr_tlc_estado/scr_tlc_estado.gml','utf8');
- assert(est.includes('mask_index = spr_puerta_alan;')&&est.includes('spr_tlc_puerta_electronica')&&est.includes('image_index = abierta ? 2 : (bloqueada ? 0 : 1);'));
+ assert(est.includes('mask_index = spr_puerta_h_mascara;')&&est.includes('spr_tlc_puerta_electronica')&&est.includes('image_index = abierta ? 2 : (bloqueada ? 0 : 1);'));
+ // v1.1: la mascara de la puerta horizontal ocupa solo el hueco del muro (2 x 1 baldosas, filas 24-39 del sprite 32x56):
+ // cerrada no invade el pasillo ni la sala de al lado.
+ const masc=fs.readFileSync('work/sprites/spr_puerta_h_mascara/spr_puerta_h_mascara.yy','utf8');
+ for(const [k,v] of [['bboxMode',2],['bbox_left',0],['bbox_right',31],['bbox_top',24],['bbox_bottom',39]])assert(new RegExp('"'+k+'": *'+v+',').test(masc),k);
  assert(!/image_alpha = abierta \? 0/.test(est),'la puerta abierta ya no desaparece');
  const datos=fs.readFileSync('work/scripts/scr_tlc_mapa_datos/scr_tlc_mapa_datos.gml','utf8');
  for(const r of ['rm_piso3','rm_piso2','rm_piso1','rm_lobby','rm_sotano']){

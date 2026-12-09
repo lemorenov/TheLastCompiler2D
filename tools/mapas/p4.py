@@ -46,7 +46,7 @@ P4 = {
         # La cadena del piso
         ('p4_llave_numeral', 'pickup', *P(11, 33), 'Recoger llave #', 'llave_numeral', 1),
         ('p4_llave_hemeroteca', 'pickup', *P(57, 19), 'Recoger llave del archivo general', 'llave_hemeroteca', 1),
-        ('p4_fusible', 'pickup', *P(31, 12), 'Recoger fusible de repuesto', 'fusible_p2', 1),
+        ('p4_fusible', 'pickup', *P(31, 12), 'Recoger fusible de emergencia', 'fusible_p2', 1),
         ('p4_modulo_datos', 'pickup', *P(33, 30), 'Recoger modulo de nucleo DATOS', 'modulo_datos', 1),
         ('p4_tarjeta', 'pickup', *P(38, 32), 'Recoger tarjeta de mantenimiento', 'tarjeta_p3', 1),
         # Armas y recursos (escasos)

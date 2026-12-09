@@ -8,6 +8,9 @@ if(vida<=0) {
     image_speed=0;exit;
 }
 if(!tlc_simulacion() || !tlc_llave("combate_leo")){image_speed=0;exit;}
+// v1.1: al empezar el combate (tambien en cada reintento) Leo ruge un segundo sin moverse:
+// el encuentro se dispara al quedar a la vista y Alan necesita margen para apartarse o apuntar.
+if(!combate_iniciado){combate_iniciado=true;fase_leo="recuperar";reloj_leo=60;}
 var _a=instance_find(obj_alan,0);if(!instance_exists(_a))exit;
 if(fase_leo=="seguir") {
     estado="perseguir";dest_x=_a.x;dest_y=_a.y;memoria=150;

@@ -5,6 +5,9 @@ cubren 2 baldosas de alto: vistas desde arriba en 3/4, la hoja se ve de canto, c
 jambas.
 - spr_tlc_puerta_v_<tipo>  16 x 40, origen (0, 8): 0 cerrada con cerrojo, 1 cerrada sin cerrojo, 2 abierta
 - spr_puerta_v_mascara     16 x 32, origen (0, 0): la colisión de la puerta cerrada (el hueco del muro)
+- spr_puerta_h_mascara     32 x 56, origen (0, 0), caja manual en las filas 24-39: la colisión de la puerta horizontal
+  cerrada, solo el hueco de 2 x 1 baldosas (la de spr_puerta_alan invadía 14 px el pasillo y la sala; ese sprite es
+  arte provisional protegido y no se toca)
 Uso: python tools/generar_puertas_v.py [--check]   (cerrar GameMaker antes: registra sprites en el .yyp)
 """
 import json, sys
@@ -49,6 +52,21 @@ def mascara():
     return Image.new('RGBA', (16, 32), (255, 255, 255, 255))
 
 
+def mascara_h():
+    im = Image.new('RGBA', (32, 56), (0, 0, 0, 0))
+    im.paste((255, 255, 255, 255), (0, 24, 32, 40))
+    return im
+
+
+def fijar_caja(nombre, izq, arr, der, aba):
+    """Caja de colisión manual (bboxMode 2): no depende de que GameMaker la recalcule desde la imagen."""
+    import generar_alan as GA
+    ruta = GA.WORK / 'sprites' / nombre / (nombre + '.yy')
+    yy = json.loads(ruta.read_text(encoding='utf-8'))
+    yy.update({'bboxMode': 2, 'bbox_left': izq, 'bbox_top': arr, 'bbox_right': der, 'bbox_bottom': aba})
+    ruta.write_text(json.dumps(yy, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
 def main():
     sprites = {f'spr_tlc_puerta_v_{t}': [puerta_v(t, e) for e in range(3)] for t in COLOR}
     if '--check' not in sys.argv:
@@ -56,11 +74,13 @@ def main():
         for n, fr in sprites.items():
             GA.escribir(n, fr, 16, 40, 0, 8)
         GA.escribir('spr_puerta_v_mascara', [mascara()], 16, 32, 0, 0)
+        GA.escribir('spr_puerta_h_mascara', [mascara_h()], 32, 56, 0, 0)
+        fijar_caja('spr_puerta_h_mascara', 0, 24, 31, 39)
         hoja = Image.new('RGBA', (16 * 9 + 40, 48), (40, 44, 48, 255))
         for i, fr in enumerate(f for v in sprites.values() for f in v):
             hoja.alpha_composite(fr, (4 + i * 20, 4))
         hoja.resize((hoja.width * 4, hoja.height * 4), Image.NEAREST).save(HERE.parent / 'docs' / 'PUERTAS_V.png')
-    print(json.dumps({'generado': '--check' not in sys.argv, 'sprites': list(sprites) + ['spr_puerta_v_mascara']}))
+    print(json.dumps({'generado': '--check' not in sys.argv, 'sprites': list(sprites) + ['spr_puerta_v_mascara', 'spr_puerta_h_mascara']}))
 
 
 if __name__ == '__main__':

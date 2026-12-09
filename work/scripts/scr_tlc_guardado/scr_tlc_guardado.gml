@@ -292,6 +292,18 @@ function tlc_cargar(_slot) {
     if(_backup)tlc_aviso("Recuperada la copia anterior de la ranura.");
     return true;
 }
+/// v1.1: lugar legible del guardado ("Garita del parqueadero", "Sala segura / Piso 2") en vez del codigo del piso.
+function tlc_ranura_lugar(_room,_piso) {
+    if(_room=="rm_sotano_segura")return "Garita del parqueadero";
+    switch(_piso) {
+        case "P3":return "Sala segura / Piso 3";
+        case "P2":return "Sala segura / Piso 2";
+        case "P1":return "Sala segura / Piso 1";
+        case "PB":return "Lobby";
+        case "S1":return "Sotano";
+    }
+    return "Sala segura / "+_piso;
+}
 function tlc_ranura_info(_slot) {
     var _file=tlc_slot_file(_slot),_d=tlc_read_save(_file),_estado="principal";
     if(is_undefined(_d)){_d=tlc_read_save(_file+".bak");_estado="copia";}
@@ -301,7 +313,7 @@ function tlc_ranura_info(_slot) {
             detalle:_existe?"Archivo incompatible o danado; no se puede cargar.":"Sin partida guardada.",cargable:false};
     }
     var _dificultades=["Facil","Normal","Dificil","Profesional"];
-    var _lugar="Sala segura / "+tlc_mapa_get(_d.room).piso;
+    var _lugar=tlc_ranura_lugar(_d.room,tlc_mapa_get(_d.room).piso);
     var _fecha="Sin fecha (partida anterior)";
     if(variable_struct_exists(_d,"fecha") && is_string(_d.fecha)) {
         _fecha=string_copy(_d.fecha,1,38);

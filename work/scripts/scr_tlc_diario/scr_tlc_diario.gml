@@ -27,7 +27,7 @@ function tlc_ruta_objetivo(_destino) {
         case "rm_piso2":
             if(!tlc_llave("llave_numeral"))return "Taller de mantenimiento (oeste, junto a las escaleras): la llave # abre el almacen.";
             if(!tlc_llave("llave_hemeroteca"))return "Almacen (este, junto a la cafeteria del nucleo): ahi esta la llave del archivo general.";
-            if(!tlc_llave("fusible_p2"))return "Archivo general (norte): el fusible de repuesto esta al fondo, entre las estanterias.";
+            if(!tlc_llave("fusible_p2"))return "Archivo general (norte): el fusible de emergencia esta al fondo, entre las estanterias.";
             if(!tlc_llave("energia_servidores"))return "Cuadro electrico (pasillo de mantenimiento, ala oeste): pon el fusible para dar energia a la jaula de racks.";
             if(!tlc_llave("tarjeta_p3"))return "Jaula de racks (sala tecnica, bajo los ascensores): el modulo DATOS y la tarjeta de mantenimiento.";
             return "Con la tarjeta, baja por las escaleras de emergencia del ala oeste.";

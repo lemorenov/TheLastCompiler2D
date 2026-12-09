@@ -8,9 +8,9 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10891,
+      "comprobaciones": 10904,
       "errores": [],
-      "recursos": 305
+      "recursos": 306
     },
     "error": ""
   },
@@ -955,10 +955,11 @@
     "ok": true,
     "result": {
       "type": "Boss event GML in simulated JS harness; not engine",
-      "passed": 6,
+      "passed": 7,
       "tests": [
         "Health scales across four difficulties and resets partial attempts",
         "Inactive encounter and paused game do not move or consume phase timer",
+        "Combat start: one second roar without moving, then the chase",
         "Charge has 45 frame warning and locks the original direction",
         "Wall stops charge without moving through it; recovery lasts 75 frames",
         "Charge moves by bounded substeps and applies contact damage",

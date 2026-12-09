@@ -23,6 +23,11 @@ test('Inactive encounter and paused game do not move or consume phase timer',()=
  c.global.llaves.combate_leo=false;const time=c.reloj_leo;c.bossStep();assert.equal(c.reloj_leo,time);
  c.global.llaves.combate_leo=true;c.paused=true;c.bossStep();assert.equal(c.reloj_leo,time);c.paused=false;
 });
+test('Combat start: one second roar without moving, then the chase',()=>{
+ const x=c.x,y=c.y,calls=parentCalls;c.bossStep();assert.equal(c.fase_leo,'recuperar');assert.equal(c.reloj_leo,59);
+ for(let i=0;i<59;i++)c.bossStep();assert.equal(c.x,x);assert.equal(c.y,y);assert.equal(parentCalls,calls,'sin perseguir ni agarrar');
+ assert.equal(c.fase_leo,'seguir');c.bossStep();assert(c.combate_iniciado,'solo una vez por intento');assert.equal(c.fase_leo,'seguir');
+});
 test('Charge has 45 frame warning and locks the original direction',()=>{
  c.reloj_leo=0;c.bossStep();assert.equal(c.fase_leo,'aviso');assert.equal(c.reloj_leo,45);const dir=c.direccion_carga;
  alan.y=200;for(let i=0;i<45;i++)c.bossStep();assert.equal(c.fase_leo,'carga');assert.equal(c.direccion_carga,dir);

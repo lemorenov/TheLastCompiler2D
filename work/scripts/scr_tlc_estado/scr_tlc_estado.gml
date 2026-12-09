@@ -90,8 +90,9 @@ function tlc_puerta_init(_tipo) {
         pregunta_hack = reto_hack.pregunta;
         opciones_hack = reto_hack.opciones;
     }
-    // 0.78: sprite propio por tipo; la mascara de colision sigue siendo la del sprite provisional.
-    mask_index = spr_puerta_alan;
+    // 0.78: sprite propio por tipo. v1.1: la mascara cubre solo el hueco del muro (2 x 1 baldosas, filas 24-39);
+    // la de spr_puerta_alan invadia 14 px el pasillo y la sala, y cerrada cortaba el paso junto al muro.
+    mask_index = spr_puerta_h_mascara;
     sprite_index = _tipo=="electronica" ? spr_tlc_puerta_electronica : (_tipo=="llave" ? spr_tlc_puerta_llave : spr_tlc_puerta_normal);
     // v1.1: puerta en un muro vertical (mapa fiel al plano): la hoja se ve de canto y tapa un hueco de 1 x 2 baldosas.
     if (variable_instance_exists(id, "vertical") && vertical) {

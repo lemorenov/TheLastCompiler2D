@@ -131,8 +131,9 @@ function tlc_hud() {
 
 function tlc_aviso_draw() {
     if(global.aviso_tiempo<=0 || global.aviso=="")return;
-    // Aviso discreto: franja translucida que se desvanece; arriba si hay un panel abierto.
-    var _panel=global.panel!="" || global.muerto;
+    // Aviso discreto: franja translucida que se desvanece; arriba si hay un panel abierto
+    // o si un infectado agarra a Alan (v1.1: no tapa el recuadro de forcejeo, que ocupa la misma franja).
+    var _panel=global.panel!="" || global.muerto || tlc_agarre_activo();
     var _y=_panel?0:262,_a=min(1,global.aviso_tiempo/30);
     draw_set_alpha(0.7*_a);draw_set_color(make_color_rgb(4,6,7));
     draw_rectangle(60,_y,580,_y+46,false);
