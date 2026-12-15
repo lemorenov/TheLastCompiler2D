@@ -25,15 +25,14 @@ Proyecto **The Last Compiler 2D**, espacio de Jira *TheLastCompiler2D* (clave `S
 | HU-13 Validar mi solución | SCRUM-18 | 5 | José David López | Finalizado |
 | HU-15 Desbloquear el avance al resolver un desafío | SCRUM-21 | 3 | José David López | Finalizado |
 | HU-17 Evadir al enemigo que patrulla | SCRUM-22 | 8 | Manuel José Restrepo | Finalizado |
-| HU-19 Reaparecer en un punto seguro | SCRUM-24 | 5 | Leonardo Moreno | En curso |
-| HU-25 Sesión de juego estable | SCRUM-31 | 3 | Leonardo Moreno | En curso |
+| HU-19 Reaparecer en un punto seguro | SCRUM-24 | 5 | Leonardo Moreno | Finalizado |
+| HU-25 Sesión de juego estable | SCRUM-31 | 3 | Leonardo Moreno | Finalizado |
 
-- **Historias completadas:** 9 de 11.
-- **Puntos completados:** 46 de 54 (85 %).
-- **Subtareas completadas:** 34 de 37, que suman 96 de 104 h. Quedan:
-  - SCRUM-50, en curso;
-  - SCRUM-51, por hacer;
-  - SCRUM-54, por hacer.
+- **Historias completadas:** 11 de 11.
+- **Puntos completados:** 54 de 54 (100 %).
+- **Subtareas completadas:** 37 de 37 (104 h).
+
+Las dos últimas historias, HU-19 y HU-25, se cerraron el 15 dic tras la prueba en GameMaker de ese día.
 
 Cada historia tiene en Jira un comentario de evidencia con:
 - los scripts que la implementan;
@@ -43,13 +42,18 @@ Cada historia tiene en Jira un comentario de evidencia con:
 
 ## 3. Evidencias
 
-- **Pruebas automáticas:** 43 de 43 suites aprobadas el 14 dic 2026 con `py -3.13 tools/run_validation.py`. Ejecutan el GML real con primitivas simuladas: no sustituyen jugar en GameMaker.
+- **Pruebas automáticas:** 43 de 43 suites aprobadas el 14 y el 15 dic 2026 con `py -3.13 tools/run_validation.py`. Ejecutan el GML real con primitivas simuladas: no sustituyen jugar en GameMaker.
 - **Prueba completa en GameMaker (9 dic 2026):** del título al final y vuelta al título, en dos sesiones. Incluyó:
   - guardar y cargar tras cerrar el juego;
   - el hackeo de QA;
   - la muerte y el reintento contra Leo;
   - el carro;
   - el rango final.
+
+- **Segunda prueba en GameMaker (15 dic 2026):** con resultado correcto en todo. Incluyó:
+  - el segundo recorrido completo, que cierra HU-25;
+  - morir en cada uno de los cinco niveles y reaparecer con C, conservando el avance (HU-19);
+  - la decoración y la reja del Piso 2.
 
   Plan en [`PRUEBA_COMPLETA_v1_1.md`](PRUEBA_COMPLETA_v1_1.md); fallos corregidos en el registro de cambios de [`TECNICO_v1_1.md`](TECNICO_v1_1.md).
 - **Commits principales del sprint (rama `v1.1`):**
@@ -64,18 +68,17 @@ Cada historia tiene en Jira un comentario de evidencia con:
   | `ec0dfca` | Decoración |
   | `40ed720` | Reja de la jaula del Piso 2 |
   | `5449aad` | README |
+  | `9df9865` | HU-19: reaparecer al morir conservando el avance |
 
 ## 4. Lo que queda pendiente
 
-1. **HU-25 (SCRUM-54):** su criterio pide dos recorridos completos consecutivos sin cierres. Solo se ha hecho uno, el del 9 dic. Falta el segundo en GameMaker.
-2. **HU-19 (SCRUM-50 y SCRUM-51):**
-   - el 14 dic, al morir, Alan volvía a la última partida guardada y perdía lo hecho después; el criterio 2 pide conservar los objetivos de la sesión;
-   - **15 dic: implementado** (commit `9df9865`). En la pantalla de muerte, **C - Reaparecer** lleva a Alan a la última sala segura con 50 de salud y conserva llaves, puertas, objetos y objetivos;
-   - lo cubren 4 pruebas nuevas, con 43 de 43 suites en verde;
-   - falta probarlo en GameMaker en los cinco niveles (SCRUM-51). Si pasa, HU-19 queda en *Finalizado*: 10 de 11 historias y 51 de 54 puntos.
-3. **Sin probar en GameMaker:** los cambios del 14 dic (decoración `ec0dfca` y reja del Piso 2 `40ed720`) superan las suites, pero aún no se han jugado en el motor.
-4. **GitHub:** el repositorio está en https://github.com/lemorenov/TheLastCompiler2D desde el 14 dic, con José David y Manuel invitados como colaboradores. Falta que cada integrante haga al menos 3 commits propios citando su clave de Jira.
-5. **Video:** guion por bloques y tiempos en [`GUION_VIDEO.md`](GUION_VIDEO.md).
+Todas las historias del sprint están en *Finalizado*. Queda lo que no depende del código:
+
+1. **GitHub:** el repositorio está en https://github.com/lemorenov/TheLastCompiler2D desde el 14 dic, con José David y Manuel invitados como colaboradores. Falta que cada integrante haga al menos 3 commits propios citando su clave de Jira.
+2. **Video:** grabarlo siguiendo el guion por bloques y tiempos de [`GUION_VIDEO.md`](GUION_VIDEO.md).
+3. **Jira:** cerrar el sprint el 18 dic.
+
+**Cómo se resolvió HU-19.** El 14 dic, al morir, Alan volvía a la última partida guardada y perdía lo hecho después, y el criterio 2 pide conservar los objetivos de la sesión. El 15 dic se implementó **C - Reaparecer** (commit `9df9865`): Alan vuelve a la última sala segura con 50 de salud y conserva llaves, puertas, objetos y objetivos. Cargar una ranura sigue disponible.
 
 ## 5. Dificultades
 
@@ -83,7 +86,7 @@ Cada historia tiene en Jira un comentario de evidencia con:
   - los commits anteriores no citan la clave de Jira;
   - el burndown no refleja el avance día a día.
 - **Una sola cuenta en el historial.** Hasta ahora todos los commits salen de una misma cuenta, así que la participación de cada integrante no se ve en el historial de git.
-- **Pruebas manuales costosas.** Un recorrido completo en GameMaker es largo, y repetirlo para HU-25 compite con el tiempo de las otras tareas.
+- **Pruebas manuales costosas.** Un recorrido completo en GameMaker es largo, y el segundo, que pedía HU-25, dejó esa historia abierta hasta el 15 dic.
 - **Las suites no cubren todo.** Las suites simulan GameMaker, así que algunos fallos (textos recortados, cinemáticas repetidas al reintentar) solo aparecieron al jugar.
 
 ## 6. Retrospectiva (propuesta para revisar con el equipo)
@@ -97,7 +100,7 @@ Cada historia tiene en Jira un comentario de evidencia con:
 - Registrar las historias y subtareas en Jira al empezar el sprint, no al final.
 - Citar la clave de Jira en cada commit desde el primer día.
 - Repartir los commits entre los integrantes según su bloque.
-- Escribir criterios de aceptación que se puedan comprobar con lo que el juego hace (el caso de HU-19).
+- Revisar los criterios de aceptación contra el juego antes de dar una historia por hecha. HU-19 parecía terminada y no cumplía el criterio 2 hasta el 15 dic.
 
 **Acciones para el siguiente sprint**
 1. Planning con Planning Poker y subtareas creadas el primer día.
