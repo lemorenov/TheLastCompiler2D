@@ -125,6 +125,7 @@ Son 43 suites. Comprueban:
 - **Jira:** espacio *TheLastCompiler2D* (clave `SCRUM`), con el Product Backlog (HU-01 a HU-30) y el *Sprint 1 – Incremento funcional* (30 nov – 18 dic 2026).
 - **Commits:** los mensajes citan la clave de Jira cuando corresponde (por ejemplo, `SCRUM-35`).
 - **Cierre del sprint:** [`docs/CIERRE_SPRINT_1.md`](docs/CIERRE_SPRINT_1.md), con el resumen y la retrospectiva.
+- **Video:** guion en [`docs/GUION_VIDEO.md`](docs/GUION_VIDEO.md).
 
 ### Definición de terminado
 

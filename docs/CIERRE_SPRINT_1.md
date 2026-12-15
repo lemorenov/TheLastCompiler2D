@@ -1,6 +1,6 @@
 # Cierre del Sprint 1 – Incremento funcional
 
-Proyecto **The Last Compiler 2D**, espacio de Jira *TheLastCompiler2D* (clave `SCRUM`). Estado a **14 de diciembre de 2026**; el sprint termina el 18 de diciembre.
+Proyecto **The Last Compiler 2D**, espacio de Jira *TheLastCompiler2D* (clave `SCRUM`). Estado a **15 de diciembre de 2026**; el sprint termina el 18 de diciembre.
 
 ## 1. Datos del sprint
 
@@ -69,14 +69,13 @@ Cada historia tiene en Jira un comentario de evidencia con:
 
 1. **HU-25 (SCRUM-54):** su criterio pide dos recorridos completos consecutivos sin cierres. Solo se ha hecho uno, el del 9 dic. Falta el segundo en GameMaker.
 2. **HU-19 (SCRUM-50 y SCRUM-51):**
-   - al morir, Alan vuelve a la última partida guardada en una sala segura;
-   - el criterio 2 pide conservar los objetivos completados en la sesión, y hoy se pierde lo hecho después del último guardado;
-   - el equipo debe decidir si ajusta el criterio o lo implementa;
-   - falta probar la muerte y el reintento en los cinco niveles.
+   - el 14 dic, al morir, Alan volvía a la última partida guardada y perdía lo hecho después; el criterio 2 pide conservar los objetivos de la sesión;
+   - **15 dic: implementado** (commit `9df9865`). En la pantalla de muerte, **C - Reaparecer** lleva a Alan a la última sala segura con 50 de salud y conserva llaves, puertas, objetos y objetivos;
+   - lo cubren 4 pruebas nuevas, con 43 de 43 suites en verde;
+   - falta probarlo en GameMaker en los cinco niveles (SCRUM-51). Si pasa, HU-19 queda en *Finalizado*: 10 de 11 historias y 51 de 54 puntos.
 3. **Sin probar en GameMaker:** los cambios del 14 dic (decoración `ec0dfca` y reja del Piso 2 `40ed720`) superan las suites, pero aún no se han jugado en el motor.
-4. **GitHub:**
-   - subir el repositorio a un remoto;
-   - que cada integrante haga al menos 3 commits propios citando su clave de Jira.
+4. **GitHub:** el repositorio está en https://github.com/lemorenov/TheLastCompiler2D desde el 14 dic, con José David y Manuel invitados como colaboradores. Falta que cada integrante haga al menos 3 commits propios citando su clave de Jira.
+5. **Video:** guion por bloques y tiempos en [`GUION_VIDEO.md`](GUION_VIDEO.md).
 
 ## 5. Dificultades
 
