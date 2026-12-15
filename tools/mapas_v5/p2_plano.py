@@ -76,7 +76,8 @@ PUERTAS_V = [
 ]
 # Jaula de racks: malla que se ve a través (sólida) alrededor de x 24-40, filas 28-33, con una reja en el lado norte.
 JAULA = (24, 28, 17, 6)
-REJAS = [(31, 28, 2, 1, 'energia_servidores')]   # (x, y, ancho, alto, llave): sin energía hasta poner el fusible
+REJAS = [(31, 33, 2, 1, 'energia_servidores')]   # (x, y, ancho, alto, llave): sin energía hasta poner el fusible.
+# v1.1 (14 dic): la reja va en el lado sur de la jaula; en el norte quedaba pegada a la puerta de la sala.
 
 
 def _malla():
