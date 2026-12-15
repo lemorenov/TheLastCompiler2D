@@ -68,13 +68,24 @@ def sprite_objeto(obj, _cache={}):
     return _cache[obj]
 
 
+def fotogramas(nombre):
+    """Fotogramas de un sprite del proyecto, en orden (v1.1: si las laminas originales ya no estan en Desktop/Objetos)."""
+    import json
+    sd = gen.RAIZ / 'work' / 'sprites' / nombre
+    yy = json.loads((sd / f'{nombre}.yy').read_text(encoding='utf-8'))
+    return [Image.open(sd / f"{f['name']}.png").convert('RGBA') for f in yy['frames']]
+
+
 def vista(room, x0, y0, tw, th, esc=3, luz=None):
     piso = next(p for p in gen.PISOS if p['room'] == room)
     g = gen.construir(piso)
     d = gen.datos_room(piso, g)
     im = Image.new('RGBA', (d['w'], d['h']), (43, 58, 62, 255))
     dr = ImageDraw.Draw(im)
-    suelos, muros_t = tex.todo()
+    try:
+        suelos, muros_t = tex.todo()
+    except FileNotFoundError:
+        suelos, muros_t = fotogramas('spr_tlc_suelo'), fotogramas('spr_tlc_muro')
     stipos = list(tex.SUELOS)
     for zx, zy, zw, zh, _z, _n, suelo, sec in d['zonas']:
         if suelo in stipos and not sec:
@@ -107,7 +118,10 @@ def vista(room, x0, y0, tw, th, esc=3, luz=None):
     deco(0)
     objs, pars = gob.todo()
     obj_idx = {o[0]: k for k, o in enumerate(gob.OBJETOS)}
-    refs, autos = ref.todo()
+    try:
+        refs, autos = ref.todo()
+    except FileNotFoundError:
+        refs, autos = fotogramas('spr_tlc_ref'), fotogramas('spr_tlc_auto')
     ref_idx = {o[0]: k for k, o in enumerate(ref.OBJ)}
     altos = []
     unid = {tipo: [(ref_idx[n], ref.HUELLA[n][0], ref.HUELLA[n][1]) for n in lista] for tipo, lista in ref.UNIDADES.items()}
@@ -168,8 +182,12 @@ def vista(room, x0, y0, tw, th, esc=3, luz=None):
             continue
         spr = autos[((x // 16) * 3 + (y // 16) * 7) % len(autos)] if tipo == 'auto' else refs[ref_idx[tipo]]
         im.alpha_composite(spr, (x, y + h - spr.height))
-    for px, py, tipo, llave, _z in d['puertas']:
-        im.alpha_composite(puertas[tipo][0 if tipo != 'normal' else 1], (px, py))
+    for p in d['puertas']:
+        px, py, tipo = p[0], p[1], p[2]
+        if len(p) > 5 and p[5] == 1:   # v1.1: puerta en muro vertical (16 x 40, origen (0, 8))
+            im.alpha_composite(fotogramas('spr_tlc_puerta_v_' + tipo)[0 if tipo != 'normal' else 1], (px, py - 8))
+        else:
+            im.alpha_composite(puertas[tipo][0 if tipo != 'normal' else 1], (px, py))
     # 0.81: instancias con sprite propio (escritorio, PC y cajones de Alan, cajas de munición...).
     for o in d['objetos']:
         spr = sprite_objeto(o[0])

@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mapas import barricadas  # noqa: E402
 from mapas import p5, direccion, p4, p3, p1, sotano, decoracion, amueblar, interior, paredes  # noqa: E402
 from mapas import escasez  # noqa: E402  (v1.1: municion y curacion escasas)
+from mapas import decorado  # noqa: E402  (v1.1: decoracion sala por sala para la entrega)
 from mapas.noche import NOCHE  # noqa: E402
 from mapas import vegetacion  # noqa: E402  (0.86)
 from mapas.paredes import PARED as PARED_INDICE  # noqa: E402
@@ -98,6 +99,11 @@ def _amueblar_todos():
             piso['muebles'] = piso['muebles'] + interior.interior(piso, construir(piso), extra)
             piso['muebles'] = [_adaptado(m) for m in piso['muebles']]
             piso['_amueblado'] = True
+    # v1.1 (entrega): decoracion sala por sala (tools/mapas/decorado.py), despues del amueblado propio.
+    for piso in PISOS:
+        if not piso.get('_decorado'):
+            piso['muebles'] = list(piso['muebles']) + [_adaptado(m) for m in decorado.muebles(piso['room'])]
+            piso['_decorado'] = True
     # v1.1: barricadas (tools/mapas/barricadas.py): muebles sólidos; en el parqueadero, barreras de hormigón.
     for piso in PISOS:
         if piso.get('_barricadas'):
@@ -285,7 +291,8 @@ def datos_room(piso, g):
         # 0.79: decoracion de pared (spr_tlc_pared), sobre la cara de los muros.
         # v1.1: los pisos fieles al plano traen su propia decoracion de pared ('pared_fija', en px).
         'pared': [[x, y, PARED_INDICE.index(n)] for x, y, n in (piso['pared_fija'] if 'pared_fija' in piso
-                                                                   else paredes.paredes(piso, g))],
+                                                                   else paredes.paredes(piso, g))
+                                                    + decorado.paredes(piso['room'])],
         # 0.86: cara frontal de los muros (vista 3/4) y vegetación sobre el suelo (tools/mapas/vegetacion.py).
         'caras': vegetacion.caras(piso, g),
         'veg': vegetacion.vegetacion(piso, g),
