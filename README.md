@@ -122,12 +122,32 @@ Son 43 suites. Comprueban:
 
 ## Gestión del proyecto
 
-- **Jira:** espacio *TheLastCompiler2D* (clave `SCRUM`), con el Product Backlog (HU-01 a HU-30) y el *Sprint 1 – Incremento funcional*.
+- **Jira:** espacio *TheLastCompiler2D* (clave `SCRUM`), con el Product Backlog (HU-01 a HU-30) y el *Sprint 1 – Incremento funcional* (30 nov – 18 dic 2026).
 - **Commits:** los mensajes citan la clave de Jira cuando corresponde (por ejemplo, `SCRUM-35`).
+- **Cierre del sprint:** [`docs/CIERRE_SPRINT_1.md`](docs/CIERRE_SPRINT_1.md), con el resumen y la retrospectiva.
+
+### Definición de terminado
+
+Una historia está terminada cuando:
+
+1. está implementada e integrada en la rama `v1.1`;
+2. su código está en el repositorio;
+3. cumple sus criterios de aceptación;
+4. pasan las 43 suites de validación y la prueba en GameMaker;
+5. se puede demostrar en el juego;
+6. la documentación está al día;
+7. tiene su evidencia comentada en Jira y está en *Finalizado*.
 
 ## Créditos
 
-- **Equipo:** *(completar con los integrantes y su rol)*.
+- **Equipo:**
+
+  | Integrante | Bloque del Sprint 1 |
+  |---|---|
+  | Leonardo Moreno | Partida y persistencia (HU-01, HU-04, HU-19, HU-25) |
+  | José David López | Desafíos de programación (HU-11, HU-12, HU-13, HU-15) |
+  | Manuel José Restrepo | Exploración y amenazas (HU-05, HU-07, HU-17) |
+
 - **Programación y herramientas:** desarrolladas con asistencia de IA (Claude, de Anthropic).
 - **Paquetes gráficos:** comprados y adaptados al estilo del juego; las láminas originales no se incluyen. Falta confirmar que la licencia de cada paquete permite distribuirlo dentro del juego.
 - **Sonidos:** procedurales, generados por las herramientas del proyecto, más una grabación de lluvia del autor.
