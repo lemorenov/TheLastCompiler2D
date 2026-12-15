@@ -35,10 +35,27 @@ El jugador debe redactar directamente la salida esperada, expresión o instrucci
 
 ## 3. Validación, ayudas y desbloqueo
 
-* **Validación y penalización por fallo:** Al confirmar con `ENTER` o el botón **Validar**, un error no bloquea la puerta de forma permanente, pero emite una señal de ruido que atrae a los infectados cercanos (activando una alarma a partir del segundo fallo consecutivo). En cerraduras **con presión**, un temporizador corre mientras un infectado se aproxima por el pasillo y cada error descuenta **5 segundos** del reloj.
-* **Sistema progresivo de ayudas (antibloqueo):** Los intentos fallidos se conservan en la cerradura y escalan automáticamente para asistir al jugador sin cambiar la pregunta:
-  1. **1.er fallo:** Aviso de error (o indicación del primer paso incorrecto en modalidad de orden).
-  2. **2.º fallo:** Se muestra la pista conceptual asociada al reto.
-  3. **3.er fallo:** El reto se simplifica automáticamente (se descartan 2 opciones incorrectas en selección, se fija el primer paso en orden, o se transforma una pregunta escrita en selección múltiple de 4 opciones).
-  4. **4.º fallo en adelante:** Se revela la solución correcta junto con su explicación técnica.
-* **Herramientas de apoyo y desbloqueo:** El jugador puede omitir el reto usando un **Kit de puenteo** (`K`) si dispone de uno en el inventario, o consultar las respuestas directamente si posee el **Compendio de los profesores** (`libro_hackeos`). Al completar o puentear el desafío, el estado de la cerradura o cajón se sincroniza como abierto (`ACCESO AUTORIZADO`), se muestra la explicación pedagógica del ejercicio y la pregunta queda guardada en la pestaña **ARCHIVOS** del diario para su repaso posterior.
+### Validación de respuestas (`tlc_hack_evaluar`)
+Al confirmar con `ENTER` o el botón **Validar** en `work/scripts/scr_tlc_interaccion`, la evaluación varía según la modalidad:
+* **Elegir:** Compara directamente el número de la opción seleccionada con la respuesta correcta.
+* **Ordenar:** Verifica que la secuencia ingresada coincida exactamente con el orden lógico esperado.
+* **Terminal:** Aplica `tlc_hack_normalizar` para aceptar la respuesta aunque cambien mayúsculas, tildes, espacios adicionales o el punto y coma (`;`) final. Además, algunas preguntas admiten múltiples variantes válidas registradas en `acepta`.
+
+### Penalizaciones y ayudas al fallar (`tlc_hack_error` y `tlc_hack_simplificar`)
+Fallar no bloquea el avance de forma permanente, pero tiene consecuencias sonoras y activa un sistema escalonado de asistencia que se conserva en la cerradura:
+* **1.er fallo:** Muestra un aviso de error (e indica el primer paso incorrecto en modalidad de orden).
+* **2.º fallo:** Despliega la pista conceptual del ejercicio.
+* **3.er fallo:** La pregunta se simplifica automáticamente sin cambiar de enunciado:
+  * En **elegir**, se descartan 2 opciones incorrectas.
+  * En **ordenar**, el primer paso queda colocado y fijo.
+  * En **terminal**, el reto se transforma en selección múltiple con 4 opciones.
+* **Desde el 4.º fallo:** Se muestra la solución completa junto con su explicación técnica.
+* **Ruido, alarma y repaso:** Cada fallo emite una señal de ruido; a partir del segundo error consecutivo suena una alarma que atrae a los infectados cercanos. Todas las preguntas falladas quedan registradas en **ARCHIVOS → REPASO** del diario para poder estudiarlas más adelante.
+
+### Herramientas especiales y presión
+* **Kit de puenteo:** Si el jugador cuenta con este objeto en su inventario, puede presionar la tecla `K` (o el botón en pantalla) para forzar la cerradura sin necesidad de responder.
+* **Compendio de los profesores:** Al poseer este documento (`libro_hackeos`), la interfaz muestra directamente la solución de las cerraduras electrónicas.
+* **Hackeo con presión:** Algunas puertas críticas (como la de QA) cuentan con un temporizador activo mientras un infectado se aproxima por el pasillo. El tiempo límite depende de la dificultad (`60`, `45`, `35` o `30` segundos) y cada respuesta incorrecta descuenta **5 segundos** del reloj.
+
+### Desbloqueo y persistencia (`tlc_hack_abrir`)
+Al acertar el desafío o utilizar un kit de puenteo, la cerradura ejecuta `tlc_hack_abrir`: la puerta queda desbloqueada y abierta, se reproduce el sonido de confirmación (`hack_ok`), se muestra la explicación pedagógica del reto y su estado se guarda junto con la partida. Al regresar a la sala o cargar el guardado, la puerta permanece abierta y conserva el mismo reto asignado.
