@@ -21,8 +21,8 @@ Alan, programador de LabGit, queda atrapado en la torre de la empresa durante un
 
 1. Clona el repositorio:
    ```bash
-   git clone <URL del repositorio>
-   cd TheLastCompiler2D_v1
+   git clone https://github.com/lemorenov/TheLastCompiler2D.git
+   cd TheLastCompiler2D
    git checkout v1.1
    ```
 2. Abre GameMaker y elige **Open** → `work/TheLastCompiler2D.yyp`.
