@@ -26,3 +26,32 @@ El movimiento está en `work/objects/obj_alan/Step_0.gml` y las velocidades en `
 * Los muebles del mapa (`work/scripts/scr_tlc_mapa_datos`) tienen una marca que dice si son sólidos. Los sólidos (escritorios, estantes, servidores, sofás, máquinas, barricadas...) se convierten al cargar la sala en obstáculos invisibles (`obj_tlc_obstaculo`, hijo de `obj_pared`) y bloquean igual que un muro. Los pequeños, como sillas, papeleras o lámparas, no son sólidos y se pueden atravesar.
 * Además, la posición se limita a los bordes de la habitación, así que Alan nunca sale del mapa.
 * Mientras hay una interfaz abierta (un hackeo, el inventario, una nota) o un infectado lo tiene agarrado, Alan no se mueve.
+
+## 2. Interacción con E y su rango (HU-07)
+
+La interacción está en `work/scripts/scr_tlc_interaccion/scr_tlc_interaccion.gml` (funciones `tlc_candidato` y `tlc_take`). En cada fotograma, el gestor de partida (`obj_gestor_partida`, Begin Step) recorre los objetos con los que se puede interactuar, mide la distancia a Alan y elige **el más cercano** que esté dentro de su rango. Ese es el único que responde a `E`.
+
+**Qué objetos se usan con E**
+
+* **Puertas** (`obj_puerta_alan`): abren y cierran. Si están bloqueadas, piden una llave o, si son electrónicas, abren el hackeo (ver `docs/DESAFIOS.md`). Una puerta abierta no se cierra si Alan está parado en el marco.
+* **Cajones** (`obj_cajon_llave`) y el **computador de Alan** (`obj_pc_alan`).
+* **Elementos del mapa** (`obj_tlc_elemento`): objetos para recoger, notas y documentos, escondites, puntos de guardado en las salas seguras, escaleras y ascensores para cambiar de sala, baúles, cuadros, el carro del sótano, etc.
+
+**A qué distancia**
+
+| Objeto | Rango | Detalle |
+|---|---|---|
+| Puertas y cajones | 24 px | Se mide al borde más cercano del objeto, no a su centro. Al cajón hay que acercarse por delante (por abajo). |
+| Computador de Alan | 20 px | Hay que estar delante del escritorio, no detrás. |
+| Elementos del mapa | 26 px | Se mide al centro del objeto. |
+| Secretos (paredes falsas, objetos ocultos) | 18 px | Además tienen que estar visibles. |
+
+En todos los casos se exige **línea libre**: si hay un muro entre Alan y el objeto, no cuenta aunque esté cerca.
+
+**Qué ve el jugador**
+
+* Cuando un elemento está en rango, abajo en el centro de la pantalla aparece el aviso `[E]` con lo que va a hacer (por ejemplo, `[E]  Recoger las llaves de tu carro`).
+* Si Alan está **lejos**, no aparece el aviso y pulsar `E` no hace nada: ningún objeto queda seleccionado. Hay que acercarse.
+* `E` tampoco responde si hay un menú, la pausa o un panel abierto, durante un cambio de sala o si Alan está escondido (ahí `E` sirve para salir del escondite).
+* Cada pulsación se usa una sola vez (`global.entrada_usada`), así que una `E` no abre una cosa y la cierra en el mismo fotograma.
+* Al abrir una interfaz, Alan deja de moverse desde ese mismo fotograma.
