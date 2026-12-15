@@ -8,7 +8,7 @@
     "ok": true,
     "result": {
       "tipo": "revision estatica; no compilacion GML",
-      "comprobaciones": 10904,
+      "comprobaciones": 10909,
       "errores": [],
       "recursos": 306
     },
@@ -487,7 +487,7 @@
     ],
     "ok": true,
     "result": {
-      "passed": 6,
+      "passed": 10,
       "type": "v1.1 amenaza sobre GML real; primitivas simuladas; no GameMaker",
       "tests": [
         "Alan camina mas rapido que un infectado que patrulla, y apenas mas que uno que persigue",
@@ -495,7 +495,11 @@
         "El agarre: pulsar a tiempo suelta a Alan (aranazo) y aturde al infectado",
         "El agarre: forcejeando poco, a los 80 fotogramas (Normal) muerde",
         "No hay agarre si Alan es invulnerable o esta muerto; la dificultad pide mas pulsaciones",
-        "Sustos con consecuencia: uno de cada cuatro golpes, pasos o apagones trae un infectado (dos como mucho)"
+        "Sustos con consecuencia: uno de cada cuatro golpes, pasos o apagones trae un infectado (dos como mucho)",
+        "HU-19: sin sala segura visitada, el punto es la oficina del Piso 3; despues, la ultima sala segura",
+        "HU-19: al morir y reaparecer se conservan llaves, puertas y objetos; vuelve con 50 de salud",
+        "HU-19: no se reaparece sin punto ni estando vivo",
+        "HU-19: Room Start registra el punto y la pantalla de muerte ofrece C - Reaparecer"
       ]
     },
     "error": ""

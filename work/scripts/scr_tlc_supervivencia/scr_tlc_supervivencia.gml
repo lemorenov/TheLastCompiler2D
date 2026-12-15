@@ -34,6 +34,7 @@ function tlc_super_reset() {
     global.inv_tab=0;global.inv_archivo=0;
     global.hud_vida_prev=100;global.hud_vida_reloj=0;global.hud_arma_prev="";global.hud_arma_reloj=0;
     global.objetivo_reloj=0;global.objetivo_etapa_vista=-1;
+    global.punto_recuperacion=undefined;   // v1.1 (HU-19, SCRUM-24): donde reaparece Alan al morir
 }
 function tlc_combate_fx_reset() {
     global.combate_fx={impactos:[],herida:0,vacio:0,vacio_cd:0,disparo:0,angulo:0,cuchillo:false,retroceso:0,tajo:0,casquillos:[]};
@@ -279,6 +280,46 @@ function tlc_herir(_cantidad) {
         if (instance_exists(global.ui_owner)) global.ui_owner.terminal_abierta=false;
         global.ui_owner=noone;global.terminal_portatil_abierta=false;
     }
+}
+// ---------------------------------------------------------------------------
+// v1.1 (HU-19, SCRUM-24): reaparecer en un punto seguro conservando el avance de la sesion.
+// El punto es la ultima sala segura en la que entro Alan (o donde se cargo la partida); antes de llegar a la
+// primera, su oficina del Piso 3. Al reaparecer se conservan llaves, puertas, objetos y objetivos; solo se
+// recupera parte de la salud. Cargar una ranura sigue disponible en la pantalla de muerte.
+// ---------------------------------------------------------------------------
+function tlc_recuperacion_salud() {return 50;}
+/// Room Start: recuerda el punto de recuperacion (llamado despues de colocar a Alan).
+function tlc_recuperacion_registrar(_a,_nombre,_segura) {
+    if(!instance_exists(_a))return false;
+    var _sin_punto=!variable_global_exists("punto_recuperacion") || is_undefined(global.punto_recuperacion);
+    if(!_segura && !(_sin_punto && _nombre=="rm_piso3"))return false;
+    global.punto_recuperacion={room:_nombre,x:_a.x,y:_a.y};
+    return true;
+}
+function tlc_recuperacion_hay() {
+    return variable_global_exists("punto_recuperacion") && !is_undefined(global.punto_recuperacion);
+}
+/// Nombre legible del punto ("Sala segura / Piso 2", "Garita del parqueadero", "tu oficina del Piso 3").
+function tlc_recuperacion_lugar() {
+    if(!tlc_recuperacion_hay())return "";
+    var _n=global.punto_recuperacion.room;
+    if(_n=="rm_piso3")return "tu oficina del Piso 3";
+    var _d=tlc_mapa_get(_n);
+    return tlc_ranura_lugar(_n,is_undefined(_d)?"":_d.piso);
+}
+/// Pantalla de muerte, tecla C: vuelve al punto de recuperacion sin perder el avance.
+function tlc_reaparecer() {
+    if(!global.muerto || !tlc_recuperacion_hay())return false;
+    var _p=global.punto_recuperacion,_r=asset_get_index(_p.room);
+    if(_r<0)return false;
+    tlc_snapshot_enemies();   // los infectados siguen donde estaban; los jefes vuelven con salud completa al entrar
+    global.super.vida=tlc_recuperacion_salud();
+    global.muerto=false;global.agarre=undefined;global.oculto=false;global.escondite=noone;
+    global.recarga=0;global.panel="";global.pending_slot=0;
+    global.destino={x:_p.x,y:_p.y};global.cambio_room=true;global.input_locked=true;global.entrada_usada=true;
+    tlc_aviso("Reapareces en "+tlc_recuperacion_lugar()+". Conservas tu avance; salud "+string(tlc_recuperacion_salud())+".");
+    if(_r==room)room_restart(); else room_goto(_r);   // morir en el Piso 3 antes de la primera sala segura
+    return true;
 }
 function tlc_combate(_a) {
     if (global.input_locked || global.oculto) return;

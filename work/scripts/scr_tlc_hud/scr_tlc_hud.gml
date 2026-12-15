@@ -11,6 +11,10 @@ function tlc_panel_input() {
             var _d=global.super.dificultad;tlc_nueva_partida();global.super.dificultad=_d;
         }
         else if(keyboard_check_pressed(ord("M")) || tlc_raton_boton(260,283,420,303))room_goto(rm_inicio);
+        // v1.1 (HU-19, SCRUM-24): C o el boton: reaparecer en la ultima sala segura conservando el avance.
+        else if(keyboard_check_pressed(ord("C")) || tlc_raton_boton(432,283,612,303)) {
+            if(!tlc_reaparecer())tlc_aviso("Aun no hay un punto donde reaparecer: carga una ranura o empieza de nuevo.");
+        }
         return true;
     }
     if(tlc_diario_input())return true;
@@ -104,8 +108,10 @@ function tlc_hud() {
             draw_text(48,262,"1/2/3 o clic: elegir | ENTER o 2 clics: cargar | R: actualizar");
             tlc_boton_dibujar(48,283,248,303,"N - Nueva partida",tlc_raton_en(48,283,248,303));
             tlc_boton_dibujar(260,283,420,303,"M - Titulo",tlc_raton_en(260,283,420,303));
+            // v1.1 (HU-19): reaparecer conservando el avance de la sesion.
+            if(tlc_recuperacion_hay())tlc_boton_dibujar(432,283,612,303,"C - Reaparecer",tlc_raton_en(432,283,612,303));
             draw_set_halign(fa_left);draw_set_valign(fa_top);
-            draw_text(48,308,"Tu ultimo guardado se conserva. Guardar es manual.");
+            draw_text(48,308,tlc_recuperacion_hay()?"C: vuelves a "+tlc_recuperacion_lugar()+" con tu avance":"Tu ultimo guardado se conserva. Guardar es manual.");
         } else switch(global.panel) {
             case "inventario":tlc_inv_draw();break;
             case "guardar":

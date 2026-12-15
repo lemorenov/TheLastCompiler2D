@@ -77,7 +77,7 @@ ENTER valida la respuesta y ESC sale sin cerrar el juego.
 2. **Exploración del Piso 3:** se empieza en la oficina de Alan.
 3. **Puertas electrónicas:** el hackeo muestra la consigna; al validar una respuesta correcta, la puerta se abre y queda abierta durante toda la partida.
 4. **Infectados:** patrullan, ven, oyen y siguen la luz. Se les puede evadir con escondites o con sigilo.
-5. **Salas seguras:** se guarda en el portátil de cada una (persistencia en JSON). Al morir se vuelve a la última partida guardada.
+5. **Salas seguras:** se guarda en el portátil de cada una (persistencia en JSON). Al morir, **C** hace reaparecer a Alan en la última sala segura sin perder lo logrado; también se puede cargar la última partida guardada.
 6. **Descenso:** Piso 2 → Piso 1 → lobby → parqueadero, con su llave o pase en cada piso.
 7. **Final:** encuentro con Leo, final y rango de A a D.
 

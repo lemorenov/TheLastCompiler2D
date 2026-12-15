@@ -55,4 +55,49 @@ test('Sustos con consecuencia: uno de cada cuatro golpes, pasos o apagones trae 
  for(const t of ['sombra','linterna','susurro','cristal','chirrido'])assert(!c.tlc_miedo_trae_infectado(t,0.0,0),t+' nunca trae a nadie');
  assert(!c.tlc_miedo_trae_infectado('golpes',0.0,2),'como mucho dos por sala');
 });
+// v1.1 (HU-19, SCRUM-24): reaparecer en un punto seguro conservando el avance de la sesion.
+{
+ const rooms={rm_piso3:3,rm_piso2_segura:12,rm_sotano_segura:20};let destino=null,avisos=[];
+ c.asset_get_index=n=>rooms[n]??-1;c.room_goto=r=>{destino=r;};c.tlc_aviso=t=>avisos.push(t);c.string=String;
+ c.instance_number=()=>0;c.instance_find=()=>undefined;c.obj_infectado=1;
+ c.tlc_mapa_get=n=>({rm_piso2_segura:{piso:'P2',segura:true},rm_sotano_segura:{piso:'S1',segura:true}})[n];
+ c.tlc_ranura_lugar=(r,p)=>r==='rm_sotano_segura'?'Garita del parqueadero':'Sala segura / Piso '+p.slice(1);
+ const alan={x:120,y:90};
+ test('HU-19: sin sala segura visitada, el punto es la oficina del Piso 3; despues, la ultima sala segura',()=>{
+  c.global.punto_recuperacion=undefined;
+  assert(!c.tlc_recuperacion_registrar(alan,'rm_piso2',false),'un piso normal no es punto de recuperacion');
+  assert(!c.tlc_recuperacion_hay());
+  assert(c.tlc_recuperacion_registrar(alan,'rm_piso3',false));assert.equal(c.tlc_recuperacion_lugar(),'tu oficina del Piso 3');
+  assert(c.tlc_recuperacion_registrar({x:40,y:60},'rm_piso2_segura',true));
+  assert.deepEqual({...c.global.punto_recuperacion},{room:'rm_piso2_segura',x:40,y:60});
+  assert(!c.tlc_recuperacion_registrar(alan,'rm_piso3',false),'volver al Piso 3 no borra la sala segura');
+  assert.equal(c.tlc_recuperacion_lugar(),'Sala segura / Piso 2');
+  assert(!c.tlc_recuperacion_registrar(undefined,'rm_sotano_segura',true),'sin Alan no se registra');
+ });
+ test('HU-19: al morir y reaparecer se conservan llaves, puertas y objetos; vuelve con 50 de salud',()=>{
+  c.global.punto_recuperacion={room:'rm_sotano_segura',x:150,y:100};
+  c.global.llaves={tarjeta_p3:true,modulo_datos:true};c.global.estado_puertas={'rm_piso1:qa':{abierta:true,desbloqueada:true}};
+  c.global.recogidos={momo_03:true};c.global.super.vida=0;c.global.muerto=true;c.global.agarre={};c.global.panel='inventario';
+  assert(c.tlc_reaparecer());
+  assert.equal(destino,20);assert.deepEqual({...c.global.destino},{x:150,y:100});
+  assert.equal(c.global.super.vida,50);assert(!c.global.muerto);assert.equal(c.global.agarre,undefined);assert.equal(c.global.panel,'');
+  assert(c.global.llaves.tarjeta_p3 && c.global.llaves.modulo_datos,'las llaves siguen');
+  assert(c.global.estado_puertas['rm_piso1:qa'].abierta,'la puerta hackeada sigue abierta');
+  assert(c.global.recogidos.momo_03,'lo recogido sigue recogido');
+  assert(avisos.pop().includes('Garita del parqueadero'));
+ });
+ test('HU-19: no se reaparece sin punto ni estando vivo',()=>{
+  destino=null;c.global.muerto=false;assert(!c.tlc_reaparecer());
+  c.global.muerto=true;c.global.punto_recuperacion=undefined;assert(!c.tlc_reaparecer());assert.equal(destino,null);
+  c.global.muerto=false;
+ });
+ test('HU-19: Room Start registra el punto y la pantalla de muerte ofrece C - Reaparecer',()=>{
+  const s=fs.readFileSync('work/objects/obj_gestor_partida/Other_4.gml','utf8');
+  assert(s.indexOf('tlc_recuperacion_registrar(_alan')>s.indexOf('global.destino=undefined'),'despues de colocar a Alan');
+  const h=fs.readFileSync('work/scripts/scr_tlc_hud/scr_tlc_hud.gml','utf8');
+  assert(h.includes('"C - Reaparecer"') && h.includes('tlc_reaparecer()'));
+  const sv=fs.readFileSync('work/scripts/scr_tlc_supervivencia/scr_tlc_supervivencia.gml','utf8');
+  assert(/global\.punto_recuperacion=undefined;/.test(sv),'una partida nueva o cargada empieza sin punto');
+ });
+}
 console.log(JSON.stringify({passed:tests.length,type:'v1.1 amenaza sobre GML real; primitivas simuladas; no GameMaker',tests},null,1));

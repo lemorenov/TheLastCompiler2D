@@ -194,8 +194,15 @@ Al terminar, la pantalla final muestra el resumen de la partida y un rango (vist
 De 100 puntos: hackeos 40 (sin ayuda entero, con pistas la mitad, con kit nada), tiempo 25 (menos de 1 h: 25; 1 h 30:
 15; 2 h: 8), guardados 15 (hasta 5: 15; hasta 10: 8) y colección 20 (secretas, expedientes, Momo y profesores).
 A desde 80 («Ingeniero de sistemas»), B desde 60 («Desarrollador senior»), C desde 40 («Practicante»); si no, D
-(«Sobreviviente»). El mejor queda en el perfil y se ve en Extras. Las muertes no cuentan: al morir se carga la última
-partida guardada.
+(«Sobreviviente»). El mejor queda en el perfil y se ve en Extras. Las muertes no cuentan.
+
+**Al morir** (HU-19, desde el 15 de diciembre) se puede elegir:
+
+- **C - Reaparecer:** Alan vuelve a la última sala segura en la que entró (o a su oficina del Piso 3 si aún no
+  llegó a ninguna) con 50 de salud. Conserva todo lo logrado en la sesión: llaves, puertas abiertas, objetos y
+  objetivos. Los jefes vuelven con salud completa al entrar de nuevo.
+- **Cargar una ranura:** la última partida guardada, como antes.
+- **Nueva partida** o **título**.
 
 ## 9. Decisiones del usuario (noviembre-diciembre de 2026)
 

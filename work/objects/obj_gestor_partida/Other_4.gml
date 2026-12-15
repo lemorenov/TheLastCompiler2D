@@ -25,6 +25,7 @@ if(instance_exists(_alan) && !is_undefined(global.destino)) {
     with(_alan) { if(place_meeting(x,y,obj_pared)) { if(tlc_mapa_activo()){x=xstart;y=ystart;} else {x=80;y=272;} } }
 }
 global.destino=undefined;
+tlc_recuperacion_registrar(_alan,room_get_name(room),tlc_mapa_segura());   // v1.1 (HU-19): punto para reaparecer
 // v1.1: las salas seguras (320 x 176) son más pequeñas que la vista de 384 x 216: la cámara deja de seguir a Alan
 // y centra la sala en la pantalla, en vez de pegarla arriba a la izquierda con una franja negra.
 tlc_camara_centrar_sala_pequena();

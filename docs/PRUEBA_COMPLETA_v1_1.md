@@ -31,6 +31,9 @@ Antes de empezar: al abrir el proyecto, si GameMaker pregunta por cambios en dis
 
 - **Guardar y cargar** tras cerrar y abrir el ejecutable, en cada sala segura.
 - **Morir y reintentar** en el lobby (infectados lentos pero muchos) y con Leo (la segunda vez, cinemática corta).
+- **Reaparecer (HU-19)**: morir en cada uno de los cinco niveles y pulsar **C**. Alan debe aparecer en la última sala
+  segura visitada (o en su oficina, si muere en el Piso 3 antes de la primera) con 50 de salud, y conservar las llaves,
+  las puertas abiertas y los objetivos del diario. Comprobar también que **cargar una ranura** sigue funcionando.
 - **Partida antigua**: la ranura 1 se guardó con los nombres de rooms anteriores; debe cargar en la sala segura del
   Piso 1 (la migración la hace `tlc_save_migrar`).
 - **Opcionales**: despacho del director (llave { }), las 4 salas secretas, los 6 expedientes, las 20 figuras Momo
