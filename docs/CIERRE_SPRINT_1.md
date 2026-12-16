@@ -1,6 +1,6 @@
 # Cierre del Sprint 1 – Incremento funcional
 
-Proyecto **The Last Compiler 2D**, espacio de Jira *TheLastCompiler2D* (clave `SCRUM`). Estado a **15 de diciembre de 2026**; el sprint termina el 18 de diciembre.
+Proyecto **The Last Compiler 2D**, espacio de Jira *TheLastCompiler2D* (clave `SCRUM`). Estado a **16 de diciembre de 2026**; el sprint termina el 18 de diciembre.
 
 ## 1. Datos del sprint
 
@@ -70,13 +70,20 @@ Cada historia tiene en Jira un comentario de evidencia con:
   | `5449aad` | README |
   | `9df9865` | HU-19: reaparecer al morir conservando el avance |
 
+- **Commits de cada integrante** (rama `v1.1`, todos con su clave de Jira y su comentario en la historia):
+
+  | Integrante | Cuenta de GitHub | Commits | Documento |
+  |---|---|---|---|
+  | José David López | josedavidlo07 | `059c441` SCRUM-17, `c1f404b` SCRUM-20, `aae6b68` SCRUM-18 | [`DESAFIOS.md`](DESAFIOS.md) |
+  | Manuel José Restrepo | MJWILLD | `5bc8a83` SCRUM-13, `7d65042` SCRUM-15, `115c152` SCRUM-22 | [`EXPLORACION_Y_AMENAZAS.md`](EXPLORACION_Y_AMENAZAS.md) |
+  | Leonardo Moreno | lemorenov | `9df9865` SCRUM-24, `73727c8` y `4e07280` SCRUM-31, entre otros | Código del juego y documentación |
+
 ## 4. Lo que queda pendiente
 
 Todas las historias del sprint están en *Finalizado*. Queda lo que no depende del código:
 
-1. **GitHub:** el repositorio está en https://github.com/lemorenov/TheLastCompiler2D desde el 14 dic, con José David y Manuel invitados como colaboradores. Falta que cada integrante haga al menos 3 commits propios citando su clave de Jira.
-2. **Video:** grabarlo siguiendo el guion por bloques y tiempos de [`GUION_VIDEO.md`](GUION_VIDEO.md).
-3. **Jira:** cerrar el sprint el 18 dic.
+1. **Video:** grabarlo siguiendo el guion por bloques y tiempos de [`GUION_VIDEO.md`](GUION_VIDEO.md).
+2. **Jira:** cerrar el sprint el 18 dic.
 
 **Cómo se resolvió HU-19.** El 14 dic, al morir, Alan volvía a la última partida guardada y perdía lo hecho después, y el criterio 2 pide conservar los objetivos de la sesión. El 15 dic se implementó **C - Reaparecer** (commit `9df9865`): Alan vuelve a la última sala segura con 50 de salud y conserva llaves, puertas, objetos y objetivos. Cargar una ranura sigue disponible.
 
@@ -85,7 +92,7 @@ Todas las historias del sprint están en *Finalizado*. Queda lo que no depende d
 - **Jira llegó tarde.** El desarrollo empezó el 22 nov, pero la planificación se registró el 14 dic sobre trabajo ya avanzado. Por eso:
   - los commits anteriores no citan la clave de Jira;
   - el burndown no refleja el avance día a día.
-- **Una sola cuenta en el historial.** Hasta ahora todos los commits salen de una misma cuenta, así que la participación de cada integrante no se ve en el historial de git.
+- **Una sola cuenta en el historial.** Hasta el 14 dic todos los commits salían de una misma cuenta. El 15 dic José David y Manuel subieron sus propios commits de documentación desde la web de GitHub, pero el código del sprint sigue en el historial de una sola cuenta.
 - **Pruebas manuales costosas.** Un recorrido completo en GameMaker es largo, y el segundo, que pedía HU-25, dejó esa historia abierta hasta el 15 dic.
 - **Las suites no cubren todo.** Las suites simulan GameMaker, así que algunos fallos (textos recortados, cinemáticas repetidas al reintentar) solo aparecieron al jugar.
 
