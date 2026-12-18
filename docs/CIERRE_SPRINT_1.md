@@ -34,6 +34,12 @@ Proyecto **The Last Compiler 2D**, espacio de Jira *TheLastCompiler2D* (clave `S
 
 Las dos últimas historias, HU-19 y HU-25, se cerraron el 15 dic tras la prueba en GameMaker de ese día.
 
+**Principales resultados**
+- **Flujo completo jugable de principio a fin:** título → nueva partida → exploración de los cinco niveles → hackeos → guardado y carga → final. Se comprobó en GameMaker dos veces, el 9 y el 15 dic, sin cierres.
+- **Desafíos educativos:** 460 retos de 23 materias de la malla, en tres modalidades (elegir, ordenar y terminal), con ayuda escalonada para que nadie se quede bloqueado.
+- **Persistencia fiable:** guardado en JSON con copia `.bak`, migración de partidas antiguas y reaparición tras morir sin perder el avance.
+- **Calidad verificable:** 43 suites automáticas en verde, Definición de Terminado aplicada a las 11 historias y una evidencia en Jira para cada una.
+
 Cada historia tiene en Jira un comentario de evidencia con:
 - los scripts que la implementan;
 - los commits de la rama `v1.1`;
@@ -114,3 +120,8 @@ Todas las historias del sprint están en *Finalizado*. Queda lo que no depende d
 2. Cada commit con su `SCRUM-NN`, y cada integrante con commits en su bloque.
 3. Un recorrido corto en GameMaker al final de cada semana, además del completo.
 4. Revisar con el equipo los criterios de las historias antes de comprometerlas.
+
+**Conclusiones**
+- El sprint cumplió su objetivo: las 11 historias comprometidas (54 puntos) están terminadas y probadas en GameMaker.
+- La mayor deuda fue de proceso, no de producto: Jira y los commits con clave llegaron tarde, así que el seguimiento diario y la participación de cada integrante en git no se ven tanto como el resultado.
+- Las pruebas automáticas ahorraron tiempo, pero no sustituyen jugar: los recorridos en GameMaker deben planificarse desde el inicio del sprint.
